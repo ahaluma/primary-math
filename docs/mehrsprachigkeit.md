@@ -25,7 +25,8 @@ Die Grundlage in `src/sprache/` entsteht zusammen mit dem ersten vollständigen 
 ## Wer welche Sprache sieht
 
 - **Kind:** die Sprache aus seinem Profil (geplantes Feld `sprache`, Standard `de`). Das Vorlesen in Klasse 1
-  nutzt dieselbe Sprache.
+  nutzt dieselbe Sprache. Jeder Katalog kann eine Vorlese-Fassung `vorlesen(text)` haben, die Zeichen und
+  Stellenkürzel als Wörter spricht (deutsch: „5 + 1 = ?“ → „5 plus 1 gleich wie viel?“, „1Z“ → „1 Zehner“).
 - **Elternseite und Bericht:** die Sprache des Geräts, umstellbar auf der Elternseite. Eltern und Kind können so
   verschiedene Sprachen haben.
 

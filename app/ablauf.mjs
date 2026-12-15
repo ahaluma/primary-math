@@ -16,11 +16,16 @@
 //   richtig ohne Hilfe          → 'ohne'
 //   richtig nach Hilfe 1 oder 2 → 'mit'
 //   dreimal falsch              → 'falsch'
-import { zufall, station, beispiel as beispielVon } from '../src/stationen.mjs';
+import { zufall, station, hilfeTeile, beispiel as beispielVon } from '../src/stationen.mjs';
+import { sage, meldung } from '../src/sprache/index.mjs';
 import { bewerteStation } from '../src/hamburg.mjs';
-import { sage } from '../src/sprache/index.mjs';
 
 export const VERSUCHE = 3;   // nach dem dritten Fehlversuch steht die Lösung
+
+// Hilfe 1 und Hilfe 2 dürfen leer sein (Entscheidung 58). Was das Kind dann sieht, steht hier an einer Stelle:
+// null heißt, es kommt kein Text dazu (nur „Noch nicht“ und, wenn erkannt, der gezielte Satz); eine Meldungs-id
+// zeigt stattdessen diesen Satz. Das Hilfebild kommt mit dem zweiten Fehlversuch auch ohne Text zu Hilfe 2.
+export const LEERE_HILFE = null;
 
 // hilfen: wie viele Hilfen zu sehen sind, immer gleich der Zahl der Fehlversuche (höchstens 2).
 const neueFrage = () => ({ hilfen: 0, fehlversuche: 0, texte: [] });
@@ -37,28 +42,22 @@ export const vollstaendig = (werte) => werte.length > 0 && werte.every((w) => St
 // Die Antwort so, wie der Prüfer sie erwartet: ein Feld → Wert, mehrere Felder → Liste.
 export const alsAntwort = (werte) => (werte.length === 1 ? werte.at(0) : [...werte]);
 
-// Die drei Schritte des Rechenwegs als Text. Ältere Module mit zwei Schritten haben keinen Weg ohne Ergebnis.
-function schritte(r, a) {
-  const s = r.modul.rechenweg(a).map((x) => sage(x, r.sprache));
-  return s.length >= 3 ? s : [null, ...s];
+// Hilfe n mit dem gezielten Satz zu dieser Antwort. Die Hilfen stellt hilfeTeile in src/stationen.mjs zusammen,
+// hier wird nur verhindert, dass ein gezielter Satz zweimal dasteht.
+function teile(r, a, n, antwort) {
+  const { gezielt, text } = hilfeTeile(r.modul, a, n, { antwort, sprache: r.sprache });
+  return { gezielt: gezielt && !r.frage.texte.some((t) => t.text === gezielt) ? gezielt : null, text };
 }
 
-// Der gezielte Satz zum Denkfehler in dieser Antwort, falls einer erkannt wird und noch nicht dasteht.
-function gezielt(r, a, antwort) {
-  if (antwort === undefined) return null;
-  const f = r.modul.fehler(a).find((x) => x.trifft(antwort));
-  const text = f ? sage(f.hinweis, r.sprache) : null;
-  return text && !r.frage.texte.some((t) => t.text === text) ? text : null;
-}
-
-// Nächste Hilfe nach einem Fehlversuch. Liefert die neuen Einträge [{ art, text }], art: gezielt oder hilfe.
+// Nächste Hilfe nach einem Fehlversuch. Liefert die neuen Einträge [{ art, text, n? }], art: gezielt oder hilfe,
+// n ist die Nummer der Hilfe (1 oder 2), auch wenn die andere leer war.
 function naechsteHilfe(r, antwort) {
-  const { frage } = r, a = aktuelleFrage(r);
-  const neu = [], satz = gezielt(r, a, antwort), [weg, erster] = schritte(r, a);
-  if (satz) neu.push({ art: 'gezielt', text: satz });
+  const { frage } = r, a = aktuelleFrage(r), neu = [];
   frage.hilfen += 1;
-  const text = [weg, erster].at(frage.hilfen - 1);
-  if (text) neu.push({ art: 'hilfe', text });
+  const { gezielt, text } = teile(r, a, frage.hilfen, antwort);
+  const ersatz = !text && LEERE_HILFE ? sage(meldung(LEERE_HILFE), r.sprache) : null;
+  if (gezielt) neu.push({ art: 'gezielt', text: gezielt });
+  if (text || ersatz) neu.push({ art: 'hilfe', n: frage.hilfen, text: text ?? ersatz });
   frage.texte.push(...neu);
   return neu;
 }
@@ -85,8 +84,8 @@ export function antworte(r, werte) {
   }
   r.frage.fehlversuche += 1;
   if (r.frage.fehlversuche >= VERSUCHE) {
-    const satz = gezielt(r, a, antwort), loesungText = schritte(r, a).at(2);
-    return { richtig: false, ergebnis: abschliessen(r, 'falsch'), loesung: a.loesung, loesungText, gezielt: satz };
+    const { gezielt, text } = teile(r, a, 3, antwort);
+    return { richtig: false, ergebnis: abschliessen(r, 'falsch'), loesung: a.loesung, loesungText: text, gezielt };
   }
   return { richtig: false, hilfen: naechsteHilfe(r, antwort) };
 }

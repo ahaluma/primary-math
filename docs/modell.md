@@ -186,7 +186,9 @@ Darüber liegt der Knopf „Beispiel“. Der Ablauf einer Station steht in `app/
 Antwort bringt die nächste Hilfe, das Kind gibt höchstens dreimal ab: nach der ersten Hilfe 1 (mit gezieltem Satz
 davor, wenn ein Denkfehler erkannt wird), nach der zweiten Hilfe 2 mit dem Hilfebild, nach der dritten steht die
 Lösung und die Frage zählt als `falsch`. Vor dem ersten Fehlversuch ist keine Hilfe zu sehen, einen Knopf „Hilfe“
-gibt es nicht (Entscheidung 55). In Klasse 1 liest das Spiel die Anweisung von selbst vor. Kommt eine
+gibt es nicht (Entscheidung 55). Oben steht fest die Anweisung, unten fest Rechenzeile und Ziffernblock, dazwischen
+scrollen Bild und Hilfen; das Hilfebild steht direkt unter Hilfe 2. Plättchen lassen sich beim Zählen antippen.
+In Klasse 1 liest das Spiel die Anweisung, jede neue Hilfe und die Lösung von selbst vor (Entscheidung 57). Kommt eine
 Variante in der Sitzung zum ersten Mal dran, steht vor der Frage „So geht das“ mit dem Beispiel, danach führt
 „Jetzt ich“ zur Frage. Eine Frage endet mit `ohne`, `mit` oder `falsch` wie in der Station. Stellen schreibt das Spiel wie im Schulbuch zusammen: 4Z 1E (Entscheidung 50). Das alles gilt für jeden Knoten, siehe [Leitfaden](leitfaden.md).
 
@@ -202,14 +204,16 @@ Aufgabenform mit eigenem Rechenweg. Der Erzeuger zieht zuerst die Lösung und ba
 
 | Stufe (Klasse) | Varianten | Lösung zuerst, dann die Frage | Bild | Beispiel (einfachste Aufgabe) |
 | --- | --- | --- | --- | --- |
-| S1 (K1) bis 10 | Menge zählen · Zahlbild · Zahlenreihe | Anzahl 1 bis 10 → Plättchen ungeordnet im 4×4-Raster, Zehnerfeld, Reihe vor- oder rückwärts mit Lücke | immer | 3 Plättchen · 6 im Zehnerfeld (5 und 1) · 1, 2, ☐, 4 |
+| S1 (K1) bis 10 | Menge zählen · Zahlbild · Zahlenreihe | Anzahl 2 bis 10 → Plättchen ungeordnet im 4×4-Raster in mindestens zwei Reihen, Zehnerfeld, Reihe vor- oder rückwärts mit Lücke | immer | 3 Plättchen · 6 im Zehnerfeld (5 und 1) · 1, 2, ☐, 4 |
 | S2 (K1) bis 20 | Stellenwert · Vorgänger und Nachfolger · Ordnen | 10 bis 20 → 1Z 4E = ☐ · ☐, 14, ☐ · drei Zahlen | Zwanzigerfeld als Hilfe (Vorgänger), Zehnerstange und Einerpunkte als Hilfe (Stellenwert) | 1Z 2E · ☐, 12, ☐ · 12 < 13 < 14 |
 | S3 (K2) bis 100 | Hunderterfeld · Stellenwert · Nachbarzehner · Ordnen | 21 bis 100 → Zehnerstreifen und Einer · 4Z 7E · ☐ < 47 < ☐ · Zahlendreher 47, 74 | Hunderterfeld, Stellenwerttafel, als Hilfe Rechenstrich und Zehnerstangen mit Einerpunkten | 23 · 2Z 3E · 20 < 25 < 30 · 23 < 32 < 33 |
-| S4 (K3) bis 1000 | Stellenwert · Stelle ablesen · Nachbarhunderter · Bündeln · Ordnen | 4H 0Z 7E · Z in 483 · ☐ < 483 < ☐ · 34Z = ☐, 10H = ☐ (Stufenzahlen) · 342, 324, 432 | Stellenwerttafel, beim Stellenwert Hunderterplatten, Zehnerstangen und Einerpunkte als Hilfe | 205 · Z in 123 · 200 < 250 < 300 · 12Z = 120 · 123 < 132 < 213 |
+| S4 (K3) bis 1000 | Stellenwert · Stelle ablesen · Nachbarhunderter · Bündeln · Ordnen | 4H 0Z 7E · Z in 483 · ☐ < 483 < ☐ · 34Z = ☐, 10H = ☐ (Stufenzahlen, Lösung 100 bis 1000) · 342, 324, 432 | Stellenwerttafel, beim Stellenwert Hunderterplatten, Zehnerstangen und Einerpunkte als Hilfe | 205 · Z in 123 · 200 < 250 < 300 · 12Z = 120 · 123 < 132 < 213 |
 | S5 (K4) bis 1 000 000 | Stellenwert bis HT · Stelle ablesen · Zahlwort · Ordnen | 30 040 aus der Tafel · ZT in 30 719 · „dreihundertvierzigtausendfünfhundert“ = ☐ · 34 327, 33 427, 34 427 | Stellenwerttafel, leer als Hilfe | 30 040 · T in 12 345 · zweitausend · 12 000 < 12 100 < 21 000 |
 
 Damit die Aufgaben die typischen Fehler hervorlocken, haben etwa ein Drittel der Zahlen ab 100 eine Null im
-Innern (407, 30 040), und beim Ordnen ähneln sich die drei Zahlen: Zahlendreher und Nachbarn an einer Stelle.
+Innern (407, 30 040; die eingefügte Null steht nie an der ersten oder letzten Stelle), und beim Ordnen ähneln sich
+die drei Zahlen: Zahlendreher und Nachbarn an einer Stelle. In einem Stapel kommt keine Lösung zweimal vor,
+solange die Stufe genug verschiedene hergibt (Entscheidung 57).
 
 **Prüfer.** Er rechnet aus der Aufgabe nach, nicht aus der gespeicherten Lösung. Bei der Zahlenreihe bestimmt er
 den Schritt aus zwei gezeigten Nachbarn, bei Nachbarzehnern prüft er „Zehnerzahl, um 10 auseinander, n liegt
@@ -227,9 +231,13 @@ dazwischen“. „0407“, „340 500“ und Devanagari-Ziffern wie „४०७
 | Bündeln | Null vergessen (34Z → 34), eine Null zu viel (3400) |
 | Stelle ablesen | Ziffer einer anderen Stelle |
 
-**Helfer.** Je Variante drei Meldungen `zahlen.weg.<variante>.1` bis `.3`: der Weg ohne Ergebnis, der erste
+**Helfer.** Für jede Art gilt: höchstens drei Hilfen, Hilfe 1 und Hilfe 2 dürfen leer sein, die Lösung nie;
+bei einer leeren Hilfe gibt das Kind trotzdem dreimal ab und sieht nur „Noch nicht“ (Entscheidung 58). Beim Knoten
+Zahlen hat jede Variante alle drei Meldungen `zahlen.weg.<variante>.1` bis `.3`: der Weg ohne Ergebnis, der erste
 Schritt mit den echten Zahlen und „?“ am Ende (etwa „1Z = 10, 8E = 8. Zusammen: 10 + 8 = ?“), die Lösung
-(„10 + 8 = 18“). Ein Bild, das erst
+(„10 + 8 = 18“). Ab 4 Stellen teilt Hilfe 2 die Zahl bei den Tausendern („644 Tausender und 550. Zusammen:
+644 000 + 550 = ?“). Bei „Stelle ablesen“ zeigt Hilfe 2 den Weg zur Stelle („In 483 ist H die 3. Ziffer von
+rechts. Dort steht ?“), damit die Ziffer nicht schon dasteht. Jede Hilfe hat höchstens 90 Zeichen. Ein Bild, das erst
 als Hilfe kommt, zeigt die Lösung nicht schon fertig: Eine Stellenwerttafel als Hilfebild ist immer leer, beim
 Bündeln, beim Zahlwort, beim Ablesen einer Stelle und bei den Nachbarhundertern (Entscheidung 56).
 

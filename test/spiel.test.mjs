@@ -27,9 +27,9 @@ test('Dreimal abgeben: Hilfe 1, Hilfe 2 mit Bild, dann die Lösung, die Frage z�
   assert.equal(hilfebildZeigen(r), false);
   const h1 = antworte(r, falsch(a));
   assert.equal(h1.richtig, false);
-  assert.deepEqual(h1.hilfen.at(-1), { art: 'hilfe', text: weg }, 'Hilfe 1 ist der Weg ohne Ergebnis');
+  assert.deepEqual(h1.hilfen.at(-1), { art: 'hilfe', n: 1, text: weg }, 'Hilfe 1 ist der Weg ohne Ergebnis');
   assert.equal(hilfebildZeigen(r), false, 'das Bild kommt erst mit Hilfe 2');
-  assert.deepEqual(antworte(r, falsch(a)).hilfen.at(-1), { art: 'hilfe', text: erster });
+  assert.deepEqual(antworte(r, falsch(a)).hilfen.at(-1), { art: 'hilfe', n: 2, text: erster });
   assert.equal(hilfebildZeigen(r), true);
   const ende = antworte(r, falsch(a));
   assert.equal(ende.ergebnis, 'falsch');
@@ -119,4 +119,41 @@ test('GitHub Pages: index.html, .nojekyll und alle Importe sind da', async () =>
     }
   }
   for (const v of verweise) await access(new URL(v, wurzel));
+});
+
+test('Spiel: Hilfebild unter Hilfe 2, Plättchen antippbar, Vorlesen in Klasse 1 (Entscheidung 57)', async () => {
+  // Das Spiel zeichnet im Browser; hier wird nur geprüft, dass die Teile da sind. Im Browser geprüft bei 360 × 740.
+  const quelle = await readFile(new URL('../app/spiel.mjs', import.meta.url), 'utf8');
+  assert.match(quelle, /hilfenListe\(hilfen, hilfebild\)/, 'das Hilfebild steht in der Liste der Hilfen');
+  assert.match(quelle, /el\('p', \{ class: 'anweisung' \}, anweisung\),\n\s+el\('section', \{ class: 'aufgabe' \}/, 'die Anweisung steht fest über dem scrollenden Teil');
+  assert.match(quelle, /antippen: !gesperrt/, 'Plättchen lassen sich in der Frage antippen');
+  assert.match(quelle, /if \(klasse1\(\)\) vorlesen\(r\.hilfen/, 'in Klasse 1 werden neue Hilfen vorgelesen');
+  assert.doesNotMatch(quelle, /a\?\.n !== undefined/, 'der Rechenstrich beschriftet nur b.beschriftet');
+});
+
+test('Leere Hilfen: trotzdem dreimal abgeben, nur „Noch nicht“, Bild mit dem zweiten Fehlversuch (Entscheidung 58)', () => {
+  // Ein Modul, dessen Rechenweg Hilfe 1 und Hilfe 2 leer lässt (null), die Lösung aber hat
+  const modul = { ...zahlenModul, rechenweg: (a) => [null, null, zahlenModul.rechenweg(a).at(2)] };
+  const r = neueRunde(modul, 3, 7), a = aktuelleFrage(r);
+  assert.equal(ablauf.LEERE_HILFE, null, 'bei leerer Hilfe kommt kein Ersatztext');
+  const h1 = antworte(r, ['1']);
+  assert.equal(h1.richtig, false);
+  assert.ok(h1.hilfen.every((h) => h.art === 'gezielt'), 'Hilfe 1 ist leer');
+  antworte(r, ['1']);
+  assert.equal(hilfebildZeigen(r), true, 'das Hilfebild kommt mit dem zweiten Fehlversuch');
+  assert.equal(r.nr, 0, 'nach zwei Fehlversuchen ist die Frage noch offen');
+  const ende = antworte(r, ['1']);
+  assert.equal(ende.ergebnis, 'falsch');
+  assert.equal(ende.loesungText, sage(zahlenModul.rechenweg(a).at(2)));
+  // Richtig nach einer leeren Hilfe zählt wie nach einer Hilfe: mit
+  const r2 = neueRunde(modul, 3, 7), a2 = aktuelleFrage(r2);
+  antworte(r2, ['1']);
+  assert.equal(antworte(r2, loesungAls(a2)).ergebnis, 'mit');
+});
+
+test('Hilfe 2 heißt auch „Hilfe 2“, wenn Hilfe 1 leer war', () => {
+  const modul = { ...zahlenModul, rechenweg: (a) => [null, ...zahlenModul.rechenweg(a).slice(1)] };
+  const r = neueRunde(modul, 3, 7);
+  antworte(r, ['1']);
+  assert.deepEqual(antworte(r, ['1']).hilfen.at(-1).n, 2);
 });

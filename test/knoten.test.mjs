@@ -65,9 +65,36 @@ test('pruefeHilfen erkennt Verstöße', () => {
   assert.deepEqual(pruefeHilfen(modul(['Zähle um 1 weiter.', '0 + 1 = ?', '0 + 1 = 1']), { loesung: 1 }), []);
   assert.deepEqual(pruefeHilfen(modul(['Schreibe 483 in die Tafel.', '4H 8Z 3E → bei Z steht ?', '4H 8Z 3E → bei Z steht 8']), { loesung: 8 }), [],
     'die 8 in 483 zählt nicht');
+  // Jede Hilfe und jeder gezielte Satz ist kurz
+  const lang = 'Zähle zuerst die Zehner und dann die Einer und schreibe dann alles zusammen in die Tafel, ganz ordentlich.';
+  assert.match(pruefeHilfen(modul([lang, '40 + 7 = ?', '40 + 7 = 47']), a).join(), /länger als 90/);
+  assert.match(pruefeHilfen(modul(['Zähle.', '40 + 7 = ?', '40 + 7 = 47'], [{ art: 'x', hinweis: lang }]), a).join(), /Satz zu x länger/);
+  // Hilfe 1 und Hilfe 2 dürfen leer sein (null), die Lösung nicht (Entscheidung 58)
+  assert.deepEqual(pruefeHilfen(modul([null, null, '40 + 7 = 47']), a), []);
+  assert.deepEqual(pruefeHilfen(modul([null, '40 + 7 = ?', '40 + 7 = 47']), a), []);
+  assert.deepEqual(pruefeHilfen(modul(['Zähle die Zehner.', null, '40 + 7 = 47']), a), []);
+  assert.match(pruefeHilfen(modul(['Zähle.', '40 + 7 = ?', null]), a).join(), /Lösung.*fehlt/);
+  assert.match(pruefeHilfen(modul(['', '40 + 7 = ?', '40 + 7 = 47']), a).join(), /leerer Text statt null/);
+  assert.match(pruefeHilfen(modul([null, '40 + 7', '40 + 7 = 47']), a).join(), /nicht offen/, 'eine Hilfe, die es gibt, folgt den Regeln');
   // Bei mehreren Lösungszahlen zählt jede einzeln
   const nb = { loesung: [400, 500] };
   assert.match(pruefeHilfen(modul(['Der kleinere Nachbar ist 400.', '400 < 483 < ?', '400 < 483 < 500']), nb).join(), /Hilfe 1 nennt 400/);
   assert.match(pruefeHilfen(modul(['Zähle Hunderter.', '400 < 483 < ?', '483 < 500']), nb).join(), /Lösung nennt 400 nicht/);
   assert.match(pruefeHilfen(modul(['Zähle Hunderter.', '? < 483 < ? und so', '400 < 483 < 500']), nb).join(), /nicht offen/);
+});
+
+test('pruefeDarstellung erkennt Verstöße', () => {
+  const a = { loesung: [20, 30], n: 25 };
+  const modul = (d) => ({ darstellung: () => ({ anweisung: 'Schreibe die Nachbarzehner.', zeile: [{ feld: 'a' }, { feld: 'b' }],
+    eingabe: { felder: ['a', 'b'] }, ...d }), istRichtig: () => true });
+  assert.deepEqual(pruefeDarstellung(modul({}), a), []);
+  // Verb zuerst: ein Nomen am Anfang ist großgeschrieben, aber kein Verb der Liste
+  assert.match(pruefeDarstellung(modul({ anweisung: 'Die Nachbarzehner schreiben.' }), a).join(), /Verb der Liste/);
+  // Zahlenraum gilt für jedes Bild, auch ohne „da“
+  assert.match(pruefeDarstellung(modul({ bildAlsHilfe: { typ: 'rechenstrich', start: 95, schritte: [10], beschriftet: [] } }), a).join(), /rechenstrich zu groß/);
+  assert.match(pruefeDarstellung(modul({ bild: { typ: 'zahlkarten', zahlen: [5, 2000000] } }), a).join(), /zahlkarten zu groß/);
+  assert.match(pruefeDarstellung(modul({ bild: { typ: 'stellenwerttafel', stellen: ['M', 'HT', 'ZT', 'T', 'H', 'Z', 'E'], ziffern: [] } }), a).join(), /stellenwerttafel zu groß/);
+  // Ein Rechenstrich als Hilfebild beschriftet keine Zahl der Lösung
+  assert.match(pruefeDarstellung(modul({ bildAlsHilfe: { typ: 'rechenstrich', start: 20, schritte: [10], beschriftet: [20] } }), a).join(), /beschriftet 20/);
+  assert.deepEqual(pruefeDarstellung(modul({ bildAlsHilfe: { typ: 'rechenstrich', start: 20, schritte: [10], beschriftet: [25] } }), a), []);
 });
