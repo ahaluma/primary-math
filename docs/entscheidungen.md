@@ -190,6 +190,33 @@ eulentour-gs übernehmen.
       Null bei Zahlen wie 407).
     - **Die Bewertung bleibt:** Die Anpassung ändert, was geübt wird, nicht wann eine Stufe sitzt. Damit wird auch
       die Erkennung von Denkfehlern wertvoller; sie bleibt freiwillig je Form. → § 1 und § 6 und [datenmodell.md](datenmodell.md)
+    - (Die Regel für wiederkehrende Fehler ist geändert durch 62.)
+
+### Denkfehler nach Ursache (15. Dezember 2026)
+
+Grundlage ist die Übersicht [Typical mistakes per task type](https://claude.ai/artifact/KUgGjsWjkE5b43gmJFJ6Ys):
+Die meisten Fehler in der Grundschulmathematik sind systematisch und gehen auf wenige Ursachen zurück.
+
+62. **Die Anpassung rechnet mit Ursachen von Denkfehlern, über alle Stufen und Arten.** Ändert 61.
+    - **Ursachen:** `src/ursachen.mjs` ordnet jeden erkannten Denkfehler einer Ursache zu, je Art und Variante.
+      Bisher drei: Null als Platzhalter (`nullen`, `null_vergessen`, `zu_viele_nullen`), Zahlendreher
+      (`vertauscht` bei Stellenwert, Zahlwort und Hunderterfeld) und um eins verzählt. Ein Fehler ohne Eintrag ist
+      seine eigene Ursache und wirkt nur in seiner Art. Wer beim Stellenwert die Null vergisst, bekommt auch beim
+      Bündeln und auf anderen Stufen Fallen, später auch in der schriftlichen Division.
+    - **Zustand je Ursache** (`denkfehler` in `src/datenmodell.mjs`): einmal gezeigt heißt vermutet, die Station
+      bleibt gleich. Zweimal heißt erkannt: bis zur Hälfte der Station lockt hinein. Danach 4 Fallen in Folge ohne
+      Hilfe, an mindestens 2 Tagen, heißt überwunden: Eine Falle je Station frischt auf. Zeigt sich der Fehler
+      wieder, zählt es neu. Statt der letzten 3 Stationen der Stufe zählt die ganze Geschichte des Kindes, weil
+      Fehler zwischen Tagen kommen und gehen (Brown und VanLehn).
+    - **Raten zählt nicht:** Braucht ein Kind weniger als 2 Sekunden je Versuch, zählen die erkannten Fehler der Frage
+      nicht für die Ursache.
+    - **Mehr gespeichert, Version 2:** je Frage `falle` (in welche Fehler die Aufgabe locken konnte, für das
+      Überwinden) und `antworten` (die falschen Eingaben, damit sich später zeigt, welche Fehler das Spiel noch
+      nicht erkennt). Ein Stand der Version 1 wird gelesen und als 2 gespeichert.
+    - **Bündeln ist eine Falle** für die vergessene Null: Jede Aufgabe „12 Zehner“ lockt dazu, 12 zu schreiben.
+    - **Noch nicht gebaut:** Kontrastpaare, eine Aufgabenform „Fehler finden“, die Rückkehr zur Art, in der eine
+      Ursache beginnt, und das Erkennen von zählendem Rechnen an der Zeit. → [datenmodell.md](datenmodell.md),
+      Leitfaden § 1
 
 ### Abgleich mit dem Code (15. Dezember 2026)
 

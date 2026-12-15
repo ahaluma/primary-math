@@ -11,8 +11,12 @@
 // Ein Speicherstand ist ein JSON-Objekt: { version, kinder: [Kind], ereignisse: [Ereignis] }.
 
 import { arten, front, pruefziele, zurueckstufen, hochstufen, bewerteStation, STATION, NACHPRUEFEN_NACH_TAGEN } from './hamburg.mjs';
+import { ursacheVon, fehlerZu } from './ursachen.mjs';
 
-export const VERSION = 1;
+// Version 2 (Entscheidung 62): je Frage dazu falle und antworten. Ein Stand der Version 1 ist ohne Änderung auch
+// einer der Version 2, weil beide Felder freiwillig sind. Er wird beim Laden angenommen und als 2 gespeichert.
+export const VERSION = 2;
+const VERSIONEN = [1, 2];
 
 /**
  * @typedef {{ id: string, name: string, klasse: 1|2|3|4, start?: 'leicht'|'mittel'|'stark', angelegt: string }} Kind
@@ -20,10 +24,14 @@ export const VERSION = 1;
  * @typedef {'ohne'|'mit'|'falsch'} Ergebnis
  *   ohne = richtig ohne Hilfe, mit = richtig mit Hilfe 1 oder 2, falsch = dreimal falsch, dann steht die Lösung.
  *   hilfen: Zahl der Fehlversuche und damit der gezeigten Hilfen. 3 heißt, die Lösung wurde gezeigt (nur bei falsch).
- * @typedef {{ ergebnis: Ergebnis, hilfen: 0|1|2|3, variante: string, fehler?: string[], sekunden?: number }} Frage
+ * @typedef {{ ergebnis: Ergebnis, hilfen: 0|1|2|3, variante: string, fehler?: string[], sekunden?: number,
+ *   falle?: string[], antworten?: string[] }} Frage
  *   Je Antwort gespeichert (Entscheidung 61): variante ist die Aufgabenform (etwa 'stellenwert'), fehler die
  *   erkannten Denkfehler der Fehlversuche (etwa ['nullen']), sekunden die Zeit vom Erscheinen der Frage bis zur
  *   letzten Antwort. Daraus rechnet anpassung(), welche Formen und Fallen die nächste Station öfter bringt.
+ *   Dazu (Entscheidung 62): falle sind die Denkfehler, in die die Aufgabe locken konnte (fallen im Modul), auch
+ *   wenn sie nicht als Falle gewählt war. antworten sind die falschen Eingaben der Fehlversuche, mehrere Felder
+ *   mit Komma getrennt. Sie zeigen später, welche Fehler das Spiel noch nicht erkennt.
  * @typedef {{ id: string, kind: string, tag: string, typ: 'station', art: string, stufe: number,
  *   seed: number, fragen: Frage[] }} StationEreignis
  *   seed stellt mit der Anpassung den Stapel nach, zum Suchen von Fehlern. Die Aufgaben werden nicht gespeichert.
@@ -107,6 +115,9 @@ function pruefeFragen(fragen, wo) {
     else if (!istName(q.variante)) f.push(`${wo}: Frage ${i + 1} ohne Variante`);
     else if (q.fehler !== undefined && !(Array.isArray(q.fehler) && q.fehler.length <= 3 && q.fehler.every(istName))) f.push(`${wo}: Frage ${i + 1} fehler ungültig`);
     else if (q.sekunden !== undefined && !(Number.isInteger(q.sekunden) && q.sekunden >= 0)) f.push(`${wo}: Frage ${i + 1} sekunden ungültig`);
+    else if (q.falle !== undefined && !(Array.isArray(q.falle) && q.falle.length <= 3 && q.falle.every(istName))) f.push(`${wo}: Frage ${i + 1} falle ungültig`);
+    else if (q.antworten !== undefined && !(Array.isArray(q.antworten) && q.antworten.length <= 3
+      && q.antworten.every((x) => typeof x === 'string' && x.length <= 40))) f.push(`${wo}: Frage ${i + 1} antworten ungültig`);
   });
   return f;
 }
@@ -134,7 +145,7 @@ export function pruefeEreignis(e) {
 export function pruefeSpeicherstand(s) {
   if (!s || typeof s !== 'object' || Array.isArray(s)) return ['Speicherstand ist kein Objekt'];
   const f = [];
-  if (s.version !== VERSION) f.push(`Version ${String(s.version).slice(0, 10)} wird nicht unterstützt`);
+  if (!VERSIONEN.includes(s.version)) f.push(`Version ${String(s.version).slice(0, 10)} wird nicht unterstützt`);
   if (!Array.isArray(s.kinder)) f.push('kinder fehlt');
   if (!Array.isArray(s.ereignisse)) f.push('ereignisse fehlt');
   if (f.length) return f;
@@ -271,27 +282,80 @@ export function heuteDran(kind, ereignisse, tag = heute()) {
   return { wiederholen, ueben };
 }
 
-// ---------- Anpassung: die nächste Station passt zum Kind (Entscheidung 61) ----------
-// Grundlage sind die letzten ANPASSUNG.stationen Stationen des Kindes auf dieser Stufe.
-//   gewichte  je Variante 1 + 2 × Anteil der Fragen, die nicht ohne Hilfe gelöst wurden: 1 für eine sichere
-//             Form, bis 3 für eine, die immer hakt. Eine Variante ohne Daten hat 1.
-//   fallen    Denkfehler, die in mindestens ANPASSUNG.wiederkehrend Fragen erkannt wurden.
+// ---------- Anpassung: die nächste Station passt zum Kind (Entscheidungen 61 und 62) ----------
+// gewichte  aus den letzten ANPASSUNG.stationen Stationen des Kindes auf dieser Stufe: je Variante 1 + 2 × Anteil
+//           der Fragen, die nicht ohne Hilfe gelöst wurden. 1 für eine sichere Form, bis 3 für eine, die immer
+//           hakt. Eine Variante ohne Daten hat 1.
+// fallen    Denkfehler dieser Art, deren Ursache beim Kind erkannt ist (denkfehler, unten). Bis zur Hälfte der
+//           Station lockt in einen davon.
+// auffrischen  Denkfehler dieser Art, deren Ursache überwunden ist. Eine Frage der Station lockt noch hinein.
 // station() in src/stationen.mjs macht daraus den Stapel. Jede Variante kommt trotzdem mindestens einmal,
 // und die Bewertung der Station bleibt dieselbe: Die Anpassung ändert, was geübt wird, nicht wann es sitzt.
-export const ANPASSUNG = { stationen: 3, wiederkehrend: 2 };
+//
+// wiederkehrend  so oft muss eine Ursache seit dem letzten Überwinden gezeigt sein, damit sie erkannt ist
+// ueberwunden    so viele Fallen dieser Ursache in Folge ohne Hilfe gelöst heißt überwunden …
+// tage           … verteilt auf mindestens so viele Tage. Fehler kommen und gehen zwischen Tagen (Brown und VanLehn).
+// raten          Sekunden je Versuch: Wer schneller falsch antwortet, hat eher geraten. Dann zählt der Fehler nicht.
+export const ANPASSUNG = { stationen: 3, wiederkehrend: 2, ueberwunden: 4, tage: 2, raten: 2 };
+
+const stationenVon = (kind, ereignisse) => ereignisse.filter((e) => e.kind === kind.id && e.typ === 'station')
+  .map((e, i) => [e, i]).sort(([a, i], [b, j]) => a.tag.localeCompare(b.tag) || i - j).map(([e]) => e);
+
+// Ein Fehlversuch in sehr kurzer Zeit ist eher geraten als ein Denkfehler. Versuche: die Fehlversuche und, wenn
+// die Frage richtig endete, die richtige Antwort.
+export function geraten(q) {
+  if (q.sekunden === undefined || q.ergebnis === 'ohne') return false;
+  const versuche = q.ergebnis === 'falsch' ? q.hilfen : q.hilfen + 1;
+  return q.sekunden < ANPASSUNG.raten * versuche;
+}
+
+/**
+ * Zustand jeder Ursache von Denkfehlern beim Kind, über alle Arten und Stufen (Entscheidung 62).
+ * Liefert Map Ursache → { zustand, gezeigt, zuletzt }:
+ *   'vermutet'     einmal gezeigt. Die Station ändert sich noch nicht.
+ *   'erkannt'      mindestens ANPASSUNG.wiederkehrend Mal gezeigt. Fallen kommen dazu.
+ *   'ueberwunden'  danach ANPASSUNG.ueberwunden Fallen in Folge ohne Hilfe, an mindestens ANPASSUNG.tage Tagen.
+ *                  Eine Falle je Station frischt auf. Zeigt sich die Ursache wieder, beginnt die Zählung neu.
+ * gezeigt: wie oft seit dem letzten Überwinden, zuletzt: Tag des letzten Mals.
+ * Eine Falle zählt als bestanden, wenn sie ohne Hilfe gelöst wurde; mit Hilfe oder falsch unterbricht sie die Folge.
+ */
+export function denkfehler(kind, ereignisse) {
+  const ursachen = new Map();
+  const u = (x) => { if (!ursachen.has(x)) ursachen.set(x, { gezeigt: 0, folge: [], ueberwunden: false }); return ursachen.get(x); };
+  for (const e of stationenVon(kind, ereignisse)) {
+    for (const q of e.fragen) {
+      const gezeigt = new Set(geraten(q) ? [] : (q.fehler ?? []).map((f) => ursacheVon(e.art, q.variante, f)));
+      for (const x of gezeigt) { const s = u(x); s.gezeigt++; s.folge = []; s.zuletzt = e.tag; }
+      for (const x of new Set((q.falle ?? []).map((f) => ursacheVon(e.art, q.variante, f)))) {
+        if (gezeigt.has(x)) continue;
+        const s = u(x);
+        if (q.ergebnis !== 'ohne') { s.folge = []; continue; }
+        s.folge.push(e.tag);
+        if (s.gezeigt >= ANPASSUNG.wiederkehrend && s.folge.length >= ANPASSUNG.ueberwunden && new Set(s.folge).size >= ANPASSUNG.tage) {
+          s.gezeigt = 0; s.folge = []; s.ueberwunden = true;
+        }
+      }
+    }
+  }
+  const raus = new Map();
+  for (const [x, s] of ursachen) {
+    const zustand = s.gezeigt >= ANPASSUNG.wiederkehrend ? 'erkannt' : s.gezeigt > 0 ? 'vermutet' : s.ueberwunden ? 'ueberwunden' : null;
+    if (zustand) raus.set(x, { zustand, gezeigt: s.gezeigt, ...(s.zuletzt ? { zuletzt: s.zuletzt } : {}) });
+  }
+  return raus;
+}
 
 export function anpassung(kind, ereignisse, art, stufe) {
-  const letzte = ereignisse.filter((e) => e.kind === kind.id && e.typ === 'station' && e.art === art && e.stufe === stufe)
-    .sort((a, b) => a.tag.localeCompare(b.tag)).slice(-ANPASSUNG.stationen);
-  const je = new Map(), fehler = new Map();
+  const letzte = stationenVon(kind, ereignisse).filter((e) => e.art === art && e.stufe === stufe).slice(-ANPASSUNG.stationen);
+  const je = new Map();
   for (const q of letzte.flatMap((e) => e.fragen)) {
     const x = je.get(q.variante) ?? { n: 0, schwer: 0 };
     x.n++;
     if (q.ergebnis !== 'ohne') x.schwer++;
     je.set(q.variante, x);
-    for (const f of new Set(q.fehler ?? [])) fehler.set(f, (fehler.get(f) ?? 0) + 1);
   }
   const gewichte = Object.fromEntries([...je].map(([v, x]) => [v, 1 + (2 * x.schwer) / x.n]));
-  const fallen = [...fehler].filter(([, n]) => n >= ANPASSUNG.wiederkehrend).map(([f]) => f).sort();
-  return { gewichte, fallen };
+  const df = [...denkfehler(kind, ereignisse)];
+  const mit = (zustand) => fehlerZu(art, df.filter(([, s]) => s.zustand === zustand).map(([x]) => x));
+  return { gewichte, fallen: mit('erkannt'), auffrischen: mit('ueberwunden') };
 }
