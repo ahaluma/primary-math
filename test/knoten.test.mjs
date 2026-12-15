@@ -25,7 +25,6 @@ for (const { datei, m } of module) {
   test(`Leitfaden: ${datei} (${m.art})`, () => {
     assert.ok(arten[m.art], `Art ${m.art} steht im Wald`);
     assert.equal(m.stufen.length, arten[m.art].stufen.length, 'Stufen passen zum Wald');
-    assert.ok(['eingabe', 'auswahl'].includes(m.antwortart), 'Antwortart eingabe oder auswahl');
     for (let st = 1; st <= m.stufen.length; st++) {
       assert.equal(m.stufen[st - 1].klasse, arten[m.art].stufen[st - 1].klasse, `Klasse von Stufe ${st}`);
       for (const v of m.stufen[st - 1].varianten) {
@@ -44,7 +43,8 @@ for (const { datei, m } of module) {
         // Denkfehler sind freiwillig (Entscheidung 59). Wenn es sie gibt, trifft keiner die richtige Antwort.
         const fehler = m.fehler?.(a) ?? [];
         for (const f of fehler) assert.ok(!f.trifft(a.loesung), `Denkfehler ${f.art} trifft die Lösung: ${name}`);
-        if (m.antwortart === 'auswahl') assert.ok(fehler.some((f) => f.wert !== undefined), `Auswahl braucht Denkfehler für die Knöpfe: ${name}`);
+        // Eine Falle (Entscheidung 61) ist immer ein Denkfehler, den das Modul auch erkennt
+        for (const falle of m.fallen?.(a) ?? []) assert.ok(fehler.some((f) => f.art === falle), `Falle ${falle} ohne Denkfehler: ${name}`);
         for (const x of [...meldungen(m.darstellung(a)), ...meldungen(m.rechenweg(a)), ...meldungen(fehler)])
           assert.ok(de.texte[x.id], `Text für ${x.id} fehlt`);
       }

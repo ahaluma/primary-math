@@ -18,17 +18,17 @@ Einstellungen (Zahlenraum, Varianten), keine eigenen Programme. Das Modul liefer
 | Funktion | Was sie liefert |
 | --- | --- |
 | `stufen` | je Stufe `{ klasse, varianten, … }`, genau so viele Stufen und dieselben Klassen wie im Wald (`src/hamburg.mjs`) |
-| `antwortart` | `eingabe` (getippt) oder `auswahl` (2 bis 3 Knöpfe, strengere Grenze) |
 | `loesungen(z, stufe, variante, n)` | n Lösungen, die zur Stufe passen. Hier beginnt der Erzeuger. |
 | `aufgabe(z, lösung, stufe, variante)` | die Frage, rückwärts aus der Lösung gebaut, nur als Daten |
 | `istRichtig(aufgabe, antwort)` | rechnet die Bedingung der Aufgabe nach, statt mit der Lösung zu vergleichen |
-| `fehler(aufgabe)` | **freiwillig:** typische Denkfehler mit gezieltem Satz, siehe Abschnitt 6. Pflicht nur bei `auswahl`, weil die falschen Knöpfe daraus kommen |
+| `fehler(aufgabe)` | **freiwillig:** typische Denkfehler mit gezieltem Satz, siehe Abschnitt 6. Das Spiel speichert, welcher erkannt wurde |
+| `fallen(aufgabe)` | **freiwillig:** die Denkfehler, in die diese Aufgabe locken kann, etwa `nullen` bei 407. Jeder muss auch in `fehler` stehen. Kehrt ein Fehler beim Kind wieder, nimmt der Stapel mehr solche Aufgaben (Entscheidung 61) |
 | `rechenweg(aufgabe)` | drei Schritte für die höchstens drei Hilfen, Hilfe 1 und 2 dürfen `null` sein, siehe Abschnitt 6 |
 | `einfachste(stufe, variante)` | die einfachste Aufgabe, die den Kniff der Stufe noch zeigt, für das Beispiel |
 | `text(aufgabe)` | sprachneutrale Kennung, an der der Stapel doppelte Fragen erkennt |
 | `darstellung(aufgabe)` | Anweisung, Rechenzeile, Bild, Hilfebild und Eingabe als Daten, siehe Abschnitt 3 |
 
-Stapel, Prüfer, Hilfen, Beispiel und Knöpfe kommen für alle Arten aus `src/stationen.mjs`, das Zeichnen und der
+Stapel, Prüfer, Hilfen und Beispiel kommen für alle Arten aus `src/stationen.mjs`, das Zeichnen und der
 Ablauf aus `app/`. Ein Knoten zeichnet nichts selbst.
 
 ## 2. Aufgaben
@@ -57,7 +57,7 @@ Dazwischen scrollen Bild und Hilfen. `pruefeDarstellung` prüft:
 - **Bild** (`bild`): immer da, wenn die Aufgabe ohne es nicht lösbar wäre (Plättchen zählen, Zahl aus der Tafel).
 - **Hilfebild** (`bildAlsHilfe`): kommt erst mit Hilfe 2 und steht im Spiel direkt unter ihr, siehe Abschnitt 5.
 - **Zahlenraum der Bilder:** Die größte Zahl eines Bildes (`groessteZahl`) liegt unter der Grenze seines Typs.
-- **Eingabe:** unten, mit dem Daumen erreichbar: Ziffernblock oder 2 bis 3 große Knöpfe.
+- **Eingabe:** unten, mit dem Daumen erreichbar: der Ziffernblock. Knöpfe zum Auswählen gibt es nicht (Entscheidung 60).
 
 ## 4. Schreibweise wie im Schulbuch
 

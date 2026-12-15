@@ -1,6 +1,6 @@
 # Aufgabenwald: Modell der Abhängigkeiten
 
-Stand: 15. Dezember 2026, abgeglichen mit dem Code nach Entscheidung 59. Gleicher Inhalt wie das Dokument [Aufgabenwald: Modell der Abhängigkeiten](https://claude.ai/artifact/NzvCYapVpbXuYUcZwCV6Fs); die Bilder und Diagramme gibt es nur dort.
+Stand: 15. Dezember 2026, nach Entscheidung 61. Dies ist die eine vollständige Fassung des Modells (Entscheidung 60). Das Dokument [Aufgabenwald: Modell der Abhängigkeiten](https://claude.ai/artifact/NzvCYapVpbXuYUcZwCV6Fs) zeigt die Bilder und eine Kurzfassung und verweist für alles andere hierher.
 
 ## Kurzfassung
 
@@ -41,11 +41,13 @@ Die Leiter innerhalb einer Art ist selbst eine Kette von Kanten (★ → ★★ 
 
 ## Der Hamburger Wald: Klasse 1 bis 4
 
-Jede Zeile ist eine Aufgabenart. Eingerückt steht sie unter ihrem Hauptvorgänger, also unter der ersten Voraussetzung ihrer ersten Stufe. Die Punkte rechts sind ihre Stufen, eingetragen in der Klasse, in die sie nach dem Bildungsplan gehören. Fett gedruckte Arten sind Wurzeln und können sofort beginnen. Weitere Voraussetzungen, die Querkanten, stehen in den Tabellen darunter.
+Jede Zeile ist eine Aufgabenart. Eingerückt steht sie unter ihrem Hauptvorgänger, also unter der ersten Voraussetzung ihrer ersten Stufe. Die Punkte rechts sind ihre Stufen, eingetragen in der Klasse, in die sie nach dem Bildungsplan gehören. Fett gedruckte Arten sind Wurzeln und können sofort beginnen. Weitere Voraussetzungen, die Querkanten, stehen in den Tabellen darunter. Die Tabellen schreibt `npm run tabellen` aus `src/hamburg.mjs`, ein Test meldet, wenn sie nicht mehr zum Code passen.
 
 *Bild im Dokument: Aufgabenwald Klasse 1 bis 4 (Aufgabenwald Klasse 1 bis 4 · 41 Arten, 12 Wurzeln)*
 
 Grundlage sind die Inhalte je Klasse und die Anforderungen am Ende von Klasse 4 im [Hamburger Bildungsplan Mathematik Grundschule 2022](https://epub.sub.uni-hamburg.de/epub/volltexte/2023/144943/pdf/mathematik_gs_2022.pdf). Für Klasse 1 bis 3 nennt der Plan die Inhalte im Einzelnen. Für Klasse 4 nennt er nur die Themen und die Anforderungen am Ende der Grundschule. Deshalb ist die Aufteilung in Stufen dort ein Vorschlag, besonders bei schriftlich multiplizieren und dividieren, Brüchen bei Größen und Vergrößern mit Maßstab. „S2“ heißt Stufe 2, „K3“ heißt Klasse 3.
+
+<!-- Tabellen: erzeugt mit npm run tabellen, nicht von Hand ändern -->
 
 ### Zahl und Operation
 
@@ -113,13 +115,15 @@ Grundlage sind die Inhalte je Klasse und die Anforderungen am Ende von Klasse 4 
 | **Zufall und Chancen** · Wurzel | S1 K1: sicher, möglich, unmöglich · S2 K2: Würfel und Münze: Häufigkeiten mit Strichliste · S3 K3: Häufigkeiten deuten, fair oder unfair · S4 K4: Chancen schätzen und vergleichen | S2: Daten erfassen und darstellen S1 · S3: Daten erfassen und darstellen S2 |
 | **Strategiespiele (NIM)** | S1 K1: Feldlänge 10, Gewinnzug finden · S2 K2: Feldlänge 15, Strategie beschreiben | S1: Zahlen darstellen und ordnen S1 |
 
+<!-- Ende der Tabellen -->
+
 ## Regeln: Freischalten, Front, parallele Auswahl
 
 1. **Offen:** Eine Stufe ist offen, wenn alles gekonnt ist, worauf sie aufbaut: die eigene Stufe darunter, jede Kante, die auf sie zeigt, und deren Vorgänger, über alle Ebenen.
-2. **Gekonnt:** Zu jeder Stufe gibt es Stationen mit je 10 Fragen. Die Stufe ist gekonnt, wenn das Kind in einer Station mindestens 8 Fragen ohne Hilfe richtig beantwortet und mindestens 9 Fragen mit oder ohne Hilfe. 8 ohne und 1 mit Hilfe reicht also, 7 ohne und 3 mit Hilfe nicht. Bei Auswahlfragen mit 2 bis 3 Knöpfen ist Raten leicht. Dort gilt deshalb: alle 10 richtig und mindestens 9 davon ohne Hilfe. Die Station muss an zwei verschiedenen Tagen bestanden werden, jedes Mal mit neuen Fragen. Eine Antwort, die erst nach gezeigter Lösung kommt, zählt nie als richtig.
+2. **Gekonnt:** Zu jeder Stufe gibt es Stationen mit je 10 Fragen. Die Stufe ist gekonnt, wenn das Kind in einer Station mindestens 8 Fragen ohne Hilfe richtig beantwortet und mindestens 9 Fragen mit oder ohne Hilfe. 8 ohne und 1 mit Hilfe reicht also, 7 ohne und 3 mit Hilfe nicht. Die Antwort wird immer getippt; Knöpfe zum Auswählen gibt es nicht, weil sie zum Raten einladen (Entscheidung 60). Die Station muss an zwei verschiedenen Tagen bestanden werden, jedes Mal mit neuen Fragen. Eine Antwort, die erst nach gezeigter Lösung kommt, zählt nie als richtig.
 3. **Front:** Für jede Art zählt nur ihre niedrigste nicht gekonnte Stufe. Ist sie offen, gehört sie zur Front. Jede Art steht also höchstens einmal in der Front.
 4. **Parallel üben:** Alle Stufen der Front stehen gleichzeitig als Stationen zur Wahl. Geplant, noch nicht im Code: Die Auswahl bevorzugt Arten, die lange nicht dran waren oder gerade wackeln, und etwa jede fünfte Station wiederholt eine schon gekonnte Stufe. Bis dahin liefert `heuteDran` die Front ohne Reihenfolge.
-5. **Klasse und Lernstand öffnen Knoten, der Lernstand allein wählt die Stufe.** Ein neuer Knoten öffnet sich, wenn seine Voraussetzungen sitzen und seine Startklasse (die Klasse seiner ersten Stufe) höchstens eine Klasse über der des Kindes liegt. Ein schnelles Kind in Klasse 2 kann so „Schriftlich subtrahieren“ aus Klasse 3 beginnen, „Schriftlich multiplizieren“ aus Klasse 4 aber noch nicht. Innerhalb eines offenen Knotens zählt nur der Lernstand: Plus und Minus wächst weiter, so weit das Kind kommt, auch über seine Klasse hinaus, und fällt bei Lücken zurück. Außerdem dient die Klasse als Startpunkt und für Eltern als Richtklasse je Leitidee, etwa „Zahl und Operation: auf Höhe Klasse 3“.
+5. **Klasse und Lernstand öffnen Knoten, der Lernstand allein wählt die Stufe.** Ein neuer Knoten öffnet sich, wenn seine Voraussetzungen sitzen und seine Startklasse (die Klasse seiner ersten Stufe) höchstens eine Klasse über der des Kindes liegt. Das ist fest (`VORGRIFF = 1`) und keine Einstellung je Kind (Entscheidung 60). Ein schnelles Kind in Klasse 2 kann so „Schriftlich subtrahieren“ aus Klasse 3 beginnen, „Schriftlich multiplizieren“ aus Klasse 4 aber noch nicht. Innerhalb eines offenen Knotens zählt nur der Lernstand: Plus und Minus wächst weiter, so weit das Kind kommt, auch über seine Klasse hinaus, und fällt bei Lücken zurück. Außerdem dient die Klasse als Startpunkt und für Eltern als Richtklasse je Leitidee, etwa „Zahl und Operation: auf Höhe Klasse 3“.
 6. **Rückschritt beim Scheitern:** Beantwortet ein Kind in zwei Stationen einer Stufe hintereinander weniger als 5 von 10 Fragen richtig, auch mit Hilfe, kommen ihre direkten Vorgänger wieder dran, jeder als **normale Station** auf genau der Stufe, die vorausgesetzt wird, mit der normalen Bewertung aus Regel 2. Eine eigene Prüfstation gibt es nicht (Entscheidung 59). Ist ein Vorgänger dort gekonnt, bleibt er gekonnt. Sonst wird er zurückgestuft und muss neu verdient werden, und die schwere Stufe wartet mit allem, was darauf aufbaut, bis er wieder sitzt. Sitzen alle Vorgänger, liegt es an der Stufe selbst: Es geht nicht weiter zurück, die Stufe bleibt in der Front und wird mit Beispiel und Hilfen weiter geübt. Hat eine Stufe keine Vorgänger, gilt das sofort. Scheitert das Kind auch an der zurückgestuften Stufe, geht es nach derselben Regel eine Ebene tiefer.
 7. **Start:** Wo das Kind beginnt, legt der Start im Profil fest (leicht, mittel oder stark, siehe [datenmodell.md](datenmodell.md)). Liegt er zu hoch, korrigiert ihn Regel 6. Liegt er zu tief, stellen die Eltern ihn höher. Eine Sprungprüfung gibt es nicht (Entscheidung 59).
 8. **Vergessen:** Jede gekonnte Stufe kommt **einmal nach 30 Tagen** wieder dran, als normale Station. Ist sie dort gekonnt, wird sie nicht mehr nachgeprüft. Sonst wird sie gezielt zurückgestuft wie in Regel 6. Eine Wiederholung, die nicht fällig ist (Regel 4), ändert nichts.
@@ -138,7 +142,7 @@ So sieht man auch Kinder, die vorgreifen. Ein Kind in Klasse 2 kann bei Klasse 1
 
 ## Stationen: Erzeuger, Prüfer, Helfer, Beispiel
 
-**Grundidee:** Jede Aufgabenart hat genau ein Modul mit einem Rechenweg. Ihre Stufen sind keine eigenen Programme, sondern Einstellungen desselben Moduls: Zahlenraum, mit oder ohne Übergang, welche Varianten. Das passt zum Knoten, der über die Klassen nur schwerer wird. Prüfer, Helfer, Beispiel und Knöpfe lesen alle denselben Rechenweg und können sich deshalb nicht widersprechen.
+**Grundidee:** Jede Aufgabenart hat genau ein Modul mit einem Rechenweg. Ihre Stufen sind keine eigenen Programme, sondern Einstellungen desselben Moduls: Zahlenraum, mit oder ohne Übergang, welche Varianten. Das passt zum Knoten, der über die Klassen nur schwerer wird. Prüfer, Helfer und Beispiel lesen alle denselben Rechenweg und können sich deshalb nicht widersprechen.
 
 *Bild im Dokument: Eine Station: alles aus einem Rechenweg (Station · Erzeuger, Rechenweg, Prüfer, Helfer, Beispiel)*
 
@@ -148,7 +152,7 @@ Was jedes Modul liefert, wie eine Frage dargestellt wird, wie die drei Hilfen un
 
 Der erste vollständig umgesetzte Knoten ist **Zahlen darstellen und ordnen** (`zahlen`), in
 `src/knoten/zahlen.mjs`. Er ist eine Wurzel, braucht also nichts, und fast alle anderen Arten bauen auf ihm auf.
-Jede neue Art bekommt so eine eigene Datei unter `src/knoten/`. Stapel, Prüfer, Hilfen, Beispiel und Knöpfe
+Jede neue Art bekommt so eine eigene Datei unter `src/knoten/`. Stapel, Prüfer, Hilfen und Beispiel
 kommen weiter aus `src/stationen.mjs`.
 
 **Generator-Modell je Stufe.** Die Stufen sind Einstellungen: Zahlenraum und Varianten. Eine Variante ist eine
@@ -166,6 +170,11 @@ Damit die Aufgaben die typischen Fehler hervorlocken, haben etwa ein Drittel der
 Innern (407, 30 040; die eingefügte Null steht nie an der ersten oder letzten Stelle), und beim Ordnen ähneln sich
 die drei Zahlen: Zahlendreher und Nachbarn an einer Stelle. In einem Stapel kommt keine Lösung zweimal vor,
 solange die Stufe genug verschiedene hergibt (Entscheidung 57).
+
+**Angepasster Stapel** (Entscheidung 61). Das Spiel speichert jede Antwort mit Form, Fehlversuchen, erkanntem
+Denkfehler und Zeit. Die nächste Station derselben Stufe bringt öfter die Formen, bei denen das Kind zuletzt Hilfe
+brauchte, und wenn es zweimal die Null vergessen hat, bis zu fünf Zahlen mit Null (`fallen` im Modul). Jede Form
+kommt mindestens einmal, und die Bewertung bleibt dieselbe. Die Regel steht in [datenmodell.md](datenmodell.md).
 
 **Prüfer.** Er rechnet aus der Aufgabe nach, nicht aus der gespeicherten Lösung. Bei der Zahlenreihe bestimmt er
 den Schritt aus zwei gezeigten Nachbarn, bei Nachbarzehnern prüft er „Zehnerzahl, um 10 auseinander, n liegt
@@ -235,8 +244,8 @@ Die wichtigsten Funktionen:
 - **vorgaenger()**: je Stufe ihre direkten Vorgänger, die Stufe darunter und jede Kante, die auf sie zeigt.
 - **pruefen()**: sortiert alle Stufen topologisch (Kahn). Bleibt eine übrig, gibt es einen Kreis. Dazu: keine Kante auf eine Stufe, die es nicht gibt, und keine Voraussetzung aus einer späteren Klasse. Läuft als Test.
 - **wurzeln()** und **sofort()**: Arten, auf die keine Kante zeigt, und Arten, deren erste Stufe nichts braucht. **hauptvorgaenger()** liefert den Wald zum Zeichnen.
-- **front(stand, klasse, vorgriff)**: für jede Art die niedrigste nicht gekonnte Stufe, wenn alles gekonnt ist, worauf sie aufbaut, und neue Knoten höchstens `vorgriff` Klassen voraus. Laufzeit linear in der Zahl der Kanten.
-- **bewerteStation(antworten, antwortart)** und **stufeGekonnt(stationen)**: Regel 2.
+- **front(stand, klasse)**: für jede Art die niedrigste nicht gekonnte Stufe, wenn alles gekonnt ist, worauf sie aufbaut, und neue Knoten höchstens eine Klasse voraus. Laufzeit linear in der Zahl der Kanten.
+- **bewerteStation(antworten)** und **stufeGekonnt(stationen)**: Regel 2.
 
 Der ganze Hamburger Wald mit allen 41 Arten, Kanten und diesen Funktionen liegt in `src/hamburg.mjs`; `test/wald.test.mjs` prüft ihn, und `beispiele/wald-zeigen.mjs` zeigt Wurzeln, Wald und Front. Für Rückschritt, Start und Wegweiser gibt es dort `pruefziele`, `zurueckstufen`, `hochstufen` und `richtklasse`. Was eine Station im Lernstand bewirkt, auch beim Rückschritt und bei der Nachprüfung, rechnet `lernstand` in `src/datenmodell.mjs` aus. `beispiele/kinder.mjs` spielt Beispielkinder durch, eines geht zurück und eines greift vor.
 

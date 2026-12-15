@@ -19,6 +19,10 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 1
 .stufe strong { font-size: 1.25rem; color: var(--gruen); }
 .stufe span { justify-self: end; font-weight: 600; }
 .stufe small { grid-column: 1 / -1; color: #5b645f; }
+.stufe em { grid-column: 1 / -1; font-style: normal; font-weight: 600; color: var(--gruen); }
+.stufe.gekonnt { opacity: 0.75; }
+.stufe.naechste { border-color: var(--gruen); border-width: 3px; }
+.klassen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 /* Frage */
 header { display: flex; justify-content: space-between; align-items: center; }

@@ -25,7 +25,6 @@ for (const k of [1, 2, 3, 4]) console.log(`Klasse ${k}: ${ks[k].gekonnt}/${ks[k]
 import { bewerteStation } from '../src/hamburg.mjs';
 const st = (o, m) => [...Array(o).fill('ohne'), ...Array(m).fill('mit'), ...Array(10 - o - m).fill('falsch')];
 console.log('8 ohne + 1 mit:', bewerteStation(st(8, 1)), '| 8 ohne + 0 mit:', bewerteStation(st(8, 0)), '| 7 ohne + 3 mit:', bewerteStation(st(7, 3)), '| 2 ohne + 2 mit:', bewerteStation(st(2, 2)));
-console.log('Auswahl 9 ohne + 1 mit:', bewerteStation(st(9, 1), 'auswahl'), '| Auswahl 8 ohne + 2 mit:', bewerteStation(st(8, 2), 'auswahl'), '| Auswahl 9 ohne + 0 mit:', bewerteStation(st(9, 0), 'auswahl'));
 import { stufeGekonnt } from '../src/hamburg.mjs';
 const gut = st(9, 1);
 console.log('zweimal am selben Tag:', stufeGekonnt([{ tag: '2026-12-15', antworten: gut }, { tag: '2026-12-15', antworten: gut }]), '| an zwei Tagen:', stufeGekonnt([{ tag: '2026-12-15', antworten: gut }, { tag: '2026-12-16', antworten: gut }]));

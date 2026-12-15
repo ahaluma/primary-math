@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { zahlenModul as m, ZAHLEN } from '../src/knoten/zahlen.mjs';
-import { zufall, station, pruefe, hilfe, hilfeTeile, beispiel, knoepfe, pruefeDarstellung, pruefeHilfen } from '../src/stationen.mjs';
+import { zufall, station, pruefe, hilfe, hilfeTeile, beispiel, pruefeDarstellung, pruefeHilfen } from '../src/stationen.mjs';
 import { arten } from '../src/hamburg.mjs';
 import { sage, istMeldung } from '../src/sprache/index.mjs';
 import { de } from '../src/sprache/de.mjs';
@@ -184,9 +184,6 @@ test('Zahlen: Helfer und Beispiel', () => {
     assert.deepEqual(beispiel(m, st, v), b, 'immer dasselbe Beispiel');
   }
   assert.equal(beispiel(m, 5, 'zahlwort').schritte.at(2), '2000 + 0 = 2000');
-  // Knöpfe nur aus Fehlern mit genau einer Zahl
-  const k = knoepfe(m, { art: 'zahlen', stufe: 4, variante: 'buendeln', anzahl: 34, einheit: 'Z', loesung: 340 }, zufall(3));
-  assert.deepEqual([...k].sort((x, y) => x - y), [34, 340, 3400]);
 });
 
 test('Sprache: deutscher Katalog, Zahlen und Zahlwörter', () => {

@@ -15,16 +15,18 @@ import { arten, front, pruefziele, zurueckstufen, hochstufen, bewerteStation, ST
 export const VERSION = 1;
 
 /**
- * @typedef {{ id: string, name: string, klasse: 1|2|3|4, start?: 'leicht'|'mittel'|'stark', vorgriff?: number, angelegt: string }} Kind
+ * @typedef {{ id: string, name: string, klasse: 1|2|3|4, start?: 'leicht'|'mittel'|'stark', angelegt: string }} Kind
  *   klasse: Klasse beim Anlegen. start: wo das Kind im Wald beginnt (Standard 'mittel'), siehe startStand.
- *   vorgriff: wie viele Klassen voraus neue Knoten öffnen dürfen (Standard 1).
  * @typedef {'ohne'|'mit'|'falsch'} Ergebnis
  *   ohne = richtig ohne Hilfe, mit = richtig mit Hilfe 1 oder 2, falsch = dreimal falsch, dann steht die Lösung.
- *   hilfen: 3 heißt, die Lösung wurde gezeigt (nur bei falsch).
- * @typedef {{ ergebnis: Ergebnis, hilfen: 0|1|2|3, antwort?: unknown }} Frage
+ *   hilfen: Zahl der Fehlversuche und damit der gezeigten Hilfen. 3 heißt, die Lösung wurde gezeigt (nur bei falsch).
+ * @typedef {{ ergebnis: Ergebnis, hilfen: 0|1|2|3, variante: string, fehler?: string[], sekunden?: number }} Frage
+ *   Je Antwort gespeichert (Entscheidung 61): variante ist die Aufgabenform (etwa 'stellenwert'), fehler die
+ *   erkannten Denkfehler der Fehlversuche (etwa ['nullen']), sekunden die Zeit vom Erscheinen der Frage bis zur
+ *   letzten Antwort. Daraus rechnet anpassung(), welche Formen und Fallen die nächste Station öfter bringt.
  * @typedef {{ id: string, kind: string, tag: string, typ: 'station', art: string, stufe: number,
- *   antwortart: 'eingabe'|'auswahl', seed: number, fragen: Frage[] }} StationEreignis
- *   Der Stapel lässt sich aus art, stufe und seed jederzeit neu erzeugen, darum werden die Aufgaben nicht gespeichert.
+ *   seed: number, fragen: Frage[] }} StationEreignis
+ *   seed stellt mit der Anpassung den Stapel nach, zum Suchen von Fehlern. Die Aufgaben werden nicht gespeichert.
  * @typedef {{ id: string, kind: string, tag: string, typ: 'klasse', klasse: 1|2|3|4 }} KlasseEreignis
  *   Das Kind kommt in eine andere Klasse.
  * @typedef {StationEreignis|KlasseEreignis} Ereignis
@@ -60,8 +62,8 @@ let zaehler = 0;
 const neueId = (praefix) => `${praefix}_${Date.now().toString(36)}${(zaehler++).toString(36)}`;
 export const heute = (jetzt = new Date()) => jetzt.toISOString().slice(0, 10);
 
-export function neuesKind(name, klasse, { id = neueId('kind'), tag = heute(), start = 'mittel', vorgriff = 1 } = {}) {
-  const kind = { id, name: String(name).trim(), klasse, start, vorgriff, angelegt: tag };
+export function neuesKind(name, klasse, { id = neueId('kind'), tag = heute(), start = 'mittel' } = {}) {
+  const kind = { id, name: String(name).trim(), klasse, start, angelegt: tag };
   const fehler = pruefeKind(kind);
   if (fehler.length) throw new Error(fehler.join('; '));
   return kind;
@@ -78,6 +80,7 @@ export function neuesEreignis(kind, typ, daten, { id = neueId('ev'), tag = heute
 
 const istTag = (t) => typeof t === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t) && !Number.isNaN(Date.parse(t));
 const istId = (x) => typeof x === 'string' && /^[\w-]{1,64}$/.test(x);
+const istName = (x) => typeof x === 'string' && /^[a-z_]{1,40}$/.test(x);
 const istKlasse = (k) => [1, 2, 3, 4].includes(k);
 const stufeGibtEs = (art, stufe) => Object.hasOwn(arten, art) && Number.isInteger(stufe) && stufe >= 1 && stufe <= arten[art].stufen.length;
 
@@ -88,7 +91,6 @@ export function pruefeKind(k) {
   if (typeof k.name !== 'string' || !k.name.trim() || k.name.length > 40) f.push('Kind: Name fehlt oder ist zu lang');
   if (!istKlasse(k.klasse)) f.push('Kind: Klasse muss 1 bis 4 sein');
   if (k.start !== undefined && !STARTS.includes(k.start)) f.push('Kind: start muss leicht, mittel oder stark sein');
-  if (k.vorgriff !== undefined && !(k.vorgriff === Infinity || (Number.isInteger(k.vorgriff) && k.vorgriff >= 0 && k.vorgriff <= 3))) f.push('Kind: vorgriff ungültig');
   if (!istTag(k.angelegt)) f.push('Kind: angelegt ist kein Datum');
   return f;
 }
@@ -101,6 +103,10 @@ function pruefeFragen(fragen, wo) {
     else if (![0, 1, 2, 3].includes(q.hilfen)) f.push(`${wo}: Frage ${i + 1} hilfen muss 0 bis 3 sein`);
     else if (q.ergebnis === 'ohne' && q.hilfen > 0) f.push(`${wo}: Frage ${i + 1} ist „ohne Hilfe“, hat aber Hilfen`);
     else if (q.ergebnis === 'mit' && (q.hilfen < 1 || q.hilfen > 2)) f.push(`${wo}: Frage ${i + 1} „mit Hilfe“ braucht Hilfe 1 oder 2`);
+    else if (q.ergebnis === 'falsch' && q.hilfen !== 3) f.push(`${wo}: Frage ${i + 1} „falsch“ heißt drei Fehlversuche`);
+    else if (!istName(q.variante)) f.push(`${wo}: Frage ${i + 1} ohne Variante`);
+    else if (q.fehler !== undefined && !(Array.isArray(q.fehler) && q.fehler.length <= 3 && q.fehler.every(istName))) f.push(`${wo}: Frage ${i + 1} fehler ungültig`);
+    else if (q.sekunden !== undefined && !(Number.isInteger(q.sekunden) && q.sekunden >= 0)) f.push(`${wo}: Frage ${i + 1} sekunden ungültig`);
   });
   return f;
 }
@@ -118,7 +124,6 @@ export function pruefeEreignis(e) {
   }
   if (!stufeGibtEs(e.art, e.stufe)) f.push(`${wo}: Stufe ${String(e.art).slice(0, 20)} ${e.stufe} gibt es nicht`);
   if (e.typ === 'station') {
-    if (!['eingabe', 'auswahl'].includes(e.antwortart)) f.push(`${wo}: antwortart ungültig`);
     if (!Number.isInteger(e.seed)) f.push(`${wo}: seed fehlt`);
     f.push(...pruefeFragen(e.fragen, wo));
   }
@@ -209,7 +214,7 @@ export function lernstand(kind, ereignisse) {
     if (e.typ === 'klasse') { klasse = e.klasse; continue; }
     const x = st(e.art, e.stufe);
     x.stationen++;
-    const bewertung = bewerteStation(e.fragen.map((q) => q.ergebnis), e.antwortart);
+    const bewertung = bewerteStation(e.fragen.map((q) => q.ergebnis));
     if (gekonnt(e.art, e.stufe)) {
       const alsZiel = rueckschritte.filter((r) => r.ziele.some(istZiel(e)));
       const nachpruefung = !!x.gekonntSeit && !x.nachgeprueft && tageZwischen(x.gekonntSeit, e.tag) >= NACHPRUEFEN_NACH_TAGEN;
@@ -239,9 +244,9 @@ export function lernstand(kind, ereignisse) {
 }
 
 // Zustand einer Stufe für die Anzeige: gesperrt, offen, in Arbeit oder gekonnt.
-export function zustand(ls, art, stufe, vorgriff = 1) {
+export function zustand(ls, art, stufe) {
   if ((ls.stand.get(art) ?? 0) >= stufe) return 'gekonnt';
-  const inFront = front(ls.stand, ls.klasse, vorgriff).some(([a, s]) => a === art && s === stufe);
+  const inFront = front(ls.stand, ls.klasse).some(([a, s]) => a === art && s === stufe);
   if (!inFront) return 'gesperrt';
   return (ls.stufen.get(key(art, stufe))?.stationen ?? 0) > 0 ? 'in Arbeit' : 'offen';
 }
@@ -260,8 +265,33 @@ export function heuteDran(kind, ereignisse, tag = heute()) {
   }
   faellig.sort((x, y) => x.art.localeCompare(y.art) || x.stufe - y.stufe).forEach((f) => dazu(f.art, f.stufe, 'nachpruefen'));
   const wartet = new Set(ls.rueckschritte.map((r) => key(r.art, r.stufe)));
-  const ueben = front(ls.stand, ls.klasse, kind.vorgriff ?? 1)
+  const ueben = front(ls.stand, ls.klasse)
     .filter(([a, s]) => !wartet.has(key(a, s)))
     .map(([art, stufe]) => ({ art, stufe, mitHilfen: !!ls.stufen.get(key(art, stufe))?.mitHilfen }));
   return { wiederholen, ueben };
+}
+
+// ---------- Anpassung: die nächste Station passt zum Kind (Entscheidung 61) ----------
+// Grundlage sind die letzten ANPASSUNG.stationen Stationen des Kindes auf dieser Stufe.
+//   gewichte  je Variante 1 + 2 × Anteil der Fragen, die nicht ohne Hilfe gelöst wurden: 1 für eine sichere
+//             Form, bis 3 für eine, die immer hakt. Eine Variante ohne Daten hat 1.
+//   fallen    Denkfehler, die in mindestens ANPASSUNG.wiederkehrend Fragen erkannt wurden.
+// station() in src/stationen.mjs macht daraus den Stapel. Jede Variante kommt trotzdem mindestens einmal,
+// und die Bewertung der Station bleibt dieselbe: Die Anpassung ändert, was geübt wird, nicht wann es sitzt.
+export const ANPASSUNG = { stationen: 3, wiederkehrend: 2 };
+
+export function anpassung(kind, ereignisse, art, stufe) {
+  const letzte = ereignisse.filter((e) => e.kind === kind.id && e.typ === 'station' && e.art === art && e.stufe === stufe)
+    .sort((a, b) => a.tag.localeCompare(b.tag)).slice(-ANPASSUNG.stationen);
+  const je = new Map(), fehler = new Map();
+  for (const q of letzte.flatMap((e) => e.fragen)) {
+    const x = je.get(q.variante) ?? { n: 0, schwer: 0 };
+    x.n++;
+    if (q.ergebnis !== 'ohne') x.schwer++;
+    je.set(q.variante, x);
+    for (const f of new Set(q.fehler ?? [])) fehler.set(f, (fehler.get(f) ?? 0) + 1);
+  }
+  const gewichte = Object.fromEntries([...je].map(([v, x]) => [v, 1 + (2 * x.schwer) / x.n]));
+  const fallen = [...fehler].filter(([, n]) => n >= ANPASSUNG.wiederkehrend).map(([f]) => f).sort();
+  return { gewichte, fallen };
 }
