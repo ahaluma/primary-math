@@ -178,6 +178,13 @@ Das Spiel läuft hochkant. Die 10 Fragen einer Station kommen einzeln nacheinand
 
 `pruefeDarstellung` prüft das bei jeder erzeugten Frage. Die Anweisung muss kurz sein und mit dem Verb beginnen. Die Rechenzeile muss passen, die Felder in Zeile und Eingabe müssen übereinstimmen, und das Bild darf nicht zu groß sein. Außerdem gibt es eine Probe auf Vollständigkeit: Setzt man die Lösung in die gezeigten Felder, muss der Prüfer sie als richtig erkennen. Im Test besteht jede der erzeugten Fragen diese Prüfung.
 
+**Im Spiel** (`app/`, Entscheidungen 44 bis 48) zeichnet `app/spiel.mjs` genau diese vier Teile: Anweisung mit
+Knopf zum Vorlesen, Bild, Rechenzeile mit antippbaren Feldern und unten den Ziffernblock mit Löschen und Fertig.
+Darüber liegen die Knöpfe „Hilfe“ und „Beispiel“. Der Ablauf einer Station steht in `app/ablauf.mjs`: Jede falsche
+Antwort bringt die nächste Hilfe, Hilfe 1 ist der Hinweis zum erkannten Denkfehler (sonst gleich Hilfe 2), Hilfe 3
+zeigt die restlichen Schritte. Ab Hilfe 1 erscheint das Hilfebild. Eine Frage endet mit `ohne`, `mit`, `loesung`
+oder `falsch` wie in der Station.
+
 ### Erster Knoten: Zahlen darstellen und ordnen
 
 Der erste vollständig umgesetzte Knoten ist **Zahlen darstellen und ordnen** (`zahlen`), in
