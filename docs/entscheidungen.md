@@ -66,7 +66,13 @@ Die Anforderungen im Einzelnen stehen in [anforderungen.md](anforderungen.md).
 ### Kindprofil
 
 29. **Start im Profil: leicht, mittel oder stark.** Das Profil legt fest, wo das Kind im Wald beginnt.
-    Standard ist mittel. Was die drei Werte bedeuten, ist ein Vorschlag (siehe unten), im Code schon so umgesetzt.
+    Standard ist mittel.
+    - **leicht:** Alles bis zwei Klassen unter der eigenen gilt als gekonnt, das Kind wiederholt die Klasse davor.
+    - **mittel:** Alle früheren Klassen gelten als gekonnt, das Kind beginnt am Anfang seiner Klasse.
+    - **stark:** Wie mittel, dazu die erste Stufe der eigenen Klasse in jeder Art, das Kind beginnt mitten in seiner Klasse.
+
+    Die Stufen vom Start werden nicht nachgeprüft. Ein zu hoher Start wird über den Rückschritt korrigiert,
+    ein zu tiefer über Sprünge.
 
 ### Mehrsprachigkeit
 
@@ -88,10 +94,6 @@ Einzelheiten in [mehrsprachigkeit.md](mehrsprachigkeit.md).
 
 Vorschläge vom 15. Dezember 2026, noch nicht angenommen:
 
-- **Bedeutung des Starts:** leicht = alles bis zwei Klassen unter der eigenen gilt als gekonnt, das Kind wiederholt
-  die Klasse davor. mittel = alle früheren Klassen gelten als gekonnt, das Kind beginnt am Anfang seiner Klasse.
-  stark = wie mittel, dazu die erste Stufe der eigenen Klasse in jeder Art, das Kind beginnt mitten in seiner Klasse.
-  Die Stufen vom Start werden nicht nachgeprüft, ein zu hoher Start wird über den Rückschritt korrigiert.
 
 - **Klasse 4:** Die jetzigen Stufen gelten und werden mit den KMK-Bildungsstandards Mathematik Primarbereich
   abgeglichen. Eine Lehrkraft prüft später, als Verbesserung, nicht als Voraussetzung.
