@@ -85,12 +85,12 @@ gezeichnet. Ein neuer Typ braucht alle drei.
 | Bild | Wofür | Aussehen im Spiel |
 | --- | --- | --- |
 | `plaettchen` | Mengen zählen | rote Plättchen ungeordnet im Raster, in mindestens zwei Reihen. In der Frage antippbar: angetippt heißt gezählt |
-| `zehnerfeld`, `zwanzigerfeld` | bis 10 und bis 20, Kraft der Fünf | 2 × 5 Punkte, zweimal nebeneinander |
-| `hunderterfeld` | bis 100 | 10 × 10 Punkte, volle Zehnerstreifen |
+| `zehnerfeld`, `zwanzigerfeld` | bis 10 und bis 20, Kraft der Fünf | 2 × 5 Punkte, zweimal nebeneinander. Erste Zahl blau (`da`), was dazukommt rot (`dazu`), was weggeht blass und durchgestrichen (`weg`, Entscheidung 71) |
+| `hunderterfeld` | bis 100 | 10 × 10 Punkte, volle Zehnerstreifen, mit `dazu` und `weg` wie das Zehnerfeld |
 | `stellenmaterial` | Stellenwerte bis 999 | Hunderterplatten, Zehnerstangen, Einerpunkte. Bei 1Z 8E eine Stange und 8 Punkte |
 | `stellenwerttafel` | Stellenwerte, Bündeln, Stelle ablesen | Tafel mit Kürzeln. In der Frage mit Ziffern, als Hilfebild immer leer zum Eintragen |
 | `rechenstrich` | Nachbarzehner, später Plus und Minus | Strich mit Einerstrichen, beschriftet nur die Zahlen in `beschriftet`, die Zahlen der Aufgabe |
-| `sprungstrich` | Ergänzen und Rechnen in Schritten ab 100 | Rechenstrich ohne Einteilung, ein Bogen je Schritt, nicht maßstabsgetreu. Beschriftet nur die Zahlen der Aufgabe, die Bögen tragen keine Zahl (Entscheidung 70) |
+| `sprungstrich` | Ergänzen und Rechnen in Schritten ab 100 | Rechenstrich ohne Einteilung, ein Bogen je Schritt, nicht maßstabsgetreu. Beschriftet nur die Zahlen der Aufgabe, die Bögen tragen keine Zahl (Entscheidung 70). Schritte unter 0 (Minus) gehen von rechts nach links (Entscheidung 71) |
 | `zahlkarten` | Ordnen | Karten mit den Zahlen |
 | geplant: `zahlenstrahl`, `punktefeld`, `uhr`, `muenzen` | Zahlenstrahl, Mal und Geteilt, Zeit, Geld | wie im Übungsheft |
 
@@ -186,8 +186,9 @@ Werten, der Katalog schreibt sie. Gespeichert werden nie Texte. Einzelheiten in 
 
 ## Offen
 
-- **Plus und Minus im Kopf** gab es als frühen Entwurf. Er ist entfernt (Entscheidung 59) und wird nach diesem
-  Leitfaden neu gebaut, wenn er als Knoten drankommt. **Zerlegen und Ergänzen** ist so neu gebaut (Entscheidung 69).
-- Im Spiel wählbar sind die Knoten in `src/module.mjs`: Zahlen darstellen und ordnen sowie Zerlegen und Ergänzen.
+- **Zerlegen und Ergänzen** (Entscheidung 69) und **Plus und Minus im Kopf** (Entscheidung 71) sind nach diesem
+  Leitfaden neu gebaut, Plus und Minus nach dem Entfernen des frühen Entwurfs (Entscheidung 59).
+- Im Spiel wählbar sind die Knoten in `src/module.mjs`: Zahlen darstellen und ordnen, Zerlegen und Ergänzen sowie
+  Plus und Minus im Kopf.
   Ein fertiger Knoten kommt dort hinein und seine Datei in die Liste in `sw.js`, dann steht er in der Stufenwahl
   und hat auf der Karte den Knopf „Spielen“.

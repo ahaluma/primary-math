@@ -33,6 +33,7 @@ const stellen = (st) => st.map((s) => stelle(s.z, s.k)).join(' ');
 // Stufenzahl → Kürzel, für Sätze wie „bis zum nächsten Hunderter“ (Zerlegen und Ergänzen)
 const KUERZEL = { 1: 'E', 10: 'Z', 100: 'H', 1000: 'T', 10000: 'ZT', 100000: 'HT' };
 const WERT = { E: 1, Z: 10, H: 100, T: 1000, ZT: 10000, HT: 100000 };
+const punkte = (n) => (n === 1 ? '1 Punkt' : `${n} Punkte`);
 const werteDerStellen = (st) => st.map((s) => zahl(s.z * WERT[s.k]));
 
 // Vorlese-Fassung eines Textes für die Sprachausgabe (Klasse 1): Zeichen und Stellenkürzel als Wörter,
@@ -178,6 +179,49 @@ export const de = {
     'zerlegen.fehler.um_eins': () => 'Zähle die Schritte noch einmal. Die Startzahl zählt nicht mit.',
     'zerlegen.fehler.nullen': () => 'Prüfe die Nullen: Jede Stelle braucht eine Ziffer, auch wenn sie leer ist.',
 
+    // Plus und Minus im Kopf (Entscheidung 71). Das Rechenzeichen kommt als Wert minus, der Katalog schreibt es.
+    'plusminus.anweisung': () => 'Rechne im Kopf.',
+    // bis 10 im Zehnerfeld: legen, dazulegen oder wegnehmen
+    'plusminus.weg.plus.1': () => 'Denk an das Zehnerfeld: Lege die erste Zahl, dann die zweite dazu.',
+    'plusminus.weg.plus.2': ({ a, b }) => `Lege ${punkte(a)}, dann ${b} dazu. Wie viele sind es?`,
+    'plusminus.weg.plus.3': ({ a, b, c }) => `${a} + ${b} = ${c}`,
+    'plusminus.weg.minus.1': () => 'Denk an das Zehnerfeld: Lege die erste Zahl, nimm die zweite weg.',
+    'plusminus.weg.minus.2': ({ a, b }) => `Lege ${punkte(a)}, nimm ${b} weg. Wie viele bleiben?`,
+    'plusminus.weg.minus.3': ({ a, b, c }) => `${a} − ${b} = ${c}`,
+    // Erst die Einer, die Zehner bleiben: 34 + 5 wie 4 + 5
+    'plusminus.weg.plus_einer.1': () => 'Rechne zuerst mit den Einern. Die Zehner bleiben.',
+    'plusminus.weg.plus_einer.2': ({ ae, b, ce, z }) => `${ae} + ${b} = ${ce}. Dann ${z} + ${ce} = ?`,
+    'plusminus.weg.plus_einer.3': ({ a, b, c }) => `${a} + ${b} = ${c}`,
+    'plusminus.weg.minus_einer.1': () => 'Rechne zuerst mit den Einern. Die Zehner bleiben.',
+    'plusminus.weg.minus_einer.2': ({ ae, b, ce, z }) => `${ae} − ${b} = ${ce}. Dann ${z} + ${ce} = ?`,
+    'plusminus.weg.minus_einer.3': ({ a, b, c }) => `${a} − ${b} = ${c}`,
+    // Erst die Zehner, die Einer bleiben: 34 + 20. Hilfe 2 fragt nach der Zahl, nicht nach der Ziffer (Entscheidung 70).
+    'plusminus.weg.zehner.1': () => 'Rechne zuerst mit den Zehnern. Die Einer bleiben.',
+    'plusminus.weg.zehner.2': ({ az, bz, cz, ce, minus }) => `${az}Z ${minus ? '−' : '+'} ${bz}Z = ${cz}Z. `
+      + (ce ? `Dann ${cz * 10} + ${ce} = ?` : `${cz}Z = ?`),
+    'plusminus.weg.zehner.3': ({ a, b, c, minus }) => `${a} ${minus ? '−' : '+'} ${b} = ${c}`,
+    // Analogie: 80 + 50 wie 8 + 5, 45 000 + 8000 wie 45 + 8
+    'plusminus.weg.analog.1': ({ k }) => `Rechne mit ${NAME[KUERZEL[k]]}n wie mit Einern.`,
+    'plusminus.weg.analog.2': ({ x, y, w, k, minus }) => {
+      const o = minus ? '−' : '+', s = KUERZEL[k];
+      return `${x} ${o} ${y} = ${w}. Also ${stelle(x, s)} ${o} ${stelle(y, s)} = ${stelle(w, s)}. ${stelle(w, s)} = ?`;
+    },
+    'plusminus.weg.analog.3': ({ a, b, c, minus }) => `${zahl(a)} ${minus ? '−' : '+'} ${zahl(b)} = ${zahl(c)}`,
+    // Übergang in zwei Schritten: 47 + 3 = 50, dann 50 + 5. Bis 20 heißt die Stufenzahl einfach 10.
+    'plusminus.weg.plus_uebergang.1': ({ p, bisZehn }) => `Rechne in Schritten: erst bis ${bisZehn ? '10' : `zum nächsten ${NAME[KUERZEL[p]]}`}, dann weiter.`,
+    'plusminus.weg.plus_uebergang.2': ({ a, erster, zwischen, zweiter }) => `${zahl(a)} + ${zahl(erster)} = ${zahl(zwischen)}. Dann ${zahl(zwischen)} + ${zahl(zweiter)} = ?`,
+    'plusminus.weg.plus_uebergang.3': ({ a, erster, zweiter, c }) => `${zahl(a)} + ${zahl(erster)} + ${zahl(zweiter)} = ${zahl(c)}`,
+    'plusminus.weg.minus_uebergang.1': ({ p, bisZehn }) => `Rechne in Schritten: erst zurück bis ${bisZehn ? '10' : `zum ${NAME[KUERZEL[p]]}`}, dann weiter.`,
+    'plusminus.weg.minus_uebergang.2': ({ a, erster, zwischen, zweiter }) => `${zahl(a)} − ${zahl(erster)} = ${zahl(zwischen)}. Dann ${zahl(zwischen)} − ${zahl(zweiter)} = ?`,
+    'plusminus.weg.minus_uebergang.3': ({ a, erster, zweiter, c }) => `${zahl(a)} − ${zahl(erster)} − ${zahl(zweiter)} = ${zahl(c)}`,
+    // Hinweise zu erkannten Denkfehlern
+    'plusminus.fehler.ohne_uebertrag': ({ p }) => `Du kommst über den ${NAME[KUERZEL[p]]}. Rechne in Schritten.`,
+    'plusminus.fehler.kleiner_von_groesser': () => 'Nicht die kleine Ziffer von der großen abziehen. Rechne in Schritten.',
+    'plusminus.fehler.stellen_vermischt': () => 'Rechne Einer mit Einern und Zehner mit Zehnern.',
+    'plusminus.fehler.rechenzeichen': () => 'Schau auf das Rechenzeichen: Plus heißt dazu, Minus heißt weg.',
+    'plusminus.fehler.um_eins': () => 'Zähle noch einmal. Die Startzahl zählt nicht mit.',
+    'plusminus.fehler.nullen': () => 'Prüfe die Nullen: Jede Stelle braucht eine Ziffer, auch wenn sie leer ist.',
+
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',
     'app.waehle_stufe': () => 'Wähle eine Stufe.',
@@ -299,6 +343,8 @@ export const de = {
     'bericht.ursache.null_platzhalter': () => 'Vergisst die Null in einer Zahl (47 statt 407) oder schreibt eine zu viel.',
     'bericht.ursache.zahlendreher': () => 'Vertauscht Zehner und Einer (64 statt 46).',
     'bericht.ursache.um_eins': () => 'Verzählt sich um eins.',
+    'bericht.ursache.uebertrag': () => 'Vergisst beim Plusrechnen den Übergang über den Zehner (47 + 8 = 45).',
+    'bericht.ursache.kleiner_von_groesser': () => 'Zieht beim Minusrechnen die kleine Ziffer von der großen ab (53 − 8 = 55).',
     'bericht.ursache.stellen_einzeln': () => 'Ergänzt jede Stelle für sich zu 10 (37 + 73 = 100).',
     'bericht.zustand.vermutet': () => 'einmal aufgefallen',
     'bericht.zustand.erkannt': ({ gezeigt }) => `${gezeigt}-mal aufgefallen, wird gezielt geübt`,

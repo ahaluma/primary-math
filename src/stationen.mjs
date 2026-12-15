@@ -201,9 +201,11 @@ export const DARSTELLUNG = {
 // Die größte Zahl, die ein Bild zeigt oder fassen kann. An ihr wird die Grenze des Bildtyps geprüft.
 export function groessteZahl(b) {
   switch (b.typ) {
-    case 'plaettchen': case 'hunderterfeld': case 'stellenmaterial': return b.da ?? 0;
-    case 'zehnerfeld': case 'zwanzigerfeld': return (b.da ?? 0) + (b.dazu ?? 0) + (b.leer ?? 0);
-    case 'rechenstrich': case 'sprungstrich': {   // von start aus alle Schritte gehen, die größte erreichte Zahl zählt
+    case 'plaettchen': case 'stellenmaterial': return b.da ?? 0;
+    // Felder: blaue Punkte (da), dazugelegte (dazu), weggenommene (weg) und leere Felder
+    case 'hunderterfeld': return (b.da ?? 0) + (b.dazu ?? 0) + (b.weg ?? 0);
+    case 'zehnerfeld': case 'zwanzigerfeld': return (b.da ?? 0) + (b.dazu ?? 0) + (b.weg ?? 0) + (b.leer ?? 0);
+    case 'rechenstrich': case 'sprungstrich': {   // von start aus alle Schritte gehen (bei Minus nach links), die größte erreichte Zahl zählt
       let n = b.start, max = n;
       for (const x of b.schritte) { n += x; max = Math.max(max, n); }
       return max;

@@ -90,7 +90,7 @@ test('Ursachen: Denkfehler verschiedener Formen gehören zusammen', () => {
   assert.equal(ursacheVon('zahlen', 'ordnen', 'absteigend'), 'zahlen.absteigend', 'ohne Eintrag: eigene Ursache');
   assert.deepEqual(fehlerZu('zahlen', ['null_platzhalter']), ['null_vergessen', 'nullen', 'zu_viele_nullen']);
   assert.deepEqual(fehlerZu('zahlen', ['zahlen.absteigend']), ['absteigend']);
-  assert.deepEqual(fehlerZu('plusminus', ['null_platzhalter']), [], 'Art ohne Einträge');
+  assert.deepEqual(fehlerZu('einmaleins', ['null_platzhalter']), [], 'Art ohne Einträge');
   // Jede Ursache in der Zuordnung ist beschrieben, jeder Fehler der Zuordnung wird vom Modul erkannt
   const erkannt = new Set();
   for (let stufe = 1; stufe <= zahlenModul.stufen.length; stufe++)
