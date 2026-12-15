@@ -56,6 +56,10 @@ export const ZUORDNUNG = {
   beziehungen: {
     '*': { gleichheitszeichen: 'gleichheitszeichen', falsche_richtung: 'ausgleich_richtung' },
   },
+  // Gleichungen mit Platzhaltern (Entscheidung 75): keine neue Ursache, die Fehler kommen aus den Vorgängern.
+  platzhalter: {
+    '*': { gleichheitszeichen: 'gleichheitszeichen', um_eins: 'um_eins', kleiner_von_groesser: 'kleiner_von_groesser', ohne_uebertrag: 'uebertrag' },
+  },
 };
 
 // Die Ursache eines erkannten Denkfehlers. Ohne Eintrag ist es 'art.fehler', eine Ursache nur für diese Art.

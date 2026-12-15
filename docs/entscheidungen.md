@@ -438,6 +438,35 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
       heißen jetzt „Rechne mit der Karte.“.
     → [modell.md](modell.md#vierter-knoten-tausch--umkehr--nachbaraufgaben), [leitfaden.md](leitfaden.md#5-bilder-material-wie-im-schulbuch)
 
+### Fünfter Knoten: Gleichungen mit Platzhaltern (15. Dezember 2026)
+
+75. **Gleichungen mit Platzhaltern ist der fünfte Knoten, gebaut nach dem Leitfaden und im Spiel wählbar.**
+    Gewählt, weil er der direkte Nachfolger der Tausch-, Umkehr-, Nachbaraufgaben ist, in Klasse 1 beginnt und das
+    README ihn als nächsten nannte. Seine Stufe 1 öffnet sich, sobald Beziehungen Stufe 1 sitzt.
+    - Vier Stufen wie im Wald, je drei Varianten. Eine Variante ist die Stelle der Lücke, weil sie den Rechenweg
+      vorgibt: bis 20 und bis 100 3 + ☐ = 8 (auch ☐ + 5 = 8), 12 − ☐ = 5 und ☐ − 7 = 25; in Klasse 3 6 · ☐ = 42,
+      ☐ : 6 = 7 und 42 : ☐ = 7; in Klasse 4 zwei Schritte 3 · ☐ + 5 = 26, 3 · ☐ − 4 = 17 und ☐ : 3 + 5 = 12.
+    - Die Lücke steht immer links vom Gleichheitszeichen, das Ergebnis ist immer da. Anweisung für alle Varianten
+      „Ergänze die fehlende Zahl.“, ohne Bild in der Frage.
+    - Rechenwege: Lücke im Plus und hinter dem Minus durch Ergänzen, über den Zehner in zwei Schritten („Von 47 bis
+      50 sind 3. Von 50 bis 63 sind 13. 3 + 13 = ?“); Lücke vor dem Minus rückwärts mit Plus; Mal und Geteilt mit der
+      Umkehraufgabe; zwei Schritte rückwärts in umgekehrter Reihenfolge („26 − 5 = 21. Dann 21 : 3 = ?“).
+    - Nur Aufgaben, die den Kniff zeigen: bis 20 keine 10 in der Zeile, keine + 1, keine zwei gleichen Zahlen; bis 100
+      immer über den Zehner (47 + ☐ = 63, nicht 43 + ☐ = 68), ☐ − b nur mit einstelliger Zahl über den Zehner, wie
+      Plus und Minus Stufe 5 es verlangt; Mal und Geteilt ohne mal 1, mal 10 und Quadratzahlen.
+    - Hilfebilder mit Hilfe 2: bis 20 Zehner- oder Zwanzigerfeld (die Zahl, von der aus ergänzt wird, blau, beim
+      Zurücklegen das Weggenommene rot dazu), bis 100 der Rechenstrich mit Sprüngen bis zum Zehner und weiter,
+      beschriftet nur die Zahlen der Zeile. Mal und Geteilt bekommen erst mit dem Punktefeld ein Hilfebild (Knoten
+      Kleines Einmaleins). Im Browser geprüft (Chromium, 390 × 844: Stufen 1, 2 und 4, Beispiel und Hilfe 2).
+    - Denkfehler: Gleichheitszeichen als „rechne aus“ (3 + ☐ = 8 → 11), Stelle für Stelle klein von groß beim
+      Ergänzen (47 + ☐ = 63 → 24), Übertrag vergessen (☐ − 7 = 25 → 22), mit dem Zeichen der Zeile statt rückwärts
+      gerechnet (☐ − 4 = 9 → 5, ☐ : 2 = 8 → 4), Minus statt Geteilt (6 · ☐ = 42 → 36), nur den ersten Schritt
+      gerechnet (3 · ☐ + 5 = 26 → 21), rückwärts das Zeichen nicht umgedreht, eins daneben nur bis 20. Fallen nur, wo
+      die falsche Antwort im Zahlenraum der Stufe liegt.
+    - Keine neue Ursache: `gleichheitszeichen`, `kleiner_von_groesser`, `uebertrag` und `um_eins` gibt es schon, der
+      Rest wirkt nur in dieser Art.
+    → [modell.md](modell.md#fünfter-knoten-gleichungen-mit-platzhaltern), [datenmodell.md](datenmodell.md#ursachen-von-denkfehlern-entscheidung-62)
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

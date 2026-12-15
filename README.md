@@ -7,8 +7,8 @@ Das Projekt startet neu mit dem **Aufgabenwald**: einem Modell, das festlegt, we
 gerade üben kann, was parallel laufen darf und wohin es beim Scheitern zurückgeht. Das Modell ist reiner
 JavaScript-Code ohne Abhängigkeiten, mit Tests.
 
-**Spielen:** <https://ahaluma.github.io/primary-math/>. Zum Ausprobieren gibt es vier Knoten:
-Zahlen darstellen und ordnen sowie Zerlegen und Ergänzen mit je fünf Stufen (Entscheidung 69), Plus und Minus im Kopf mit sieben Stufen (Entscheidung 71) sowie Tausch-, Umkehr-, Nachbaraufgaben mit zwei Stufen (Entscheidung 73), wählbar oben in der Stufenwahl. Das Spiel merkt sich jede Antwort auf dem Gerät, zeigt, welche
+**Spielen:** <https://ahaluma.github.io/primary-math/>. Zum Ausprobieren gibt es fünf Knoten:
+Zahlen darstellen und ordnen sowie Zerlegen und Ergänzen mit je fünf Stufen (Entscheidung 69), Plus und Minus im Kopf mit sieben Stufen (Entscheidung 71), Tausch-, Umkehr-, Nachbaraufgaben mit zwei Stufen (Entscheidung 73) sowie Gleichungen mit Platzhaltern mit vier Stufen (Entscheidung 75), wählbar oben in der Stufenwahl. Das Spiel merkt sich jede Antwort auf dem Gerät, zeigt, welche
 Stufen gekonnt sind, und bringt in der nächsten Station mehr von dem, was beim Kind hakt (Entscheidungen 61 bis 63).
 Es lässt sich auf dem Startbildschirm installieren und läuft offline. Unter „Für Eltern“ gibt es Profile für
 mehrere Kinder, eine Sicherung als Datei und einen Bericht je Kind (Entscheidungen 64 bis 66).
@@ -58,7 +58,7 @@ Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 132 Kanten.
 | `src/karte.mjs` | Karte: Lage der Punkte und Linien, je Art gekonnt, offen oder zu, nächste Stufe und was fehlt |
 | `src/bericht.mjs` | Bericht für Eltern: Klassenstand, Richtklasse, was dran ist, wo es hängt, Denkfehler |
 | `src/stationen.mjs` | Stationen: Stapel, Prüfer, Helfer, Beispiel und Darstellung, gleich für alle Arten |
-| `src/knoten/` | Ein Modul je Aufgabenart. Vollständig: `zahlen.mjs`, Zahlen darstellen und ordnen, und `zerlegen.mjs`, Zerlegen und Ergänzen, je alle 5 Stufen, sowie `plusminus.mjs`, Plus und Minus im Kopf, alle 7 Stufen, und `beziehungen.mjs`, Tausch-, Umkehr-, Nachbaraufgaben, beide Stufen |
+| `src/knoten/` | Ein Modul je Aufgabenart. Vollständig: `zahlen.mjs`, Zahlen darstellen und ordnen, und `zerlegen.mjs`, Zerlegen und Ergänzen, je alle 5 Stufen, sowie `plusminus.mjs`, Plus und Minus im Kopf, alle 7 Stufen, `beziehungen.mjs`, Tausch-, Umkehr-, Nachbaraufgaben, beide Stufen, und `platzhalter.mjs`, Gleichungen mit Platzhaltern, alle 4 Stufen |
 | `src/module.mjs` | Die Arten, die sich im Spiel spielen lassen |
 | `src/sprache/` | Mehrsprachigkeit: Meldungen, `sage` und der deutsche Katalog `de.mjs` |
 | `index.html`, `app/` | Das Spiel im Browser: `app/spiel.mjs` zeichnet, `app/ablauf.mjs` steuert eine Station, `app/speicher.mjs` speichert auf dem Gerät mit Profilen und Sicherung, `app/eltern.mjs` die Elternseite, `app/karte.mjs` die Karte, `app/stil.css`. Dazu `manifest.webmanifest` und `sw.js` für Installation und offline |
@@ -85,6 +85,7 @@ npm run zahlen      # erster Knoten: je Stufe Beispiele, ein Stapel und die Hilf
 npm run zerlegen    # zweiter Knoten, Zerlegen und Ergänzen, ebenso
 npm run plusminus   # dritter Knoten, Plus und Minus im Kopf, ebenso
 npm run beziehungen # vierter Knoten, Tausch-, Umkehr-, Nachbaraufgaben, ebenso
+npm run platzhalter # fünfter Knoten, Gleichungen mit Platzhaltern, ebenso
 npm run tabellen    # Tabellen der Arten in docs/modell.md aus dem Code neu schreiben
 ```
 
@@ -98,8 +99,8 @@ Siehe auch [docs/entscheidungen.md](docs/entscheidungen.md).
 - Ob jede Kante wirklich gebraucht wird, sollte eine Lehrkraft prüfen.
 - Die Anforderungen an die App stehen in [docs/anforderungen.md](docs/anforderungen.md).
 - Vollständig umgesetzt sind die Knoten Zahlen darstellen und ordnen, Zerlegen und Ergänzen, Plus und Minus im
-  Kopf sowie Tausch-, Umkehr-, Nachbaraufgaben. Die nächsten Knoten werden nach dem [Leitfaden](docs/leitfaden.md)
-  gebaut, etwa Gleichungen mit Platzhaltern, Verdoppeln und Halbieren oder das Kleine Einmaleins.
+  Kopf, Tausch-, Umkehr-, Nachbaraufgaben sowie Gleichungen mit Platzhaltern. Die nächsten Knoten werden nach dem
+  [Leitfaden](docs/leitfaden.md) gebaut, etwa Verdoppeln und Halbieren, der Zahlenstrahl oder das Kleine Einmaleins.
 - Sprachen: Deutsch, dann Englisch. Was nur Nepali braucht (Devanagari-Ziffern, Lakh, Schrift), kommt danach.
 
 ## Online stellen (GitHub Pages)
