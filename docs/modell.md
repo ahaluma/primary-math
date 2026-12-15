@@ -161,7 +161,7 @@ So sieht man auch Kinder, die vorgreifen. Ein Kind in Klasse 2 kann bei Klasse 1
 
 Eine neue Aufgabenart braucht also nur ihre Stufen als Einstellungen und diese fünf Funktionen. Der Stapel, der Prüfer, die Hilfen, das Beispiel und die Knöpfe sind für alle Arten gleich.
 
-**Durchgespielt** in `src/stationen.mjs` an zwei Arten. Die erste ist *Plus und Minus im Kopf* mit allen sieben Stufen, mit genau einer Lösung. Die zweite ist *Zerlegen*, Stufe 1 und 2, mit einer oder mehreren Lösungen. Der Test `test/stationen.test.mjs` erzeugt je Stufe 200 Stapel und prüft dabei Folgendes: 10 verschiedene Fragen, jede Variante dabei, das Beispiel nie dabei, die Baulösung wird als richtig erkannt, und Hilfe 2 verrät nichts. Dazu kommen Einzelfälle: Bei 14 = ? + ? gelten 9 + 5, 7 + 7 und 1 + 13, aber 6 + 7 wird als „Summe falsch“ erkannt. Bei 11 + 9 = 10 wird „Zehner vergessen“ erkannt.
+**Durchgespielt** in `src/stationen.mjs` an zwei Arten, vollständig umgesetzt ist der Knoten *Zahlen darstellen und ordnen* (siehe unten). Die erste ist *Plus und Minus im Kopf* mit allen sieben Stufen, mit genau einer Lösung. Die zweite ist *Zerlegen*, Stufe 1 und 2, mit einer oder mehreren Lösungen. Der Test `test/stationen.test.mjs` erzeugt je Stufe 200 Stapel und prüft dabei Folgendes: 10 verschiedene Fragen, jede Variante dabei, das Beispiel nie dabei, die Baulösung wird als richtig erkannt, und Hilfe 2 verrät nichts. Dazu kommen Einzelfälle: Bei 14 = ? + ? gelten 9 + 5, 7 + 7 und 1 + 13, aber 6 + 7 wird als „Summe falsch“ erkannt. Bei 11 + 9 = 10 wird „Zehner vergessen“ erkannt.
 
 ### Darstellung einer Frage
 
@@ -177,6 +177,58 @@ Das Spiel läuft hochkant. Die 10 Fragen einer Station kommen einzeln nacheinand
 | **Eingabe** | Unten, mit dem Daumen erreichbar: ein Ziffernblock für getippte Antworten oder 2 bis 3 große Knöpfe für Auswahlfragen. | Ziffernblock mit 0 bis 9, Löschen und Fertig |
 
 `pruefeDarstellung` prüft das bei jeder erzeugten Frage. Die Anweisung muss kurz sein und mit dem Verb beginnen. Die Rechenzeile muss passen, die Felder in Zeile und Eingabe müssen übereinstimmen, und das Bild darf nicht zu groß sein. Außerdem gibt es eine Probe auf Vollständigkeit: Setzt man die Lösung in die gezeigten Felder, muss der Prüfer sie als richtig erkennen. Im Test besteht jede der erzeugten Fragen diese Prüfung.
+
+### Erster Knoten: Zahlen darstellen und ordnen
+
+Der erste vollständig umgesetzte Knoten ist **Zahlen darstellen und ordnen** (`zahlen`), in
+`src/knoten/zahlen.mjs`. Er ist eine Wurzel, braucht also nichts, und fast alle anderen Arten bauen auf ihm auf.
+Jede neue Art bekommt so eine eigene Datei unter `src/knoten/`. Stapel, Prüfer, Hilfen, Beispiel und Knöpfe
+kommen weiter aus `src/stationen.mjs`.
+
+**Generator-Modell je Stufe.** Die Stufen sind Einstellungen: Zahlenraum und Varianten. Eine Variante ist eine
+Aufgabenform mit eigenem Rechenweg. Der Erzeuger zieht zuerst die Lösung und baut die Frage rückwärts.
+
+| Stufe (Klasse) | Varianten | Lösung zuerst, dann die Frage | Bild | Beispiel (einfachste Aufgabe) |
+| --- | --- | --- | --- | --- |
+| S1 (K1) bis 10 | Menge zählen · Zahlbild · Zahlenreihe | Anzahl 1 bis 10 → Plättchen ungeordnet im 4×4-Raster, Zehnerfeld, Reihe vor- oder rückwärts mit Lücke | immer | 3 Plättchen · 6 im Zehnerfeld (5 und 1) · 1, 2, ☐, 4 |
+| S2 (K1) bis 20 | Stellenwert · Vorgänger und Nachfolger · Ordnen | 10 bis 20 → 1 Z 4 E = ☐ · ☐, 14, ☐ · drei Zahlen | Zwanzigerfeld als Hilfe | 1 Z 2 E · ☐, 12, ☐ · 12 < 13 < 21 |
+| S3 (K2) bis 100 | Hunderterfeld · Stellenwert · Nachbarzehner · Ordnen | 21 bis 100 → Zehnerstreifen und Einer · 4 Z 7 E · ☐ < 47 < ☐ · Zahlendreher 47, 74 | Hunderterfeld, Stellenwerttafel, Rechenstrich als Hilfe | 23 · 2 Z 3 E · 20 < 25 < 30 · 12 < 21 < 22 |
+| S4 (K3) bis 1000 | Stellenwert · Stelle ablesen · Nachbarhunderter · Bündeln · Ordnen | 4 H 0 Z 7 E · Z in 483 · ☐ < 483 < ☐ · 34 Z = ☐, 10 H = ☐ (Stufenzahlen) · 342, 324, 432 | Stellenwerttafel | 205 · Z in 123 · 200 < 250 < 300 · 12 Z = 120 · 123 < 132 < 213 |
+| S5 (K4) bis 1 000 000 | Stellenwert bis HT · Stelle ablesen · Zahlwort · Ordnen | 30 040 aus der Tafel · ZT in 30 719 · „dreihundertvierzigtausendfünfhundert“ = ☐ · 34 327, 33 427, 34 427 | Stellenwerttafel, leer als Hilfe | 30 040 · T in 12 345 · zweitausend · 12 000 < 12 100 < 21 000 |
+
+Damit die Aufgaben die typischen Fehler hervorlocken, haben etwa ein Drittel der Zahlen ab 100 eine Null im
+Innern (407, 30 040), und beim Ordnen ähneln sich die drei Zahlen: Zahlendreher und Nachbarn an einer Stelle.
+
+**Prüfer.** Er rechnet aus der Aufgabe nach, nicht aus der gespeicherten Lösung. Bei der Zahlenreihe bestimmt er
+den Schritt aus zwei gezeigten Nachbarn, bei Nachbarzehnern prüft er „Zehnerzahl, um 10 auseinander, n liegt
+dazwischen“. „0407“, „340 500“ und Devanagari-Ziffern wie „४०७“ gelten wie 407 und 340500.
+
+**Denkfehler** (Hilfe 1 sagt den passenden Hinweis):
+
+| Variante | Erkannte Fehler |
+| --- | --- |
+| Menge, Zahlbild, Hunderterfeld | eins zu viel, eins zu wenig, Zehner und Einer vertauscht (Hunderterfeld) |
+| Zahlenreihe | Zahl steht schon da, eins daneben |
+| Stellenwert, Zahlwort | Nullen vergessen (407 → 47, 340 500 → 3405), Ziffern vertauscht |
+| Vorgänger und Nachfolger, Nachbarzehner und -hunderter | vertauscht, Vorgänger und Nachfolger statt Nachbarzehner, Nachbarzehner statt Nachbarhunderter |
+| Ordnen | absteigend statt aufsteigend, eine Zahl fehlt oder falsch abgeschrieben |
+| Bündeln | Null vergessen (34 Z → 34), eine Null zu viel (3400) |
+| Stelle ablesen | Ziffer einer anderen Stelle |
+
+**Helfer.** Hilfe 2 ist der erste Schritt und verrät die Lösung nie, Hilfe 3 der ganze Weg. Ein Bild, das erst
+als Hilfe kommt, zeigt die Lösung nicht schon fertig: Beim Bündeln und beim Zahlwort ist die Stellenwerttafel leer.
+
+**Mehrsprachig.** Alles, was das Kind liest, ist eine Meldung `{ id, werte }`: Anweisung, Hilfen, Fehlerhinweise,
+Stellenkürzel (Z, E heißen im Englischen T, O) und das Zahlwort. Der deutsche Katalog `src/sprache/de.mjs` macht
+daraus Text, `sage(meldung, sprache)` in `src/sprache/index.mjs` wählt den Katalog und fällt auf Deutsch zurück.
+Zahlen schreibt der Katalog: im Deutschen mit Lücke ab 10 000 wie im Schulbuch. `text(aufgabe)` ist nur eine
+sprachneutrale Kennung, an der der Stapel doppelte Fragen erkennt. Das Design im Ganzen steht in
+[mehrsprachigkeit.md](mehrsprachigkeit.md).
+
+Der Test `test/zahlen.test.mjs` erzeugt je Stufe 200 Stapel und prüft wie bei den anderen Arten Stapel,
+Beispiel, Baulösung, Darstellung und Hilfe 2. Dazu kommt: Jede Meldung hat einen deutschen Text, kein Denkfehler
+trifft die richtige Antwort, die Zahlen bleiben im Zahlenraum der Stufe, Hilfebilder verraten nichts, und jedes
+Beispiel ist lösbar und immer gleich. `npm run zahlen` zeigt je Stufe die Beispiele, einen Stapel und die Hilfen.
 
 ## Datenformat und Algorithmen
 

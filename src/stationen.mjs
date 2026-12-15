@@ -1,5 +1,9 @@
 // Stationen: Erzeuger, Prüfer, Helfer und Beispiel für jede Stufe.
 //
+// Texte für das Kind sind Meldungen { id, werte } (src/sprache/). Hilfe und Beispiel machen daraus Text in der
+// gewünschten Sprache. Plus und Minus und Zerlegen liefern noch deutsche Strings; die bleiben, wie sie sind.
+import { sage } from './sprache/index.mjs';
+//
 // Anforderungen:
 // - Jede Aufgabe hat eine Lösung, manche mehrere. Der Prüfer prüft genau die eine Antwort, die das Kind
 //   gewählt hat: Erfüllt sie die Bedingung der Aufgabe? (Er rechnet nach, statt nur zu vergleichen.)
@@ -29,7 +33,12 @@ export function zufall(seed) {
 }
 
 // Schreibweisen vereinheitlichen: " 07 " → 7, "1 000" → 1000; Paare elementweise.
-export const zahl = (x) => { const t = String(x).replace(/\s/g, ''); return /^\d+$/.test(t) ? Number(t) : NaN; };
+// Devanagari-Ziffern (Nepali, ०–९) gelten wie 0–9: „४०७“ → 407.
+const DEVANAGARI = /[\u0966-\u096F]/g;
+export const zahl = (x) => {
+  const t = String(x).replace(/\s/g, '').replace(DEVANAGARI, (d) => String(d.charCodeAt(0) - 0x0966));
+  return /^\d+$/.test(t) ? Number(t) : NaN;
+};
 const einer = (n) => n % 10;
 
 // ======================= Plus und Minus im Kopf: genau eine Lösung =======================
@@ -229,17 +238,17 @@ export function pruefe(modul, aufgabe, antwort) {
 }
 
 // Helfer: 1 Hinweis zum erkannten Fehler, 2 erster Schritt ohne Ergebnis, 3 ganzer Weg (dann zählt 'loesung').
-export function hilfe(modul, aufgabe, n, fehlerart) {
-  const schritte = modul.rechenweg(aufgabe);
-  if (n === 1) return modul.fehler(aufgabe).find((f) => f.art === fehlerart)?.hinweis ?? 'Zerlege die Aufgabe in kleinere Schritte.';
+export function hilfe(modul, aufgabe, n, fehlerart, sprache) {
+  const schritte = modul.rechenweg(aufgabe).map((x) => sage(x, sprache));
+  if (n === 1) return sage(modul.fehler(aufgabe).find((f) => f.art === fehlerart)?.hinweis, sprache) ?? 'Zerlege die Aufgabe in kleinere Schritte.';
   if (n === 2) return schritte.at(0);
   return schritte.join('\n');
 }
 
 // Beispiel: die einfachste Aufgabe der Stufe und Variante, vollständig vorgerechnet. Zählt nie.
-export function beispiel(modul, stufe, variante) {
+export function beispiel(modul, stufe, variante, sprache) {
   const a = modul.einfachste(stufe, variante ?? modul.stufen.at(stufe - 1).varianten.at(0));
-  return { frage: modul.text(a), schritte: modul.rechenweg(a), loesung: a.loesung };
+  return { frage: modul.text(a), aufgabe: a, schritte: modul.rechenweg(a).map((x) => sage(x, sprache)), loesung: a.loesung };
 }
 
 // Knöpfe für Auswahlfragen (nur bei Aufgaben mit genau einer Lösung): richtig plus typische Fehler.
@@ -253,13 +262,14 @@ export function knoepfe(modul, aufgabe, z, wieviele = 3) {
 export const DARSTELLUNG = {
   maxWoerter: 6,          // Anweisung: Verb zuerst, höchstens 6 Wörter
   maxZeilenTeile: 7,      // Rechenzeile passt hochkant in eine Zeile
-  bilder: { zehnerfeld: 10, zwanzigerfeld: 20, rechenstrich: 100, stellenwerttafel: 1000000, muenzen: 20, uhr: 1, plaettchen: 20 },
+  bilder: { zehnerfeld: 10, zwanzigerfeld: 20, hunderterfeld: 100, rechenstrich: 100, stellenwerttafel: 1000000, zahlkarten: 1000000, muenzen: 20, uhr: 1, plaettchen: 20 },
 };
 export function pruefeDarstellung(modul, aufgabe) {
   const d = modul.darstellung(aufgabe), probleme = [];
-  const woerter = d.anweisung.trim().split(/\s+/);
+  const anweisung = sage(d.anweisung, 'de');   // geprüft wird am deutschen Text
+  const woerter = anweisung.trim().split(/\s+/);
   if (woerter.length > DARSTELLUNG.maxWoerter) probleme.push(`Anweisung zu lang (${woerter.length} Wörter)`);
-  if (!/^[A-ZÄÖÜ]/.test(d.anweisung)) probleme.push('Anweisung beginnt nicht mit dem Verb');
+  if (!/^[A-ZÄÖÜ]/.test(anweisung)) probleme.push('Anweisung beginnt nicht mit dem Verb');
   if (d.zeile.length > DARSTELLUNG.maxZeilenTeile) probleme.push('Rechenzeile zu lang für hochkant');
   const felder = d.zeile.filter((t) => t.feld).map((t) => t.feld);
   if (felder.length === 0) probleme.push('Kein Antwortfeld');
