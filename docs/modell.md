@@ -155,8 +155,8 @@ So sieht man auch Kinder, die vorgreifen. Ein Kind in Klasse 2 kann bei Klasse 1
 | **Lösungen** `loesungen(z, stufe, variante, n)` | n Lösungen, die zur Stufe passen. Hier beginnt der Erzeuger. |
 | **Aufgabe** `aufgabe(z, lösung, stufe, variante)` | Die Frage, rückwärts aus der Lösung gebaut, nur als Daten. Mit demselben Startwert entsteht derselbe Stapel. |
 | **Prüfer** `istRichtig(aufgabe, antwort)` | Erfüllt die gewählte Antwort die Bedingung der Aufgabe? Dazu kommt `fehler(aufgabe)`, die Liste typischer Denkfehler. Daraus sagt der Prüfer bei einer falschen Antwort, welcher Fehler es vermutlich war. |
-| **Helfer** `rechenweg(aufgabe)` | Die Schritte zu der Lösung, aus der die Aufgabe gebaut wurde. Hilfe 1 ist der Hinweis zum erkannten Fehler, Hilfe 2 der erste Schritt, ohne Lösung, Hilfe 3 der ganze Weg. Nach Hilfe 3 zählt die Antwort nie als richtig. |
-| **Beispiel** `einfachste(stufe, variante)` | Die einfachste Aufgabe der Stufe, vollständig vorgerechnet. Sie zählt nie. |
+| **Helfer** `rechenweg(aufgabe)` | Die Schritte zu der Lösung, aus der die Aufgabe gebaut wurde, in drei Hilfen (Entscheidung 52): Hilfe 1 ist der Weg ohne Ergebnis, davor ein gezielter Satz, wenn ein typischer Fehler erkannt wird. Hilfe 2 ist der erste Schritt mit den echten Zahlen, der letzte bleibt offen („?“). Hilfe 3 ist die Lösung, der kurze Weg mit dem Ergebnis. Nach Hilfe 3 zählt die Antwort nie als richtig. |
+| **Beispiel** `einfachste(stufe, variante)` | Die einfachste Aufgabe der Stufe, vollständig vorgerechnet. Sie zählt nie. Gezeigt wird sie als „So geht das“: die Aufgabe mit eingetragener Lösung, darunter Hilfe 2 und die Lösung (Entscheidung 53). |
 | **Knöpfe** | Nur bei Aufgaben mit genau einer Lösung: die richtige Antwort, dazu die typischen Fehler als falsche Knöpfe. |
 
 Eine neue Aufgabenart braucht also nur ihre Stufen als Einstellungen und diese fünf Funktionen. Der Stapel, der Prüfer, die Hilfen, das Beispiel und die Knöpfe sind für alle Arten gleich.
@@ -181,9 +181,11 @@ Das Spiel läuft hochkant. Die 10 Fragen einer Station kommen einzeln nacheinand
 **Im Spiel** (`app/`, Entscheidungen 44 bis 48) zeichnet `app/spiel.mjs` genau diese vier Teile: Anweisung mit
 Knopf zum Vorlesen, Bild, Rechenzeile mit antippbaren Feldern und unten den Ziffernblock mit Löschen und Fertig.
 Darüber liegen die Knöpfe „Hilfe“ und „Beispiel“. Der Ablauf einer Station steht in `app/ablauf.mjs`: Jede falsche
-Antwort bringt die nächste Hilfe, Hilfe 1 ist der Hinweis zum erkannten Denkfehler (sonst gleich Hilfe 2), Hilfe 3
-zeigt die restlichen Schritte. Ab Hilfe 1 erscheint das Hilfebild. Eine Frage endet mit `ohne`, `mit`, `loesung`
-oder `falsch` wie in der Station. Stellen schreibt das Spiel wie im Schulbuch zusammen: 4Z 1E (Entscheidung 50).
+Antwort bringt die nächste Hilfe, das Kind gibt höchstens dreimal ab: nach der ersten Hilfe 1 (mit gezieltem Satz
+davor, wenn ein Denkfehler erkannt wird), nach der zweiten Hilfe 2 mit dem Hilfebild, nach der dritten steht die
+Lösung und die Frage zählt als `falsch`. Der Knopf „Hilfe“ holt die nächste Stufe auch ohne Antwort. Kommt eine
+Variante in der Sitzung zum ersten Mal dran, steht vor der Frage „So geht das“ mit dem Beispiel, danach führt
+„Jetzt ich“ zur Frage. Eine Frage endet mit `ohne`, `mit`, `loesung` oder `falsch` wie in der Station. Stellen schreibt das Spiel wie im Schulbuch zusammen: 4Z 1E (Entscheidung 50).
 
 ### Erster Knoten: Zahlen darstellen und ordnen
 
@@ -222,7 +224,9 @@ dazwischen“. „0407“, „340 500“ und Devanagari-Ziffern wie „४०७
 | Bündeln | Null vergessen (34Z → 34), eine Null zu viel (3400) |
 | Stelle ablesen | Ziffer einer anderen Stelle |
 
-**Helfer.** Hilfe 2 ist der erste Schritt und verrät die Lösung nie, Hilfe 3 der ganze Weg. Ein Bild, das erst
+**Helfer.** Je Variante drei Meldungen `zahlen.weg.<variante>.1` bis `.3`: der Weg ohne Ergebnis, der erste
+Schritt mit den echten Zahlen und „?“ am Ende (etwa „1Z = 10, 8E = 8. Zusammen: 10 + 8 = ?“), die Lösung
+(„10 + 8 = 18“). Ein Bild, das erst
 als Hilfe kommt, zeigt die Lösung nicht schon fertig: Beim Bündeln und beim Zahlwort ist die Stellenwerttafel leer.
 
 **Mehrsprachig.** Alles, was das Kind liest, ist eine Meldung `{ id, werte }`: Anweisung, Hilfen, Fehlerhinweise,
@@ -233,7 +237,8 @@ sprachneutrale Kennung, an der der Stapel doppelte Fragen erkennt. Das Design im
 [mehrsprachigkeit.md](mehrsprachigkeit.md).
 
 Der Test `test/zahlen.test.mjs` erzeugt je Stufe 200 Stapel und prüft wie bei den anderen Arten Stapel,
-Beispiel, Baulösung, Darstellung und Hilfe 2. Dazu kommt: Jede Meldung hat einen deutschen Text, kein Denkfehler
+Beispiel, Baulösung und Darstellung. Bei den Hilfen prüft er: Hilfe 1 nennt nie das Ergebnis, Hilfe 2 endet
+offen, die Lösung endet mit dem Ergebnis. Dazu kommt: Jede Meldung hat einen deutschen Text, kein Denkfehler
 trifft die richtige Antwort, die Zahlen bleiben im Zahlenraum der Stufe, Hilfebilder verraten nichts, und jedes
 Beispiel ist lösbar und immer gleich. `npm run zahlen` zeigt je Stufe die Beispiele, einen Stapel und die Hilfen.
 

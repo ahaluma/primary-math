@@ -29,6 +29,8 @@ const NAME = { E: 'Einer', Z: 'Zehner', H: 'Hunderter', T: 'Tausender', ZT: 'Zeh
 // Stellenschreibweise wie im Schulbuch: Ziffer und Kürzel zusammen, Lücke nur zwischen den Stellen (4H 0Z 7E).
 const stelle = (z, k) => `${z}${k}`;
 const stellen = (st) => st.map((s) => stelle(s.z, s.k)).join(' ');
+const WERT = { E: 1, Z: 10, H: 100, T: 1000, ZT: 10000, HT: 100000 };
+const werteDerStellen = (st) => st.map((s) => zahl(s.z * WERT[s.k]));
 
 export const de = {
   sprache: 'de', zahl, zahlwort,
@@ -50,33 +52,45 @@ export const de = {
     'zahlen.anweisung.buendeln': () => 'Schreibe als Zahl.',
     'zahlen.anweisung.stelle': ({ k }) => `Schreibe die Ziffer der ${NAME[k]}.`,
 
-    // Rechenweg: Schritt 1 verrät die Lösung nie, Schritt 2 ist der ganze Weg
+    // Rechenweg in drei Hilfen: 1 der Weg ohne Ergebnis, 2 der erste Schritt mit den echten Zahlen und „?“ am Ende,
+    // 3 die Lösung in einer Zeile, am Ende das Ergebnis. Knapp, ohne Lob, nur Mathematik.
     'zahlen.weg.menge.1': () => 'Tippe jedes Plättchen einmal an und zähle laut mit.',
-    'zahlen.weg.menge.2': ({ l }) => `Es sind ${l} Plättchen.`,
+    'zahlen.weg.menge.2': ({ reihen }) => (reihen.length > 1 ? `Zähle Reihe für Reihe: ${reihen.join(' + ')} = ?` : 'Zähle die Reihe: 1, 2, … = ?'),
+    'zahlen.weg.menge.3': ({ reihen, l }) => (reihen.length > 1 ? `${reihen.join(' + ')} = ${l}` : `Gezählt: ${l}`),
     'zahlen.weg.zahlbild.1': ({ l }) => (l > 5 ? 'Eine volle Reihe hat 5 Punkte. Zähle von 5 aus weiter.'
       : 'Schau nur auf die obere Reihe. Eine volle Reihe hat 5.'),
-    'zahlen.weg.zahlbild.2': ({ l }) => (l > 5 ? `5 und ${l - 5} sind ${l}.` : `Es sind ${l} Punkte.`),
+    'zahlen.weg.zahlbild.2': ({ l }) => (l > 5 ? 'Oben sind 5. Unten zählst du weiter: 5 + ?' : 'Oben fehlen Punkte bis 5. Zähle: 1, 2, … = ?'),
+    'zahlen.weg.zahlbild.3': ({ l }) => (l > 5 ? `5 + ${l - 5} = ${l}` : `Gezählt: ${l}`),
     'zahlen.weg.zahlenreihe.1': ({ vor }) => `Zähle ${vor ? 'vorwärts' : 'rückwärts'}: Jede Zahl ist um 1 ${vor ? 'größer' : 'kleiner'} als die davor.`,
-    'zahlen.weg.zahlenreihe.2': ({ reihe, l }) => reihe.map((x) => (x === l ? `[${x}]` : x)).join(', '),
+    'zahlen.weg.zahlenreihe.2': ({ von, plus }) => `Neben der Lücke steht ${von}. ${von} ${plus ? '+' : '−'} 1 = ?`,
+    'zahlen.weg.zahlenreihe.3': ({ von, plus, l }) => `${von} ${plus ? '+' : '−'} 1 = ${l}`,
     'zahlen.weg.stellenwert.1': () => 'Schreibe die Ziffern von links nach rechts ab. Eine leere Stelle bekommt eine 0.',
-    'zahlen.weg.stellenwert.2': ({ st, l }) => `${stellen(st)} → ${zahl(l)}`,
+    'zahlen.weg.stellenwert.2': ({ st }) => `${st.map((s, i) => `${stelle(s.z, s.k)} = ${werteDerStellen(st)[i]}`).join(', ')}. Zusammen: ${werteDerStellen(st).join(' + ')} = ?`,
+    'zahlen.weg.stellenwert.3': ({ st, l }) => `${werteDerStellen(st).join(' + ')} = ${zahl(l)}`,
     'zahlen.weg.vorgaenger_nachfolger.1': () => 'Der Vorgänger ist um 1 kleiner, der Nachfolger um 1 größer.',
-    'zahlen.weg.vorgaenger_nachfolger.2': ({ n, l }) => `${n} − 1 = ${l.at(0)} und ${n} + 1 = ${l.at(1)}`,
+    'zahlen.weg.vorgaenger_nachfolger.2': ({ n }) => `${n} − 1 = ? und ${n} + 1 = ?`,
+    'zahlen.weg.vorgaenger_nachfolger.3': ({ n, l }) => `${n} − 1 = ${l.at(0)} und ${n} + 1 = ${l.at(1)}`,
     'zahlen.weg.ordnen.1': () => 'Vergleiche zuerst die höchste Stelle. Ist sie gleich, vergleiche die nächste.',
-    'zahlen.weg.ordnen.2': ({ l }) => l.map(zahl).join(' < '),
+    'zahlen.weg.ordnen.2': ({ l }) => `Die kleinste Zahl ist ${zahl(l.at(0))}: ${zahl(l.at(0))} < ? < ?`,
+    'zahlen.weg.ordnen.3': ({ l }) => l.map(zahl).join(' < '),
     'zahlen.weg.hunderterfeld.1': () => 'Zähle zuerst die vollen Zehnerstreifen in Zehnerschritten, dann die einzelnen Punkte.',
-    'zahlen.weg.hunderterfeld.2': ({ l }) => `${Math.floor(l / 10)} Zehner und ${l % 10} Einer → ${l}`,
+    'zahlen.weg.hunderterfeld.2': ({ l }) => `${Math.floor(l / 10)} Streifen sind ${Math.floor(l / 10) * 10}. Dazu ${l % 10} ${l % 10 === 1 ? 'Punkt' : 'Punkte'}: ${Math.floor(l / 10) * 10} + ${l % 10} = ?`,
+    'zahlen.weg.hunderterfeld.3': ({ l }) => `${Math.floor(l / 10) * 10} + ${l % 10} = ${l}`,
     'zahlen.weg.nachbarn.1': ({ w, n }) => `Gesucht sind ${w === 10 ? 'Zehner' : 'Hunderter'}zahlen. Schau, wie viele ${w === 10 ? 'Zehner' : 'Hunderter'} ${zahl(n)} hat.`,
-    'zahlen.weg.nachbarn.2': ({ n, l }) => `${zahl(l.at(0))} < ${zahl(n)} < ${zahl(l.at(1))}`,
+    'zahlen.weg.nachbarn.2': ({ w, n }) => `${zahl(n)} hat ${Math.floor(n / w)} ${w === 10 ? 'Zehner' : 'Hunderter'}: ${zahl(Math.floor(n / w) * w)} < ${zahl(n)} < ?`,
+    'zahlen.weg.nachbarn.3': ({ n, l }) => `${zahl(l.at(0))} < ${zahl(n)} < ${zahl(l.at(1))}`,
     'zahlen.weg.buendeln.1': ({ k }) => (k === 'Z' ? '1 Zehner sind 10. 10 Zehner sind 1 Hunderter.' : '1 Hunderter sind 100. 10 Hunderter sind 1 Tausender.'),
-    'zahlen.weg.buendeln.2': ({ k, anzahl, l }) => `${stelle(anzahl, k)} sind ${anzahl} · ${k === 'Z' ? 10 : 100} → ${zahl(l)}`,
+    'zahlen.weg.buendeln.2': ({ k, anzahl }) => `${stelle(anzahl, k)} = ${anzahl} · ${k === 'Z' ? 10 : 100} = ?`,
+    'zahlen.weg.buendeln.3': ({ k, anzahl, l }) => `${stelle(anzahl, k)} = ${anzahl} · ${k === 'Z' ? 10 : 100} = ${zahl(l)}`,
     'zahlen.weg.stelle.1': ({ n }) => `Schreibe ${zahl(n)} in die Stellenwerttafel und zähle von rechts: E, Z, H, T, ZT, HT.`,
-    'zahlen.weg.stelle.2': ({ st, k, l }) => `${stellen(st)} → bei ${k} steht ${l}`,
+    'zahlen.weg.stelle.2': ({ st, k }) => `${stellen(st)} → bei ${k} steht ?`,
+    'zahlen.weg.stelle.3': ({ st, k, l }) => `${stellen(st)} → bei ${k} steht ${l}`,
     'zahlen.weg.zahlwort.1': ({ l }) => {
       const t = Math.floor(l / 1000), r = l % 1000;
       return `Teile das Wort bei „tausend“: ${t ? vorTausend(t) : ''} | tausend | ${r ? unter1000(r) : '(nichts)'}`;
     },
-    'zahlen.weg.zahlwort.2': ({ l }) => `${Math.floor(l / 1000)} Tausender und ${l % 1000} → ${zahl(l)}`,
+    'zahlen.weg.zahlwort.2': ({ l }) => `${zahl(Math.floor(l / 1000))} Tausender = ${zahl(Math.floor(l / 1000) * 1000)}. Zusammen: ${zahl(Math.floor(l / 1000) * 1000)} + ${zahl(l % 1000)} = ?`,
+    'zahlen.weg.zahlwort.3': ({ l }) => `${zahl(Math.floor(l / 1000) * 1000)} + ${zahl(l % 1000)} = ${zahl(l)}`,
 
     // Hinweise zu erkannten Denkfehlern (Hilfe 1)
     'zahlen.fehler.mehr_gezaehlt': () => 'Fast! Zähle noch einmal und tippe jeden Punkt nur einmal an.',
@@ -103,12 +117,16 @@ export const de = {
     'app.klasse': ({ k }) => `Klasse ${k}`,
     'app.frage_von': ({ nr, von }) => `Frage ${nr} von ${von}`,
     'app.hilfe': () => 'Hilfe',
+    'app.hilfe_nr': ({ n }) => `Hilfe ${n}`,
+    'app.loesung': () => 'Lösung',
+    'app.so_geht_das': () => 'So geht das',
+    'app.so_rechnest_du': () => 'So rechnest du:',
+    'app.jetzt_ich': () => 'Jetzt ich',
     'app.beispiel': () => 'Beispiel',
     'app.vorlesen': () => 'Vorlesen',
     'app.loeschen': () => 'Löschen',
     'app.fertig': () => 'Fertig',
     'app.zurueck': () => 'Zurück',
-    'app.schliessen': () => 'Schließen',
     'app.richtig': () => 'Richtig!',
     'app.nicht_ganz': () => 'Noch nicht. Versuch es noch einmal.',
     'app.loesung_war': ({ l }) => `Die Lösung war ${l}.`,

@@ -20,41 +20,48 @@ test('Alles richtig ohne Hilfe: Station gekonnt', () => {
   }
 });
 
-test('Falsche Antworten bringen Hilfen bis zum ganzen Weg, danach zählt die Frage als falsch', () => {
-  const r = neueRunde(zahlenModul, 3, 7), a = aktuelleFrage(r);
+test('Dreimal abgeben: Hilfe 1, Hilfe 2 mit Bild, dann die Lösung, die Frage zählt als falsch', () => {
+  const r = neueRunde(zahlenModul, 3, 7), a = aktuelleFrage(r), [weg, erster, loesung] = zahlenModul.rechenweg(a).map((x) => sage(x));
   assert.equal(hilfebildZeigen(r), false);
   const h1 = antworte(r, falsch(a));
-  assert.equal(h1.richtig, false); assert.ok(h1.hilfe);
+  assert.equal(h1.richtig, false);
+  assert.deepEqual(h1.hilfen.at(-1), { art: 'hilfe', text: weg }, 'Hilfe 1 ist der Weg ohne Ergebnis');
+  assert.equal(hilfebildZeigen(r), false, 'das Bild kommt erst mit Hilfe 2');
+  assert.deepEqual(antworte(r, falsch(a)).hilfen.at(-1), { art: 'hilfe', text: erster });
   assert.equal(hilfebildZeigen(r), true);
-  antworte(r, falsch(a));
-  assert.equal(r.frage.hilfen, 3, 'ohne erkannten Denkfehler kommt gleich Hilfe 2, dann 3');
-  const schritte = zahlenModul.rechenweg(a).map((x) => sage(x));
-  assert.deepEqual(r.frage.texte.slice(-2).join('\n').split('\n'), schritte, 'Hilfe 2 und 3 zusammen: jeder Schritt genau einmal');
   const ende = antworte(r, falsch(a));
   assert.equal(ende.ergebnis, 'falsch');
   assert.deepEqual(ende.loesung, a.loesung);
+  assert.equal(ende.loesungText, loesung);
   assert.equal(r.nr, 1);
 });
 
-test('Erkannter Denkfehler: Hilfe 1 ist der passende Hinweis', () => {
+test('Erkannter Denkfehler: gezielter Satz vor Hilfe 1', () => {
   // Menge: eins zu wenig gezählt
   const r = neueRunde(zahlenModul, 1, 3);
   while (aktuelleFrage(r).variante !== 'menge') antworte(r, loesungAls(aktuelleFrage(r)));
   const a = aktuelleFrage(r);
-  const h = antworte(r, [String(a.loesung - 1)]);
-  assert.equal(h.hilfe, de.texte['zahlen.fehler.weniger_gezaehlt']());
+  const { hilfen } = antworte(r, [String(a.loesung - 1)]);
+  assert.deepEqual(hilfen.map((h) => h.art), ['gezielt', 'hilfe']);
+  assert.equal(hilfen.at(0).text, de.texte['zahlen.fehler.weniger_gezaehlt']());
   assert.equal(r.frage.hilfen, 1);
+  // Derselbe Fehler noch einmal: der Satz steht schon da und kommt nicht doppelt
+  assert.deepEqual(antworte(r, [String(a.loesung - 1)]).hilfen.map((h) => h.art), ['hilfe']);
   assert.equal(antworte(r, loesungAls(a)).ergebnis, 'mit');
 });
 
-test('Richtig erst nach dem ganzen Weg zählt als loesung, Hilfe ohne Antwort zählt als Hilfe', () => {
+test('Knopf Hilfe: bis zur Lösung, danach zählt richtig als loesung', () => {
   const r = neueRunde(zahlenModul, 2, 9);
   hilfeHolen(r); hilfeHolen(r);
+  assert.deepEqual(hilfeHolen(r).map((h) => h.art), ['loesung']);
   assert.equal(r.frage.hilfen, 3);
-  assert.equal(hilfeHolen(r), null, 'mehr als drei Hilfen gibt es nicht');
+  assert.deepEqual(hilfeHolen(r), [], 'mehr als drei Hilfen gibt es nicht');
   assert.equal(antworte(r, loesungAls(aktuelleFrage(r))).ergebnis, 'loesung');
   hilfeHolen(r);
   assert.equal(antworte(r, loesungAls(aktuelleFrage(r))).ergebnis, 'mit');
+  // Nach der Lösung beendet eine falsche Antwort die Frage
+  hilfeHolen(r); hilfeHolen(r); hilfeHolen(r);
+  assert.equal(antworte(r, falsch(aktuelleFrage(r))).ergebnis, 'falsch');
 });
 
 test('Unvollständige Antwort zählt nicht als Versuch', () => {
@@ -69,7 +76,7 @@ test('Unvollständige Antwort zählt nicht als Versuch', () => {
 
 test('Wenig richtig: Station gescheitert', () => {
   const r = neueRunde(zahlenModul, 4, 5);
-  while (!r.fertig) { const a = aktuelleFrage(r); for (let i = 0; i < 4 && aktuelleFrage(r) === a; i++) antworte(r, falsch(a)); }
+  while (!r.fertig) { const a = aktuelleFrage(r); for (let i = 0; i < 3 && aktuelleFrage(r) === a; i++) antworte(r, falsch(a)); }
   assert.equal(r.bewertung, 'gescheitert');
   assert.ok(beispiel(neueRunde(zahlenModul, 4, 5)).schritte.length > 0);
 });

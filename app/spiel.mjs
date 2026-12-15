@@ -126,6 +126,8 @@ function neueFrage() {
   const d = zahlenModul.darstellung(aktuelleFrage(runde));
   werte = d.eingabe.felder.map(() => '');
   aktiv = 0; meldungText = null; gesperrt = false;
+  // Neue Variante in dieser Sitzung: erst das Beispiel, dann die Frage
+  if (!gesehen.has(`${runde.stufe}:${aktuelleFrage(runde).variante}`)) return zeigeBeispiel(frage);
   frage();
 }
 
@@ -152,12 +154,24 @@ function frage() {
       !gesperrt && hilfebildZeigen(runde) ? bild(d.bildAlsHilfe, a) : null,
       zeile(d, werte, { aktivesFeld: aktiv, beimTippen: (k) => { aktiv = k; frage(); } }),
       meldungText ? el('p', { class: `meldung ${meldungText.art}` }, meldungText.text) : null,
-      hilfen.length ? el('ol', { class: 'hilfen' }, hilfen.map((h) => el('li', {}, h.split('\n').map((z) => el('div', {}, z))))) : null),
+      hilfen.length ? hilfenListe(hilfen) : null),
     el('div', { class: 'werkzeuge' },
       el('button', { onclick: () => { hilfeHolen(runde); meldungText = null; frage(); }, disabled: runde.frage.hilfen >= 3 || gesperrt }, '💡 ', t('app.hilfe')),
-      el('button', { onclick: zeigeBeispiel }, '👀 ', t('app.beispiel')),
+      el('button', { onclick: () => zeigeBeispiel(frage), disabled: gesperrt }, '👀 ', t('app.beispiel')),
       el('button', { onclick: () => vorlesen(anweisung), 'aria-label': t('app.vorlesen') }, '🔊')),
     ziffernblock()));
+  // Neue Hilfen stehen unten: dorthin scrollen, damit das Kind sie sieht
+  if (hilfen.length) { const f = wurzel.querySelector('.aufgabe'); f.scrollTop = f.scrollHeight; }
+}
+
+// Hilfen untereinander: der gezielte Satz hervorgehoben, dann „Hilfe 1“, „Hilfe 2“, „Lösung“.
+function hilfenListe(eintraege) {
+  let n = 0;
+  return el('div', { class: 'hilfen' }, eintraege.map((h) => {
+    if (h.art === 'gezielt') return el('p', { class: 'gezielt' }, h.text);
+    const titel = h.art === 'loesung' ? t('app.loesung') : t('app.hilfe_nr', { n: ++n });
+    return el('p', { class: h.art }, el('strong', {}, titel, ': '), h.text);
+  }));
 }
 
 function ziffernblock() {
@@ -194,7 +208,9 @@ function abgeben() {
     zeige(el('main', { class: 'frage' }, el('section', { class: 'aufgabe' },
       el('p', { class: 'meldung schlecht' }, t('app.loesung_war', { l: zahlText(a.loesung) })),
       bild(zahlenModul.darstellung(a).bild, a),
+      bild(zahlenModul.darstellung(a).bildAlsHilfe, a),
       zeile(zahlenModul.darstellung(a), [a.loesung].flat().map(String)),
+      hilfenListe([...(r.gezielt ? [{ art: 'gezielt', text: r.gezielt }] : []), { art: 'loesung', text: r.loesungText }]),
       el('button', { class: 'gross', onclick: neueFrage }, t('app.weiter')))));
   } else {
     meldungText = { art: 'schlecht', text: t('app.nicht_ganz') };
@@ -203,17 +219,32 @@ function abgeben() {
   }
 }
 
-function zeigeBeispiel() {
+// „So geht das“ (Entscheidung 53): die einfachste Aufgabe der Variante mit eingetragener Lösung, darunter
+// „So rechnest du“ (Hilfe 2) und die Lösung mit Bild. Kein Antwortfeld, zählt nie. Es kommt von selbst, wenn eine
+// Variante zum ersten Mal drankommt, und jederzeit über den Knopf „Beispiel“. In Klasse 1 wird es vorgelesen.
+const gesehen = new Set();
+function zeigeBeispiel(weiter = frage) {
   const b = beispiel(runde), d = zahlenModul.darstellung(b.aufgabe);
-  const dialog = el('dialog', { class: 'beispiel' },
-    el('h2', {}, t('app.beispiel')),
-    el('p', { class: 'anweisung' }, sage(d.anweisung, SPRACHE)),
-    bild(d.bild, b.aufgabe),
-    zeile(d, [b.loesung].flat().map(String)),
-    el('ol', { class: 'hilfen' }, b.schritte.map((s) => el('li', {}, s))),
-    el('button', { class: 'gross', onclick: () => { dialog.close(); dialog.remove(); } }, t('app.schliessen')));
-  document.body.append(dialog);
-  dialog.showModal();
+  gesehen.add(`${runde.stufe}:${b.aufgabe.variante}`);
+  const [, erster, loesung] = b.schritte.length >= 3 ? b.schritte : [null, ...b.schritte];
+  const anweisung = sage(d.anweisung, SPRACHE);
+  const vorlesenText = [anweisung, loesung].join(' ');
+  zeige(el('main', { class: 'frage beispielseite' },
+    el('header', {},
+      el('button', { class: 'klein', onclick: stufenwahl }, '‹ ', t('app.zurueck')),
+      el('span', {}, t('app.frage_von', { nr: gezeigt + 1, von: runde.fragen.length }))),
+    el('section', { class: 'aufgabe' },
+      el('p', { class: 'kopf' }, t('app.so_geht_das')),
+      el('p', { class: 'anweisung' }, anweisung),
+      bild(d.bild, b.aufgabe),
+      zeile(d, [b.loesung].flat().map(String)),
+      el('div', { class: 'hilfen' },
+        erster ? el('p', { class: 'hilfe' }, el('strong', {}, t('app.so_rechnest_du'), ' '), erster) : null,
+        el('p', { class: 'loesung' }, el('strong', {}, t('app.loesung'), ': '), loesung)),
+      bild(d.bildAlsHilfe, b.aufgabe)),
+    el('button', { class: 'gross zweit', onclick: () => vorlesen(vorlesenText) }, '🔊 ', t('app.vorlesen')),
+    el('button', { class: 'gross', onclick: () => weiter() }, t('app.jetzt_ich'))));
+  if (ZAHLEN.at(runde.stufe - 1).klasse === 1) vorlesen(vorlesenText);
 }
 
 function ergebnis() {

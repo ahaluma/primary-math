@@ -29,13 +29,18 @@ test('Zahlen: 200 Stapel je Stufe, alles aus einem Rechenweg', () => {
     for (const a of fr) {
       assert(pruefe(m, a, a.loesung).richtig, `Baulösung richtig: ${m.text(a)}`);
       assert.deepEqual(pruefeDarstellung(m, a), [], m.text(a));
-      const [s1, s2] = m.rechenweg(a).map((x) => sage(x));
-      // Hilfe 2 verrät nichts. Ausnahmen: einzelne Ziffern und Stufenzahlen (10 Hunderter sind 1000) kommen
-      // in jeder Erklärung vor.
+      const schritte = m.rechenweg(a).map((x) => sage(x)), [s1, s2, s3] = schritte;
+      assert.equal(schritte.length, 3, 'drei Hilfen: Weg, erster Schritt, Lösung');
+      // Hilfe 1 nennt nie das Ergebnis. Ausnahmen: einzelne Ziffern und Stufenzahlen (10 Hunderter sind 1000)
+      // kommen in jeder Erklärung vor.
       const ohneLuecken = (t) => t.replace(/(\d) (?=\d{3}(\D|$))/g, '$1');
       const verraten = new RegExp(`(^|\\D)${ohneLuecken(loesungstext(a.loesung))}(\\D|$)`).test(ohneLuecken(s1));
-      assert(!verraten || /^\d$/.test(String(a.loesung)) || [10, 100, 1000].includes(a.loesung), `Hilfe 2 verrät nichts: ${s1}`);
-      assert(s2, 'Hilfe 3 hat den ganzen Weg');
+      assert(!verraten || /^\d$/.test(String(a.loesung)) || [10, 100, 1000].includes(a.loesung), `Hilfe 1 verrät nichts: ${s1}`);
+      // Hilfe 2 rechnet mit den echten Zahlen, der letzte Schritt bleibt offen
+      assert(s2.includes('?'), `Hilfe 2 endet offen: ${s2}`);
+      // Die Lösung endet mit dem Ergebnis
+      const letzte = [a.loesung].flat().at(-1);
+      assert(ohneLuecken(s3).endsWith(String(letzte)), `Lösung endet mit ${letzte}: ${s3}`);
       for (const x of [...meldungen(m.darstellung(a)), ...meldungen(m.rechenweg(a)), ...meldungen(m.fehler(a))])
         assert(de.texte[x.id], `Text für ${x.id} fehlt`);
       // Ein Bild, das erst als Hilfe kommt, zeigt die Lösung nicht schon fertig
@@ -101,9 +106,14 @@ test('Zahlen: Prüfer rechnet nach, Schreibweisen, Denkfehler', () => {
 
 test('Zahlen: Helfer und Beispiel', () => {
   const a = { art: 'zahlen', stufe: 4, variante: 'stellenwert', stellen: [{ k: 'H', z: 4 }, { k: 'Z', z: 0 }, { k: 'E', z: 7 }], loesung: 407 };
-  assert.equal(hilfe(m, a, 1, 'nullen'), 'Prüfe die Nullen: Jede Stelle braucht eine Ziffer, auch wenn sie leer ist.');
-  assert.equal(hilfe(m, a, 2), 'Schreibe die Ziffern von links nach rechts ab. Eine leere Stelle bekommt eine 0.');
-  assert.match(hilfe(m, a, 3), /4H 0Z 7E → 407$/);
+  // Hilfe 1: gezielter Satz zum Denkfehler, dann der Weg ohne Ergebnis
+  assert.equal(hilfe(m, a, 1, 'nullen'), 'Prüfe die Nullen: Jede Stelle braucht eine Ziffer, auch wenn sie leer ist.\n'
+    + 'Schreibe die Ziffern von links nach rechts ab. Eine leere Stelle bekommt eine 0.');
+  assert.equal(hilfe(m, a, 1), 'Schreibe die Ziffern von links nach rechts ab. Eine leere Stelle bekommt eine 0.');
+  // Hilfe 2: der erste Schritt mit den echten Zahlen, der letzte bleibt offen
+  assert.equal(hilfe(m, a, 2), '4H = 400, 0Z = 0, 7E = 7. Zusammen: 400 + 0 + 7 = ?');
+  // Lösung: kurz, am Ende das Ergebnis
+  assert.equal(hilfe(m, a, 3), '400 + 0 + 7 = 407');
   // Beispiele: je Stufe und Variante eins, lösbar und immer gleich
   for (let st = 1; st <= ZAHLEN.length; st++) for (const v of ZAHLEN[st - 1].varianten) {
     const b = beispiel(m, st, v);
@@ -111,7 +121,7 @@ test('Zahlen: Helfer und Beispiel', () => {
     assert.deepEqual(pruefeDarstellung(m, b.aufgabe), [], `Beispiel ${st} ${v}`);
     assert.deepEqual(beispiel(m, st, v), b, 'immer dasselbe Beispiel');
   }
-  assert.equal(beispiel(m, 5, 'zahlwort').schritte.at(1), '2 Tausender und 0 → 2000');
+  assert.equal(beispiel(m, 5, 'zahlwort').schritte.at(2), '2000 + 0 = 2000');
   // Knöpfe nur aus Fehlern mit genau einer Zahl
   const k = knoepfe(m, { art: 'zahlen', stufe: 4, variante: 'buendeln', anzahl: 34, einheit: 'Z', loesung: 340 }, zufall(3));
   assert.deepEqual([...k].sort((x, y) => x - y), [34, 340, 3400]);

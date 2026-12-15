@@ -237,12 +237,18 @@ export function pruefe(modul, aufgabe, antwort) {
   return { richtig: false, fehler: modul.fehler(aufgabe).find((f) => f.trifft(antwort))?.art ?? 'unbekannt' };
 }
 
-// Helfer: 1 Hinweis zum erkannten Fehler, 2 erster Schritt ohne Ergebnis, 3 ganzer Weg (dann zählt 'loesung').
+// Helfer in drei Stufen (Entscheidung 52): 1 der Weg ohne Ergebnis, davor der gezielte Satz zum erkannten
+// Denkfehler; 2 der erste Schritt mit den echten Zahlen, am Ende „?“; 3 die Lösung (dann zählt 'loesung').
+// Module mit drei Schritten im Rechenweg liefern genau das. Ältere Entwürfe mit zwei Schritten: 1 nur der
+// Hinweis zum Fehler, 2 ihr erster Schritt, 3 ihr zweiter.
 export function hilfe(modul, aufgabe, n, fehlerart, sprache) {
   const schritte = modul.rechenweg(aufgabe).map((x) => sage(x, sprache));
-  if (n === 1) return sage(modul.fehler(aufgabe).find((f) => f.art === fehlerart)?.hinweis, sprache) ?? 'Zerlege die Aufgabe in kleinere Schritte.';
-  if (n === 2) return schritte.at(0);
-  return schritte.join('\n');
+  const [weg, erster, loesung] = schritte.length >= 3 ? schritte : [null, ...schritte];
+  if (n === 1) {
+    const gezielt = sage(modul.fehler(aufgabe).find((f) => f.art === fehlerart)?.hinweis, sprache);
+    return [gezielt, weg].filter(Boolean).join('\n') || 'Zerlege die Aufgabe in kleinere Schritte.';
+  }
+  return n === 2 ? erster : loesung;
 }
 
 // Beispiel: die einfachste Aufgabe der Stufe und Variante, vollständig vorgerechnet. Zählt nie.

@@ -174,14 +174,22 @@ export const zahlenModul = {
     }
   },
 
-  // Helfer: Schritte zur Lösung, als Meldungen. Der erste Schritt verrät die Lösung nie.
+  // Helfer: drei Schritte als Meldungen, wie die Hilfen im Spiel.
+  //   1  der Weg, ohne Ergebnis und ohne die Zahlen der Lösung
+  //   2  der erste Schritt mit den echten Zahlen der Aufgabe, der letzte bleibt offen („?“)
+  //   3  die Lösung: der kurze Rechenweg in einer Zeile, am Ende das Ergebnis
   rechenweg(a) {
-    const l = a.loesung, weg = (v, werte) => [meldung(`zahlen.weg.${v}.1`, werte), meldung(`zahlen.weg.${v}.2`, werte)];
+    const l = a.loesung, weg = (v, werte) => [1, 2, 3].map((i) => meldung(`zahlen.weg.${v}.${i}`, werte));
     switch (a.variante) {
-      case 'menge': case 'zahlbild': case 'hunderterfeld': case 'ordnen': case 'zahlwort': return weg(a.variante, { l });
-      case 'zahlenreihe': {
-        const vor = a.reihe.at(1) > a.reihe.at(0);
-        return weg('zahlenreihe', { vor, reihe: a.reihe, l });
+      case 'menge': {   // Reihe für Reihe zählen, leere Reihen fallen weg
+        const reihen = [0, 1, 2, 3].map((r) => a.orte.filter((o) => Math.floor(o / 4) === r).length).filter((x) => x > 0);
+        return weg('menge', { reihen, l });
+      }
+      case 'zahlbild': case 'hunderterfeld': case 'ordnen': case 'zahlwort': return weg(a.variante, { l });
+      case 'zahlenreihe': {   // von der Nachbarzahl der Lücke aus einen Schritt weiter
+        const vor = a.reihe.at(1) > a.reihe.at(0), links = a.luecke > 0;
+        const von = a.reihe.at(links ? a.luecke - 1 : 1), plus = links === vor;
+        return weg('zahlenreihe', { vor, reihe: a.reihe, von, plus, l });
       }
       case 'stellenwert': return weg('stellenwert', { st: a.stellen, l });
       case 'vorgaenger_nachfolger': return weg('vorgaenger_nachfolger', { n: a.n, l });
