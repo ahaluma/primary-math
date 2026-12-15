@@ -10,10 +10,14 @@
 // Die meisten Fehler sind systematisch und gehen auf wenige Ursachen zurück.
 
 // Die Ursachen. Eine neue kommt hierher, wenn ein Modul einen Fehler erkennt, der in mehreren Arten vorkommt.
+// wurzel: die Stufe, auf der die Ursache am einfachsten zu üben ist. Hält sich eine erkannte Ursache lange, kommt
+// diese Stufe einmal als Wiederholung dran (Entscheidung 63, heuteDran in src/datenmodell.mjs).
 export const URSACHEN = {
-  null_platzhalter: 'Die Null als Platzhalter einer leeren Stelle fehlt oder kommt doppelt (47 statt 407)',
-  zahlendreher: 'Ziffern vertauscht, weil im Deutschen die Einer zuerst gesprochen werden (64 statt 46)',
-  um_eins: 'Um eins verzählt, oft weil die Startzahl mitgezählt wird',
+  null_platzhalter: { text: 'Die Null als Platzhalter einer leeren Stelle fehlt oder kommt doppelt (47 statt 407)',
+    wurzel: { art: 'zahlen', stufe: 4 } },   // H Z E mit Null im Innern und Bündeln
+  zahlendreher: { text: 'Ziffern vertauscht, weil im Deutschen die Einer zuerst gesprochen werden (64 statt 46)',
+    wurzel: { art: 'zahlen', stufe: 3 } },   // Zehner und Einer bis 100
+  um_eins: { text: 'Um eins verzählt, oft weil die Startzahl mitgezählt wird', wurzel: { art: 'zahlen', stufe: 1 } },
 };
 
 // Welcher erkannte Denkfehler zu welcher Ursache gehört, je Art und Variante. '*' gilt für alle Varianten der Art.

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { zufall, station, plan } from '../src/stationen.mjs';
 import { zahlenModul } from '../src/knoten/zahlen.mjs';
-import { neuesKind, neuesEreignis, anpassung, denkfehler, geraten, pruefeEreignis, laden, speichern, VERSION } from '../src/datenmodell.mjs';
+import { neuesKind, neuesEreignis, anpassung, denkfehler, geraten, heuteDran, pruefeEreignis, laden, speichern, VERSION } from '../src/datenmodell.mjs';
 import { ursacheVon, fehlerZu, URSACHEN, ZUORDNUNG } from '../src/ursachen.mjs';
 import { neueRunde, aktuelleFrage, antworte, frageGezeigt, alsStation } from '../app/ablauf.mjs';
 import { oeffne, kindVon, legeKindAn, merkeStation, gekonnteStufe, anpassungFuer, SCHLUESSEL } from '../app/speicher.mjs';
@@ -78,7 +78,7 @@ test('Anpassung: schwere Formen aus den letzten drei Stationen, Fallen nach erka
   // Nullen zweimal gezeigt: Die Ursache „Null als Platzhalter“ ist erkannt, mit allen Fehlern dieser Ursache.
   // Ebenso der Zahlendreher (vertauscht beim Stellenwert), auch wenn er drei Stationen zurückliegt.
   assert.deepEqual(fallen, ['null_vergessen', 'nullen', 'vertauscht', 'zu_viele_nullen']);
-  assert.deepEqual(anpassung(kind, alle, 'zahlen', 3), { gewichte: {}, fallen, auffrischen: [] },
+  assert.deepEqual(anpassung(kind, alle, 'zahlen', 3), { gewichte: {}, fallen, auffrischen: [], kontrast: [], vormachen: [] },
     'andere Stufe: keine Gewichte, aber dieselben Fallen, etwa beim Bündeln');
 });
 
@@ -186,4 +186,90 @@ test('Speicher auf dem Gerät: Kind anlegen, Stationen merken, Stand und Anpassu
   m.set(SCHLUESSEL, '{kaputt');
   assert.equal(kindVon(oeffne(ablage)), null);
   assert.equal(m.get(`${SCHLUESSEL}-kaputt`), '{kaputt');
+});
+
+// ---------- Entscheidung 63: Antwort in Stufen und langsame Antworten ----------
+
+test('Hartnäckige Ursache: Kontrast nach 1, Fehler finden nach 2, Wurzel-Stufe nach 4 Stationen mit Fallen', () => {
+  const kind = neuesKind('Ben', 4, { id: 'kind_ben', tag: '2026-12-01' });   // Zahlen bis Stufe 4 gekonnt
+  let n = 0;
+  const q = (variante, ergebnis, extra = {}) => ({ ergebnis, hilfen: { ohne: 0, mit: 1, falsch: 3 }[ergebnis], variante, sekunden: 20, ...extra });
+  const st = (tag, stufe, erste) => neuesEreignis(kind, 'station', { art: 'zahlen', stufe, seed: 1,
+    fragen: [...erste, ...Array(10 - erste.length).fill(q('ordnen', 'ohne'))] }, { id: `ev_${n++}`, tag });
+  const fehlt = (tag) => st(tag, 5, [q('stellenwert', 'mit', { fehler: ['nullen'], falle: ['nullen'] })]);
+  const zaeh = (tag) => st(tag, 5, [q('stellenwert', 'mit', { falle: ['nullen'] })]);   // Falle, nur mit Hilfe
+  const evs = [fehlt('2026-12-01'), fehlt('2026-12-02')];
+  const stand = () => denkfehler(kind, evs).get('null_platzhalter');
+  const an = () => anpassung(kind, evs, 'zahlen', 5);
+  assert.equal(stand().zustand, 'erkannt');
+  assert.deepEqual([an().kontrast, an().vormachen], [[], []], 'erst nur Fallen');
+  evs.push(zaeh('2026-12-03'));
+  assert.equal(stand().stationen, 1);
+  assert.deepEqual(an().kontrast, ['null_vergessen', 'nullen', 'zu_viele_nullen']);
+  assert.deepEqual(an().vormachen, []);
+  evs.push(zaeh('2026-12-04'));
+  assert.deepEqual(an().vormachen, ['null_vergessen', 'nullen', 'zu_viele_nullen']);
+  evs.push(zaeh('2026-12-05'));
+  assert.equal(stand().zurWurzel, false);
+  assert(!heuteDran(kind, evs, '2026-12-06').wiederholen.some((w) => w.grund === 'ursache'));
+  evs.push(zaeh('2026-12-06'));
+  assert.equal(stand().zurWurzel, true, 'nach 4 Stationen');
+  assert.deepEqual(heuteDran(kind, evs, '2026-12-07').wiederholen.filter((w) => w.grund === 'ursache'), [{ art: 'zahlen', stufe: 4, grund: 'ursache' }]);
+  // Einmal Stufe 4 geübt: Die Wurzel ist erledigt, auch wenn die Ursache bleibt
+  evs.push(st('2026-12-07', 4, []));
+  assert.equal(stand().zurWurzel, false);
+  assert.equal(stand().zustand, 'erkannt');
+});
+
+test('Fehler finden: eine vorgemachte falsche Antwort zählt nicht für das Überwinden', () => {
+  const kind = neuesKind('Ben', 4, { id: 'kind_ben', tag: '2026-12-01' });
+  let n = 0;
+  const q = (variante, ergebnis, extra = {}) => ({ ergebnis, hilfen: { ohne: 0, mit: 1, falsch: 3 }[ergebnis], variante, sekunden: 20, ...extra });
+  const st = (tag, erste) => neuesEreignis(kind, 'station', { art: 'zahlen', stufe: 5, seed: 1,
+    fragen: [...erste, ...Array(10 - erste.length).fill(q('ordnen', 'ohne'))] }, { id: `ev_${n++}`, tag });
+  const fehlt = (tag) => st(tag, [q('stellenwert', 'mit', { fehler: ['nullen'], falle: ['nullen'] })]);
+  const vor = Array(4).fill(q('zahlwort', 'ohne', { falle: ['nullen'], vorgemacht: true }));
+  const evs = [fehlt('2026-12-01'), fehlt('2026-12-02'), st('2026-12-03', vor), st('2026-12-04', vor)];
+  assert.equal(denkfehler(kind, evs).get('null_platzhalter').zustand, 'erkannt');
+  assert.equal(pruefeEreignis(evs.at(-1)).length, 0);
+});
+
+test('Station mit Kontrast und Fehler finden', () => {
+  const nullen = (a) => zahlenModul.fallen(a).includes('nullen');
+  let paare = 0;
+  for (let seed = 1; seed <= 20; seed++) {
+    const f = station(zahlenModul, zufall(seed), 4, 10, { fallen: ['nullen'], kontrast: ['nullen'], vormachen: ['nullen'] });
+    // Keine Frage doppelt, und genau eine mit vorgemachter Antwort
+    assert.equal(new Set(f.map((a) => zahlenModul.text(a))).size, 10);
+    const vorgemacht = f.filter((a) => a.vorgemacht !== undefined);
+    assert.equal(vorgemacht.length, 1);
+    const [v] = vorgemacht;
+    assert(nullen(v) && !zahlenModul.istRichtig(v, v.vorgemacht), 'eine Falle mit falscher Antwort');
+    assert.equal(zahlenModul.fehler(v).find((x) => x.trifft(v.vorgemacht))?.art, 'nullen', 'genau der Denkfehler');
+    f.forEach((a, i) => { if (i > 0 && nullen(a) && f[i - 1].variante === a.variante && !zahlenModul.fallen(f[i - 1]).length) paare++; });
+  }
+  assert(paare >= 20, `Kontrastpaare: ${paare}`);
+  // Bündeln: Die vorgemachte Antwort ist die Anzahl ohne Null
+  const b = station(zahlenModul, zufall(3), 4, 10, { fallen: ['null_vergessen'], vormachen: ['null_vergessen'] }).find((a) => a.vorgemacht !== undefined);
+  assert.equal(b.vorgemacht, b.anzahl);
+});
+
+test('Fehler finden im Ablauf: gespeichert als vorgemacht', () => {
+  const r = neueRunde(zahlenModul, 5, 4, 'de', { anpassung: { fallen: ['nullen'], vormachen: ['nullen'] } });
+  while (!r.fertig) antworte(r, loesungAls(aktuelleFrage(r)));
+  const daten = alsStation(r);
+  assert.equal(daten.fragen.filter((q) => q.vorgemacht).length, 1);
+});
+
+test('Langsame Antworten ohne Hilfe machen eine Form etwas schwerer', () => {
+  const kind = neuesKind('Mia', 1, { id: 'kind_mia', tag: '2026-12-01' });
+  const q = (variante, sekunden) => ({ ergebnis: 'ohne', hilfen: 0, variante, sekunden });
+  const fragen = [...Array(3).fill(q('menge', 30)), ...Array(4).fill(q('zahlbild', 5)), ...Array(3).fill(q('zahlenreihe', 6))];
+  const evs = [1, 2].map((i) => neuesEreignis(kind, 'station', { art: 'zahlen', stufe: 1, seed: 1, fragen }, { id: `ev_${i}`, tag: `2026-12-0${i}` }));
+  const { gewichte } = anpassung(kind, evs, 'zahlen', 1);
+  assert.equal(gewichte.menge, 2, 'alle langsam: 1 + 1');
+  assert.equal(gewichte.zahlbild, 1);
+  assert.equal(gewichte.zahlenreihe, 1);
+  // Unter 10 Antworten mit Zeit: kein Urteil
+  assert.equal(anpassung(kind, [{ ...evs[0], fragen: fragen.map((x, i) => (i < 3 ? x : { ...x, sekunden: undefined })) }], 'zahlen', 1).gewichte.menge, 1);
 });

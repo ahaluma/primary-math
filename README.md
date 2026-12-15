@@ -41,6 +41,7 @@ Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen ste
 - **Anpassung:** Gespeichert wird je Frage Form, Ergebnis, Fehlversuche, erkannter Denkfehler und Zeit. Die
   nächste Station bringt schwere Formen öfter und lockt gezielt in wiederkehrende Fehler, etwa die vergessene Null.
   Fehler zählen nach Ursache über alle Stufen und Arten, bis das Kind sie viermal in Folge an zwei Tagen vermeidet.
+  Hält sich ein Fehler, kommen Kontrastpaare, „Fehler finden“ und die Stufe, auf der er am einfachsten zu üben ist.
 
 Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 132 Kanten.
 

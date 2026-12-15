@@ -1,7 +1,7 @@
 // Knoten „Zahlen darstellen und ordnen“ (Art `zahlen`): der erste vollständig umgesetzte Knoten.
 //
 // Wurzel des Walds, braucht nichts. Fünf Stufen von „bis 10“ (Klasse 1) bis „bis 1 000 000“ (Klasse 4).
-// Wie jedes Modul liefert er loesungen, aufgabe, istRichtig, rechenweg, fehler, fallen, einfachste, text und
+// Wie jedes Modul liefert er loesungen, aufgabe, istRichtig, rechenweg, fehler, fallen, vormachen, einfachste, text und
 // darstellung (siehe src/stationen.mjs). Die Stufen sind nur Einstellungen: Zahlenraum und Varianten.
 //
 // Varianten (welche Aufgabenform), je Stufe ein Teil davon:
@@ -258,6 +258,16 @@ export const zahlenModul = {
   fallen(a) {
     if (a.variante === 'buendeln') return ['null_vergessen'];
     return ['stellenwert', 'zahlwort'].includes(a.variante) && String(a.loesung).includes('0') ? ['nullen'] : [];
+  },
+
+  // Fehler finden (Entscheidung 63): die falsche Antwort, die der Denkfehler bei dieser Aufgabe ergibt.
+  vormachen(a, fehler) {
+    const l = a.loesung;
+    switch (fehler) {
+      case 'nullen': return String(l).includes('0') ? Number(ohneNullen(l)) : undefined;
+      case 'null_vergessen': return a.variante === 'buendeln' ? a.anzahl : undefined;
+      default: return this.fehler(a).find((f) => f.art === fehler && f.wert !== undefined)?.wert;
+    }
   },
 
   // Beispiel: die einfachste Aufgabe, die den Kniff der Stufe noch zeigt. Immer dieselbe.

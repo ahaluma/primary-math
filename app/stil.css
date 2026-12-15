@@ -36,6 +36,7 @@ header { display: flex; justify-content: space-between; align-items: center; }
 .fortschritt.gross .schritt { width: 26px; height: 26px; border-radius: 50%; }
 .aufgabe { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .anweisung { font-size: 1.45rem; font-weight: 700; margin: 6px 0 0; text-align: center; }
+.vorgemacht { flex: none; margin: 4px 0 0; text-align: center; font-size: 1.1rem; color: #a33; }
 .zeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; font-size: 2rem; font-weight: 700; }
 .zeile .wort { font-size: 1.3rem; font-weight: 600; max-width: 100%; overflow-wrap: anywhere; text-align: center; }
 .zeile .zeichen { color: #5b645f; }

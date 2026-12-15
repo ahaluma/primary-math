@@ -23,6 +23,8 @@ import { sage } from './sprache/index.mjs';
 //   fallen(aufgabe)                       freiwillig: die Denkfehler, in die diese Aufgabe locken kann, etwa
 //                                         'nullen' bei 407. Damit übt der Stapel einen wiederkehrenden Fehler
 //                                         gezielt (Entscheidung 61).
+//   vormachen(aufgabe, fehler)            freiwillig: die falsche Antwort, die dieser Fehler hier ergibt, etwa 47
+//                                         bei 407, für „Fehler finden“ (Entscheidung 63)
 //   einfachste(stufe, variante)           die einfachste Aufgabe, für das Beispiel
 //   text(aufgabe)                         sprachneutrale Kennung, an der der Stapel doppelte Fragen erkennt
 
@@ -58,6 +60,10 @@ const fehlerVon = (modul, aufgabe) => modul.fehler?.(aufgabe) ?? [];
 //   fallen    [Denkfehler]: Fehler, deren Ursache beim Kind erkannt ist. Bis zur Hälfte der Fragen wird eine
 //             Aufgabe gewählt, die in einen dieser Fehler locken kann (modul.fallen), soweit der Vorrat sie hergibt.
 //   auffrischen  [Denkfehler]: Fehler, deren Ursache überwunden ist. Eine Frage lockt noch hinein (Entscheidung 62).
+//   kontrast  [Denkfehler]: Vor jeder Falle für einen dieser Fehler steht eine Aufgabe derselben Form ohne Falle, bei
+//             der die falsche Regel noch klappt (erst 47, dann 407). So zeigt sich, wo sie aufhört (Entscheidung 63).
+//   vormachen [Denkfehler]: Eine Falle für einen dieser Fehler zeigt die falsche Antwort dazu (modul.vormachen),
+//             das Kind schreibt sie richtig: „Fehler finden“. Die Aufgabe bekommt das Feld vorgemacht.
 export function plan(varianten, anzahl, gewichte = {}) {
   const rest = anzahl - varianten.length;
   if (rest < 0) throw new Error('Weniger Fragen als Varianten');
@@ -73,13 +79,14 @@ export function plan(varianten, anzahl, gewichte = {}) {
   return liste;
 }
 
-export function station(modul, z, stufe, anzahl = 10, { gewichte, fallen = [], auffrischen = [] } = {}) {
+export function station(modul, z, stufe, anzahl = 10, { gewichte, fallen = [], auffrischen = [], kontrast = [], vormachen = [] } = {}) {
   const { varianten } = modul.stufen.at(stufe - 1);
   const reihe = z.mische(plan(varianten, anzahl, gewichte));
   const vorrat = new Map(varianten.map((v) => [v, modul.loesungen(z, stufe, v, anzahl * 3)]));
   const texte = new Set(varianten.map((v) => modul.text(modul.einfachste(stufe, v)))), fragen = [];
   const neu = (k) => k && !texte.has(modul.text(k));
   let mitFalle = 0, aufgefrischt = 0;
+  const partnerFehlt = new Map();   // Variante → Fallen, die noch eine Aufgabe ohne Falle als Kontrast brauchen
   // Sucht im Vorrat eine neue Aufgabe, die in einen der Fehler locken kann, und nimmt sie heraus
   const falle = (liste, v, fehler) => {
     for (let i = 0; i < liste.length; i++) {
@@ -91,8 +98,16 @@ export function station(modul, z, stufe, anzahl = 10, { gewichte, fallen = [], a
   for (const v of reihe) {
     const liste = vorrat.get(v);
     let a = null;
-    // Zuerst eine Aufgabe mit Falle suchen, solange das Kind einen erkannten Fehler hat, sonst zum Auffrischen
-    if (modul.fallen && fallen.length && mitFalle < anzahl / 2 && (a = falle(liste, v, fallen))) mitFalle++;
+    // Braucht eine Falle dieser Variante noch ihren Kontrast, kommt zuerst eine Aufgabe ohne Falle
+    if ((partnerFehlt.get(v) ?? 0) > 0) {
+      const i = liste.findIndex((x) => { const k = modul.aufgabe(z, x, stufe, v); return neu(k) && !lockt(modul, k, kontrast); });
+      if (i >= 0) { a = modul.aufgabe(z, liste.splice(i, 1)[0], stufe, v); partnerFehlt.set(v, partnerFehlt.get(v) - 1); }
+    }
+    // Sonst eine Aufgabe mit Falle, solange das Kind einen erkannten Fehler hat, oder eine zum Auffrischen
+    if (!a && modul.fallen && fallen.length && mitFalle < anzahl / 2 && (a = falle(liste, v, fallen))) {
+      mitFalle++;
+      if (lockt(modul, a, kontrast)) partnerFehlt.set(v, (partnerFehlt.get(v) ?? 0) + 1);
+    }
     if (modul.fallen && !a && auffrischen.length && aufgefrischt < 1 && (a = falle(liste, v, auffrischen))) aufgefrischt++;
     while (!a && liste.length) {
       const k = modul.aufgabe(z, liste.shift(), stufe, v);
@@ -102,8 +117,39 @@ export function station(modul, z, stufe, anzahl = 10, { gewichte, fallen = [], a
     texte.add(modul.text(a));
     fragen.push(a);
   }
+  return vormachenIn(modul, mitKontrast(modul, fragen, kontrast), vormachen);
+}
+
+const lockt = (modul, a, fehler) => fehler.length > 0 && !!modul.fallen && modul.fallen(a).some((f) => fehler.includes(f));
+
+// Kontrastpaare: Vor eine Falle rückt eine Aufgabe derselben Variante, die in keinen Fehler lockt. Gibt es keine,
+// bleibt die Falle allein. Die Fragen bleiben dieselben, nur die Reihenfolge ändert sich.
+export function mitKontrast(modul, fragen, kontrast) {
+  if (!kontrast.length || !modul.fallen) return fragen;
+  const raus = [], frei = new Set(fragen);
+  for (const a of fragen) {
+    if (!frei.has(a)) continue;
+    if (lockt(modul, a, kontrast)) {
+      const p = fragen.find((k) => frei.has(k) && k !== a && k.variante === a.variante && !modul.fallen(k).length);
+      if (p) { raus.push(p); frei.delete(p); }
+    }
+    raus.push(a); frei.delete(a);
+  }
+  return raus;
+}
+
+// Fehler finden: Die erste Falle für einen der Fehler, zu der das Modul eine falsche Antwort kennt, zeigt diese.
+export function vormachenIn(modul, fragen, vormachen) {
+  if (!vormachen.length || !modul.vormachen) return fragen;
+  for (const [i, a] of fragen.entries()) {
+    if (!lockt(modul, a, vormachen)) continue;
+    const fehler = modul.fallen(a).find((f) => vormachen.includes(f)), wert = modul.vormachen(a, fehler);
+    if (wert === undefined || modul.istRichtig(a, wert)) continue;
+    return fragen.with(i, { ...a, vorgemacht: wert });
+  }
   return fragen;
 }
+
 
 // Prüfer: prüft genau die Antwort, die das Kind gewählt hat.
 export function pruefe(modul, aufgabe, antwort) {

@@ -73,7 +73,8 @@ function abschliessen(r, ergebnis) {
   r.ergebnisse.push(ergebnis);
   r.antworten.push({ ergebnis, hilfen: frage.fehlversuche, variante: a.variante,
     ...(frage.fehler.length ? { fehler: frage.fehler } : {}), sekunden: Math.max(0, Math.round((r.uhr() - frage.seit) / 1000)),
-    ...(falle.length ? { falle } : {}), ...(frage.falsche.length ? { antworten: frage.falsche } : {}) });
+    ...(falle.length ? { falle } : {}), ...(frage.falsche.length ? { antworten: frage.falsche } : {}),
+    ...(a.vorgemacht !== undefined ? { vorgemacht: true } : {}) });
   r.nr += 1;
   r.frage = neueFrage(r.uhr);
   if (r.nr >= r.fragen.length) {

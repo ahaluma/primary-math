@@ -215,8 +215,27 @@ Die meisten Fehler in der Grundschulmathematik sind systematisch und gehen auf w
       nicht erkennt). Ein Stand der Version 1 wird gelesen und als 2 gespeichert.
     - **Bündeln ist eine Falle** für die vergessene Null: Jede Aufgabe „12 Zehner“ lockt dazu, 12 zu schreiben.
     - **Noch nicht gebaut:** Kontrastpaare, eine Aufgabenform „Fehler finden“, die Rückkehr zur Art, in der eine
-      Ursache beginnt, und das Erkennen von zählendem Rechnen an der Zeit. → [datenmodell.md](datenmodell.md),
+      Ursache beginnt, und das Erkennen von zählendem Rechnen an der Zeit (gebaut mit 63). → [datenmodell.md](datenmodell.md),
       Leitfaden § 1
+63. **Hält sich eine Ursache, wird die Antwort stärker.** Gezählt werden die Stationen mit Fallen, nach denen die
+    Ursache noch erkannt ist (`stationen` in `denkfehler`). Die Stufen folgen der Fehlerforschung (siehe die
+    Übersicht bei 62):
+    - **Ab 1: Kontrastpaare.** Vor jede Falle rückt eine Aufgabe derselben Form ohne Falle, bei der die falsche Regel
+      noch klappt (erst 965 284, dann 408 068). Der Stapel hält dafür je Falle eine solche Aufgabe frei. So zeigt
+      sich, wo die alte Regel aufhört (Conceptual Change).
+    - **Ab 2: Fehler finden.** Eine Falle zeigt die falsche Antwort, die der Fehler ergibt: „Ole hat 4868
+      geschrieben. Das stimmt nicht. Schreibe es richtig.“ Das Kind tippt die richtige Antwort wie sonst. Aus falschen
+      Beispielen lernen Kinder nachweislich (Große und Renkl; Booth u. a.). Neu im Modul: `vormachen(aufgabe,
+      fehler)`, freiwillig. Gespeichert als `vorgemacht: true`. Diese Frage zählt nicht für das Überwinden, weil der
+      Fehler schon dastand.
+    - **Ab 4: zurück zur Wurzel.** Jede Ursache nennt in `src/ursachen.mjs` die Stufe, auf der sie am einfachsten
+      zu üben ist (Null als Platzhalter: Zahlen Stufe 4). Ist sie gekonnt, steht sie einmal in `heuteDran` unter
+      `wiederholen` mit `grund` `ursache`. Sie ist eine normale Station, die nichts am Lernstand ändert.
+    - **Langsam heißt noch nicht sicher.** Eine richtige Antwort ohne Hilfe, die mehr als doppelt so lange dauert
+      wie der Median des Kindes auf der Stufe (ab 10 Antworten), macht die Form etwas schwerer: Gewicht
+      1 + (2 × mit Hilfe oder falsch + 1 × langsam) / Fragen. Bei Klasse 1 zeigt das zählendes statt sehendes
+      Erfassen (Gaidoschik); mit den Knoten für Kopfrechnen gilt dieselbe Regel für das zählende Rechnen.
+    - Die Bewertung einer Station bleibt unverändert. → [datenmodell.md](datenmodell.md), Leitfaden § 1
 
 ### Abgleich mit dem Code (15. Dezember 2026)
 

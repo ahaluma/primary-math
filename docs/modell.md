@@ -176,7 +176,8 @@ Denkfehler und Zeit. Die nächste Station derselben Stufe bringt öfter die Form
 brauchte, und wenn es zweimal die Null vergessen hat, bis zu fünf Zahlen mit Null (`fallen` im Modul). Gezählt wird
 nach Ursache, über alle Stufen und Arten (Entscheidung 62): Die vergessene Null beim Stellenwert, beim Zahlwort und
 beim Bündeln ist dieselbe Ursache, also locken auch Bündel-Aufgaben. Nach 4 Fallen in Folge ohne Hilfe an 2 Tagen
-gilt der Fehler als überwunden, dann frischt eine Falle je Station auf. Jede Form kommt mindestens einmal, und die
+gilt der Fehler als überwunden, dann frischt eine Falle je Station auf. Hält er sich, kommen Kontrastpaare, eine
+vorgemachte falsche Antwort zum Verbessern und die Wurzel-Stufe dazu (Entscheidung 63). Jede Form kommt mindestens einmal, und die
 Bewertung bleibt dieselbe. Die Regel steht in [datenmodell.md](datenmodell.md).
 
 **Prüfer.** Er rechnet aus der Aufgabe nach, nicht aus der gespeicherten Lösung. Bei der Zahlenreihe bestimmt er

@@ -66,6 +66,7 @@ Dazu je Frage (Entscheidung 61):
 | `sekunden` | Zeit vom Erscheinen der Frage bis zur letzten Antwort. Weniger als 2 Sekunden je Versuch gilt als geraten |
 | `falle` | die Denkfehler, in die die Aufgabe locken konnte (`fallen` im Modul), etwa `["nullen"]`. Fehlt, wenn keiner (Entscheidung 62) |
 | `antworten` | die falschen Eingaben der Fehlversuche als Text, mehrere Felder mit Komma, je höchstens 40 Zeichen. Fehlt ohne Fehlversuch (Entscheidung 62) |
+| `vorgemacht` | `true`, wenn die Frage eine falsche Antwort zum Verbessern zeigte („Fehler finden“). Fehlt sonst (Entscheidung 63) |
 
 Die Aufgaben selbst werden nicht gespeichert. `seed` stellt den Stapel zusammen mit der Anpassung nach, zum Suchen
 von Fehlern.
@@ -87,7 +88,8 @@ Dazu gibt es:
 
 - `zustand(lernstand, art, stufe)`: `gesperrt`, `offen`, `in Arbeit` oder `gekonnt`
 - `heuteDran(kind, ereignisse, tag)`: `wiederholen`, die gekonnten Stufen, die heute als Station dran sind, mit
-  `grund` `rueckschritt` oder `nachpruefen`, und `ueben`, die Front ohne wartende Stufen
+  `grund` `rueckschritt`, `ursache` (die Wurzel einer hartnäckigen Ursache von Denkfehlern, Entscheidung 63) oder
+  `nachpruefen`, und `ueben`, die Front ohne wartende Stufen
 
 - `anpassung(kind, ereignisse, art, stufe)`: was die nächste Station dieser Stufe öfter bringt, siehe unten
 
@@ -98,10 +100,15 @@ Stufen darüber in derselben Art.
 
 `anpassung(kind, ereignisse, art, stufe)` liefert (Werte in `ANPASSUNG`):
 
-- `gewichte`: aus den letzten 3 Stationen auf der Stufe je Form 1 + 2 × Anteil der Fragen, die nicht ohne Hilfe
-  gingen. 1 heißt sicher, 3 heißt, es hakt immer. Eine Form ohne Daten hat 1.
+- `gewichte`: aus den letzten 3 Stationen auf der Stufe je Form 1 + (2 × Fragen mit Hilfe oder falsch + 1 × langsame
+  Fragen ohne Hilfe) / Fragen. 1 heißt sicher, 3 heißt, es hakt immer. Eine Form ohne Daten hat 1. Langsam heißt
+  mehr als doppelt so lange wie der Median der Antworten ohne Hilfe, erst ab 10 solchen Antworten (Entscheidung 63).
 - `fallen`: die Denkfehler dieser Art, deren Ursache erkannt ist.
 - `auffrischen`: die Denkfehler dieser Art, deren Ursache überwunden ist.
+- `kontrast`: die Denkfehler, deren Ursache nach mindestens 1 Station mit Fallen noch erkannt ist. Vor jeder Falle
+  steht dann eine Aufgabe derselben Form ohne Falle.
+- `vormachen`: dasselbe nach mindestens 2 Stationen. Eine Falle zeigt die falsche Antwort, das Kind verbessert sie
+  („Fehler finden“).
 
 `station()` in `src/stationen.mjs` baut daraus den Stapel: Jede Form kommt einmal, die übrigen Plätze werden nach
 Gewicht verteilt (`plan`). Bis zur Hälfte der Fragen locken in einen Fehler aus `fallen`, eine weitere in einen aus
@@ -113,11 +120,11 @@ Gewicht verteilt (`plan`). Bis zur Hälfte der Fragen locken in einen Fehler aus
 Ohne Eintrag ist die Ursache `art.fehler` und gilt nur in dieser Art. `fehlerZu(art, ursachen)` liefert umgekehrt
 die Denkfehler einer Art zu den Ursachen.
 
-| Ursache | Denkfehler bei Zahlen |
-| --- | --- |
-| `null_platzhalter` | `nullen`, `null_vergessen`, `zu_viele_nullen` |
-| `zahlendreher` | `vertauscht` bei Stellenwert, Zahlwort und Hunderterfeld |
-| `um_eins` | `um_eins` |
+| Ursache | Denkfehler bei Zahlen | Wurzel |
+| --- | --- | --- |
+| `null_platzhalter` | `nullen`, `null_vergessen`, `zu_viele_nullen` | Zahlen Stufe 4 |
+| `zahlendreher` | `vertauscht` bei Stellenwert, Zahlwort und Hunderterfeld | Zahlen Stufe 3 |
+| `um_eins` | `um_eins` | Zahlen Stufe 1 |
 
 `denkfehler(kind, ereignisse)` geht alle Stationen des Kindes der Reihe nach durch, über alle Arten und Stufen,
 und liefert je Ursache den Zustand:
@@ -127,6 +134,11 @@ und liefert je Ursache den Zustand:
 | vermutet | einmal gezeigt | unverändert |
 | erkannt | mindestens 2 Mal gezeigt | bis zur Hälfte Fallen |
 | überwunden | danach 4 Fallen in Folge ohne Hilfe, an mindestens 2 Tagen | eine Falle zum Auffrischen |
+
+Solange eine Ursache erkannt ist, zählt `stationen` die Stationen mit Fallen, nach denen sie noch erkannt ist
+(Entscheidung 63): ab 1 Kontrastpaare, ab 2 „Fehler finden“, ab 4 einmal die Wurzel-Stufe der Ursache
+(`zurWurzel`, in `heuteDran` mit `grund` `ursache`). Eine Frage mit vorgemachter Antwort zählt nicht für die Folge
+zum Überwinden.
 
 Eine Falle ist eine Frage, deren `falle` zur Ursache gehört. Mit Hilfe oder falsch gelöst unterbricht sie die
 Folge. Zeigt sich die Ursache nach dem Überwinden wieder, zählt es von vorn. Eine Frage mit weniger als 2 Sekunden
@@ -152,7 +164,7 @@ den alten Text unter `primary-math-kaputt` auf.
 
 ## Offen
 
-- Version 2 seit Entscheidung 62 (`falle` und `antworten` je Frage). Beide Felder sind freiwillig, deshalb ist ein
+- Version 2 seit Entscheidung 62 (`falle`, `antworten` und mit 63 `vorgemacht` je Frage). Alle drei Felder sind freiwillig, deshalb ist ein
   Stand der Version 1 ohne Änderung gültig: Er wird gelesen und als 2 gespeichert. Jede weitere Änderung am Format
   braucht eine neue Version.
 - Bisher ein Kind je Gerät, ohne Namen. Profile mit Namen, Start und Klassenwechsel, eine Sicherung als Datei und
