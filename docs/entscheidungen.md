@@ -29,7 +29,7 @@ Eine spätere Entscheidung, die eine frühere ändert, steht bei der früheren i
 ### Wann eine Stufe gekonnt ist
 
 8. **Station mit 10 Fragen.** Gekonnt bei mindestens 8 richtig ohne Hilfe und 9 insgesamt.
-9. **Auswahlfragen strenger.** Bei 2 bis 3 Knöpfen: 10 von 10 richtig, mindestens 9 ohne Hilfe.
+9. ~~**Auswahlfragen strenger.** Bei 2 bis 3 Knöpfen: 10 von 10 richtig, mindestens 9 ohne Hilfe.~~ (Aufgehoben durch 60: keine Auswahlfragen.)
 10. **An zwei verschiedenen Tagen** bestehen, jedes Mal mit neuen Fragen.
 11. **Nach gezeigter Lösung zählt nichts.**
 12. **Nachprüfen** einer gekonnten Stufe, misslingt es, wird gezielt zurückgestuft. (Geändert durch 59: nur einmal,
@@ -161,13 +161,42 @@ eulentour-gs übernehmen.
     - **Damit gibt es nur noch zwei Ereignisse:** `station` und `klasse`. `heuteDran` liefert `wiederholen`
       (mit `grund` `rueckschritt` oder `nachpruefen`) und `ueben`. Version 1 bleibt, weil noch nichts gespeichert wird.
     - **Denkfehler sind freiwillig.** `fehler(aufgabe)` braucht ein Modul nur, wo der Fehler offensichtlich ist, und
-      bei Auswahlfragen für die Knöpfe. → § 1 und § 6
+      bei Auswahlfragen für die Knöpfe. → § 1 und § 6 (Auswahlfragen gibt es nach 60 nicht mehr.)
     - **Nepali später.** Devanagari-Ziffern, Lakh-Gruppierung und Schrift kommen erst, wenn Deutsch und Englisch gut
       laufen. Der Prüfer nimmt vorerst nur 0 bis 9. Ändert 34 und 41.
     - **Alte Entwürfe entfernt.** Plus und Minus und Zerlegen in `src/stationen.mjs` sind gelöscht, mit ihrem Test
       und `npm run stationen`. Sie werden nach dem Leitfaden neu gebaut, wenn sie drankommen.
     - **Eine Stelle zum Lesen.** Die Regeln für Knoten und Stationen stehen nur noch im Leitfaden, hier steht je
       Entscheidung eine Zeile mit Verweis.
+
+60. **Weniger, was nur für später gebaut war.** Was das Kind erlebt, bleibt gleich.
+    - **Keine Auswahlfragen.** Jede Antwort wird getippt, weil Knöpfe zum Raten einladen (so schon in 38). Die strengere
+      Grenze für Auswahl, `knoepfe`, das Feld `antwortart` im Modul und im Ereignis `station` fallen weg. Ändert 9.
+    - **Vorgriff fest auf eine Klasse.** Die Einstellung `vorgriff` je Kind (0 bis unbegrenzt) konnte niemand
+      setzen. Es gilt `VORGRIFF = 1` in `src/hamburg.mjs`, `front(stand, klasse)` hat kein drittes Argument mehr. → Regel 5
+    - **Das Modell steht einmal.** [modell.md](modell.md) ist die eine vollständige Fassung. Das Dokument
+      [Aufgabenwald: Modell der Abhängigkeiten](https://claude.ai/artifact/NzvCYapVpbXuYUcZwCV6Fs) zeigt nur noch die
+      Bilder und eine Kurzfassung und verweist für alles andere hierher. Die Tabellen der Arten mit ihren Kanten
+      schreibt `npm run tabellen` aus dem Code, ein Test meldet, wenn sie nicht mehr passen.
+61. **Das Spiel merkt sich jede Antwort und passt die nächste Station an.** Gespeichert wird auf dem Gerät
+    (`localStorage`), nichts verlässt es. Je Frage: Aufgabenform (`variante`), Ergebnis, Fehlversuche, erkannte
+    Denkfehler und Sekunden. Daraus:
+    - **Stand:** Der Lernstand aus den gespeicherten Stationen zeigt in der Stufenwahl, welche Stufen gekonnt sind
+      und wo es weitergeht. Beim ersten Start wählt das Kind seine Klasse, der Start ist `mittel`.
+    - **Schwere Formen öfter:** Aus den letzten 3 Stationen der Stufe bekommt jede Form das Gewicht 1 + 2 × Anteil der
+      Fragen, die nicht ohne Hilfe gingen. Jede Form kommt mindestens einmal, die übrigen Plätze nach Gewicht.
+    - **Wiederkehrende Fehler gezielt:** Ist ein Denkfehler in mindestens 2 Fragen erkannt worden, ist bis zur Hälfte
+      der Station eine Aufgabe dabei, die in diesen Fehler locken kann (`fallen` im Modul, bisher die vergessene
+      Null bei Zahlen wie 407).
+    - **Die Bewertung bleibt:** Die Anpassung ändert, was geübt wird, nicht wann eine Stufe sitzt. Damit wird auch
+      die Erkennung von Denkfehlern wertvoller; sie bleibt freiwillig je Form. → § 1 und § 6 und [datenmodell.md](datenmodell.md)
+
+### Abgleich mit dem Code (15. Dezember 2026)
+
+Keine neue Entscheidung. Nach 59 wurden alle Dokumente gegen den Code geprüft und nachgezogen, dazu das Dokument
+[Aufgabenwald: Modell der Abhängigkeiten](https://claude.ai/artifact/NzvCYapVpbXuYUcZwCV6Fs). Festgehalten, was
+noch nicht gebaut ist: Die Auswahl in der Front (lange nicht dran, wackelt, jede fünfte Station eine Wiederholung)
+ist geplant, `heuteDran` liefert die Front bisher ohne Reihenfolge. Mehrzahl schreibt der deutsche Katalog von Hand.
 
 ## Noch offen
 

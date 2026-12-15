@@ -8,11 +8,11 @@ const kind = neuesKind('Mia', 1, { id: 'kind_mia', tag: '2026-12-01' });
 let n = 0;
 const ev = (typ, daten, tag) => neuesEreignis(kind, typ, daten, { id: `ev_${++n}`, tag });
 const fragen = (ohne, mit = 0) => [
-  ...Array(ohne).fill({ ergebnis: 'ohne', hilfen: 0 }),
-  ...Array(mit).fill({ ergebnis: 'mit', hilfen: 1 }),
-  ...Array(10 - ohne - mit).fill({ ergebnis: 'falsch', hilfen: 0 }),
+  ...Array(ohne).fill({ ergebnis: 'ohne', hilfen: 0, variante: 'menge', sekunden: 5 }),
+  ...Array(mit).fill({ ergebnis: 'mit', hilfen: 1, variante: 'menge', sekunden: 20 }),
+  ...Array(10 - ohne - mit).fill({ ergebnis: 'falsch', hilfen: 3, variante: 'menge', fehler: ['um_eins'], sekunden: 40 }),
 ];
-const station = (art, stufe, ohne, mit, tag) => ev('station', { art, stufe, antwortart: 'eingabe', seed: n, fragen: fragen(ohne, mit) }, tag);
+const station = (art, stufe, ohne, mit, tag) => ev('station', { art, stufe, seed: n, fragen: fragen(ohne, mit) }, tag);
 
 test('ein neues Kind beginnt bei den Wurzeln', () => {
   const ls = lernstand(kind, []);
@@ -34,7 +34,7 @@ test('gekonnt erst nach bestandener Station an zwei verschiedenen Tagen', () => 
 // Ben startet stark in Klasse 1: die erste Stufe jeder Art aus Klasse 1 und alles darunter gilt als gekonnt,
 // auch Zerlegen 1 und Zahlen 2. Zerlegen 2 steht in seiner Front.
 const ben = neuesKind('Ben', 1, { id: 'kind_ben', tag: '2026-12-01', start: 'stark' });
-const sb = (art, stufe, ohne, mit, tag) => neuesEreignis(ben, 'station', { art, stufe, antwortart: 'eingabe', seed: 1, fragen: fragen(ohne, mit) }, { id: `ev_${++n}`, tag });
+const sb = (art, stufe, ohne, mit, tag) => neuesEreignis(ben, 'station', { art, stufe, seed: 1, fragen: fragen(ohne, mit) }, { id: `ev_${++n}`, tag });
 const zweimal = () => [sb('zerlegen', 2, 1, 1, '2026-12-02'), sb('zerlegen', 2, 2, 0, '2026-12-03')];
 
 test('zweimal gescheitert: die direkten Vorgänger kommen als normale Station wieder, die Stufe wartet', () => {
@@ -101,11 +101,11 @@ test('Klassenwechsel öffnet neue Knoten eine Klasse voraus', () => {
 });
 
 test('Ereignisse werden beim Anlegen geprüft', () => {
-  assert.throws(() => ev('station', { art: 'gibtsnicht', stufe: 1, antwortart: 'eingabe', seed: 1, fragen: fragen(10) }, '2026-12-01'));
-  assert.throws(() => ev('station', { art: 'zahlen', stufe: 9, antwortart: 'eingabe', seed: 1, fragen: fragen(10) }, '2026-12-01'));
-  assert.throws(() => ev('station', { art: 'zahlen', stufe: 1, antwortart: 'eingabe', seed: 1, fragen: fragen(5) .slice(0, 9) }, '2026-12-01'));
+  assert.throws(() => ev('station', { art: 'gibtsnicht', stufe: 1, seed: 1, fragen: fragen(10) }, '2026-12-01'));
+  assert.throws(() => ev('station', { art: 'zahlen', stufe: 9, seed: 1, fragen: fragen(10) }, '2026-12-01'));
+  assert.throws(() => ev('station', { art: 'zahlen', stufe: 1, seed: 1, fragen: fragen(5) .slice(0, 9) }, '2026-12-01'));
   assert.throws(() => ev('sprung', { art: 'zahlen', stufe: 2 }, '2026-12-01'), /unbekannter Typ/, 'keine Sprungprüfung mehr');
-  assert.deepEqual(pruefeEreignis({ id: 'x', kind: 'k', tag: '2026-12-01', typ: 'station', art: 'zahlen', stufe: 1, antwortart: 'eingabe', seed: 1,
+  assert.deepEqual(pruefeEreignis({ id: 'x', kind: 'k', tag: '2026-12-01', typ: 'station', art: 'zahlen', stufe: 1, seed: 1,
     fragen: [{ ergebnis: 'ohne', hilfen: 2 }, ...fragen(9)] }).length, 1);
   assert.throws(() => neuesKind('', 1));
   assert.throws(() => neuesKind('Ben', 5));

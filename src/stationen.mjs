@@ -18,8 +18,11 @@ import { sage } from './sprache/index.mjs';
 //   aufgabe(z, loesung, stufe, variante)  baut die Frage rückwärts aus der Lösung (oder null)
 //   istRichtig(aufgabe, antwort)          erfüllt die gewählte Antwort die Bedingung der Aufgabe?
 //   rechenweg(aufgabe)                    drei Schritte für die Hilfen, Hilfe 1 und 2 dürfen null sein
-//   fehler(aufgabe)                       freiwillig: typische Denkfehler [{ art, trifft(antwort), hinweis, wert? }],
+//   fehler(aufgabe)                       freiwillig: typische Denkfehler [{ art, trifft(antwort), hinweis }],
 //                                         nur wo der Fehler an der Antwort sicher zu erkennen ist (Entscheidung 59)
+//   fallen(aufgabe)                       freiwillig: die Denkfehler, in die diese Aufgabe locken kann, etwa
+//                                         'nullen' bei 407. Damit übt der Stapel einen wiederkehrenden Fehler
+//                                         gezielt (Entscheidung 61).
 //   einfachste(stufe, variante)           die einfachste Aufgabe, für das Beispiel
 //   text(aufgabe)                         sprachneutrale Kennung, an der der Stapel doppelte Fragen erkennt
 
@@ -48,17 +51,47 @@ const fehlerVon = (modul, aufgabe) => modul.fehler?.(aufgabe) ?? [];
 // Eine Station: 10 Fragen in einem Stapel. Zuerst werden die Lösungen gewählt (verschieden, jede
 // Variante der Stufe kommt vor), dann wird jede Frage rückwärts aus ihrer Lösung gebaut.
 // Keine Frage doppelt, und das Beispiel der Stufe ist nie dabei.
-export function station(modul, z, stufe, anzahl = 10) {
+//
+// Angepasst an das Kind (Entscheidung 61, die Werte kommen aus anpassung() in src/datenmodell.mjs):
+//   gewichte  { variante: Zahl }: Jede Variante kommt einmal, die übrigen Plätze werden nach Gewicht verteilt.
+//             Ohne Gewichte kommen alle Varianten gleich oft.
+//   fallen    [Denkfehler]: Fehler, die beim Kind wiederkehren. Bis zur Hälfte der Fragen wird eine Aufgabe
+//             gewählt, die in einen dieser Fehler locken kann (modul.fallen), soweit der Vorrat sie hergibt.
+export function plan(varianten, anzahl, gewichte = {}) {
+  const rest = anzahl - varianten.length;
+  if (rest < 0) throw new Error('Weniger Fragen als Varianten');
+  let w = varianten.map((v) => Math.max(0, gewichte[v] ?? 1));
+  if (!w.some((x) => x > 0)) w = w.map(() => 1);
+  const summe = w.reduce((s, x) => s + x, 0), anteil = w.map((x) => (x / summe) * rest), n = anteil.map(Math.floor);
+  // Die übrigen Plätze nach dem größten Rest, bei Gleichstand in der Reihenfolge der Varianten
+  const nachRest = anteil.map((x, i) => [x - n[i], i]).sort((p, q) => q[0] - p[0] || p[1] - q[1]);
+  for (let k = 0, frei = rest - n.reduce((s, x) => s + x, 0); k < frei; k++) n[nachRest[k][1]]++;
+  // Reihum aufschreiben: Ohne Gewichte ist das genau die gleichmäßige Folge a, b, c, a, b, c …
+  const zahl = n.map((x) => x + 1), liste = [];
+  while (liste.length < anzahl) varianten.forEach((v, i) => { if (zahl[i]-- > 0) liste.push(v); });
+  return liste;
+}
+
+export function station(modul, z, stufe, anzahl = 10, { gewichte, fallen = [] } = {}) {
   const { varianten } = modul.stufen.at(stufe - 1);
-  const plan = z.mische(Array.from({ length: anzahl }, (_, i) => varianten.at(i % varianten.length)));
+  const reihe = z.mische(plan(varianten, anzahl, gewichte));
   const vorrat = new Map(varianten.map((v) => [v, modul.loesungen(z, stufe, v, anzahl * 3)]));
   const texte = new Set(varianten.map((v) => modul.text(modul.einfachste(stufe, v)))), fragen = [];
-  for (const v of plan) {
+  const neu = (k) => k && !texte.has(modul.text(k));
+  let mitFalle = 0;
+  for (const v of reihe) {
     const liste = vorrat.get(v);
     let a = null;
+    // Zuerst eine Aufgabe mit Falle suchen, solange das Kind einen wiederkehrenden Fehler hat
+    if (fallen.length && modul.fallen && mitFalle < anzahl / 2) {
+      for (let i = 0; i < liste.length && !a; i++) {
+        const k = modul.aufgabe(z, liste[i], stufe, v);
+        if (neu(k) && modul.fallen(k).some((f) => fallen.includes(f))) { a = k; liste.splice(i, 1); mitFalle++; }
+      }
+    }
     while (!a && liste.length) {
       const k = modul.aufgabe(z, liste.shift(), stufe, v);
-      if (k && !texte.has(modul.text(k))) a = k;
+      if (neu(k)) a = k;
     }
     if (!a) throw new Error(`Zu wenige Lösungen für ${modul.art} Stufe ${stufe} ${v}`);
     texte.add(modul.text(a));
@@ -99,13 +132,6 @@ export function hilfe(modul, aufgabe, n, fehlerart, sprache) {
 export function beispiel(modul, stufe, variante, sprache) {
   const a = modul.einfachste(stufe, variante ?? modul.stufen.at(stufe - 1).varianten.at(0));
   return { frage: modul.text(a), aufgabe: a, schritte: modul.rechenweg(a).map((x) => sage(x, sprache)), loesung: a.loesung };
-}
-
-// Knöpfe für Auswahlfragen (nur bei Aufgaben mit genau einer Lösung): richtig plus typische Fehler.
-// Ein Modul mit Antwortart auswahl braucht darum Denkfehler mit wert.
-export function knoepfe(modul, aufgabe, z, wieviele = 3) {
-  const falsch = [...new Set(fehlerVon(modul, aufgabe).map((f) => f.wert).filter((w) => w !== undefined))].slice(0, wieviele - 1);
-  return z.mische([aufgabe.loesung, ...falsch]);
 }
 
 // ---------- Regeln für die Darstellung, für jede Frage prüfbar ----------

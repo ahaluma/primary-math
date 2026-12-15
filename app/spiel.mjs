@@ -1,9 +1,12 @@
 // Oberfläche des Spiels im Browser: zeigt Stufenwahl, Fragen, Hilfen und Ergebnis.
 // Was richtig ist und welche Hilfe kommt, entscheidet app/ablauf.mjs; hier wird nur gezeichnet.
 // Alle Texte kommen aus dem Sprachkatalog (src/sprache/), Zahlen schreibt der Katalog.
+// Jede fertige Station wird auf dem Gerät gespeichert (app/speicher.mjs). Daraus kommen der Stand in der
+// Stufenwahl und die Anpassung der nächsten Station (Entscheidung 61).
 import { zahlenModul, ZAHLEN } from '../src/knoten/zahlen.mjs';
 import { sage, kataloge, meldung } from '../src/sprache/index.mjs';
-import { neueRunde, aktuelleFrage, antworte, hilfebildZeigen, beispiel, vollstaendig, zaehle } from './ablauf.mjs';
+import { neueRunde, aktuelleFrage, antworte, hilfebildZeigen, beispiel, vollstaendig, zaehle, frageGezeigt, alsStation } from './ablauf.mjs';
+import { oeffne, kindVon, legeKindAn, merkeStation, gekonnteStufe, anpassungFuer } from './speicher.mjs';
 
 const SPRACHE = 'de';
 const katalog = kataloge[SPRACHE];
@@ -12,6 +15,12 @@ const zahlText = (x) => (Array.isArray(x) ? x.map(katalog.zahl).join(', ') : kat
 const MAX_ZIFFERN = 7;
 
 const wurzel = document.getElementById('spiel');
+// Ohne localStorage (etwa im privaten Modus mancher Browser) spielt das Spiel, merkt sich aber nichts.
+const ablage = (() => {
+  try { localStorage.setItem('primary-math-probe', '1'); localStorage.removeItem('primary-math-probe'); return localStorage; }
+  catch { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) }; }
+})();
+const speicher = oeffne(ablage);
 // gezeigt: Nummer der Frage auf dem Bildschirm. Nach einer richtigen Antwort ist die Runde schon weiter,
 // die beantwortete Frage bleibt aber kurz mit „Richtig!“ stehen (nach der letzten gibt es keine aktuelle mehr).
 let runde = null, gezeigt = 0, werte = [], aktiv = 0, meldungText = null, gesperrt = false;
@@ -108,22 +117,37 @@ function zeile(d, felder, { aktivesFeld = -1, beimTippen } = {}) {
 // ---------- Bildschirme ----------
 function zeige(...inhalt) { wurzel.replaceChildren(...inhalt); }
 
+// Beim ersten Start: die Klasse des Kindes. Sie bestimmt, welche Stufen am Anfang als gekonnt gelten (startStand).
+function klassenwahl() {
+  zeige(el('main', { class: 'start' },
+    el('h1', {}, t('app.titel')),
+    el('p', {}, t('app.welche_klasse')),
+    el('div', { class: 'klassen' }, [1, 2, 3, 4].map((k) => el('button', { class: 'gross', onclick: () => { legeKindAn(ablage, speicher, k); stufenwahl(); } },
+      t('app.klasse', { k }))))));
+}
+
+// Gekonnte Stufen sind markiert, die erste nicht gekonnte ist hervorgehoben. Wählen darf das Kind jede Stufe.
 function stufenwahl() {
   runde = null;
+  const kind = kindVon(speicher);
+  if (!kind) return klassenwahl();
+  const gekonnt = gekonnteStufe(speicher, kind, 'zahlen');
   zeige(el('main', { class: 'start' },
     el('h1', {}, t('app.titel')),
     el('h2', {}, t('wald.art', { art: 'zahlen' })),
     el('p', {}, t('app.waehle_stufe')),
-    el('div', { class: 'stufen' }, ZAHLEN.map((e, i) => el('button', { class: 'stufe', onclick: () => starte(i + 1) },
-      el('strong', {}, t('app.stufe', { n: i + 1 })), el('span', {}, t('app.klasse', { k: e.klasse })),
-      el('small', {}, t('wald.stufe', { art: 'zahlen', stufe: i + 1 })))))));
+    el('div', { class: 'stufen' }, ZAHLEN.map((e, i) => el('button', {
+      class: `stufe${i + 1 <= gekonnt ? ' gekonnt' : ''}${i === gekonnt ? ' naechste' : ''}`, onclick: () => starte(i + 1) },
+    el('strong', {}, t('app.stufe', { n: i + 1 })), el('span', {}, t('app.klasse', { k: e.klasse })),
+    el('small', {}, t('wald.stufe', { art: 'zahlen', stufe: i + 1 })),
+    i + 1 <= gekonnt ? el('em', {}, '✓ ', t('app.gekonnt')) : i === gekonnt ? el('em', {}, t('app.weiter_hier')) : null)))));
 }
 
 function starte(stufe) {
   // ?seed=123 in der Adresse ergibt immer denselben Stapel, zum Nachstellen von Fehlern.
   const vorgabe = Number(new URLSearchParams(location.search).get('seed'));
   const seed = Number.isInteger(vorgabe) && vorgabe > 0 ? vorgabe : crypto.getRandomValues(new Uint32Array(1))[0];
-  runde = neueRunde(zahlenModul, stufe, seed, SPRACHE);
+  runde = neueRunde(zahlenModul, stufe, seed, SPRACHE, { anpassung: anpassungFuer(speicher, kindVon(speicher), 'zahlen', stufe) });
   neueFrage();
 }
 
@@ -140,6 +164,7 @@ function neueFrage() {
 
 // Die Frage zum ersten Mal zeigen. In Klasse 1 wird die Anweisung dabei von selbst vorgelesen.
 function ersteAnsicht() {
+  frageGezeigt(runde);
   frage();
   if (klasse1()) vorlesen(sage(zahlenModul.darstellung(runde.fragen.at(gezeigt)).anweisung, SPRACHE));
 }
@@ -282,6 +307,7 @@ function zeigeBeispiel(weiter = frage) {
 
 function ergebnis() {
   const z = zaehle(runde), stufe = runde.stufe;
+  merkeStation(ablage, speicher, kindVon(speicher), alsStation(runde));
   zeige(el('main', { class: 'ende' },
     el('h1', {}, t(`app.bewertung.${runde.bewertung}`)),
     el('div', { class: 'fortschritt gross' }, runde.ergebnisse.map((e) => el('span', { class: `schritt ${e}` }))),

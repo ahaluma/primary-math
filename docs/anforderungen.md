@@ -2,24 +2,26 @@
 
 Stand: 15. Dezember 2026. Die zugehörigen Entscheidungen 25 bis 28 stehen in [entscheidungen.md](entscheidungen.md).
 Gebaut ist bisher nur ein Spiel zum Ausprobieren auf GitHub Pages (Entscheidungen 44 bis 48): der Knoten Zahlen
-darstellen und ordnen, hochkant, ohne Profil, ohne Speichern und noch nicht installierbar.
+darstellen und ordnen, hochkant, ohne Profil und noch nicht installierbar. Seit Entscheidung 61 speichert es jede
+Station im `localStorage` (ein Kind je Gerät) und passt die nächste Station an. Export und Import fehlen noch.
 
 ## Plattform
 
 - Die App läuft im Browser und lässt sich auf **Android und iOS** auf dem Startbildschirm installieren
   (installierbare Web-App mit Manifest und Service Worker).
 - Sie läuft nach der Installation **vollständig offline**. Alle Programmteile, Bilder und Schriften liegen auf dem Gerät.
-- Bedienung **hochkant**, mit dem Daumen, siehe „Darstellung einer Frage“ in [modell.md](modell.md).
+- Bedienung **hochkant**, mit dem Daumen, siehe Abschnitt 3 im [Leitfaden](leitfaden.md#3-darstellung-einer-frage).
 
 ## Sprache
 
-- Die App wird mehrsprachig gebaut, zuerst nur Deutsch. Das Design steht in [mehrsprachigkeit.md](mehrsprachigkeit.md).
+- Die App wird mehrsprachig gebaut: zuerst Deutsch, dann Englisch, danach Nepali. Das Design steht in [mehrsprachigkeit.md](mehrsprachigkeit.md).
 
 ## Speicherung
 
 - **Alles lokal auf dem Gerät.** Kein Server, kein Konto, keine Daten verlassen das Gerät.
 - Gespeichert wird der Speicherstand aus dem [Datenmodell](datenmodell.md): Kinder und ihre Ereignisse.
-  Der Lernstand wird daraus nachgerechnet.
+  Der Lernstand wird daraus nachgerechnet. Je Frage auch Form, erkannter Denkfehler und Zeit, damit das Spiel die
+  Stationen an das Kind anpassen kann (Entscheidung 61).
 - **Sicherung und Gerätewechsel** über Export und Import als Datei im Format des Speicherstands. Beim Import wird
   alles geprüft, bevor etwas übernommen wird.
 

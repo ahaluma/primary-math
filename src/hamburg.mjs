@@ -352,17 +352,18 @@ const gekonntIn = (stand) => (n) => { const [a, st] = n.split(':'); return (stan
 
 // Zwei Ebenen der Freigabe:
 // - Knoten (Arten) und Wege: Ein Knoten öffnet, wenn seine Voraussetzungen sitzen (Lernstand) UND seine
-//   Startklasse (Klasse seiner ersten Stufe) höchstens `klasse + vorgriff` ist. vorgriff 0 = nur bis zur
-//   eigenen Klasse, 1 = eine Klasse voraus, Infinity = die Klasse sperrt nichts.
+//   Startklasse (Klasse seiner ersten Stufe) höchstens eine Klasse über der des Kindes liegt (VORGRIFF, fest,
+//   Entscheidung 60). Ohne Klasse sperrt die Klasse nichts.
 // - Stufen innerhalb eines offenen Knotens: nur der Lernstand zählt. So wächst z. B. Plus und Minus über
 //   die Klasse des Kindes hinaus, sobald es kann; fällt es zurück, geht es innerhalb des Knotens zurück.
 // Die Front: je Art die niedrigste nicht gekonnte Stufe, wenn alles, worauf sie aufbaut, gekonnt ist,
 // auch über mehrere Ebenen. Wird eine Vorgängerstufe zurückgestuft, wartet so alles, was darauf aufbaut.
+export const VORGRIFF = 1;
 export const startklasse = (art) => arten[art].stufen[0].klasse;
-export function knotenOffen(art, klasse, vorgriff = 1) {
-  return klasse === undefined || startklasse(art) <= klasse + vorgriff;
+export function knotenOffen(art, klasse) {
+  return klasse === undefined || startklasse(art) <= klasse + VORGRIFF;
 }
-export function front(stand, klasse, vorgriff = 1) {
+export function front(stand, klasse) {
   const v = vorgaenger(), ok = gekonntIn(stand), traegt = new Map();
   const getragen = (n) => {
     if (!traegt.has(n)) traegt.set(n, v.get(n).every((p) => ok(p) && getragen(p)));
@@ -371,7 +372,7 @@ export function front(stand, klasse, vorgriff = 1) {
   return Object.entries(arten).flatMap(([a, { stufen }]) => {
     const st = (stand.get(a) ?? 0) + 1;
     if (st > stufen.length || !getragen(key(a, st))) return [];
-    if (st === 1 && !knotenOffen(a, klasse, vorgriff)) return [];
+    if (st === 1 && !knotenOffen(a, klasse)) return [];
     return [[a, st]];
   });
 }
@@ -439,28 +440,22 @@ export function klassenstand(stand) {
 // Eine Station ist ein Durchgang durch eine Stufe mit 10 Fragen, jedes Mal neu erzeugt. Jede Frage endet
 // 'ohne' (richtig ohne Hilfe), 'mit' (richtig nach Hilfe 1 oder 2) oder 'falsch' (dreimal falsch, dann steht die
 // Lösung und die Frage ist zu Ende, Entscheidung 55).
-// Bei Auswahlfragen mit 2 bis 3 Knöpfen ist Raten leicht, darum gilt dort eine strengere Grenze.
-export const STATION = {
-  fragen: 10, gescheitertUnter: 5,
-  eingabe: { ohneHilfe: 8, mitHilfe: 9 },   // Antwort wird getippt
-  auswahl: { ohneHilfe: 9, mitHilfe: 10 },  // Antwort aus 2 bis 3 Knöpfen
-};
+// Die Antwort wird immer getippt, Knöpfe zum Auswählen gibt es nicht (Raten wäre zu leicht, Entscheidung 60).
+export const STATION = { fragen: 10, gescheitertUnter: 5, ohneHilfe: 8, mitHilfe: 9 };
 
-export function bewerteStation(antworten, antwortart = 'eingabe') {
+export function bewerteStation(antworten) {
   if (antworten.length !== STATION.fragen) throw new Error(`Eine Station hat ${STATION.fragen} Fragen`);
-  const grenze = STATION[antwortart];
-  if (!grenze) throw new Error(`Unbekannte Antwortart: ${antwortart}`);
   const ohne = antworten.filter((a) => a === 'ohne').length, richtig = ohne + antworten.filter((a) => a === 'mit').length;
-  if (ohne >= grenze.ohneHilfe && richtig >= grenze.mitHilfe) return 'gekonnt';
+  if (ohne >= STATION.ohneHilfe && richtig >= STATION.mitHilfe) return 'gekonnt';
   if (richtig < STATION.gescheitertUnter) return 'gescheitert';
   return 'weiter';
 }
 
 // Eine Stufe ist erst gekonnt, wenn das Kind ihre Station an zwei verschiedenen Tagen bestanden hat.
 // So zählt ein Glückstreffer nicht, und das Können hält mindestens über Nacht.
-// stationen: [{ tag: 'JJJJ-MM-TT', antworten: [...], antwortart }]
+// stationen: [{ tag: 'JJJJ-MM-TT', antworten: [...] }]
 export function stufeGekonnt(stationen) {
-  const tage = new Set(stationen.filter((x) => bewerteStation(x.antworten, x.antwortart) === 'gekonnt').map((x) => x.tag));
+  const tage = new Set(stationen.filter((x) => bewerteStation(x.antworten) === 'gekonnt').map((x) => x.tag));
   return tage.size >= 2;
 }
 

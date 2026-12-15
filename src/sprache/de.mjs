@@ -150,6 +150,9 @@ export const de = {
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',
     'app.waehle_stufe': () => 'Wähle eine Stufe.',
+    'app.welche_klasse': () => 'In welche Klasse gehst du?',
+    'app.gekonnt': () => 'gekonnt',
+    'app.weiter_hier': () => 'Hier geht es weiter',
     'app.stufe': ({ n }) => `Stufe ${n}`,
     'app.klasse': ({ k }) => `Klasse ${k}`,
     'app.frage_von': ({ nr, von }) => `Frage ${nr} von ${von}`,

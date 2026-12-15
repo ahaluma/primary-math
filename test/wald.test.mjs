@@ -2,8 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   arten, kanten, pruefen, wurzeln, sofort, front, hochstufen, zurueckstufen,
-  pruefziele, klassenstand, bewerteStation, stufeGekonnt,
+  pruefziele, klassenstand, bewerteStation, stufeGekonnt, VORGRIFF,
 } from '../src/hamburg.mjs';
+import { readFileSync } from 'node:fs';
+import { DATEI, mitTabellen } from '../werkzeug/tabellen.mjs';
 
 test('der Wald hat keine Kreise und keine Kanten auf fehlende Stufen', () => {
   assert.deepEqual(pruefen().fehler, []);
@@ -44,11 +46,11 @@ test('Klasse hält neue Knoten zurück: höchstens eine Klasse voraus', () => {
   }
   d = hochstufen(d, 'grosseseins', 2);
   d = hochstufen(d, 'schriftlichPlus', 2);
-  const neu = (vorgriff) => front(d, 2, vorgriff).filter(([, s]) => s === 1).map(([a]) => a);
-  assert.deepEqual(neu(0), []);
-  assert(neu(1).includes('schriftlichMinus'));
-  assert(!neu(1).includes('schriftlichMal'));
-  assert(neu(Infinity).includes('schriftlichMal'));
+  const neu = (klasse) => front(d, klasse).filter(([, s]) => s === 1).map(([a]) => a);
+  assert.equal(VORGRIFF, 1, 'fest eine Klasse voraus (Entscheidung 60)');
+  assert(neu(2).includes('schriftlichMinus'));
+  assert(!neu(2).includes('schriftlichMal'));
+  assert(neu(3).includes('schriftlichMal'));
 });
 
 test('Rückschritt: gezielt zurückstufen, die schwere Stufe wartet', () => {
@@ -67,19 +69,21 @@ test('Klassenstand zählt gekonnte Stufen je Klasse', () => {
   assert.equal(ks[1].gesamt + ks[2].gesamt + ks[3].gesamt + ks[4].gesamt, 143);
 });
 
-test('Station bewerten: 8 ohne Hilfe und 9 insgesamt, Auswahl 10 und 9 ohne Hilfe', () => {
+test('Station bewerten: 8 ohne Hilfe und 9 insgesamt', () => {
   const st = (o, m) => [...Array(o).fill('ohne'), ...Array(m).fill('mit'), ...Array(10 - o - m).fill('falsch')];
   assert.equal(bewerteStation(st(8, 1)), 'gekonnt');
   assert.equal(bewerteStation(st(8, 0)), 'weiter');
   assert.equal(bewerteStation(st(7, 3)), 'weiter');
   assert.equal(bewerteStation(st(2, 2)), 'gescheitert');
-  assert.equal(bewerteStation(st(9, 1), 'auswahl'), 'gekonnt');
-  assert.equal(bewerteStation(st(8, 2), 'auswahl'), 'weiter');
-  assert.equal(bewerteStation(st(9, 0), 'auswahl'), 'weiter');
 });
 
 test('gekonnt erst nach zwei verschiedenen Tagen', () => {
   const gut = [...Array(9).fill('ohne'), 'mit'];
   assert.equal(stufeGekonnt([{ tag: '2026-12-15', antworten: gut }, { tag: '2026-12-15', antworten: gut }]), false);
   assert.equal(stufeGekonnt([{ tag: '2026-12-15', antworten: gut }, { tag: '2026-12-16', antworten: gut }]), true);
+});
+
+test('Die Tabellen in docs/modell.md passen zum Code (sonst npm run tabellen)', () => {
+  const text = readFileSync(DATEI, 'utf8');
+  assert.equal(text, mitTabellen(text));
 });

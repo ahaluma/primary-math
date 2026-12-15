@@ -16,7 +16,7 @@
 //   richtig ohne Hilfe          → 'ohne'
 //   richtig nach Hilfe 1 oder 2 → 'mit'
 //   dreimal falsch              → 'falsch'
-import { zufall, station, hilfeTeile, beispiel as beispielVon } from '../src/stationen.mjs';
+import { zufall, station, pruefe, hilfeTeile, beispiel as beispielVon } from '../src/stationen.mjs';
 import { sage, meldung } from '../src/sprache/index.mjs';
 import { bewerteStation } from '../src/hamburg.mjs';
 
@@ -28,10 +28,14 @@ export const VERSUCHE = 3;   // nach dem dritten Fehlversuch steht die Lösung
 export const LEERE_HILFE = null;
 
 // hilfen: wie viele Hilfen zu sehen sind, immer gleich der Zahl der Fehlversuche (höchstens 2).
-const neueFrage = () => ({ hilfen: 0, fehlversuche: 0, texte: [] });
+// fehler: die erkannten Denkfehler der Fehlversuche. seit: wann die Frage erschienen ist.
+const neueFrage = (uhr) => ({ hilfen: 0, fehlversuche: 0, texte: [], fehler: [], seit: uhr() });
 
-export function neueRunde(modul, stufe, seed, sprache = 'de') {
-  return { modul, stufe, sprache, fragen: station(modul, zufall(seed), stufe), nr: 0, ergebnisse: [], frage: neueFrage(), fertig: false, bewertung: null };
+// anpassung: { gewichte, fallen } aus den gespeicherten Antworten (anpassung in src/datenmodell.mjs), damit die
+// Station mehr von dem bringt, was beim Kind hakt (Entscheidung 61). uhr liefert Millisekunden, im Test fest.
+export function neueRunde(modul, stufe, seed, sprache = 'de', { anpassung, uhr = Date.now } = {}) {
+  return { modul, stufe, seed, sprache, uhr, fragen: station(modul, zufall(seed), stufe, 10, anpassung), nr: 0,
+    ergebnisse: [], antworten: [], frage: neueFrage(uhr), fertig: false, bewertung: null };
 }
 
 export const aktuelleFrage = (r) => (r.fertig ? null : r.fragen.at(r.nr));
@@ -62,13 +66,17 @@ function naechsteHilfe(r, antwort) {
   return neu;
 }
 
+// Was über die Antwort gespeichert wird (Frage im Datenmodell, Entscheidung 61).
 function abschliessen(r, ergebnis) {
+  const { frage } = r;
   r.ergebnisse.push(ergebnis);
+  r.antworten.push({ ergebnis, hilfen: frage.fehlversuche, variante: aktuelleFrage(r).variante,
+    ...(frage.fehler.length ? { fehler: frage.fehler } : {}), sekunden: Math.max(0, Math.round((r.uhr() - frage.seit) / 1000)) });
   r.nr += 1;
-  r.frage = neueFrage();
+  r.frage = neueFrage(r.uhr);
   if (r.nr >= r.fragen.length) {
     r.fertig = true;
-    r.bewertung = bewerteStation(r.ergebnisse, r.modul.antwortart);
+    r.bewertung = bewerteStation(r.ergebnisse);
   }
   return ergebnis;
 }
@@ -83,12 +91,18 @@ export function antworte(r, werte) {
     return { richtig: true, ergebnis: abschliessen(r, h === 0 ? 'ohne' : 'mit') };
   }
   r.frage.fehlversuche += 1;
+  const { fehler } = pruefe(r.modul, a, antwort);
+  if (fehler !== 'unbekannt' && !r.frage.fehler.includes(fehler)) r.frage.fehler.push(fehler);
   if (r.frage.fehlversuche >= VERSUCHE) {
     const { gezielt, text } = teile(r, a, 3, antwort);
     return { richtig: false, ergebnis: abschliessen(r, 'falsch'), loesung: a.loesung, loesungText: text, gezielt };
   }
   return { richtig: false, hilfen: naechsteHilfe(r, antwort) };
 }
+
+// Die Frage steht jetzt auf dem Bildschirm, nach einem Beispiel oder der Pause nach „Richtig!“: Ab hier läuft
+// die Zeit, die gespeichert wird.
+export function frageGezeigt(r) { if (!r.fertig) r.frage.seit = r.uhr(); }
 
 // Das Hilfebild kommt mit Hilfe 2: Dort reichen Zahlen allein oft nicht.
 export const hilfebildZeigen = (r) => r.frage.hilfen >= 2;
@@ -104,3 +118,9 @@ export const zaehle = (r) => ({
   richtig: r.ergebnisse.filter((x) => x === 'ohne' || x === 'mit').length,
   fragen: r.fragen.length,
 });
+
+// Die fertige Station als Daten für ein Ereignis 'station' (neuesEreignis in src/datenmodell.mjs).
+export function alsStation(r) {
+  if (!r.fertig) throw new Error('Die Station ist noch nicht zu Ende');
+  return { art: r.modul.art, stufe: r.stufe, seed: r.seed, fragen: r.antworten };
+}

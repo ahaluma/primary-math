@@ -1,6 +1,6 @@
 # Datenmodell
 
-Code: [`src/datenmodell.mjs`](../src/datenmodell.mjs), Tests: [`test/datenmodell.test.mjs`](../test/datenmodell.test.mjs).
+Code: [`src/datenmodell.mjs`](../src/datenmodell.mjs), im Spiel [`app/speicher.mjs`](../app/speicher.mjs). Tests: [`test/datenmodell.test.mjs`](../test/datenmodell.test.mjs) und [`test/anpassung.test.mjs`](../test/anpassung.test.mjs).
 
 ## Drei Schichten
 
@@ -21,9 +21,8 @@ Kinder. Eine Stufe wird im Speicherstand immer nur über ihre Art und Nummer gen
 | --- | --- | --- |
 | `id` | Text | eindeutige Kennung |
 | `name` | Text, höchstens 40 Zeichen | Vorname |
-| `klasse` | 1 bis 4 | Klasse beim Anlegen, bestimmt den Start der Einstufung |
+| `klasse` | 1 bis 4 | Klasse beim Anlegen. Zusammen mit `start` legt sie fest, wo das Kind beginnt |
 | `start` | `leicht`, `mittel` oder `stark`, Standard `mittel` | wo das Kind im Wald beginnt, siehe unten |
-| `vorgriff` | Zahl, Standard 1 | wie viele Klassen voraus neue Knoten öffnen dürfen (Regel 5) |
 | `angelegt` | Datum `JJJJ-MM-TT` | |
 
 ### Start
@@ -51,13 +50,23 @@ sie normale Stationen sind. Was eine Station bewirkt, rechnet der Lernstand aus.
 
 | Typ | Weitere Felder | Wirkung im Lernstand |
 | --- | --- | --- |
-| `station` | `art`, `stufe`, `antwortart` (`eingabe` oder `auswahl`), `seed`, `fragen`: 10 × `{ ergebnis, hilfen, antwort? }` | Bewertung nach Regel 2 in [modell.md](modell.md). Noch nicht gekonnte Stufe: an zwei verschiedenen Tagen bestanden heißt gekonnt; zweimal hintereinander gescheitert heißt, die direkten Vorgänger kommen wieder dran (Regel 6). Gekonnte Stufe: zählt nur, wenn sie fällig ist (als Vorgänger in einem Rückschritt oder 30 Tage nach dem Gekonnt). Dann bleibt sie bei `gekonnt` gekonnt, sonst wird sie gezielt zurückgestuft. |
+| `station` | `art`, `stufe`, `seed`, `fragen`: 10 × `{ ergebnis, hilfen, variante, fehler?, sekunden? }` | Bewertung nach Regel 2 in [modell.md](modell.md). Noch nicht gekonnte Stufe: an zwei verschiedenen Tagen bestanden heißt gekonnt; zweimal hintereinander gescheitert heißt, die direkten Vorgänger kommen wieder dran (Regel 6). Gekonnte Stufe: zählt nur, wenn sie fällig ist (als Vorgänger in einem Rückschritt oder 30 Tage nach dem Gekonnt). Dann bleibt sie bei `gekonnt` gekonnt, sonst wird sie gezielt zurückgestuft. |
 | `klasse` | `klasse` | Das Kind kommt in eine andere Klasse. |
 
 `ergebnis` einer Frage ist `ohne` (richtig ohne Hilfe), `mit` (richtig mit Hilfe 1 oder 2) oder `falsch` (dreimal
-falsch, danach steht die Lösung). `hilfen` ist die höchste gezeigte Hilfe, 0 bis 3, wobei 3 die Lösung ist und nur
-bei `falsch` vorkommt. Hilfen kommen nur durch Fehlversuche (Entscheidung 55).
-Die Aufgaben selbst werden nicht gespeichert: Aus `art`, `stufe` und `seed` entsteht derselbe Stapel wieder.
+falsch, danach steht die Lösung). `hilfen` ist die Zahl der Fehlversuche und damit der gezeigten Hilfen, 0 bis 3:
+0 bei `ohne`, 1 oder 2 bei `mit`, 3 bei `falsch` (die Lösung). Hilfen kommen nur durch Fehlversuche (Entscheidung 55).
+
+Dazu je Frage (Entscheidung 61):
+
+| Feld | Bedeutung |
+| --- | --- |
+| `variante` | die Aufgabenform, etwa `stellenwert` oder `ordnen` |
+| `fehler` | die erkannten Denkfehler der Fehlversuche, etwa `["nullen"]`. Fehlt, wenn keiner erkannt wurde |
+| `sekunden` | Zeit vom Erscheinen der Frage bis zur letzten Antwort. Noch nicht ausgewertet, aber was nicht gespeichert wird, lässt sich später nicht nachholen |
+
+Die Aufgaben selbst werden nicht gespeichert. `seed` stellt den Stapel zusammen mit der Anpassung nach, zum Suchen
+von Fehlern.
 
 ## Lernstand
 
@@ -78,8 +87,25 @@ Dazu gibt es:
 - `heuteDran(kind, ereignisse, tag)`: `wiederholen`, die gekonnten Stufen, die heute als Station dran sind, mit
   `grund` `rueckschritt` oder `nachpruefen`, und `ueben`, die Front ohne wartende Stufen
 
+- `anpassung(kind, ereignisse, art, stufe)`: was die nächste Station dieser Stufe öfter bringt, siehe unten
+
 Nach dem Zurückstufen muss eine Stufe neu verdient werden, wieder an zwei Tagen. Das gilt auch für die
 Stufen darüber in derselben Art.
+
+## Anpassung der Station
+
+`anpassung` liest die letzten 3 Stationen des Kindes auf der Stufe (`ANPASSUNG`) und liefert:
+
+- `gewichte`: je Form 1 + 2 × Anteil der Fragen, die nicht ohne Hilfe gingen. 1 heißt sicher, 3 heißt, es hakt
+  immer. Eine Form ohne Daten hat 1.
+- `fallen`: Denkfehler, die in mindestens 2 Fragen erkannt wurden.
+
+`station()` in `src/stationen.mjs` baut daraus den Stapel: Jede Form kommt einmal, die übrigen Plätze werden nach
+Gewicht verteilt (`plan`). Bis zur Hälfte der Fragen locken in einen der wiederkehrenden Fehler, wo das Modul das
+mit `fallen(aufgabe)` kennt. Die Bewertung der Station ändert sich dadurch nicht.
+
+Ein Beispiel: Ein Kind in Stufe 4 der Zahlen braucht beim Stellenwert oft Hilfe und schreibt zweimal 47 statt 407.
+Die nächste Station bringt mehr Stellenwert-Aufgaben, und bis zu fünf davon haben eine Null in der Zahl.
 
 ## Speicherstand
 
@@ -91,8 +117,13 @@ Stufen darüber in derselben Art.
 `pruefeSpeicherstand` alles, bevor etwas übernommen wird: Version, Felder und Typen, ob es jede Art und Stufe
 gibt, ob jedes Ereignis zu einem Kind gehört, keine doppelten ids. Kaputte Daten werden abgelehnt, ohne dass etwas wirft.
 
+Das Spiel speichert im `localStorage` des Browsers unter `primary-math` (`app/speicher.mjs`), nach jeder fertigen
+Station. Eine abgebrochene Station wird nicht gespeichert. Ist der Stand kaputt, beginnt das Spiel leer und hebt
+den alten Text unter `primary-math-kaputt` auf.
+
 ## Offen
 
-- Version 1 bleibt, obwohl die Ereignistypen `pruefung`, `nachpruefung` und `sprung` weggefallen sind: Bisher
-  speichert das Spiel nichts, es gibt also keine alten Speicherstände.
-- Wo gespeichert wird (im Browser, als Datei, auf einem Server), ist offen. Das Format ist davon unabhängig.
+- Version 1 bleibt, obwohl sich die Felder geändert haben: Bis zu Entscheidung 61 hat das Spiel nichts gespeichert,
+  es gibt also keine alten Speicherstände. Ab jetzt braucht jede Änderung am Format eine neue Version.
+- Bisher ein Kind je Gerät, ohne Namen. Profile mit Namen, Start und Klassenwechsel, eine Sicherung als Datei und
+  die Anzeige von `heuteDran` kommen mit der Oberfläche für Eltern.

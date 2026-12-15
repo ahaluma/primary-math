@@ -1,7 +1,7 @@
 // Knoten „Zahlen darstellen und ordnen“ (Art `zahlen`): der erste vollständig umgesetzte Knoten.
 //
 // Wurzel des Walds, braucht nichts. Fünf Stufen von „bis 10“ (Klasse 1) bis „bis 1 000 000“ (Klasse 4).
-// Wie jedes Modul liefert er loesungen, aufgabe, istRichtig, rechenweg, fehler, einfachste, text und
+// Wie jedes Modul liefert er loesungen, aufgabe, istRichtig, rechenweg, fehler, fallen, einfachste, text und
 // darstellung (siehe src/stationen.mjs). Die Stufen sind nur Einstellungen: Zahlenraum und Varianten.
 //
 // Varianten (welche Aufgabenform), je Stufe ein Teil davon:
@@ -79,7 +79,7 @@ function dreiAehnliche(z, min, max) {
 
 // ---------- Das Modul ----------
 export const zahlenModul = {
-  art: 'zahlen', antwortart: 'eingabe', stufen: ZAHLEN,
+  art: 'zahlen', stufen: ZAHLEN,
 
   loesungen(z, stufe, variante, n) {
     const e = ZAHLEN.at(stufe - 1);
@@ -208,7 +208,7 @@ export const zahlenModul = {
     }
   },
 
-  // Typische Denkfehler. `wert` gibt es nur, wo der Fehler genau eine Zahl ergibt (für Auswahlknöpfe).
+  // Typische Denkfehler. `wert` ist die eine falsche Zahl, die der Fehler ergibt, wo es genau eine gibt.
   fehler(a) {
     const l = a.loesung;
     const h = (id, werte) => meldung(`zahlen.fehler.${id}`, werte);
@@ -250,6 +250,13 @@ export const zahlenModul = {
       }];
       default: return [];
     }
+  },
+
+  // Fallen (Entscheidung 61): In welchen Denkfehler kann diese Aufgabe locken? Bisher nur die vergessene Null:
+  // Eine Zahl mit Null wie 407 oder 30 040 lockt dazu, die Null wegzulassen. Kehrt der Fehler beim Kind wieder,
+  // nimmt der Stapel mehr solche Zahlen.
+  fallen(a) {
+    return ['stellenwert', 'zahlwort'].includes(a.variante) && String(a.loesung).includes('0') ? ['nullen'] : [];
   },
 
   // Beispiel: die einfachste Aufgabe, die den Kniff der Stufe noch zeigt. Immer dieselbe.

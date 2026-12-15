@@ -8,7 +8,9 @@ gerade üben kann, was parallel laufen darf und wohin es beim Scheitern zurückg
 JavaScript-Code ohne Abhängigkeiten, mit Tests.
 
 **Spielen:** <https://ahaluma.github.io/primary-math/>. Zum Ausprobieren gibt es den ersten Knoten, Zahlen
-darstellen und ordnen, mit allen fünf Stufen. Noch ohne Profil und ohne Speichern.
+darstellen und ordnen, mit allen fünf Stufen. Das Spiel merkt sich jede Antwort auf dem Gerät, zeigt, welche
+Stufen gekonnt sind, und bringt in der nächsten Station mehr von dem, was beim Kind hakt (Entscheidung 61).
+Noch ohne Profil: ein Kind je Gerät, die Klasse wird beim ersten Start gewählt.
 Mit `?seed=123` hinter der Adresse kommt immer derselbe Stapel, etwa um einen Fehler nachzustellen.
 
 Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen steht in
@@ -26,8 +28,7 @@ Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen ste
   gerade üben kann.
 - **Klasse:** Neue Knoten öffnen nach Lernstand, höchstens eine Klasse voraus. Innerhalb eines offenen Knotens
   entscheidet nur der Lernstand.
-- **Gekonnt:** Station mit 10 Fragen, mindestens 8 ohne Hilfe und 9 insgesamt richtig (bei Auswahlfragen
-  10 richtig, 9 ohne Hilfe), an zwei verschiedenen Tagen. Eine Nachprüfung nach 30 Tagen, als normale Station.
+- **Gekonnt:** Station mit 10 Fragen, mindestens 8 ohne Hilfe und 9 insgesamt richtig, an zwei verschiedenen Tagen. Eine Nachprüfung nach 30 Tagen, als normale Station.
 - **Rückschritt:** Zweimal unter 5 von 10 richtig: Die direkten Vorgänger kommen als normale Stationen wieder dran.
   Wer dort nicht gekonnt ist, wird zurückgestuft. Sitzen alle, wird die Stufe mit Hilfen geübt.
 - **Start:** Leicht, mittel oder stark im Profil legt fest, wo das Kind beginnt. Eine Sprungprüfung gibt es nicht.
@@ -37,6 +38,8 @@ Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen ste
 - **Leitfaden:** Jeder Knoten folgt [docs/leitfaden.md](docs/leitfaden.md): Hilfe 1 der Weg, Hilfe 2 der erste
   Schritt mit Bild, dann die Lösung; Beispiel als „So geht das“; Schreibweise und Material wie im Schulbuch.
   `npm test` prüft das für jeden Knoten unter `src/knoten/`.
+- **Anpassung:** Gespeichert wird je Frage Form, Ergebnis, Fehlversuche, erkannter Denkfehler und Zeit. Die
+  nächste Station bringt schwere Formen öfter und lockt gezielt in wiederkehrende Fehler, etwa die vergessene Null.
 
 Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 132 Kanten.
 
@@ -49,12 +52,12 @@ Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 132 Kanten.
 | `src/stationen.mjs` | Stationen: Stapel, Prüfer, Helfer, Beispiel und Darstellung, gleich für alle Arten |
 | `src/knoten/` | Ein Modul je Aufgabenart. Vollständig: `zahlen.mjs`, Zahlen darstellen und ordnen, alle 5 Stufen |
 | `src/sprache/` | Mehrsprachigkeit: Meldungen, `sage` und der deutsche Katalog `de.mjs` |
-| `index.html`, `app/` | Das Spiel im Browser: `app/spiel.mjs` zeichnet, `app/ablauf.mjs` steuert eine Station, `app/stil.css` |
-| `werkzeug/server.mjs` | Kleiner Webserver für `npm start` |
+| `index.html`, `app/` | Das Spiel im Browser: `app/spiel.mjs` zeichnet, `app/ablauf.mjs` steuert eine Station, `app/speicher.mjs` speichert auf dem Gerät, `app/stil.css` |
+| `werkzeug/` | Kleiner Webserver für `npm start`, `tabellen.mjs` schreibt die Tabellen in `docs/modell.md` aus dem Code |
 | `test/` | Tests mit `node:test` |
 | `beispiele/` | Kleine Skripte, die den Wald, Beispielkinder und den ersten Knoten zeigen |
 | `docs/leitfaden.md` | Leitfaden für jeden Knoten: Hilfen, Beispiel, Schreibweise, Bilder, Tests. Die Regeln stehen nur hier |
-| `docs/modell.md` | Das Modell ausführlich |
+| `docs/modell.md` | Das Modell ausführlich, die eine vollständige Fassung |
 | `docs/entscheidungen.md` | Alle Entscheidungen mit Datum, je eine Zeile mit Verweis auf die Regel, wird sofort ergänzt |
 | `docs/anforderungen.md` | Anforderungen an die App: installierbar, offline, lokal, Elternseite, Bericht |
 | `docs/mehrsprachigkeit.md` | Design für Mehrsprachigkeit: Meldungen, Kataloge je Sprache |
@@ -70,6 +73,7 @@ npm start           # Spiel lokal unter http://localhost:8080
 npm run wald        # Wurzeln, Wald und Front am Start
 npm run kinder      # Beispielkinder: Rückschritt, Vorgreifen, Klassenstand
 npm run zahlen      # erster Knoten: je Stufe Beispiele, ein Stapel und die Hilfen
+npm run tabellen    # Tabellen der Arten in docs/modell.md aus dem Code neu schreiben
 ```
 
 ## Offen

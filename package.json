@@ -9,6 +9,7 @@
     "start": "node werkzeug/server.mjs",
     "test": "node --test test/*.test.mjs",
     "wald": "node beispiele/wald-zeigen.mjs",
+    "tabellen": "node werkzeug/tabellen.mjs",
     "kinder": "node beispiele/kinder.mjs",
     "zahlen": "node beispiele/zahlen-zeigen.mjs"
   }
