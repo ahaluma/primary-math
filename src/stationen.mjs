@@ -201,7 +201,9 @@ export const DARSTELLUNG = {
 // Die größte Zahl, die ein Bild zeigt oder fassen kann. An ihr wird die Grenze des Bildtyps geprüft.
 export function groessteZahl(b) {
   switch (b.typ) {
-    case 'plaettchen': case 'stellenmaterial': return b.da ?? 0;
+    case 'plaettchen': return b.da ?? 0;
+    // Material: die Zahl (da), dazu, was dazukommt oder weggeht (Analogie bei Plus und Minus, Entscheidung 72)
+    case 'stellenmaterial': return (b.da ?? 0) + (b.dazu ?? 0) + (b.weg ?? 0);
     // Felder: blaue Punkte (da), dazugelegte (dazu), weggenommene (weg) und leere Felder
     case 'hunderterfeld': return (b.da ?? 0) + (b.dazu ?? 0) + (b.weg ?? 0);
     case 'zehnerfeld': case 'zwanzigerfeld': return (b.da ?? 0) + (b.dazu ?? 0) + (b.weg ?? 0) + (b.leer ?? 0);

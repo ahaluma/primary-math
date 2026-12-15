@@ -368,6 +368,22 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
     - Die Anweisung heißt „Rechne im Kopf.“, ohne Bild in der Frage.
     → [modell.md](modell.md#dritter-knoten-plus-und-minus-im-kopf), [leitfaden.md](leitfaden.md#5-bilder-material-wie-im-schulbuch)
 
+72. **Plus und Minus im Kopf nach Prüfung gegen den Leitfaden nachgebessert** (15. Dezember 2026). Eine Prüfung
+    fand fünf Stellen, alle sind behoben:
+    - Die Ursachen `uebertrag` und `kleiner_von_groesser` haben ihre Wurzel in Stufe 3 statt 5. Erkannt werden sie
+      schon bis 20 (8 + 8 → 6, 13 − 8 → 15). Mit Wurzel 5 hätte ein Kind in Klasse 1, bei dem sich der Fehler hält,
+      die Wiederholung der Wurzel nie bekommen, weil sie nur für eine schon erreichte Stufe kommt.
+    - + 1 und − 1 (bei den Zehnern + 10) kommen nur noch, wo keine andere Zahl passt. Vorher war es etwa jede dritte
+      Aufgabe in Stufe 1, 2 und 4, etwa 19 − 1, 15 − 1, 16 − 1 und 17 − 1 in einem Stapel.
+    - Analogieaufgaben bis 999 haben ein Hilfebild: Stellenmaterial ohne Bündeln, die erste Zahl blau, was dazukommt
+      rot, was weggeht durchgestrichen (8 und 5 Zehnerstangen bei 80 + 50). Darüber bleibt es ohne Hilfebild.
+    - Stufe 4 heißt im Wald „bis 100 ohne Übergang, Analogieaufgaben“ und hat jetzt die Variante Analogie
+      (30 + 40 wie 3 + 4, Beispiel 30 + 20). `zehner` hat dafür immer Einer (34 + 20), damit sich die Varianten nicht
+      überschneiden. Gewählt, damit der Code zum Namen der Stufe passt, statt die Stufe umzubenennen.
+    - „Stellen vermischt“ ist erst ab Stufe 4 eine Falle. Bis 20 wird der Fehler weiter erkannt, aber „Fehler
+      finden“ zeigt nicht 11 + 6 = 71.
+    → [modell.md](modell.md#dritter-knoten-plus-und-minus-im-kopf), [leitfaden.md](leitfaden.md#2-aufgaben)
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

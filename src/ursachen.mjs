@@ -24,9 +24,9 @@ export const URSACHEN = {
     wurzel: { art: 'zerlegen', stufe: 3 } },   // zu 100 ergänzen
   // Plus und Minus im Kopf (Entscheidung 71). Kommen später beim halbschriftlichen und schriftlichen Rechnen wieder.
   uebertrag: { text: 'Beim Plus über den Zehner den Übertrag vergessen, jede Stelle für sich (47 + 8 = 45)',
-    wurzel: { art: 'plusminus', stufe: 5 } },   // bis 100 mit Übergang
+    wurzel: { art: 'plusminus', stufe: 3 } },   // bis 20 mit Übergang, wo er zuerst vorkommt (Entscheidung 72)
   kleiner_von_groesser: { text: 'Beim Minus an jeder Stelle die kleinere Ziffer von der größeren abgezogen (53 − 8 = 55)',
-    wurzel: { art: 'plusminus', stufe: 5 } },
+    wurzel: { art: 'plusminus', stufe: 3 } },
 };
 
 // Welcher erkannte Denkfehler zu welcher Ursache gehört, je Art und Variante. '*' gilt für alle Varianten der Art.

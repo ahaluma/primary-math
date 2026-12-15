@@ -8,11 +8,14 @@
 // Jede Aufgabe ist „a + b = ☐“ oder „a − b = ☐“. Eine Variante ist ein Rechenweg:
 //   plus, minus            6 + 3, 8 − 3            bis 10 im Zehnerfeld legen
 //   plus_einer, minus_einer   13 + 4, 34 + 5, 38 − 5   erst die Einer, die Zehner bleiben (Analogie zu 3 + 4)
-//   zehner                 34 + 20, 70 − 40         erst die Zehner, die Einer bleiben
+//   zehner                 34 + 20, 78 − 40         erst die Zehner, die Einer bleiben
 //   plus_uebergang, minus_uebergang   8 + 5, 47 + 8, 380 + 40, 7800 + 400, 53 − 8, 403 − 6 …
 //                          in zwei Schritten über den Zehner, Hunderter, Tausender oder Zehntausender
-//   analog                 80 + 50 wie 8 + 5, 45 000 + 8000 wie 45 + 8   mit Zehnern, Hundertern, Tausendern
-//                          rechnen wie mit Einern
+//   analog                 30 + 40 wie 3 + 4, 80 + 50 wie 8 + 5, 45 000 + 8000 wie 45 + 8   mit Zehnern,
+//                          Hundertern, Tausendern rechnen wie mit Einern
+//
+// Aufgaben mit + 1 oder − 1 (bei den Zehnern + 10) kommen nur, wo es nicht anders geht: Sie zeigen den Kniff der
+// Stufe nicht (Entscheidung 72).
 
 import { zahl } from '../stationen.mjs';
 import { meldung } from '../sprache/index.mjs';
@@ -21,7 +24,7 @@ export const PLUSMINUS = [
   { klasse: 1, max: 10, varianten: ['plus', 'minus'] },
   { klasse: 1, max: 20, varianten: ['plus_einer', 'minus_einer'] },
   { klasse: 1, max: 20, varianten: ['plus_uebergang', 'minus_uebergang'] },
-  { klasse: 2, max: 100, varianten: ['plus_einer', 'minus_einer', 'zehner'] },
+  { klasse: 2, max: 100, varianten: ['plus_einer', 'minus_einer', 'zehner', 'analog'] },
   { klasse: 2, max: 100, varianten: ['plus_uebergang', 'minus_uebergang'] },
   { klasse: 3, max: 1000, varianten: ['analog', 'plus_uebergang', 'minus_uebergang'] },
   { klasse: 4, max: 100000, varianten: ['analog', 'plus_uebergang', 'minus_uebergang'] },
@@ -32,6 +35,9 @@ const GLEICH = zeichen('gleich');
 const ohneNullen = (n) => String(n).replace(/0/g, '');
 // Bis 20 zählen viele Kinder noch: Nur dort ist „eins daneben“ ein erkennbarer Zählfehler (Entscheidung 70).
 const GEZAEHLT = [1, 2, 3];
+// „Stellen vermischt“ (34 + 5 = 84) ist erst ab Stufe 4 eine Falle: Bis 20 käme „Fehler finden“ mit 11 + 6 = 71,
+// einer Zahl, die ein Kind in Klasse 1 nicht schreibt (Entscheidung 72). Erkannt wird der Fehler trotzdem.
+const STELLEN_FALLE_AB = 4;
 
 export const ergebnis = ({ a, b, minus }) => (minus ? a - b : a + b);
 
@@ -80,6 +86,15 @@ function verschiedene(z, n, ziehe) {
   return [...liste, ...wiederholt];
 }
 
+// Hilfebild der Analogie: die erste Zahl als Stangen oder Platten in Blau, was dazukommt in Rot, was weggeht
+// durchgestrichen, wie beim Zehnerfeld. 80 + 50: 8 Stangen und 5 Stangen; 130 − 60: 7 Stangen und 6 weggenommene.
+function material(x) {
+  const { k } = analogie(x), s = k === 100 ? 'H' : 'Z', { a, b, minus, loesung: c } = x;
+  return minus
+    ? { typ: 'stellenmaterial', da: c, weg: b, stellen: [{ k: s, z: c / k }, { k: s, z: b / k, teil: 'weg' }] }
+    : { typ: 'stellenmaterial', da: a, dazu: b, stellen: [{ k: s, z: a / k }, { k: s, z: b / k, teil: 'dazu' }] };
+}
+
 // ---------- Das Modul ----------
 export const plusminusModul = {
   art: 'plusminus', stufen: PLUSMINUS,
@@ -89,12 +104,14 @@ export const plusminusModul = {
   loesungen(z, stufe, variante, n) {
     const mitEinern = (a, b, max = 9) => { let x; do x = z.zahl(a, b); while (x % 10 === 0 || x % 10 > max); return x; };
     const ziehe = {
-      plus: () => z.zahl(2, 10),
-      minus: () => z.zahl(1, 9),
+      // Lösungen, bei denen mehr als + 1 oder − 1 möglich ist: 1 + 1 und 9 − 8 … nicht (Entscheidung 72)
+      plus: () => z.zahl(3, 10),
+      minus: () => z.zahl(1, 8),
       // Die Einer der Lösung reichen für beide Zahlen: 13 + 4 = 17, nicht 10 + 7
-      plus_einer: () => (stufe === 2 ? z.zahl(12, 19) : z.zahl(2, 9) * 10 + z.zahl(2, 9)),
-      minus_einer: () => (stufe === 2 ? z.zahl(11, 18) : mitEinern(21, 98, 8)),
-      zehner: () => z.zahl(10, 99),
+      plus_einer: () => (stufe === 2 ? z.zahl(13, 19) : z.zahl(2, 9) * 10 + z.zahl(3, 9)),
+      minus_einer: () => (stufe === 2 ? z.zahl(11, 17) : mitEinern(21, 97, 7)),
+      // mit Einern: 34 + 20. Reine Zehner (30 + 40) sind Analogieaufgaben.
+      zehner: () => mitEinern(11, 99),
       plus_uebergang: () => ({
         3: () => z.zahl(11, 18),
         5: () => mitEinern(21, 98, 8),
@@ -111,9 +128,11 @@ export const plusminusModul = {
         // unter den Tausender: 8200 − 400 = 7800, oder unter den Zehntausender: 40 300 − 600 = 39 700
         7: () => (z.zahl(0, 1) ? z.zahl(1, 98) * 1000 + z.zahl(2, 9) * 100 : z.zahl(1, 9) * 10000 - 1000 + z.zahl(2, 9) * 100),
       })[stufe](),
+      // Stufe 4: Zehner bis 100 (70 = 30 + 40 wie 7 = 3 + 4)
       // Stufe 6: Zehner über den Hunderter (130 = 80 + 50, 70 = 130 − 60) oder Hunderter (700 = 300 + 400)
       // Stufe 7: Tausender (53 000 = 45 000 + 8000, 7000 = 13 000 − 6000)
-      analog: () => (stufe === 6 ? z.wahl([() => z.zahl(11, 18) * 10, () => z.zahl(2, 9) * 10, () => z.zahl(2, 9) * 100])()
+      analog: () => (stufe === 4 ? z.zahl(3, 10) * 10
+        : stufe === 6 ? z.wahl([() => z.zahl(11, 18) * 10, () => z.zahl(2, 9) * 10, () => z.zahl(2, 9) * 100])()
         : z.zahl(2, 98) * 1000),
     }[variante];
     if (!ziehe) throw new Error(`Unbekannte Variante ${variante}`);
@@ -128,16 +147,19 @@ export const plusminusModul = {
     const minus = (b) => (b >= 1 && c + b <= max ? { ...basis, a: c + b, b, minus: true } : null);
     const pruefe = (x, ok) => (x && ok(x) ? x : null);
     const e = c % 10, zc = Math.floor(c / 10);
+    // eine Zahl von 1 bis n, die 1 nur, wenn es nicht anders geht (Entscheidung 72)
+    const ohneEins = (n) => z.zahl(n >= 2 ? 2 : 1, n);
     switch (variante) {
-      case 'plus': return plus(z.zahl(1, c - 1));
-      case 'minus': return minus(z.zahl(1, 10 - c));
+      case 'plus': return plus(ohneEins(c - 1));
+      case 'minus': return minus(ohneEins(10 - c));
       // 13 + 4: Die Einer von a sind mindestens 1, die Einer bleiben unter 10
-      case 'plus_einer': return e >= 2 ? plus(z.zahl(1, e - 1)) : null;
-      case 'minus_einer': return e >= 1 && e <= 8 ? minus(z.zahl(1, 9 - e)) : null;
+      case 'plus_einer': return e >= 2 ? plus(ohneEins(e - 1)) : null;
+      case 'minus_einer': return e >= 1 && e <= 8 ? minus(ohneEins(9 - e)) : null;
       case 'zehner': {
+        // + 10 und − 10 nur, wenn es nicht anders geht: 34 + 20 lieber als 44 + 10
         const moeglich = [];
-        if (zc >= 2) moeglich.push(() => plus(z.zahl(1, zc - 1) * 10));
-        if (zc <= 8) moeglich.push(() => minus(z.zahl(1, 9 - zc) * 10));
+        if (zc >= 3) moeglich.push(() => plus(ohneEins(zc - 1) * 10));
+        if (zc <= 7) moeglich.push(() => minus(ohneEins(9 - zc) * 10));
         return moeglich.length ? z.wahl(moeglich)() : null;
       }
       case 'plus_uebergang': {
@@ -156,7 +178,14 @@ export const plusminusModul = {
       }
       case 'analog': {
         // kleine Aufgabe x ± y = w mit einstelligem y, dann mal k
-        const k = stufe === 6 && c % 100 === 0 ? 100 : stufe === 6 ? 10 : 1000, w = c / k;
+        const k = stufe === 6 && c % 100 === 0 ? 100 : stufe === 6 || stufe === 4 ? 10 : 1000, w = c / k;
+        // Stufe 4: bis 100 ohne Übergang, 30 + 40 oder 70 − 40
+        if (stufe === 4) {
+          const moeglich = [];
+          if (w >= 3) moeglich.push(() => plus(ohneEins(w - 1) * 10));
+          if (w <= 8) moeglich.push(() => minus(ohneEins(10 - w) * 10));
+          return z.wahl(moeglich)();
+        }
         if (k === 100) return z.zahl(0, 1) && w <= 8 ? minus(z.zahl(1, 9 - w) * 100) : plus(z.zahl(1, w - 1) * 100);
         if (k === 10) return w >= 11 ? pruefe(plus(z.zahl(w - 9, 9) * 10), (x) => x.a < 100)
           : minus(z.zahl(11 - w, 9) * 10);
@@ -205,9 +234,11 @@ export const plusminusModul = {
     return raus;
   },
 
-  // Fallen (Entscheidungen 61 und 62): Übertrag, kleiner von größer, Stellen vermischt und die vergessene Null.
+  // Fallen (Entscheidungen 61 und 62): Übertrag, kleiner von größer, Stellen vermischt (ab Stufe 4) und die
+  // vergessene Null.
   fallen(x) {
-    return this.fehler(x).map((f) => f.art).filter((art) => ['ohne_uebertrag', 'kleiner_von_groesser', 'stellen_vermischt', 'nullen'].includes(art));
+    return this.fehler(x).map((f) => f.art).filter((art) => ['ohne_uebertrag', 'kleiner_von_groesser', 'stellen_vermischt', 'nullen'].includes(art))
+      .filter((art) => art !== 'stellen_vermischt' || x.stufe >= STELLEN_FALLE_AB);
   },
 
   // Fehler finden (Entscheidung 63): die falsche Antwort, die der Denkfehler bei dieser Aufgabe ergibt.
@@ -226,7 +257,7 @@ export const plusminusModul = {
       zehner: { 4: p(32, 20) },
       plus_uebergang: { 3: p(9, 2), 5: p(48, 3), 6: p(390, 20), 7: p(4900, 200) },
       minus_uebergang: { 3: m(11, 2), 5: m(51, 3), 6: m(410, 20), 7: m(5100, 200) },
-      analog: { 6: p(90, 20), 7: p(9000, 2000) },
+      analog: { 4: p(30, 20), 6: p(90, 20), 7: p(9000, 2000) },
     };
     return tabelle[variante]?.[stufe] ?? null;
   },
@@ -239,14 +270,15 @@ export const plusminusModul = {
   // Darstellung hochkant, ohne Bild in der Frage. Hilfebilder (mit Hilfe 2): bis 10 das Zehnerfeld, bis 20 das
   // Zwanzigerfeld, bis 100 ohne Übergang das Hunderterfeld. Die erste Zahl in Blau, was dazukommt in Rot, was
   // weggeht durchgestrichen. Beim Übergang ab 21 der Rechenstrich mit zwei Sprüngen (sprungstrich), bei Minus
-  // nach links, beschriftet nur mit der ersten Zahl. Analogieaufgaben haben kein Hilfebild.
+  // nach links, beschriftet nur mit der ersten Zahl. Analogieaufgaben bis 999 zeigen Stellenmaterial: Zehnerstangen
+  // oder Hunderterplatten, ohne zu bündeln (8 Stangen und 5 Stangen, Entscheidung 72). Darüber kein Hilfebild.
   darstellung(x) {
     const { a, b, minus, loesung: c } = x;
     const zeile = [{ zahl: a }, zeichen(minus ? 'minus' : 'plus'), { zahl: b }, GLEICH, { feld: 'zahl' }];
     const feld = (typ, groesse) => (minus ? { typ, da: c, weg: b, leer: groesse - a } : { typ, da: a, dazu: b, leer: groesse - c });
     let bildAlsHilfe = null;
     const groesste = Math.max(a, c), u = x.variante.endsWith('uebergang') ? uebergang(x) : null;
-    if (x.variante === 'analog') bildAlsHilfe = null;
+    if (x.variante === 'analog') bildAlsHilfe = groesste <= 999 ? material(x) : null;
     else if (groesste <= 10 && x.stufe === 1) bildAlsHilfe = feld('zehnerfeld', 10);
     else if (groesste <= 20) bildAlsHilfe = feld('zwanzigerfeld', 20);
     else if (u) bildAlsHilfe = { typ: 'sprungstrich', start: a, schritte: [u.erster, u.zweiter].map((s) => (minus ? -s : s)), beschriftet: [a] };

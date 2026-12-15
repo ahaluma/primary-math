@@ -40,6 +40,9 @@ Ablauf aus `app/`. Ein Knoten zeichnet nichts selbst.
   verschiedene hergibt: `loesungen` liefert zuerst alle verschiedenen, Wiederholungen nur dahinter.
 - **Im Zahlenraum der Stufe.** Jede Lösung, die eine Zahl ist, liegt im Zahlenraum der Stufe, auch beim Bündeln
   (Stufe 4: 100 bis 1000). Ausgenommen ist nur eine einzelne Ziffer als Lösung (Stelle ablesen).
+- **Keine Aufgabe, die den Kniff nicht zeigt.** + 1 und − 1 (bei Zehnern + 10) nur, wo keine andere Zahl passt
+  (Entscheidung 72). Eine Falle nur, wo ihre falsche Antwort im Zahlenraum der Stufe ein Fehler ist, den Kinder dort
+  wirklich machen: bis 20 kein „Fehler finden“ mit 11 + 6 = 71.
 - **Typische Fehler hervorlocken.** Die Zahlen so wählen, dass die bekannten Fehler vorkommen können: Nullen im
   Innern (407, 30 050, nie nur am Ende), Zahlendreher, Nachbarn an einer Stelle, Übergänge. Welche Fehler je
   Aufgabenart typisch sind, steht in der Übersicht
@@ -87,7 +90,7 @@ gezeichnet. Ein neuer Typ braucht alle drei.
 | `plaettchen` | Mengen zählen | rote Plättchen ungeordnet im Raster, in mindestens zwei Reihen. In der Frage antippbar: angetippt heißt gezählt |
 | `zehnerfeld`, `zwanzigerfeld` | bis 10 und bis 20, Kraft der Fünf | 2 × 5 Punkte, zweimal nebeneinander. Erste Zahl blau (`da`), was dazukommt rot (`dazu`), was weggeht blass und durchgestrichen (`weg`, Entscheidung 71) |
 | `hunderterfeld` | bis 100 | 10 × 10 Punkte, volle Zehnerstreifen, mit `dazu` und `weg` wie das Zehnerfeld |
-| `stellenmaterial` | Stellenwerte bis 999 | Hunderterplatten, Zehnerstangen, Einerpunkte. Bei 1Z 8E eine Stange und 8 Punkte |
+| `stellenmaterial` | Stellenwerte bis 999, Analogie bei Plus und Minus | Hunderterplatten, Zehnerstangen, Einerpunkte. Bei 1Z 8E eine Stange und 8 Punkte. Eine Gruppe mit `teil: 'dazu'` ist rot, mit `teil: 'weg'` durchgestrichen; bei 80 + 50 acht und fünf Stangen, ungebündelt (Entscheidung 72) |
 | `stellenwerttafel` | Stellenwerte, Bündeln, Stelle ablesen | Tafel mit Kürzeln. In der Frage mit Ziffern, als Hilfebild immer leer zum Eintragen |
 | `rechenstrich` | Nachbarzehner, später Plus und Minus | Strich mit Einerstrichen, beschriftet nur die Zahlen in `beschriftet`, die Zahlen der Aufgabe |
 | `sprungstrich` | Ergänzen und Rechnen in Schritten ab 100 | Rechenstrich ohne Einteilung, ein Bogen je Schritt, nicht maßstabsgetreu. Beschriftet nur die Zahlen der Aufgabe, die Bögen tragen keine Zahl (Entscheidung 70). Schritte unter 0 (Minus) gehen von rechts nach links (Entscheidung 71) |
@@ -186,7 +189,7 @@ Werten, der Katalog schreibt sie. Gespeichert werden nie Texte. Einzelheiten in 
 
 ## Offen
 
-- **Zerlegen und Ergänzen** (Entscheidung 69) und **Plus und Minus im Kopf** (Entscheidung 71) sind nach diesem
+- **Zerlegen und Ergänzen** (Entscheidung 69) und **Plus und Minus im Kopf** (Entscheidungen 71 und 72) sind nach diesem
   Leitfaden neu gebaut, Plus und Minus nach dem Entfernen des frühen Entwurfs (Entscheidung 59).
 - Im Spiel wählbar sind die Knoten in `src/module.mjs`: Zahlen darstellen und ordnen, Zerlegen und Ergänzen sowie
   Plus und Minus im Kopf.

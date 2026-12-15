@@ -129,8 +129,8 @@ die Denkfehler einer Art zu den Ursachen.
 | `zahlendreher` | `vertauscht` bei Stellenwert, Zahlwort und Hunderterfeld | | | Zahlen Stufe 3 |
 | `um_eins` | `um_eins` | `um_eins` | `um_eins` (bis 20) | Zahlen Stufe 1 |
 | `stellen_einzeln` | | `jede_stelle_zehn` (37 + 73 = 100) | | Zerlegen Stufe 3 (Entscheidung 69) |
-| `uebertrag` | | | `ohne_uebertrag` (47 + 8 = 45) | Plus und Minus Stufe 5 (Entscheidung 71) |
-| `kleiner_von_groesser` | | | `kleiner_von_groesser` (53 − 8 = 55) | Plus und Minus Stufe 5 (Entscheidung 71) |
+| `uebertrag` | | | `ohne_uebertrag` (47 + 8 = 45) | Plus und Minus Stufe 3 (Entscheidungen 71 und 72) |
+| `kleiner_von_groesser` | | | `kleiner_von_groesser` (53 − 8 = 55) | Plus und Minus Stufe 3 (Entscheidungen 71 und 72) |
 
 `denkfehler(kind, ereignisse)` geht alle Stationen des Kindes der Reihe nach durch, über alle Arten und Stufen,
 und liefert je Ursache den Zustand:

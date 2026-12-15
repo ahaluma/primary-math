@@ -276,22 +276,28 @@ zuerst, a und b werden darum gewählt. Der Prüfer rechnet a ± b nach. Eine Var
 
 | Stufe (Klasse) | Varianten | Aufgaben | Hilfebild | Beispiel |
 | --- | --- | --- | --- | --- |
-| S1 (K1) bis 10 | Plus · Minus | 6 + 3 · 8 − 3 | Zehnerfeld: erste Zahl blau, dazu rot, weg durchgestrichen | 3 + 2 · 5 − 2 |
+| S1 (K1) bis 10 | Plus · Minus | 6 + 3 · 8 − 3, nicht 1 + 1 | Zehnerfeld: erste Zahl blau, dazu rot, weg durchgestrichen | 3 + 2 · 5 − 2 |
 | S2 (K1) bis 20 ohne Übergang | Plus mit Einern · Minus mit Einern | 13 + 4 · 17 − 5, Einer nie 0 | Zwanzigerfeld | 12 + 3 · 15 − 3 |
 | S3 (K1) bis 20 mit Übergang | Plus über 10 · Minus über 10 | 8 + 5 · 13 − 5 | Zwanzigerfeld | 9 + 2 · 11 − 2 |
-| S4 (K2) bis 100 ohne Übergang | Plus mit Einern · Minus mit Einern · Zehner | 34 + 5 · 38 − 5 · 34 + 20, 70 − 40 | Hunderterfeld | 32 + 4 · 36 − 4 · 32 + 20 |
+| S4 (K2) bis 100 ohne Übergang | Plus mit Einern · Minus mit Einern · Zehner · Analogie | 34 + 5 · 38 − 5 · 34 + 20, 78 − 40 · 30 + 40, 70 − 40 | Hunderterfeld · Material: Zehnerstangen | 32 + 4 · 36 − 4 · 32 + 20 · 30 + 20 |
 | S5 (K2) bis 100 mit Übergang | Plus über den Zehner · Minus über den Zehner | 47 + 8 · 53 − 8 | Rechenstrich mit zwei Sprüngen (`sprungstrich`), bei Minus nach links | 48 + 3 · 51 − 3 |
-| S6 (K3) bis 1000 | Analogie · Plus über den Hunderter · Minus über den Hunderter | 80 + 50, 130 − 60, 300 + 400 · 380 + 40, 397 + 5 · 420 − 50, 403 − 6 | keins · Rechenstrich mit Sprüngen | 90 + 20 · 390 + 20 · 410 − 20 |
+| S6 (K3) bis 1000 | Analogie · Plus über den Hunderter · Minus über den Hunderter | 80 + 50, 130 − 60, 300 + 400 · 380 + 40, 397 + 5 · 420 − 50, 403 − 6 | Material: Zehnerstangen oder Hunderterplatten · Rechenstrich mit Sprüngen | 90 + 20 · 390 + 20 · 410 − 20 |
 | S7 (K4) bis 100 000 | Analogie · Plus über den Tausender · Minus über den Tausender | 45 000 + 8000, 13 000 − 6000 · 7800 + 400, 39 700 + 600 · 8200 − 400, 40 300 − 600 | keins · Rechenstrich mit Sprüngen | 9000 + 2000 · 4900 + 200 · 5100 − 200 |
 
 Beim Übergang geht die Aufgabe immer in zwei Schritten über die größte Stufenzahl dazwischen (`uebergang` im Modul):
 47 + 8 über 50, 397 + 5 über 400, 39 700 + 600 über 40 000. Ab S6 hat etwa die Hälfte der Plus-Lösungen eine Null im
 Innern (402, 40 300).
 
+Aufgaben mit + 1 oder − 1 (bei den Zehnern + 10 oder − 10) kommen nur, wo keine andere Zahl passt, also fast nie
+(Entscheidung 72): Sie zeigen den Kniff der Stufe nicht. `zehner` hat immer Einer (34 + 20), reine Zehner wie
+30 + 40 sind Analogieaufgaben. Die Analogie zeigt bis 999 als Hilfebild Stellenmaterial ohne Bündeln: bei 80 + 50
+acht blaue und fünf rote Zehnerstangen, bei 130 − 60 sieben Stangen und sechs durchgestrichene, bei 300 + 400
+Hunderterplatten. Über 999 hat sie kein Hilfebild.
+
 **Helfer.** Bis 10: „Denk an das Zehnerfeld: Lege die erste Zahl, dann die zweite dazu.“, „Lege 6 Punkte, dann 3
 dazu. Wie viele sind es?“, „6 + 3 = 9“. Erst die Einer: „Rechne zuerst mit den Einern. Die Zehner bleiben.“,
-„4 + 5 = 9. Dann 30 + 9 = ?“, „34 + 5 = 39“. Erst die Zehner: „3Z + 2Z = 5Z. Dann 50 + 4 = ?“, ohne Einer
-„4Z + 3Z = 7Z. 7Z = ?“, also nach der Zahl gefragt, nicht nach der Ziffer (Entscheidung 70). Übergang: „Rechne in
+„4 + 5 = 9. Dann 30 + 9 = ?“, „34 + 5 = 39“. Erst die Zehner: „3Z + 2Z = 5Z. Dann 50 + 4 = ?“. Analogie mit Zehnern:
+„4 + 3 = 7. Also 4Z + 3Z = 7Z. 7Z = ?“, also nach der Zahl gefragt, nicht nach der Ziffer (Entscheidung 70). Übergang: „Rechne in
 Schritten: erst bis zum nächsten Zehner, dann weiter.“ (bis 20: „erst bis 10“), „47 + 3 = 50. Dann 50 + 5 = ?“,
 „47 + 3 + 5 = 55“. Analogie: „Rechne mit Zehnern wie mit Einern.“, „8 + 5 = 13. Also 8Z + 5Z = 13Z. 13Z = ?“,
 „80 + 50 = 130“.
@@ -302,13 +308,14 @@ Schritten: erst bis zum nächsten Zehner, dann weiter.“ (bis 20: „erst bis 1
 | --- | --- | --- | --- |
 | Übertrag vergessen, jede Stelle für sich | 47 + 8 → 45, 397 + 5 → 392 | ja, bei jedem Plus mit Übergang | `uebertrag` (neu) |
 | kleine Ziffer von der großen abgezogen | 53 − 8 → 55, 420 − 50 → 430 | ja, bei jedem Minus mit Übergang | `kleiner_von_groesser` (neu) |
-| Stellen vermischt | 34 + 5 → 84, 34 + 20 → 36 | ja, ohne Übergang bis 100 | nur hier |
+| Stellen vermischt | 34 + 5 → 84, 34 + 20 → 36 | ja, ohne Übergang bis 100 (S4); bis 20 nur erkannt, weil 11 + 6 = 71 kein Fehler aus Klasse 1 ist | nur hier |
 | Null weggelassen | 397 + 5 → 42, 80 + 50 → 13 | ja, bei jeder Lösung mit Null ab 10 | `null_platzhalter` |
 | Rechenzeichen vertauscht | 9 − 4 → 13 | nein | nur hier |
 | eins daneben | 8 + 5 → 12 oder 14, nur bis 20, wo das Kind zählt | nein | `um_eins` |
 
-`uebertrag` und `kleiner_von_groesser` sind neue Ursachen mit der Wurzel Plus und Minus S5, weil dieselben Fehler
-beim halbschriftlichen und schriftlichen Rechnen wiederkommen. `test/plusminus.test.mjs` prüft die Einzelfälle,
+`uebertrag` und `kleiner_von_groesser` sind neue Ursachen, weil dieselben Fehler beim halbschriftlichen und
+schriftlichen Rechnen wiederkommen. Ihre Wurzel ist Plus und Minus S3, bis 20 mit Übergang: Dort kommen sie zuerst
+vor (8 + 8 → 6, 13 − 8 → 15), und dort sind sie am einfachsten zu üben (Entscheidung 72). `test/plusminus.test.mjs` prüft die Einzelfälle,
 `npm run plusminus` zeigt je Stufe Beispiele, einen Stapel und die Hilfen.
 
 ## Datenformat und Algorithmen
