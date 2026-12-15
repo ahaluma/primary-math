@@ -64,6 +64,23 @@ export function loescheKind(ablage, s, id) {
 // Sicherung als Datei: der Speicherstand als Text. Laden prüft alles, bevor etwas übernommen wird; bei einem
 // Fehler bleibt alles, wie es war.
 export const sicherung = (s) => speichern(s.kinder, s.ereignisse);
+
+// Erinnerung an die Sicherung (Entscheidung 67). Unter SICHERUNG steht, wann zuletzt gesichert wurde und wie viele
+// Stationen es da gab. Fällig ist sie, wenn seitdem ERINNERN.stationen neue Stationen dazukamen und
+// ERINNERN.tage vergangen sind. Ohne jede Sicherung zählt jede Station als neu.
+export const SICHERUNG = `${SCHLUESSEL}-sicherung`;
+export const ERINNERN = { stationen: 10, tage: 7 };
+const stationenIn = (s) => s.ereignisse.filter((e) => e.typ === 'station').length;
+export function merkeSicherung(ablage, s, tag = heute()) {
+  ablage.setItem(SICHERUNG, JSON.stringify({ tag, stationen: stationenIn(s) }));
+}
+export function sicherungFaellig(ablage, s, tag = heute()) {
+  let zuletzt = null;
+  try { zuletzt = JSON.parse(ablage.getItem(SICHERUNG) ?? 'null'); } catch { zuletzt = null; }
+  const neu = Math.max(0, stationenIn(s) - (zuletzt?.stationen ?? 0));
+  const tage = zuletzt?.tag ? Math.round((Date.parse(tag) - Date.parse(zuletzt.tag)) / 86400000) : Infinity;
+  return { faellig: neu >= ERINNERN.stationen && tage >= ERINNERN.tage, neu, zuletzt: zuletzt?.tag ?? null };
+}
 export const dateiname = (tag = heute()) => `primary-math-${tag}.json`;
 export function ladeSicherung(ablage, s, text) {
   const neu = laden(text);
@@ -72,6 +89,7 @@ export function ladeSicherung(ablage, s, text) {
   s.ereignisse = neu.ereignisse;
   sichere(ablage, s);
   if (!s.kinder.some((k) => k.id === ablage.getItem(AKTIV))) ablage.setItem(AKTIV, '');
+  merkeSicherung(ablage, s);
   return { ok: true, kinder: s.kinder.length, ereignisse: s.ereignisse.length };
 }
 

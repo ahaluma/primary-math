@@ -280,12 +280,21 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
     - Gespeichert wird weiter im `localStorage`, nicht in IndexedDB. Ein Stand mit 1 000 Stationen ist etwa
       1 MB groß, der Browser erlaubt rund 5 MB. Der Wechsel kommt, wenn der Stand in die Nähe davon wächst.
     → [anforderungen.md](anforderungen.md), [datenmodell.md](datenmodell.md)
+67. **Anleitung zum Installieren und Erinnerung an die Sicherung** (Hinweise zur Umsetzung in den Anforderungen).
+    - Die Elternseite zeigt unten „Auf den Startbildschirm“, solange die App nicht installiert ist: Bietet der
+      Browser das Installieren an (Chrome, Edge, Android), einen Knopf; auf iPhone und iPad den Weg über Teilen in
+      Safari; sonst den Weg über das Menü des Browsers (`wieInstallieren`). Dazu warum: offline und auf iOS kein
+      Löschen durch den Browser.
+    - Erinnerung an die Sicherung, wenn seit der letzten Sicherung 10 neue Stationen dazukamen und 7 Tage vergangen
+      sind (`ERINNERN`), ohne jede Sicherung nach 10 Stationen. Dann steht oben auf der Elternseite ein Hinweis mit
+      Knopf, und der Link im Spiel heißt „Für Eltern: Sicherung fällig“. Laden aus einer Datei zählt als Sicherung.
+      Wann zuletzt gesichert wurde, steht unter `primary-math-sicherung`, nicht im Speicherstand.
+    → [anforderungen.md](anforderungen.md), [datenmodell.md](datenmodell.md)
 
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
 - Prüfen lassen, ob jede der 132 Kanten wirklich gebraucht wird.
-- Anleitung zur Installation und Erinnerung an die Sicherung als Datei (Anforderungen, Hinweise zur Umsetzung).
 - Wechsel zu IndexedDB, wenn der Speicherstand groß wird (66).
 
 Vorschlag vom 15. Dezember 2026, noch nicht angenommen:

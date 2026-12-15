@@ -89,7 +89,7 @@ Siehe auch [docs/entscheidungen.md](docs/entscheidungen.md).
 - Die Stufen für Klasse 4 sind ein Vorschlag, weil der Bildungsplan dort nur Themen nennt. Sie sollten mit
   einer Lehrkraft oder einem Hamburger Schulbuch abgeglichen werden.
 - Ob jede Kante wirklich gebraucht wird, sollte eine Lehrkraft prüfen.
-- Was an der App noch fehlt (Anleitung zur Installation, Erinnerung an die Sicherung), steht in [docs/anforderungen.md](docs/anforderungen.md).
+- Die Anforderungen an die App stehen in [docs/anforderungen.md](docs/anforderungen.md).
 - Vollständig umgesetzt ist bisher nur der Knoten Zahlen darstellen und ordnen. Die nächsten Knoten werden nach
   dem [Leitfaden](docs/leitfaden.md) gebaut.
 - Sprachen: Deutsch, dann Englisch. Was nur Nepali braucht (Devanagari-Ziffern, Lakh, Schrift), kommt danach.

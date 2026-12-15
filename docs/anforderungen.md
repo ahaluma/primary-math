@@ -3,8 +3,8 @@
 Stand: 15. Dezember 2026. Die zugehörigen Entscheidungen 25 bis 28 stehen in [entscheidungen.md](entscheidungen.md).
 Gebaut ist das Spiel auf GitHub Pages mit dem Knoten Zahlen darstellen und ordnen, hochkant, installierbar und
 offline (Entscheidung 65). Es speichert jede Station im `localStorage` und passt die nächste Station an (61 bis 63).
-Die Elternseite mit Profilen, Sicherung als Datei und Bericht ist gebaut (66). Es fehlen noch die Anleitung zur
-Installation und die Erinnerung an die Sicherung.
+Die Elternseite mit Profilen, Sicherung als Datei und Bericht ist gebaut (66), dazu die Anleitung zum Installieren
+und die Erinnerung an die Sicherung (67).
 
 ## Plattform
 
@@ -47,7 +47,7 @@ Installation und die Erinnerung an die Sicherung.
 - **iOS:** Safari kann Daten einer Website löschen, die länger nicht benutzt wurde. Für Web-Apps, die auf dem
   Startbildschirm installiert sind, gilt das nach Angaben von Apple nicht. Die App sollte deshalb zur Installation
   anleiten, beim Start dauerhaften Speicher anfragen (`navigator.storage.persist()`) und regelmäßig an eine
-  Sicherung als Datei erinnern.
+  Sicherung als Datei erinnern. Alle drei sind gebaut (65 und 67).
 - **Speicher im Browser:** IndexedDB, weil der Speicherstand mit allen Ereignissen über die Jahre wächst. Bis der
   Stand groß wird, reicht der `localStorage` (Entscheidung 66).
 
