@@ -1,7 +1,8 @@
 # Anforderungen an die App
 
-Stand: 15. Dezember 2026. Noch nichts davon ist gebaut. Die zugehörigen Entscheidungen 25 bis 28 stehen in
-[entscheidungen.md](entscheidungen.md).
+Stand: 15. Dezember 2026. Die zugehörigen Entscheidungen 25 bis 28 stehen in [entscheidungen.md](entscheidungen.md).
+Gebaut ist bisher nur ein Spiel zum Ausprobieren auf GitHub Pages (Entscheidungen 44 bis 48): der Knoten Zahlen
+darstellen und ordnen, hochkant, ohne Profil, ohne Speichern und noch nicht installierbar.
 
 ## Plattform
 

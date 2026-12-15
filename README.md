@@ -4,8 +4,11 @@ Mathe üben in der Grundschule, Klasse 1 bis 4, nach dem
 [Hamburger Bildungsplan Mathematik Grundschule 2022](https://epub.sub.uni-hamburg.de/epub/volltexte/2023/144943/pdf/mathematik_gs_2022.pdf).
 
 Das Projekt startet neu mit dem **Aufgabenwald**: einem Modell, das festlegt, welche Aufgaben ein Kind
-gerade üben kann, was parallel laufen darf und wohin es beim Scheitern zurückgeht. Noch gibt es keine
-Oberfläche, nur das Modell als reinen JavaScript-Code ohne Abhängigkeiten, mit Tests.
+gerade üben kann, was parallel laufen darf und wohin es beim Scheitern zurückgeht. Das Modell ist reiner
+JavaScript-Code ohne Abhängigkeiten, mit Tests.
+
+**Spielen:** <https://ahaluma.github.io/primary-math/>. Zum Ausprobieren gibt es den ersten Knoten, Zahlen
+darstellen und ordnen, mit allen fünf Stufen. Noch ohne Profil und ohne Speichern.
 
 Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen steht in
 [docs/modell.md](docs/modell.md).
@@ -40,6 +43,8 @@ Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 149 Kanten (132 zwingend
 | `src/stationen.mjs` | Stationen: Stapel, Prüfer, Helfer, Beispiel und Darstellung für alle Arten, dazu die Entwürfe Plus und Minus sowie Zerlegen |
 | `src/knoten/` | Ein Modul je Aufgabenart. Vollständig: `zahlen.mjs`, Zahlen darstellen und ordnen, alle 5 Stufen |
 | `src/sprache/` | Mehrsprachigkeit: Meldungen, `sage` und der deutsche Katalog `de.mjs` |
+| `index.html`, `app/` | Das Spiel im Browser: `app/spiel.mjs` zeichnet, `app/ablauf.mjs` steuert eine Station, `app/stil.css` |
+| `werkzeug/server.mjs` | Kleiner Webserver für `npm start` |
 | `test/` | Tests mit `node:test` |
 | `beispiele/` | Kleine Skripte, die den Wald, Beispielkinder und Stationen zeigen |
 | `docs/modell.md` | Das Modell ausführlich |
@@ -54,6 +59,7 @@ Node.js 20 oder neuer, sonst nichts.
 
 ```sh
 npm test            # alle Tests
+npm start           # Spiel lokal unter http://localhost:8080
 npm run wald        # Wurzeln, Wald und Front am Start
 npm run kinder      # Beispielkinder: Rückschritt, Vorgreifen, Klassenstand
 npm run stationen   # Beispiele, Hilfen und ein Stapel Fragen
@@ -68,9 +74,17 @@ Siehe auch [docs/entscheidungen.md](docs/entscheidungen.md).
 - Die Stufen für Klasse 4 sind ein Vorschlag, weil der Bildungsplan dort nur Themen nennt. Sie sollten mit
   einer Lehrkraft oder einem Hamburger Schulbuch abgeglichen werden.
 - Welche Kanten zwingend und welche nur empfohlen sind, sollte eine Lehrkraft prüfen.
-- Die App selbst ist noch nicht gebaut, die Anforderungen stehen in [docs/anforderungen.md](docs/anforderungen.md).
+- Die App selbst ist erst als Spiel zum Ausprobieren gebaut, die Anforderungen stehen in [docs/anforderungen.md](docs/anforderungen.md).
 - Vollständig umgesetzt ist bisher nur der Knoten Zahlen darstellen und ordnen. Für Plus und Minus im Kopf und
   Zerlegen und Ergänzen gibt es Entwürfe, die noch deutsche Texte statt Meldungen liefern.
+
+## Online stellen (GitHub Pages)
+
+Die Seite braucht keinen Bauschritt. In den Einstellungen des Repositorys unter
+[Settings → Pages](https://github.com/ahaluma/primary-math/settings/pages) bei „Build and deployment“
+die Quelle „Deploy from a branch“ wählen, Zweig `main`, Ordner `/ (root)`, speichern. Nach ein bis zwei Minuten
+läuft das Spiel unter <https://ahaluma.github.io/primary-math/>. Jeder neue Stand auf `main` wird automatisch
+veröffentlicht. `.nojekyll` sorgt dafür, dass GitHub die Dateien unverändert ausliefert.
 
 ## Arbeitsweise
 

@@ -107,6 +107,22 @@ Einzelheiten in [mehrsprachigkeit.md](mehrsprachigkeit.md).
     sind Meldungen mit id, der deutsche Katalog steht in `src/sprache/de.mjs`. Ein Test prüft, dass jede id
     dort einen Text hat.
 
+### Erstes Spiel im Browser
+
+44. **Spielbar zum Ausprobieren auf GitHub Pages.** Die Seite liegt im Repository selbst: `index.html` im
+    Hauptordner, die Oberfläche in `app/`, dazu `.nojekyll`. GitHub Pages veröffentlicht den Zweig `main` aus dem
+    Hauptordner, ohne Bauschritt. Die Browser-Module laden `src/` direkt, darum nur relative Importe ohne `node:`.
+45. **Erst nur der Knoten Zahlen darstellen und ordnen, Stufe frei wählbar.** Kein Profil, kein Wald und noch
+    nichts gespeichert. Eine Runde ist eine Station mit 10 Fragen und endet mit der Bewertung aus `bewerteStation`.
+46. **Hilfen im Spiel:** Jede falsche Antwort bringt die nächste Hilfe, der Knopf „Hilfe“ ebenso. Hilfe 1 ist der
+    Hinweis zum erkannten Denkfehler, ohne erkannten Fehler kommt gleich Hilfe 2 (erster Schritt), Hilfe 3 zeigt die
+    restlichen Schritte. Ab Hilfe 1 ist das Hilfebild da. Falsch nach Hilfe 3 zeigt die Lösung, die Frage zählt als
+    falsch. Der Ablauf steht ohne Bildschirm in `app/ablauf.mjs` und wird getestet.
+47. **Auch die Knöpfe der Oberfläche sind Meldungen** (`app.*` im deutschen Katalog). Die Anweisung lässt sich
+    vorlesen (Sprachausgabe des Browsers).
+48. **Noch ohne Service Worker.** Installieren und offline kommen mit der eigentlichen App, damit beim Ausprobieren
+    keine alte Fassung im Zwischenspeicher hängt.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
