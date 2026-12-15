@@ -190,6 +190,9 @@ const tageZwischen = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 8640
  *                                      mitHilfen?: true, wenn alle Vorgänger saßen und die Stufe selbst hakt }
  *   rueckschritte  Liste { art, stufe, ziele: [{ art, stufe }], luecke } nach zweimaligem Scheitern an (art, stufe):
  *                  die direkten Vorgänger, die noch als Station wiederholt werden müssen
+ *   zuletzt        Map Art → Tag der letzten Station in dieser Art (für Regel 4)
+ *   letzteBewertung  Map 'art:stufe' → Bewertung der letzten Station dort ('gekonnt', 'weiter', 'gescheitert')
+ *   seitWiederholung  Stationen seit der letzten auf einer schon gekonnten Stufe
  *
  * Eine Station auf einer gekonnten Stufe zählt nur, wenn sie fällig ist: als Vorgänger in einem Rückschritt oder
  * als Nachprüfung 30 Tage nach dem Gekonnt. Dann gilt die normale Bewertung: gekonnt heißt, die Stufe sitzt,
@@ -222,12 +225,19 @@ export function lernstand(kind, ereignisse) {
 
   const eigene = ereignisse.filter((e) => e.kind === kind.id)
     .map((e, i) => [e, i]).sort(([a, i], [b, j]) => a.tag.localeCompare(b.tag) || i - j).map(([e]) => e);
+  // Regel 4: wann jede Art zuletzt dran war, wie die letzte Station ihrer Stufe ausging, und wie viele Stationen
+  // seit der letzten auf einer schon gekonnten Stufe vergangen sind.
+  const zuletzt = new Map(), letzteBewertung = new Map();
+  let seitWiederholung = 0;
 
   for (const e of eigene) {
     if (e.typ === 'klasse') { klasse = e.klasse; continue; }
     const x = st(e.art, e.stufe);
     x.stationen++;
     const bewertung = bewerteStation(e.fragen.map((q) => q.ergebnis));
+    zuletzt.set(e.art, e.tag);
+    letzteBewertung.set(key(e.art, e.stufe), bewertung);
+    seitWiederholung = gekonnt(e.art, e.stufe) ? 0 : seitWiederholung + 1;
     if (gekonnt(e.art, e.stufe)) {
       const alsZiel = rueckschritte.filter((r) => r.ziele.some(istZiel(e)));
       const nachpruefung = !!x.gekonntSeit && !x.nachgeprueft && tageZwischen(x.gekonntSeit, e.tag) >= NACHPRUEFEN_NACH_TAGEN;
@@ -253,7 +263,7 @@ export function lernstand(kind, ereignisse) {
       }
     } else x.scheiternInFolge = 0;
   }
-  return { klasse, stand, stufen, rueckschritte };
+  return { klasse, stand, stufen, rueckschritte, zuletzt, letzteBewertung, seitWiederholung };
 }
 
 // Zustand einer Stufe für die Anzeige: gesperrt, offen, in Arbeit oder gekonnt.
@@ -264,10 +274,18 @@ export function zustand(ls, art, stufe) {
   return (ls.stufen.get(key(art, stufe))?.stationen ?? 0) > 0 ? 'in Arbeit' : 'offen';
 }
 
-// Was heute ansteht. wiederholen: gekonnte Stufen, die als normale Station wieder dran sind, zuerst die Vorgänger
-// aus einem Rückschritt (grund 'rueckschritt'), dann die Wurzel einer hartnäckigen Ursache von Denkfehlern
-// (grund 'ursache'), dann fällige Nachprüfungen (grund 'nachpruefen'). ueben: die Front,
-// ohne Stufen, die auf ihre Vorgänger warten.
+// Was heute ansteht (Regel 4 in docs/modell.md, Entscheidung 64).
+// wiederholen: gekonnte Stufen, die als normale Station wieder dran sind, zuerst die Vorgänger aus einem
+//   Rückschritt (grund 'rueckschritt'), dann die Wurzel einer hartnäckigen Ursache von Denkfehlern (grund
+//   'ursache'), dann fällige Nachprüfungen (grund 'nachpruefen'). Ist nichts davon dran und liegt die letzte
+//   Station auf einer gekonnten Stufe WIEDERHOLEN_NACH Stationen zurück, kommt eine gekonnte Stufe zum Auffrischen
+//   dazu (grund 'auffrischen'): die der Art, die am längsten nicht dran war. So wiederholt etwa jede fünfte Station.
+// ueben: die Front ohne Stufen, die auf ihre Vorgänger warten, in der Reihenfolge, in der sie dran sein sollten:
+//   zuerst, was gerade wackelt (die letzte Station dort war nicht gekonnt, oder die Stufe wird mit Hilfen geübt),
+//   dann, was am längsten nicht dran war (noch nie dran zählt als am längsten), bei Gleichstand nach Art.
+//   Jeder Eintrag: { art, stufe, mitHilfen, wackelt, zuletzt } (zuletzt: Tag der letzten Station der Art oder null).
+export const WIEDERHOLEN_NACH = 4;
+
 export function heuteDran(kind, ereignisse, tag = heute()) {
   const ls = lernstand(kind, ereignisse), wiederholen = [];
   const dazu = (art, stufe, grund) => { if (!wiederholen.some((w) => w.art === art && w.stufe === stufe)) wiederholen.push({ art, stufe, grund }); };
@@ -284,10 +302,23 @@ export function heuteDran(kind, ereignisse, tag = heute()) {
     if (x.gekonntSeit && !x.nachgeprueft && (ls.stand.get(a) ?? 0) >= +s && tageZwischen(x.gekonntSeit, tag) >= NACHPRUEFEN_NACH_TAGEN) faellig.push({ art: a, stufe: +s });
   }
   faellig.sort((x, y) => x.art.localeCompare(y.art) || x.stufe - y.stufe).forEach((f) => dazu(f.art, f.stufe, 'nachpruefen'));
+  // Am längsten nicht dran: noch nie zuerst, dann der älteste Tag, bei Gleichstand nach Art
+  const aelter = (a, b) => {
+    const x = ls.zuletzt.get(a) ?? '', y = ls.zuletzt.get(b) ?? '';
+    return x.localeCompare(y) || a.localeCompare(b);
+  };
+  if (!wiederholen.length && ls.seitWiederholung >= WIEDERHOLEN_NACH) {
+    const art = [...ls.stand].filter(([, s]) => s > 0).map(([a]) => a).sort(aelter).at(0);
+    if (art) dazu(art, ls.stand.get(art), 'auffrischen');
+  }
   const wartet = new Set(ls.rueckschritte.map((r) => key(r.art, r.stufe)));
   const ueben = front(ls.stand, ls.klasse)
     .filter(([a, s]) => !wartet.has(key(a, s)))
-    .map(([art, stufe]) => ({ art, stufe, mitHilfen: !!ls.stufen.get(key(art, stufe))?.mitHilfen }));
+    .map(([art, stufe]) => {
+      const mitHilfen = !!ls.stufen.get(key(art, stufe))?.mitHilfen, letzte = ls.letzteBewertung.get(key(art, stufe));
+      return { art, stufe, mitHilfen, wackelt: mitHilfen || (letzte !== undefined && letzte !== 'gekonnt'), zuletzt: ls.zuletzt.get(art) ?? null };
+    })
+    .sort((x, y) => Number(y.wackelt) - Number(x.wackelt) || aelter(x.art, y.art));
   return { wiederholen, ueben };
 }
 

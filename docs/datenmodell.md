@@ -88,8 +88,11 @@ Dazu gibt es:
 
 - `zustand(lernstand, art, stufe)`: `gesperrt`, `offen`, `in Arbeit` oder `gekonnt`
 - `heuteDran(kind, ereignisse, tag)`: `wiederholen`, die gekonnten Stufen, die heute als Station dran sind, mit
-  `grund` `rueckschritt`, `ursache` (die Wurzel einer hartnäckigen Ursache von Denkfehlern, Entscheidung 63) oder
-  `nachpruefen`, und `ueben`, die Front ohne wartende Stufen
+  `grund` `rueckschritt`, `ursache` (die Wurzel einer hartnäckigen Ursache von Denkfehlern, Entscheidung 63),
+  `nachpruefen` oder `auffrischen` (nach 4 Stationen ohne Wiederholung die gekonnte Stufe der Art, die am längsten
+  nicht dran war, Entscheidung 64), und `ueben`, die Front ohne wartende Stufen. Jeder Eintrag in `ueben` hat
+  `art`, `stufe`, `mitHilfen`, `wackelt` (mit Hilfen oder zuletzt nicht gekonnt) und `zuletzt` (letzter Tag der
+  Art). Sortiert: erst was wackelt, dann was am längsten nicht dran war.
 
 - `anpassung(kind, ereignisse, art, stufe)`: was die nächste Station dieser Stufe öfter bringt, siehe unten
 
@@ -160,12 +163,15 @@ gibt, ob jedes Ereignis zu einem Kind gehört, keine doppelten ids. Kaputte Date
 
 Das Spiel speichert im `localStorage` des Browsers unter `primary-math` (`app/speicher.mjs`), nach jeder fertigen
 Station. Eine abgebrochene Station wird nicht gespeichert. Ist der Stand kaputt, beginnt das Spiel leer und hebt
-den alten Text unter `primary-math-kaputt` auf.
+den alten Text unter `primary-math-kaputt` auf. Das Kind, das gerade spielt, steht unter `primary-math-kind`.
+
+Auf der Elternseite lässt sich der Speicherstand als Datei sichern und wieder laden (Entscheidung 66). Beim Laden
+wird die Datei mit `laden` ganz geprüft, erst dann ersetzt sie alles auf dem Gerät.
 
 ## Offen
 
 - Version 2 seit Entscheidung 62 (`falle`, `antworten` und mit 63 `vorgemacht` je Frage). Alle drei Felder sind freiwillig, deshalb ist ein
   Stand der Version 1 ohne Änderung gültig: Er wird gelesen und als 2 gespeichert. Jede weitere Änderung am Format
   braucht eine neue Version.
-- Bisher ein Kind je Gerät, ohne Namen. Profile mit Namen, Start und Klassenwechsel, eine Sicherung als Datei und
-  die Anzeige von `heuteDran` kommen mit der Oberfläche für Eltern.
+- Gespeichert wird im `localStorage` (etwa 1 MB je 1 000 Stationen, erlaubt sind rund 5 MB). Wächst der Stand in
+  die Nähe davon, kommt IndexedDB (Entscheidung 66).

@@ -120,3 +120,23 @@ main > .anweisung, main > .zeile { flex: none; }
 .hilfebild > * { zoom: .65; }
 /* Kleine Handys: niedrigere Tasten, damit Bild und Hilfen mehr Platz haben. */
 @media (max-height: 760px) { .taste { height: 50px; } main { gap: 8px; } }
+
+/* Elternseite und Profile (Entscheidung 66) */
+.eltern header strong, .start header strong { font-size: 1.1rem; }
+.eltern-link { align-self: center; margin-top: auto; }
+.liste { display: flex; flex-direction: column; gap: 10px; }
+.liste > .gross { max-width: none; }
+.karte-kind { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: #fff; border: 2px solid var(--rand); border-radius: 14px; }
+.karte-kind strong { font-size: 1.2rem; color: var(--gruen); }
+.karte-kind .knoepfe { display: flex; gap: 8px; margin-top: 6px; }
+.karte-kind .knoepfe button { flex: 1; padding: 8px; border: 2px solid var(--rand); border-radius: 10px; background: #fff; font-weight: 600; }
+.formular { display: flex; flex-direction: column; gap: 12px; }
+.formular label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+.eingabe { font: inherit; font-size: 1.2rem; padding: 10px 12px; border: 2px solid var(--rand); border-radius: 12px; background: #fff; }
+.gross.rot { background: var(--rot); }
+.datei { display: block; text-align: center; }
+.datei input { display: none; }
+.klein-text { margin: 0; font-size: .9rem; color: #5b645f; }
+.eltern h2 { margin: 8px 0 0; font-size: 1.15rem; color: var(--gruen); }
+.bericht ul { margin: 0; padding-left: 20px; line-height: 1.45; }
+.eltern .gross { align-self: center; }

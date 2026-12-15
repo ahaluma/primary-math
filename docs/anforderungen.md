@@ -1,9 +1,10 @@
 # Anforderungen an die App
 
 Stand: 15. Dezember 2026. Die zugehörigen Entscheidungen 25 bis 28 stehen in [entscheidungen.md](entscheidungen.md).
-Gebaut ist bisher nur ein Spiel zum Ausprobieren auf GitHub Pages (Entscheidungen 44 bis 48): der Knoten Zahlen
-darstellen und ordnen, hochkant, ohne Profil und noch nicht installierbar. Seit Entscheidung 61 speichert es jede
-Station im `localStorage` (ein Kind je Gerät) und passt die nächste Station an. Export und Import fehlen noch.
+Gebaut ist das Spiel auf GitHub Pages mit dem Knoten Zahlen darstellen und ordnen, hochkant, installierbar und
+offline (Entscheidung 65). Es speichert jede Station im `localStorage` und passt die nächste Station an (61 bis 63).
+Die Elternseite mit Profilen, Sicherung als Datei und Bericht ist gebaut (66). Es fehlen noch die Anleitung zur
+Installation und die Erinnerung an die Sicherung.
 
 ## Plattform
 
@@ -38,8 +39,8 @@ Station im `localStorage` (ein Kind je Gerät) und passt die nächste Station an
   - was heute dran ist: Wiederholungen nach einem Rückschritt, fällige Nachprüfungen und die Front (`heuteDran`)
   - Stufen, an denen das Kind hängt (`mitHilfen`, offene Rückschritte)
   - Denkfehler nach Ursache mit Zustand, etwa „vergisst die Null in der Mitte einer Zahl, seit 3 Stationen“
-    (`denkfehler`, Entscheidung 62). Die Texte für Eltern fehlen noch: Bisher beschreibt `URSACHEN` jede Ursache
-    nur im Code.
+    (`denkfehler`, Entscheidung 62). Die Texte für Eltern stehen im Katalog unter `bericht.ursache.*`.
+- Die Elternseite öffnet sich nach einer Malaufgabe mit Faktoren von 6 bis 9 (vorläufig, Entscheidung 66).
 
 ## Hinweise zur Umsetzung
 
@@ -47,9 +48,10 @@ Station im `localStorage` (ein Kind je Gerät) und passt die nächste Station an
   Startbildschirm installiert sind, gilt das nach Angaben von Apple nicht. Die App sollte deshalb zur Installation
   anleiten, beim Start dauerhaften Speicher anfragen (`navigator.storage.persist()`) und regelmäßig an eine
   Sicherung als Datei erinnern.
-- **Speicher im Browser:** IndexedDB, weil der Speicherstand mit allen Ereignissen über die Jahre wächst.
+- **Speicher im Browser:** IndexedDB, weil der Speicherstand mit allen Ereignissen über die Jahre wächst. Bis der
+  Stand groß wird, reicht der `localStorage` (Entscheidung 66).
 
 ## Offen
 
-- Wie die Elternseite vor dem Kind geschützt wird.
+- Wie die Elternseite vor dem Kind geschützt wird. Vorläufig mit einer Malaufgabe (66).
 - Was genau der Bericht zeigt und in welcher Form.
