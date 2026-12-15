@@ -117,6 +117,14 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
   repeating-linear-gradient(to right, transparent 0 5px, #1d4fa3 5px 5.6px),
   repeating-linear-gradient(to bottom, var(--blau) 0 5px, #1d4fa3 5px 5.6px); }
 .material .einer { width: 18px; height: 18px; border-radius: 50%; background: var(--rot); }
+/* Plus und Minus mit Material: was dazukommt in Rot, was weggeht blass und durchgestrichen (Entscheidung 72) */
+.material .gruppe.dazu .stange { border-color: #a3271d; background: repeating-linear-gradient(to bottom, var(--rot) 0 9.4px, #a3271d 9.4px 11.2px); }
+.material .gruppe.dazu .platte { border-color: #a3271d; background:
+  repeating-linear-gradient(to right, transparent 0 5px, #a3271d 5px 5.6px),
+  repeating-linear-gradient(to bottom, var(--rot) 0 5px, #a3271d 5px 5.6px); }
+.material .gruppe.weg .stange, .material .gruppe.weg .platte { position: relative; border-color: #9fb6ce; background: #b9cdf0; }
+.material .gruppe.weg .stange::after, .material .gruppe.weg .platte::after { content: ''; position: absolute; left: -5px; right: -5px;
+  top: calc(50% - 2px); height: 4px; border-radius: 2px; background: var(--rot); transform: rotate(-40deg); }
 .beispielseite .kopf { margin: 4px 0 0; padding: 4px 14px; border-radius: 999px; background: #e8efe9; color: var(--gruen); font-weight: 700; }
 .beispielseite .feld { border-color: var(--gruen); color: var(--gruen); cursor: default; }
 .beispielseite > .gross { align-self: center; flex: none; }

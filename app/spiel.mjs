@@ -78,9 +78,10 @@ function bild(b, a, { antippen = false } = {}) {
       el('tr', {}, b.ziffern.map((z) => el('td', {}, z ?? ''))));
     case 'stellenmaterial': {
       // Hunderterplatte (10 × 10), Zehnerstange (10 Würfel), Einerpunkt. Leere Stellen zeigen nichts.
+      // Eine Gruppe mit teil 'dazu' ist rot, mit teil 'weg' blass und durchgestrichen (Plus und Minus, Entscheidung 72).
       const stueck = { H: () => el('span', { class: 'platte' }), Z: () => el('span', { class: 'stange' }), E: () => el('span', { class: 'einer' }) };
       return el('div', { class: 'material' }, b.stellen.filter((s) => s.z > 0 && stueck[s.k]).map((s) =>
-        el('div', { class: `gruppe ${s.k}` }, Array.from({ length: s.z }, stueck[s.k]))));
+        el('div', { class: `gruppe ${s.k} ${s.teil ?? ''}`.trim() }, Array.from({ length: s.z }, stueck[s.k]))));
     }
     case 'zahlkarten': return el('div', { class: 'karten' }, b.zahlen.map((z) => el('span', { class: 'karte' }, katalog.zahl(z))));
     case 'rechenstrich': {

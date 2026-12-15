@@ -45,7 +45,7 @@ test('Plus und Minus: jede Variante rechnet, was ihr Name sagt', () => {
     assert(a.b <= 9 && Math.floor(a.a / 10) === Math.floor(a.loesung / 10), `ohne Übergang: ${m.text(a)}`);
     assert(a.a % 10 >= 1 && a.loesung % 10 >= 1, `Einer nicht 0: ${m.text(a)}`);
   }
-  for (const a of stapel(4).filter((x) => x.variante === 'zehner')) assert(a.b % 10 === 0 && a.a % 10 === a.loesung % 10, m.text(a));
+  for (const a of stapel(4).filter((x) => x.variante === 'zehner')) assert(a.b % 10 === 0 && a.a % 10 === a.loesung % 10 && a.a % 10 > 0, m.text(a));
   const p = { 3: 10, 5: 10, 6: 100, 7: 1000 };
   for (const st of [3, 5, 6, 7]) {
     const ue = stapel(st).filter((x) => x.variante.endsWith('uebergang'));
@@ -59,12 +59,21 @@ test('Plus und Minus: jede Variante rechnet, was ihr Name sagt', () => {
   // Stufe 6 und 7 bringen auch Lösungen mit Null im Innern (402, 40 300), Stufe 7 auch über den Zehntausender
   assert(stapel(6).some((a) => a.variante === 'plus_uebergang' && /\d0\d/.test(String(a.loesung)) && a.loesung % 10 !== 0));
   assert(stapel(7).some((a) => uebergang(a)?.p === 10000));
-  for (const st of [6, 7]) {
+  for (const st of [4, 6, 7]) {
     const an = stapel(st).filter((x) => x.variante === 'analog');
     assert(an.some((a) => a.minus) && an.some((a) => !a.minus), `Stufe ${st}: Analogie mit Plus und Minus`);
-    for (const a of an) assert(analogie(a).k >= (st === 6 ? 10 : 1000), m.text(a));
+    for (const a of an) assert(analogie(a).k >= (st === 7 ? 1000 : 10), m.text(a));
   }
+  // Stufe 4: reine Zehner bis 100 ohne Übergang (30 + 40 wie 3 + 4)
+  for (const a of stapel(4).filter((x) => x.variante === 'analog')) assert(analogie(a).k === 10 && a.a <= 100 && a.loesung <= 100, m.text(a));
   assert(stapel(6).some((a) => a.variante === 'analog' && analogie(a).k === 100), 'auch Hunderter');
+});
+
+test('Plus und Minus: + 1 und − 1 nur, wo es nicht anders geht (Entscheidung 72)', () => {
+  for (const st of [1, 2, 4]) {
+    const fr = stapel(st, 100), eins = fr.filter((a) => a.b === 1 || (a.variante === 'zehner' && a.b === 10)).length;
+    assert(eins / fr.length < 0.05, `Stufe ${st}: ${eins} von ${fr.length} mit + 1 oder − 1`);
+  }
 });
 
 test('Plus und Minus: Übergang in Schritten, Analogie, falsche Rechnungen', () => {
@@ -107,7 +116,12 @@ test('Plus und Minus: Hilfebilder zeigen Material, aber nie eine Zahl der Lösun
   assert.deepEqual(d(plus(34, 20, 4, 'zehner')), { typ: 'hunderterfeld', da: 34, dazu: 20, leer: 46 });
   assert.deepEqual(d(plus(47, 8, 5, 'plus_uebergang')), { typ: 'sprungstrich', start: 47, schritte: [3, 5], beschriftet: [47] });
   assert.deepEqual(d(minus(403, 6, 6, 'minus_uebergang')), { typ: 'sprungstrich', start: 403, schritte: [-3, -3], beschriftet: [403] });
-  assert.equal(d(plus(80, 50, 6, 'analog')), null, 'Analogie ohne Bild');
+  // Analogie bis 999: Stangen oder Platten, ungebündelt, was dazukommt in Rot, was weggeht durchgestrichen
+  assert.deepEqual(d(plus(80, 50, 6, 'analog')), { typ: 'stellenmaterial', da: 80, dazu: 50, stellen: [{ k: 'Z', z: 8 }, { k: 'Z', z: 5, teil: 'dazu' }] });
+  assert.deepEqual(d(minus(130, 60, 6, 'analog')), { typ: 'stellenmaterial', da: 70, weg: 60, stellen: [{ k: 'Z', z: 7 }, { k: 'Z', z: 6, teil: 'weg' }] });
+  assert.deepEqual(d(plus(300, 400, 6, 'analog')).stellen, [{ k: 'H', z: 3 }, { k: 'H', z: 4, teil: 'dazu' }]);
+  assert.deepEqual(d(plus(30, 40, 4, 'analog')).stellen, [{ k: 'Z', z: 3 }, { k: 'Z', z: 4, teil: 'dazu' }]);
+  assert.equal(d(plus(45000, 8000, 7, 'analog')), null, 'über 999 kein Material');
   for (let st = 1; st <= 7; st++) for (const a of stapel(st, 10)) {
     const b = d(a);
     if (b?.beschriftet) assert(!b.beschriftet.includes(a.loesung), `Strich verrät die Lösung: ${m.text(a)}`);
@@ -146,12 +160,16 @@ test('Plus und Minus: Fallen, Fehler finden und Ursachen', () => {
   assert.equal(m.vormachen(plus(47, 8, 5, 'plus_uebergang'), 'ohne_uebertrag'), 45);
   assert.equal(m.vormachen(minus(53, 8, 5, 'minus_uebergang'), 'kleiner_von_groesser'), 55);
   assert.deepEqual(m.fallen(plus(6, 3, 1, 'plus')), []);
+  // Stellen vermischt: bis 20 erkannt, aber keine Falle (sonst „Fehler finden“ mit 11 + 6 = 71)
+  assert.equal(pruefe(m, plus(11, 6, 2, 'plus_einer'), '71').fehler, 'stellen_vermischt');
+  assert.deepEqual(m.fallen(plus(11, 6, 2, 'plus_einer')), []);
+  assert.deepEqual(m.fallen(plus(34, 5, 4, 'plus_einer')), ['stellen_vermischt']);
   assert.equal(ursacheVon('plusminus', 'plus_uebergang', 'ohne_uebertrag'), 'uebertrag');
   assert.equal(ursacheVon('plusminus', 'minus_uebergang', 'kleiner_von_groesser'), 'kleiner_von_groesser');
   assert.equal(ursacheVon('plusminus', 'plus', 'um_eins'), 'um_eins');
   assert.equal(ursacheVon('plusminus', 'analog', 'nullen'), 'null_platzhalter');
   assert.equal(ursacheVon('plusminus', 'zehner', 'stellen_vermischt'), 'plusminus.stellen_vermischt');
-  for (const u of ['uebertrag', 'kleiner_von_groesser']) assert.deepEqual(URSACHEN[u].wurzel, { art: 'plusminus', stufe: 5 });
+  for (const u of ['uebertrag', 'kleiner_von_groesser']) assert.deepEqual(URSACHEN[u].wurzel, { art: 'plusminus', stufe: 3 }, 'wo der Fehler zuerst vorkommt');
   // Eine Station mit Falle bringt mehr Aufgaben, die in den Fehler locken
   const mit = station(m, zufall(3), 6, 10, { fallen: ['nullen'] }).filter((a) => m.fallen(a).includes('nullen')).length;
   assert(mit >= 4, `${mit} Fallen für die Null`);
@@ -162,6 +180,7 @@ test('Plus und Minus: Beispiele zeigen den Kniff der Stufe', () => {
   assert.equal(b(3, 'plus_uebergang').frage, '9 + 2 = ?', 'über die 10, nicht 9 + 1');
   assert.equal(b(5, 'minus_uebergang').frage, '51 - 3 = ?');
   assert.equal(b(6, 'analog').frage, '90 + 20 = ?');
+  assert.equal(b(4, 'analog').frage, '30 + 20 = ?');
   assert.equal(b(7, 'plus_uebergang').schritte.at(2), '4900 + 100 + 100 = 5100');
   for (let st = 1; st <= 7; st++) for (const v of PLUSMINUS[st - 1].varianten) {
     const a = m.einfachste(st, v);
