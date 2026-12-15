@@ -32,6 +32,9 @@ Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen ste
   4 von 5 ohne Hilfe (Auswahl 5 von 5), sonst wird er zurückgestuft. Sitzen alle, wird die Stufe mit Hilfen geübt.
 - **Station:** Ein Modul je Aufgabenart liefert Lösungen, Aufgabe (rückwärts aus der Lösung), Prüfer,
   Rechenweg mit drei Hilfen, Beispiel und Darstellung. Die Stufen sind nur Einstellungen des Moduls.
+- **Leitfaden:** Jeder Knoten folgt [docs/leitfaden.md](docs/leitfaden.md): Hilfe 1 der Weg, Hilfe 2 der erste
+  Schritt mit Bild, dann die Lösung; Beispiel als „So geht das“; Schreibweise und Material wie im Schulbuch.
+  `npm test` prüft das für jeden Knoten unter `src/knoten/`.
 
 Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 149 Kanten (132 zwingend, 17 empfohlen).
 
@@ -48,6 +51,7 @@ Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 149 Kanten (132 zwingend
 | `werkzeug/server.mjs` | Kleiner Webserver für `npm start` |
 | `test/` | Tests mit `node:test` |
 | `beispiele/` | Kleine Skripte, die den Wald, Beispielkinder und Stationen zeigen |
+| `docs/leitfaden.md` | Leitfaden für jeden neuen Knoten: Hilfen, Beispiel, Schreibweise, Bilder, Tests |
 | `docs/modell.md` | Das Modell ausführlich |
 | `docs/entscheidungen.md` | Alle Entscheidungen mit Datum, wird bei jeder neuen Entscheidung sofort ergänzt |
 | `docs/anforderungen.md` | Anforderungen an die App: installierbar, offline, lokal, Elternseite, Bericht |

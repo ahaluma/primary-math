@@ -293,3 +293,27 @@ export function pruefeDarstellung(modul, aufgabe) {
   if (!modul.istRichtig(aufgabe, antwort)) probleme.push('Mit den gezeigten Feldern nicht lösbar');
   return probleme;
 }
+
+// ---------- Regeln für die Hilfen, für jede Frage prüfbar (Leitfaden: docs/leitfaden.md) ----------
+// Gilt für jeden Knoten unter src/knoten/. Die Entwürfe Plus und Minus und Zerlegen oben erfüllen sie noch nicht.
+//   - drei Schritte: der Weg ohne Ergebnis, der erste Schritt mit den echten Zahlen und „?“, die Lösung
+//   - Hilfe 1 nennt nie das Ergebnis (einzelne Ziffern und Stufenzahlen 10, 100, 1000 ausgenommen)
+//   - die Lösung endet mit dem Ergebnis
+//   - Stellen wie im Schulbuch: 4Z 1E, nie 4 Z 1 E
+//   - jeder Denkfehler hat einen gezielten Satz
+const ohneLuecken = (t) => String(t).replace(/(\d) (?=\d{3}(\D|$))/g, '$1');
+const STELLE_GETRENNT = /\d (E|Z|H|T|ZT|HT)(\s|$|[.,:;])/;
+export function pruefeHilfen(modul, aufgabe, sprache = 'de') {
+  const probleme = [], schritte = modul.rechenweg(aufgabe).map((x) => sage(x, sprache));
+  if (schritte.length !== 3) return [`Rechenweg hat ${schritte.length} statt 3 Schritte`];
+  const [weg, erster, loesung] = schritte.map(String), l = aufgabe.loesung;
+  const ergebnis = ohneLuecken(Array.isArray(l) ? l.join(' < ') : l);
+  const genannt = new RegExp(`(^|\\D)${ergebnis}(\\D|$)`).test(ohneLuecken(weg));
+  if (genannt && !/^\d$/.test(ergebnis) && ![10, 100, 1000].includes(l)) probleme.push(`Hilfe 1 nennt das Ergebnis: ${weg}`);
+  if (!erster.includes('?')) probleme.push(`Hilfe 2 endet nicht offen: ${erster}`);
+  const letzte = String([l].flat().at(-1));
+  if (!ohneLuecken(loesung).replace(/[.!]$/, '').endsWith(letzte)) probleme.push(`Lösung endet nicht mit ${letzte}: ${loesung}`);
+  for (const t of schritte) if (STELLE_GETRENNT.test(t)) probleme.push(`Stelle getrennt geschrieben: ${t}`);
+  for (const f of modul.fehler(aufgabe)) if (!f.hinweis || !String(sage(f.hinweis, sprache)).trim()) probleme.push(`Denkfehler ${f.art} ohne Satz`);
+  return probleme;
+}

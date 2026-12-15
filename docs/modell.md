@@ -161,7 +161,9 @@ So sieht man auch Kinder, die vorgreifen. Ein Kind in Klasse 2 kann bei Klasse 1
 
 Eine neue Aufgabenart braucht also nur ihre Stufen als Einstellungen und diese fünf Funktionen. Der Stapel, der Prüfer, die Hilfen, das Beispiel und die Knöpfe sind für alle Arten gleich.
 
-**Durchgespielt** in `src/stationen.mjs` an zwei Arten, vollständig umgesetzt ist der Knoten *Zahlen darstellen und ordnen* (siehe unten). Die erste ist *Plus und Minus im Kopf* mit allen sieben Stufen, mit genau einer Lösung. Die zweite ist *Zerlegen*, Stufe 1 und 2, mit einer oder mehreren Lösungen. Der Test `test/stationen.test.mjs` erzeugt je Stufe 200 Stapel und prüft dabei Folgendes: 10 verschiedene Fragen, jede Variante dabei, das Beispiel nie dabei, die Baulösung wird als richtig erkannt, und Hilfe 2 verrät nichts. Dazu kommen Einzelfälle: Bei 14 = ? + ? gelten 9 + 5, 7 + 7 und 1 + 13, aber 6 + 7 wird als „Summe falsch“ erkannt. Bei 11 + 9 = 10 wird „Zehner vergessen“ erkannt.
+**Für alle Knoten gilt der [Leitfaden](leitfaden.md)** (Entscheidung 54): Schreibweise wie im Schulbuch, Bilder als Material wie im Schulbuch, das Hilfebild erst mit Hilfe 2, drei Hilfen mit gezielten Sätzen zu Denkfehlern und das Beispiel als „So geht das“. `pruefeDarstellung` und `pruefeHilfen` prüfen das bei jeder erzeugten Frage, `test/knoten.test.mjs` bei jedem Modul unter `src/knoten/`.
+
+**Durchgespielt** in `src/stationen.mjs` an zwei Arten, vollständig umgesetzt ist der Knoten *Zahlen darstellen und ordnen* (siehe unten). Die erste ist *Plus und Minus im Kopf* mit allen sieben Stufen, mit genau einer Lösung. Die zweite ist *Zerlegen*, Stufe 1 und 2, mit einer oder mehreren Lösungen. Der Test `test/stationen.test.mjs` erzeugt je Stufe 200 Stapel und prüft dabei Folgendes: 10 verschiedene Fragen, jede Variante dabei, das Beispiel nie dabei, die Baulösung wird als richtig erkannt, und der erste Schritt verrät nichts. Diese beiden Entwürfe sind älter als der Leitfaden (zwei Schritte statt drei, Texte statt Meldungen) und werden nach ihm neu gebaut. Dazu kommen Einzelfälle: Bei 14 = ? + ? gelten 9 + 5, 7 + 7 und 1 + 13, aber 6 + 7 wird als „Summe falsch“ erkannt. Bei 11 + 9 = 10 wird „Zehner vergessen“ erkannt.
 
 ### Darstellung einer Frage
 
@@ -185,7 +187,7 @@ Antwort bringt die nächste Hilfe, das Kind gibt höchstens dreimal ab: nach der
 davor, wenn ein Denkfehler erkannt wird), nach der zweiten Hilfe 2 mit dem Hilfebild, nach der dritten steht die
 Lösung und die Frage zählt als `falsch`. Der Knopf „Hilfe“ holt die nächste Stufe auch ohne Antwort. Kommt eine
 Variante in der Sitzung zum ersten Mal dran, steht vor der Frage „So geht das“ mit dem Beispiel, danach führt
-„Jetzt ich“ zur Frage. Eine Frage endet mit `ohne`, `mit`, `loesung` oder `falsch` wie in der Station. Stellen schreibt das Spiel wie im Schulbuch zusammen: 4Z 1E (Entscheidung 50).
+„Jetzt ich“ zur Frage. Eine Frage endet mit `ohne`, `mit`, `loesung` oder `falsch` wie in der Station. Stellen schreibt das Spiel wie im Schulbuch zusammen: 4Z 1E (Entscheidung 50). Das alles gilt für jeden Knoten, siehe [Leitfaden](leitfaden.md).
 
 ### Erster Knoten: Zahlen darstellen und ordnen
 
