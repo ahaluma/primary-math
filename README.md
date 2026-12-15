@@ -37,7 +37,9 @@ Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 149 Kanten (132 zwingend
 | --- | --- |
 | `src/hamburg.mjs` | Der Aufgabenwald: Arten, Stufen, Kanten und die Regeln (Front, Rückschritt, Klassenstand, Bewertung, Nachprüfen) |
 | `src/datenmodell.mjs` | Datenmodell: Kind, Ereignisse, daraus nachgerechneter Lernstand, Speicherstand mit Prüfung beim Laden |
-| `src/stationen.mjs` | Stationen: Erzeuger, Prüfer, Helfer, Beispiel und Darstellung, umgesetzt für Plus und Minus sowie Zerlegen |
+| `src/stationen.mjs` | Stationen: Stapel, Prüfer, Helfer, Beispiel und Darstellung für alle Arten, dazu die Entwürfe Plus und Minus sowie Zerlegen |
+| `src/knoten/` | Ein Modul je Aufgabenart. Vollständig: `zahlen.mjs`, Zahlen darstellen und ordnen, alle 5 Stufen |
+| `src/sprache/` | Mehrsprachigkeit: Meldungen, `sage` und der deutsche Katalog `de.mjs` |
 | `test/` | Tests mit `node:test` |
 | `beispiele/` | Kleine Skripte, die den Wald, Beispielkinder und Stationen zeigen |
 | `docs/modell.md` | Das Modell ausführlich |
@@ -55,6 +57,7 @@ npm test            # alle Tests
 npm run wald        # Wurzeln, Wald und Front am Start
 npm run kinder      # Beispielkinder: Rückschritt, Vorgreifen, Klassenstand
 npm run stationen   # Beispiele, Hilfen und ein Stapel Fragen
+npm run zahlen      # erster Knoten: je Stufe Beispiele, ein Stapel und die Hilfen
 ```
 
 ## Offen
@@ -66,7 +69,8 @@ Siehe auch [docs/entscheidungen.md](docs/entscheidungen.md).
   einer Lehrkraft oder einem Hamburger Schulbuch abgeglichen werden.
 - Welche Kanten zwingend und welche nur empfohlen sind, sollte eine Lehrkraft prüfen.
 - Die App selbst ist noch nicht gebaut, die Anforderungen stehen in [docs/anforderungen.md](docs/anforderungen.md).
-- Stationen gibt es bisher nur für Plus und Minus im Kopf und Zerlegen und Ergänzen.
+- Vollständig umgesetzt ist bisher nur der Knoten Zahlen darstellen und ordnen. Für Plus und Minus im Kopf und
+  Zerlegen und Ergänzen gibt es Entwürfe, die noch deutsche Texte statt Meldungen liefern.
 
 ## Arbeitsweise
 

@@ -1,0 +1,128 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { zahlenModul as m, ZAHLEN } from '../src/knoten/zahlen.mjs';
+import { zufall, station, pruefe, hilfe, beispiel, knoepfe, pruefeDarstellung } from '../src/stationen.mjs';
+import { arten } from '../src/hamburg.mjs';
+import { sage, istMeldung } from '../src/sprache/index.mjs';
+import { de } from '../src/sprache/de.mjs';
+
+// Alle Meldungen in einer Darstellung, einem Rechenweg oder einer Fehlerliste einsammeln.
+const meldungen = (x) => (istMeldung(x) ? [x] : Array.isArray(x) ? x.flatMap(meldungen)
+  : x && typeof x === 'object' ? Object.values(x).flatMap(meldungen) : []);
+const loesungstext = (l) => (Array.isArray(l) ? l.join(' < ') : String(l));
+
+test('Zahlen: Stufen passen zum Wald', () => {
+  assert.equal(ZAHLEN.length, arten.zahlen.stufen.length);
+  ZAHLEN.forEach((e, i) => assert.equal(e.klasse, arten.zahlen.stufen[i].klasse, `Klasse von Stufe ${i + 1}`));
+});
+
+test('Zahlen: 200 Stapel je Stufe, alles aus einem Rechenweg', () => {
+  for (let seed = 1; seed <= 200; seed++) for (let st = 1; st <= ZAHLEN.length; st++) {
+    const fr = station(m, zufall(seed * 10 + st), st);
+    assert.equal(fr.length, 10, 'ein Stapel mit 10 Fragen');
+    const texte = fr.map(m.text);
+    assert.equal(new Set(texte).size, 10, 'keine Frage doppelt');
+    for (const v of ZAHLEN[st - 1].varianten) {
+      assert(fr.some((a) => a.variante === v), `Stufe ${st}: Variante ${v} fehlt`);
+      assert(!texte.includes(m.text(m.einfachste(st, v))), 'Beispiel ist keine der 10 Fragen');
+    }
+    for (const a of fr) {
+      assert(pruefe(m, a, a.loesung).richtig, `Baulösung richtig: ${m.text(a)}`);
+      assert.deepEqual(pruefeDarstellung(m, a), [], m.text(a));
+      const [s1, s2] = m.rechenweg(a).map((x) => sage(x));
+      // Hilfe 2 verrät nichts. Ausnahmen: einzelne Ziffern und Stufenzahlen (10 Hunderter sind 1000) kommen
+      // in jeder Erklärung vor.
+      const ohneLuecken = (t) => t.replace(/(\d) (?=\d{3}(\D|$))/g, '$1');
+      const verraten = new RegExp(`(^|\\D)${ohneLuecken(loesungstext(a.loesung))}(\\D|$)`).test(ohneLuecken(s1));
+      assert(!verraten || /^\d$/.test(String(a.loesung)) || [10, 100, 1000].includes(a.loesung), `Hilfe 2 verrät nichts: ${s1}`);
+      assert(s2, 'Hilfe 3 hat den ganzen Weg');
+      for (const x of [...meldungen(m.darstellung(a)), ...meldungen(m.rechenweg(a)), ...meldungen(m.fehler(a))])
+        assert(de.texte[x.id], `Text für ${x.id} fehlt`);
+      // Ein Bild, das erst als Hilfe kommt, zeigt die Lösung nicht schon fertig
+      const hb = m.darstellung(a).bildAlsHilfe;
+      if (hb?.typ === 'stellenwerttafel' && typeof a.loesung === 'number' && a.loesung >= 10)
+        assert.notEqual(Number(hb.ziffern.map((z) => z ?? '').join('')), a.loesung, `Hilfebild verrät die Lösung: ${m.text(a)}`);
+      // Kein Denkfehler trifft die richtige Antwort
+      for (const f of m.fehler(a)) assert(!f.trifft(a.loesung), `${f.art} trifft die Lösung bei ${m.text(a)}`);
+    }
+  }
+});
+
+test('Zahlen: Zahlenbereich je Stufe', () => {
+  for (let seed = 1; seed <= 50; seed++) for (let st = 1; st <= ZAHLEN.length; st++) {
+    const { min, max } = ZAHLEN[st - 1];
+    for (const a of station(m, zufall(seed), st)) {
+      const zahlenDerFrage = [a.loesung, a.n, a.gegeben].flat().filter((x) => typeof x === 'number');
+      if (['stelle', 'buendeln'].includes(a.variante)) continue;   // Ziffer bzw. Anzahl Zehner
+      for (const x of zahlenDerFrage) assert(x >= 0 && x <= max, `Stufe ${st}: ${x} > ${max}`);
+      if (st >= 3 && ['stellenwert', 'ordnen', 'zahlwort'].includes(a.variante))
+        assert(Math.max(...zahlenDerFrage) >= min, `Stufe ${st}: ${m.text(a)} ist Stoff einer früheren Stufe`);
+    }
+  }
+});
+
+test('Zahlen: Prüfer rechnet nach, Schreibweisen, Denkfehler', () => {
+  const st = (n) => m.aufgabe(zufall(1), n, 4, 'stellenwert');
+  const a407 = st(407);
+  assert(pruefe(m, a407, ' 0407 ').richtig, '„0407“ gilt wie 407');
+  assert(pruefe(m, a407, '४०७').richtig, 'Devanagari-Ziffern gelten wie 0 bis 9');
+  assert.deepEqual(pruefe(m, a407, 47), { richtig: false, fehler: 'nullen' });
+  assert.deepEqual(pruefe(m, a407, 704), { richtig: false, fehler: 'vertauscht' });
+
+  const ordnen = { art: 'zahlen', stufe: 4, variante: 'ordnen', gegeben: [342, 324, 432], loesung: [324, 342, 432] };
+  assert(pruefe(m, ordnen, ['324', '342', '432']).richtig);
+  assert.deepEqual(pruefe(m, ordnen, [432, 342, 324]), { richtig: false, fehler: 'absteigend' });
+  assert.deepEqual(pruefe(m, ordnen, [324, 342, 433]), { richtig: false, fehler: 'zahl_fehlt' });
+
+  const nh = { art: 'zahlen', stufe: 4, variante: 'nachbarhunderter', n: 483, w: 100, loesung: [400, 500] };
+  assert(pruefe(m, nh, [400, 500]).richtig);
+  assert.deepEqual(pruefe(m, nh, [482, 484]), { richtig: false, fehler: 'nachbarzahlen' });
+  assert.deepEqual(pruefe(m, nh, [480, 490]), { richtig: false, fehler: 'nachbarzehner' });
+  assert.deepEqual(pruefe(m, nh, [500, 400]), { richtig: false, fehler: 'vertauscht' });
+
+  const stelle = { art: 'zahlen', stufe: 4, variante: 'stelle', n: 483, frage: 'Z', loesung: 8 };
+  assert(pruefe(m, stelle, '8').richtig);
+  assert.deepEqual(pruefe(m, stelle, 3), { richtig: false, fehler: 'andere_stelle' });
+
+  const b = { art: 'zahlen', stufe: 4, variante: 'buendeln', anzahl: 34, einheit: 'Z', loesung: 340 };
+  assert.deepEqual(pruefe(m, b, 34), { richtig: false, fehler: 'null_vergessen' });
+  assert.deepEqual(pruefe(m, b, 3400), { richtig: false, fehler: 'zu_viele_nullen' });
+
+  const w = { art: 'zahlen', stufe: 5, variante: 'zahlwort', loesung: 340500 };
+  assert(pruefe(m, w, '340 500').richtig, 'Lücke als Tausendertrennung erlaubt');
+  assert.deepEqual(pruefe(m, w, 3405), { richtig: false, fehler: 'nullen' });
+
+  const reihe = { art: 'zahlen', stufe: 1, variante: 'zahlenreihe', reihe: [9, 8, 7, 6], luecke: 0, loesung: 9 };
+  assert(pruefe(m, reihe, 9).richtig, 'rückwärts, Lücke vorn');
+  assert.deepEqual(pruefe(m, reihe, 8), { richtig: false, fehler: 'steht_schon_da' });
+});
+
+test('Zahlen: Helfer und Beispiel', () => {
+  const a = { art: 'zahlen', stufe: 4, variante: 'stellenwert', stellen: [{ k: 'H', z: 4 }, { k: 'Z', z: 0 }, { k: 'E', z: 7 }], loesung: 407 };
+  assert.equal(hilfe(m, a, 1, 'nullen'), 'Prüfe die Nullen: Jede Stelle braucht eine Ziffer, auch wenn sie leer ist.');
+  assert.equal(hilfe(m, a, 2), 'Schreibe die Ziffern von links nach rechts ab. Eine leere Stelle bekommt eine 0.');
+  assert.match(hilfe(m, a, 3), /4 H 0 Z 7 E → 407$/);
+  // Beispiele: je Stufe und Variante eins, lösbar und immer gleich
+  for (let st = 1; st <= ZAHLEN.length; st++) for (const v of ZAHLEN[st - 1].varianten) {
+    const b = beispiel(m, st, v);
+    assert(pruefe(m, b.aufgabe, b.loesung).richtig, `Beispiel ${st} ${v} ist lösbar`);
+    assert.deepEqual(pruefeDarstellung(m, b.aufgabe), [], `Beispiel ${st} ${v}`);
+    assert.deepEqual(beispiel(m, st, v), b, 'immer dasselbe Beispiel');
+  }
+  assert.equal(beispiel(m, 5, 'zahlwort').schritte.at(1), '2 Tausender und 0 → 2000');
+  // Knöpfe nur aus Fehlern mit genau einer Zahl
+  const k = knoepfe(m, { art: 'zahlen', stufe: 4, variante: 'buendeln', anzahl: 34, einheit: 'Z', loesung: 340 }, zufall(3));
+  assert.deepEqual([...k].sort((x, y) => x - y), [34, 340, 3400]);
+});
+
+test('Sprache: deutscher Katalog, Zahlen und Zahlwörter', () => {
+  assert.deepEqual([5, 1000, 9999, 10000, 340500, 1000000].map(de.zahl), ['5', '1000', '9999', '10 000', '340 500', '1 000 000']);
+  const w = { 1: 'eins', 11: 'elf', 21: 'einundzwanzig', 101: 'einhunderteins', 1001: 'eintausendeins', 17: 'siebzehn',
+    21000: 'einundzwanzigtausend', 101000: 'einhunderteintausend', 340500: 'dreihundertvierzigtausendfünfhundert',
+    999999: 'neunhundertneunundneunzigtausendneunhundertneunundneunzig', 1000000: 'eine Million' };
+  for (const [n, t] of Object.entries(w)) assert.equal(de.zahlwort(Number(n)), t);
+  assert.equal(sage({ id: 'zahlen.anweisung.stelle', werte: { k: 'ZT' } }), 'Schreibe die Ziffer der Zehntausender.');
+  assert.equal(sage({ id: 'zahlen.anweisung.ordnen', werte: {} }, 'xx'), 'Ordne. Kleinste Zahl zuerst.', 'unbekannte Sprache fällt auf Deutsch zurück');
+  assert.equal(sage('schon Text'), 'schon Text');
+  assert.throws(() => sage({ id: 'gibt.es.nicht', werte: {} }), /Kein Text/);
+});

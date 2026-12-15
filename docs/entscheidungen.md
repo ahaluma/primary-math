@@ -86,6 +86,27 @@ Die Anforderungen im Einzelnen stehen in [anforderungen.md](anforderungen.md).
 
 Einzelheiten in [mehrsprachigkeit.md](mehrsprachigkeit.md).
 
+### Erster Knoten: Zahlen darstellen und ordnen
+
+35. **Der erste Knoten ist „Zahlen darstellen und ordnen“**, mit allen fünf Stufen. Er ist eine Wurzel und
+    Grundlage für fast alle anderen Arten.
+36. **Ein Knoten je Datei** unter `src/knoten/`. Stapel, Prüfer, Hilfen, Beispiel und Knöpfe bleiben gemeinsam
+    in `src/stationen.mjs`.
+37. **Varianten je Stufe** wie in [modell.md](modell.md#erster-knoten-zahlen-darstellen-und-ordnen): Menge,
+    Zahlbild, Zahlenreihe, Stellenwert, Vorgänger und Nachfolger, Ordnen, Hunderterfeld, Nachbarzehner und
+    -hunderter, Bündeln, Stelle ablesen, Zahlwort.
+38. **Vergleichen wird als Ordnen von drei Zahlen geübt**, mit getippter Antwort. Knöpfe mit <, > und = wären
+    Auswahlfragen mit der strengeren Regel und leicht zu raten.
+39. **Aufgaben locken typische Fehler hervor:** Etwa jede dritte Zahl ab 100 hat eine Null im Innern, und die
+    Zahlen zum Ordnen ähneln sich (Zahlendreher, Nachbarn an einer Stelle).
+40. **Hilfebilder verraten die Lösung nicht.** Beim Bündeln und beim Zahlwort ist die Stellenwerttafel leer.
+41. **Zahlen ab 10 000 mit Lücke** (340 500) wie im Schulbuch. Als Antwort gelten auch „340 500“ und
+    Devanagari-Ziffern.
+42. **Zahlwörter wie in der Grundschule:** zusammengeschrieben, „einhundert“, „eintausend“.
+43. **Der Knoten ist mehrsprachig gebaut:** Anweisungen, Hilfen, Fehlerhinweise, Stellenkürzel und Zahlwörter
+    sind Meldungen mit id, der deutsche Katalog steht in `src/sprache/de.mjs`. Ein Test prüft, dass jede id
+    dort einen Text hat.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
