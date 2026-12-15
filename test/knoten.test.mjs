@@ -69,6 +69,13 @@ test('pruefeHilfen erkennt Verstöße', () => {
   const lang = 'Zähle zuerst die Zehner und dann die Einer und schreibe dann alles zusammen in die Tafel, ganz ordentlich.';
   assert.match(pruefeHilfen(modul([lang, '40 + 7 = ?', '40 + 7 = 47']), a).join(), /länger als 90/);
   assert.match(pruefeHilfen(modul(['Zähle.', '40 + 7 = ?', '40 + 7 = 47'], [{ art: 'x', hinweis: lang }]), a).join(), /Satz zu x länger/);
+  // Hilfe 1 und Hilfe 2 dürfen leer sein (null), die Lösung nicht (Entscheidung 58)
+  assert.deepEqual(pruefeHilfen(modul([null, null, '40 + 7 = 47']), a), []);
+  assert.deepEqual(pruefeHilfen(modul([null, '40 + 7 = ?', '40 + 7 = 47']), a), []);
+  assert.deepEqual(pruefeHilfen(modul(['Zähle die Zehner.', null, '40 + 7 = 47']), a), []);
+  assert.match(pruefeHilfen(modul(['Zähle.', '40 + 7 = ?', null]), a).join(), /Lösung.*fehlt/);
+  assert.match(pruefeHilfen(modul(['', '40 + 7 = ?', '40 + 7 = 47']), a).join(), /leerer Text statt null/);
+  assert.match(pruefeHilfen(modul([null, '40 + 7', '40 + 7 = 47']), a).join(), /nicht offen/, 'eine Hilfe, die es gibt, folgt den Regeln');
   // Bei mehreren Lösungszahlen zählt jede einzeln
   const nb = { loesung: [400, 500] };
   assert.match(pruefeHilfen(modul(['Der kleinere Nachbar ist 400.', '400 < 483 < ?', '400 < 483 < 500']), nb).join(), /Hilfe 1 nennt 400/);

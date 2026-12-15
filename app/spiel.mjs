@@ -172,7 +172,7 @@ function frage() {
     el('section', { class: 'aufgabe' },
       bild(d.bild, a, { antippen: !gesperrt }),
       meldungText ? el('p', { class: `meldung ${meldungText.art}` }, meldungText.text) : null,
-      hilfen.length ? hilfenListe(hilfen, hilfebild) : null),
+      hilfen.length || hilfebild ? hilfenListe(hilfen, hilfebild) : null),
     zeile(d, werte, { aktivesFeld: aktiv, beimTippen: (k) => { aktiv = k; frage(); } }),
     el('div', { class: 'werkzeuge' },
       el('button', { onclick: () => zeigeBeispiel(frage), disabled: gesperrt }, '👀 ', t('app.beispiel')),
@@ -189,18 +189,19 @@ function frage() {
 
 // Hilfen untereinander: der gezielte Satz hervorgehoben, dann „Hilfe 1“, „Hilfe 2“, nach dem dritten Fehlversuch
 // „Lösung“. Vor dem ersten Fehlversuch ist keine Hilfe zu sehen (Entscheidung 55).
-// hilfebild steht direkt unter Hilfe 2. Die neueste Hilfe (mit ihrem gezielten Satz davor) ist markiert, damit
-// das Spiel dorthin scrollen kann.
+// hilfebild steht direkt unter Hilfe 2, bei leerer Hilfe 2 am Ende (Entscheidung 58). Die Nummer einer Hilfe
+// kommt aus dem Ablauf (h.n), damit „Hilfe 2“ auch so heißt, wenn Hilfe 1 leer war. Die neueste Hilfe (mit ihrem
+// gezielten Satz davor) ist markiert, damit das Spiel dorthin scrollen kann.
 function hilfenListe(eintraege, hilfebild = null) {
-  let n = 0;
   const letzte = eintraege.length - 1, ersteNeue = eintraege.at(letzte - 1)?.art === 'gezielt' ? letzte - 1 : letzte;
+  const unterHilfe2 = eintraege.some((h) => h.art === 'hilfe' && h.n === 2);
   return el('div', { class: 'hilfen' }, eintraege.flatMap((h, i) => {
     const neu = i === ersteNeue ? ' neueste' : '';
     if (h.art === 'gezielt') return [el('p', { class: `gezielt${neu}` }, h.text)];
-    const titel = h.art === 'loesung' ? t('app.loesung') : t('app.hilfe_nr', { n: ++n });
+    const titel = h.art === 'loesung' ? t('app.loesung') : t('app.hilfe_nr', { n: h.n });
     return [el('p', { class: `${h.art}${neu}` }, el('strong', {}, titel, ': '), h.text),
-      h.art === 'hilfe' && n === 2 && hilfebild ? el('div', { class: 'hilfebild' }, hilfebild) : null];
-  }));
+      h.art === 'hilfe' && h.n === 2 && hilfebild ? el('div', { class: 'hilfebild' }, hilfebild) : null];
+  }), !unterHilfe2 && hilfebild ? el('div', { class: `hilfebild${eintraege.length ? '' : ' neueste'}` }, hilfebild) : null);
 }
 
 function ziffernblock() {

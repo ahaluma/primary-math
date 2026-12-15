@@ -17,9 +17,15 @@
 //   richtig nach Hilfe 1 oder 2 → 'mit'
 //   dreimal falsch              → 'falsch'
 import { zufall, station, hilfeTeile, beispiel as beispielVon } from '../src/stationen.mjs';
+import { sage, meldung } from '../src/sprache/index.mjs';
 import { bewerteStation } from '../src/hamburg.mjs';
 
 export const VERSUCHE = 3;   // nach dem dritten Fehlversuch steht die Lösung
+
+// Hilfe 1 und Hilfe 2 dürfen leer sein (Entscheidung 58). Was das Kind dann sieht, steht hier an einer Stelle:
+// null heißt, es kommt kein Text dazu (nur „Noch nicht“ und, wenn erkannt, der gezielte Satz); eine Meldungs-id
+// zeigt stattdessen diesen Satz. Das Hilfebild kommt mit dem zweiten Fehlversuch auch ohne Text zu Hilfe 2.
+export const LEERE_HILFE = null;
 
 // hilfen: wie viele Hilfen zu sehen sind, immer gleich der Zahl der Fehlversuche (höchstens 2).
 const neueFrage = () => ({ hilfen: 0, fehlversuche: 0, texte: [] });
@@ -43,13 +49,15 @@ function teile(r, a, n, antwort) {
   return { gezielt: gezielt && !r.frage.texte.some((t) => t.text === gezielt) ? gezielt : null, text };
 }
 
-// Nächste Hilfe nach einem Fehlversuch. Liefert die neuen Einträge [{ art, text }], art: gezielt oder hilfe.
+// Nächste Hilfe nach einem Fehlversuch. Liefert die neuen Einträge [{ art, text, n? }], art: gezielt oder hilfe,
+// n ist die Nummer der Hilfe (1 oder 2), auch wenn die andere leer war.
 function naechsteHilfe(r, antwort) {
   const { frage } = r, a = aktuelleFrage(r), neu = [];
   frage.hilfen += 1;
   const { gezielt, text } = teile(r, a, frage.hilfen, antwort);
+  const ersatz = !text && LEERE_HILFE ? sage(meldung(LEERE_HILFE), r.sprache) : null;
   if (gezielt) neu.push({ art: 'gezielt', text: gezielt });
-  if (text) neu.push({ art: 'hilfe', text });
+  if (text || ersatz) neu.push({ art: 'hilfe', n: frage.hilfen, text: text ?? ersatz });
   frage.texte.push(...neu);
   return neu;
 }

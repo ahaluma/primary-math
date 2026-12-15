@@ -2,7 +2,7 @@
 
 Stand: 15. Dezember 2026. Diese Regeln gelten für **jeden Knoten und jede Station**, nicht nur für den ersten
 Knoten. Sie fassen zusammen, was am Knoten „Zahlen darstellen und ordnen“ und im Spiel festgelegt wurde
-(Entscheidungen 35 bis 57 in [entscheidungen.md](entscheidungen.md)). Das Modell dahinter steht in
+(Entscheidungen 35 bis 58 in [entscheidungen.md](entscheidungen.md)). Das Modell dahinter steht in
 [modell.md](modell.md), die Mehrsprachigkeit in [mehrsprachigkeit.md](mehrsprachigkeit.md).
 
 Was sich prüfen lässt, prüft der Code: `pruefeDarstellung` und `pruefeHilfen` in `src/stationen.mjs`. Der Test
@@ -22,7 +22,7 @@ Einstellungen (Zahlenraum, Varianten), keine eigenen Programme. Das Modul liefer
 | `aufgabe(z, lösung, stufe, variante)` | die Frage, rückwärts aus der Lösung gebaut, nur als Daten |
 | `istRichtig(aufgabe, antwort)` | rechnet die Bedingung der Aufgabe nach, statt mit der Lösung zu vergleichen |
 | `fehler(aufgabe)` | typische Denkfehler mit gezieltem Satz, siehe Abschnitt 6 |
-| `rechenweg(aufgabe)` | genau drei Schritte für die drei Hilfen, siehe Abschnitt 6 |
+| `rechenweg(aufgabe)` | drei Schritte für die höchstens drei Hilfen, Hilfe 1 und 2 dürfen `null` sein, siehe Abschnitt 6 |
 | `einfachste(stufe, variante)` | die einfachste Aufgabe, die den Kniff der Stufe noch zeigt, für das Beispiel |
 | `text(aufgabe)` | sprachneutrale Kennung, an der der Stapel doppelte Fragen erkennt |
 | `darstellung(aufgabe)` | Anweisung, Rechenzeile, Bild, Hilfebild und Eingabe als Daten, siehe Abschnitt 3 |
@@ -107,7 +107,16 @@ durch Fehlversuche:** Vor dem ersten Fehlversuch ist keine Hilfe zu sehen, und e
 | 2. falscher Antwort | **Hilfe 2**: der erste Schritt | mit den echten Zahlen der Aufgabe, der letzte Schritt bleibt offen und endet mit „?“. Dazu das Hilfebild. | „1Z = 10, 8E = 8. Zusammen: 10 + 8 = ?“ |
 | 3. falscher Antwort | **Lösung** | der kurze Rechenweg in einer Zeile, am Ende das Ergebnis. Die Frage ist zu Ende und zählt als falsch. | „10 + 8 = 18“ |
 
-- **Im Modul:** `rechenweg(aufgabe)` liefert genau diese drei Schritte als Meldungen, mit den ids
+- **Höchstens drei Stufen, nicht immer drei eigene** (Entscheidung 58). Hilfe 1 und Hilfe 2 dürfen leer sein, wenn
+  es für die Aufgabenform keine sinnvolle gibt, etwa wenn bei einer einschrittigen Aufgabe schon der erste Schritt
+  die Lösung wäre. Lieber leer als eine Hilfe, die das Ergebnis verrät. Die Lösung ist nie leer.
+- **Bei einer leeren Hilfe** gibt das Kind trotzdem dreimal ab. Nach dem Fehlversuch steht nur „Noch nicht. Versuch
+  es noch einmal.“, davor der gezielte Satz, wenn ein Denkfehler erkannt wird. Das Hilfebild kommt mit dem zweiten
+  Fehlversuch auch ohne Text zu Hilfe 2. Eine Hilfe behält ihre Nummer: Ist Hilfe 1 leer, heißt die nächste „Hilfe 2“.
+  Richtig nach einer leeren Hilfe zählt `mit`, weil ein Fehlversuch vorausging. Was das Spiel bei einer leeren Hilfe
+  zeigt, steht an einer Stelle: `LEERE_HILFE` in `app/ablauf.mjs`.
+
+- **Im Modul:** `rechenweg(aufgabe)` liefert diese drei Schritte als Meldungen, eine leere Hilfe als `null`, mit den ids
   `<art>.weg.<variante>.1` bis `.3`. `hilfeTeile(modul, aufgabe, n, { antwort })` in `src/stationen.mjs` stellt jede
   Hilfe daraus zusammen, mit dem gezielten Satz zur Antwort. Das Spiel (`app/ablauf.mjs`) und `hilfe()` lesen nur sie.
 - **Hilfe 2 verrät nicht mehr als das Hilfebild.** Wo eine leere Tafel die Ziffer nicht verraten darf, nennt auch
@@ -122,7 +131,8 @@ durch Fehlversuche:** Vor dem ersten Fehlversuch ist keine Hilfe zu sehen, und e
   (`vorlesen`): „5 + 1 = ?“ wird „5 plus 1 gleich wie viel?“.
 - **Ergebnis einer Frage:** richtig ohne Fehlversuch zählt `ohne`, richtig nach Hilfe 1 oder 2 zählt `mit`, dreimal
   falsch zählt `falsch`. Ein Ergebnis `loesung` gibt es nicht mehr, weil nach der Lösung nicht mehr abgegeben wird.
-- `pruefeHilfen` prüft bei jeder erzeugten Frage und in jeder Sprache mit Katalog: drei Schritte; Hilfe 1 nennt keine
+- `pruefeHilfen` prüft bei jeder erzeugten Frage und in jeder Sprache mit Katalog: drei Schritte, davon Hilfe 1 und 2
+  wahlweise `null` (kein leerer Text), die Lösung immer da. Für eine Hilfe, die es gibt, gilt: Hilfe 1 nennt keine
   Zahl der Lösung, auch keine einzelne Ziffer und bei mehreren Lösungszahlen keine davon (ausgenommen nur die
   Stufenzahlen 1, 10, 100, 1000; die 8 in 483 zählt nicht); Hilfe 2 endet mit „?“; die Lösung nennt jede Zahl der
   Lösung und endet mit der letzten; keine getrennt geschriebene Stelle; jeder Denkfehler hat einen Satz; jede Hilfe

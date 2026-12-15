@@ -231,7 +231,9 @@ dazwischen“. „0407“, „340 500“ und Devanagari-Ziffern wie „४०७
 | Bündeln | Null vergessen (34Z → 34), eine Null zu viel (3400) |
 | Stelle ablesen | Ziffer einer anderen Stelle |
 
-**Helfer.** Je Variante drei Meldungen `zahlen.weg.<variante>.1` bis `.3`: der Weg ohne Ergebnis, der erste
+**Helfer.** Für jede Art gilt: höchstens drei Hilfen, Hilfe 1 und Hilfe 2 dürfen leer sein, die Lösung nie;
+bei einer leeren Hilfe gibt das Kind trotzdem dreimal ab und sieht nur „Noch nicht“ (Entscheidung 58). Beim Knoten
+Zahlen hat jede Variante alle drei Meldungen `zahlen.weg.<variante>.1` bis `.3`: der Weg ohne Ergebnis, der erste
 Schritt mit den echten Zahlen und „?“ am Ende (etwa „1Z = 10, 8E = 8. Zusammen: 10 + 8 = ?“), die Lösung
 („10 + 8 = 18“). Ab 4 Stellen teilt Hilfe 2 die Zahl bei den Tausendern („644 Tausender und 550. Zusammen:
 644 000 + 550 = ?“). Bei „Stelle ablesen“ zeigt Hilfe 2 den Weg zur Stelle („In 483 ist H die 3. Ziffer von

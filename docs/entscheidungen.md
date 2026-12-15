@@ -226,6 +226,20 @@ nichts aus eulentour-gs übernehmen.
       höchstens 90 Zeichen; dafür heißt Hilfe 1 beim Zahlwort jetzt „Vor „tausend“ steht …, danach …“. Ein Rechenstrich als Hilfebild nennt in `beschriftet` die Zahlen, die er beschriftet, und
       darf keine Zahl der Lösung beschriften.
 
+### Höchstens drei Hilfen (15. Dezember 2026)
+
+58. **Nicht jede Aufgabenform braucht drei eigene Hilfen.** Es gibt höchstens drei Stufen. Hilfe 1 und Hilfe 2 dürfen
+    leer sein, die Lösung nie. Ergänzt Entscheidung 52. Anlass: Eine zweite Prüfung fand Hilfen, die bei
+    einschrittigen Aufgaben das Ergebnis verrieten oder keine echten Zahlen hatten, weil das Schema immer einen
+    „ersten Schritt“ verlangte.
+    - **Im Modul:** `rechenweg` liefert eine leere Hilfe als `null`. `pruefeHilfen` lässt `null` bei Hilfe 1 und 2
+      zu, aber keinen leeren Text, und prüft die Regeln einer Hilfe nur, wenn es sie gibt.
+    - **Im Spiel:** Bei einer leeren Hilfe gibt das Kind trotzdem dreimal ab und sieht nach dem Fehlversuch nur
+      „Noch nicht. Versuch es noch einmal.“, davor den gezielten Satz, wenn einer erkannt wird. Das Hilfebild kommt
+      mit dem zweiten Fehlversuch auch ohne Text. Eine Hilfe behält ihre Nummer. Richtig danach zählt `mit`.
+      Einstellbar an einer Stelle: `LEERE_HILFE` in `app/ablauf.mjs`.
+    - Der Knoten Zahlen nutzt das noch nicht: Alle seine Varianten haben nach Entscheidung 57 drei passende Hilfen.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
