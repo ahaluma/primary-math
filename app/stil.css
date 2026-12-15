@@ -84,6 +84,7 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
 .strich { width: 100%; max-width: 340px; }
 .strich line { stroke: var(--text); stroke-width: 2; }
 .strich line.markiert { stroke: var(--rot); stroke-width: 4; }
+.strich path.bogen { fill: none; stroke: var(--blau); stroke-width: 2; }
 .strich text { font-size: 14px; font-weight: 700; fill: var(--rot); }
 
 /* Werkzeuge und Ziffernblock */

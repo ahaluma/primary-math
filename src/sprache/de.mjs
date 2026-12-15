@@ -163,17 +163,19 @@ export const de = {
     'zerlegen.weg.zur_zehn.3': ({ teil, l }) => `10 = ${teil} + ${l}`,
     // Ein Schritt: 47 + ☐ = 50 über die Ziffer, die zu 10 ergänzt wird (7 und 3 sind 10)
     'zerlegen.weg.ein_schritt.1': ({ u, p }) => `Schau auf die ${NAME[KUERZEL[u]]}: Wie viele fehlen bis zum nächsten ${NAME[KUERZEL[p]]}?`,
-    'zerlegen.weg.ein_schritt.2': ({ u, ziffer }) => `Bei den ${NAME[KUERZEL[u]]}n steht ${ziffer}. Wie viele fehlen bis 10?`,
+    // Ab den Zehnern nennt Hilfe 2 die Stelle mit: Bei 690 + ☐ = 700 fehlt 1Z, nicht 1 (Entscheidung 70).
+    'zerlegen.weg.ein_schritt.2': ({ u, ziffer, fehlen }) => (u === 1 ? `Bei den Einern steht ${ziffer}. Wie viele fehlen bis 10?`
+      : `Bei den ${NAME[KUERZEL[u]]}n steht ${ziffer}. Bis ${stelle(10, KUERZEL[u])} ${fehlen === 1 ? 'fehlt' : 'fehlen'} ${stelle(fehlen, KUERZEL[u])}. ${stelle(fehlen, KUERZEL[u])} = ?`),
     'zerlegen.weg.ein_schritt.3': ({ teil, ganz, l }) => `${zahl(ganz)} = ${zahl(teil)} + ${zahl(l)}`,
     // In Schritten: 35 + 5 = 40. 40 + 60 = 100. Zusammen: 5 + 60 = ?
     'zerlegen.weg.schritte.1': ({ p, ganz }) => `Rechne in Schritten: erst bis zum nächsten ${NAME[KUERZEL[p]]}, dann bis ${zahl(ganz)}.`,
     'zerlegen.weg.schritte.2': ({ schritte }) => `${schritte.map((s) => `${zahl(s.von)} + ${zahl(s.plus)} = ${zahl(s.bis)}`).join('. ')}. Zusammen: ${schritte.map((s) => zahl(s.plus)).join(' + ')} = ?`,
     'zerlegen.weg.schritte.3': ({ schritte, l }) => `${schritte.map((s) => zahl(s.plus)).join(' + ')} = ${zahl(l)}`,
     // Hinweise zu erkannten Denkfehlern
-    'zerlegen.fehler.jede_stelle_zehn': () => 'Nur die letzte Stelle ergänzt du zu 10, die Stellen davor zu 9.',
+    'zerlegen.fehler.jede_stelle_zehn': () => 'Die letzte Ziffer, die keine 0 ist, ergänzt du zu 10, die Ziffern davor zu 9.',
     'zerlegen.fehler.addiert': () => 'Nicht zusammenzählen: Gesucht ist der Teil, der noch fehlt.',
     'zerlegen.fehler.ganzes': () => 'Das ist die ganze Zahl. Gesucht ist der Teil, der fehlt.',
-    'zerlegen.fehler.um_eins': () => 'Fast! Zähle die Schritte noch einmal. Die Startzahl zählt nicht mit.',
+    'zerlegen.fehler.um_eins': () => 'Zähle die Schritte noch einmal. Die Startzahl zählt nicht mit.',
     'zerlegen.fehler.nullen': () => 'Prüfe die Nullen: Jede Stelle braucht eine Ziffer, auch wenn sie leer ist.',
 
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen

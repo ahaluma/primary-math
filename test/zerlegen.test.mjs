@@ -40,9 +40,9 @@ test('Zerlegen: Stufe 1 und 2 als Zerlegung, Stufe 2 bis 5 als Ergänzung bis zu
   const ziele = (st, v) => new Set(Array.from({ length: 30 }, (_, i) => station(m, zufall(i + 1), st)).flat().filter((a) => a.variante === v).map((a) => a.ganz));
   assert.deepEqual([...ziele(1, 'zur_zehn')], [10]);
   assert.deepEqual([...ziele(2, 'zum_zehner')].sort((a, b) => a - b), [10, 20], 'bis 20: zur 10 und zur 20');
-  assert([...ziele(3, 'zum_zehner')].every((g) => g % 10 === 0 && g >= 30 && g <= 100));
+  assert([...ziele(3, 'zum_zehner')].every((g) => g % 10 === 0 && g >= 30 && g <= 90), 'die 100 ist zu_hundert');
   assert.deepEqual([...ziele(3, 'zu_hundert')], [100]);
-  assert([...ziele(4, 'zum_hunderter')].every((g) => g % 100 === 0 && g >= 200));
+  assert([...ziele(4, 'zum_hunderter')].every((g) => g % 100 === 0 && g >= 200 && g <= 900), 'die 1000 ist zu_tausend');
   assert.deepEqual([...ziele(4, 'zu_tausend')], [1000]);
   assert.deepEqual([...ziele(5, 'zu_zehntausend')], [10000]);
   assert.deepEqual([...ziele(5, 'zu_hunderttausend')], [100000]);
@@ -69,11 +69,26 @@ test('Zerlegen: Hilfen mit den echten Zahlen, Schreibweise wie im Schulbuch', ()
     'Bei den Einern steht 7. Wie viele fehlen bis 10?', '50 = 47 + 3']);
   assert.deepEqual(h(aufgabe('zu_hundert', 35, 100)), ['Rechne in Schritten: erst bis zum nächsten Zehner, dann bis 100.',
     '35 + 5 = 40. 40 + 60 = 100. Zusammen: 5 + 60 = ?', '5 + 60 = 65']);
-  assert.equal(h(aufgabe('zu_hundert', 40, 100)).at(1), 'Bei den Zehnern steht 4. Wie viele fehlen bis 10?');
+  // Ab den Zehnern nennt Hilfe 2 die Stelle: sonst antwortet das Kind 6 statt 60 (Entscheidung 70)
+  assert.equal(h(aufgabe('zu_hundert', 40, 100)).at(1), 'Bei den Zehnern steht 4. Bis 10Z fehlen 6Z. 6Z = ?');
+  assert.equal(h(aufgabe('zum_hunderter', 690, 700, 4)).at(1), 'Bei den Zehnern steht 9. Bis 10Z fehlt 1Z. 1Z = ?');
+  assert.equal(h(aufgabe('zu_zehntausend', 8000, 10000, 5)).at(1), 'Bei den Tausendern steht 8. Bis 10T fehlen 2T. 2T = ?');
   assert.deepEqual(h(aufgabe('zu_hunderttausend', 64000, 100000, 5)), ['Rechne in Schritten: erst bis zum nächsten Zehntausender, dann bis 100 000.',
     '64 000 + 6000 = 70 000. 70 000 + 30 000 = 100 000. Zusammen: 6000 + 30 000 = ?', '6000 + 30 000 = 36 000']);
   for (const a of [aufgabe('zu_tausend', 643, 1000, 4), aufgabe('zu_hunderttausend', 64000, 100000, 5)])
     assert.deepEqual(pruefeHilfen(m, a), [], m.text(a));
+});
+
+test('Zerlegen: ab 10 000 hat die Hälfte der Lösungen eine Null im Innern', () => {
+  for (const v of ['zu_zehntausend', 'zu_hunderttausend']) {
+    const l = Array.from({ length: 40 }, (_, i) => station(m, zufall(i + 1), 5)).flat().filter((a) => a.variante === v).map((a) => a.loesung);
+    const innen = l.filter((x) => /[1-9]0+[1-9]/.test(String(x)));
+    assert(innen.length > l.length / 4 && innen.length < l.length * 3 / 4, `${v}: ${innen.length} von ${l.length}`);
+  }
+  const a = aufgabe('zu_zehntausend', 3950, 10000, 5);
+  assert.equal(pruefe(m, a, 65).fehler, 'nullen');
+  assert.equal(m.vormachen(a, 'nullen'), 65);
+  assert.deepEqual(pruefeHilfen(m, a), []);
 });
 
 test('Zerlegen: Hilfebilder zeigen Material, aber nie eine Zahl der Lösung', () => {
@@ -83,7 +98,12 @@ test('Zerlegen: Hilfebilder zeigen Material, aber nie eine Zahl der Lösung', ()
   assert.deepEqual(hb(aufgabe('zum_zehner', 14, 20, 2)), { typ: 'zwanzigerfeld', da: 14, leer: 6 });
   assert.deepEqual(hb(aufgabe('zum_zehner', 47, 50)), { typ: 'rechenstrich', start: 40, schritte: [10], beschriftet: [47, 50] });
   assert.equal(hb(aufgabe('zu_hundert', 35, 100)).typ, 'hunderterfeld');
-  assert.equal(hb(aufgabe('zu_tausend', 643, 1000, 4)), null, 'ab 100 kein Bild, das passt');
+  // ab 100 der Rechenstrich mit Sprüngen: ein Bogen je Schritt, beschriftet nur Teil und Ziel (Entscheidung 70)
+  assert.deepEqual(hb(aufgabe('zu_tausend', 643, 1000, 4)), { typ: 'sprungstrich', start: 643, schritte: [7, 50, 300], beschriftet: [643, 1000] });
+  assert.deepEqual(hb(aufgabe('zu_hunderttausend', 69950, 100000, 5)), { typ: 'sprungstrich', start: 69950, schritte: [50, 30000], beschriftet: [69950, 100000] });
+  assert.deepEqual(pruefeDarstellung(m, aufgabe('zu_tausend', 643, 1000, 4)), []);
+  const verraten = { ...aufgabe('zu_tausend', 643, 1000, 4) };
+  assert.match(pruefeDarstellung({ ...m, darstellung: (a) => ({ ...m.darstellung(a), bildAlsHilfe: { typ: 'sprungstrich', start: 643, schritte: [357], beschriftet: [357] } }) }, verraten).join(), /beschriftet 357/);
   assert.deepEqual(pruefeDarstellung(m, aufgabe('zum_zehner', 47, 50)), []);
 });
 
@@ -110,14 +130,18 @@ test('Zerlegen: Denkfehler werden an der Antwort erkannt', () => {
   assert.equal(art(h, 73), 'jede_stelle_zehn');
   assert.equal(art(h, 137), 'addiert');
   assert.equal(art(h, 100), 'ganzes');
-  assert.equal(art(h, 64), 'um_eins');
-  assert.equal(art(h, 62), 'um_eins');
+  // Eins daneben nur, wo gezählt wird (Entscheidung 70): bei 37 + ☐ = 100 ist 64 kein erkannter Zählfehler
+  assert.equal(art(h, 64), 'unbekannt');
+  assert.equal(art(aufgabe('zum_zehner', 47, 50), 4), 'um_eins');
+  assert.equal(art(aufgabe('zu_zehntausend', 8500, 10000, 5), 1499), 'unbekannt');
   assert.equal(art(h, 50), 'unbekannt');
   assert.equal(art(aufgabe('zerlegen', 3, 7, 1), 5), 'um_eins', 'Startzahl mitgezählt');
   assert.equal(art(aufgabe('zerlegen', 3, 7, 1), 10), 'addiert');
   assert.equal(art(aufgabe('zu_tausend', 340, 1000, 4), 66), 'nullen');
   assert.equal(art(aufgabe('zu_tausend', 340, 1000, 4), 760), 'jede_stelle_zehn');
-  assert.match(hilfe(m, h, 1, 'jede_stelle_zehn'), /^Nur die letzte Stelle ergänzt du zu 10, die Stellen davor zu 9\./);
+  assert.match(hilfe(m, h, 1, 'jede_stelle_zehn'), /^Die letzte Ziffer, die keine 0 ist, ergänzt du zu 10, die Ziffern davor zu 9\./);
+  assert.equal(art(aufgabe('zu_hunderttausend', 73000, 100000, 5), 37000), 'jede_stelle_zehn', 'auch mit Nullen am Ende');
+  assert.doesNotMatch(hilfe(m, aufgabe('zerlegen', 3, 7, 1), 1, 'um_eins'), /Fast/, 'ohne Lob');
 });
 
 test('Zerlegen: Fallen, Fehler finden und Ursachen', () => {
@@ -145,7 +169,7 @@ test('Zerlegen: Fallen, Fehler finden und Ursachen', () => {
 
 test('Zerlegen: Beispiele zeigen den Kniff der Stufe', () => {
   const b = (st, v) => beispiel(m, st, v);
-  assert.equal(b(2, 'zerlegen').frage, '13 = 10 + ?');
+  assert.equal(b(2, 'zerlegen').frage, '11 = 9 + ?', 'bis 20 über die 10');
   assert.equal(b(3, 'zu_hundert').frage, '85 + ? = 100');
   assert.equal(schritte(85, 100).length, 2, 'ab 100 mit zwei Schritten');
   assert.equal(b(5, 'zu_zehntausend').schritte.at(2), '500 + 1000 = 1500');

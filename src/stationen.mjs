@@ -193,7 +193,7 @@ export const DARSTELLUNG = {
   verben: ['Zähle', 'Schreibe', 'Ergänze', 'Ordne', 'Rechne', 'Zerlege'],
   maxZeilenTeile: 7,      // Rechenzeile passt hochkant in eine Zeile
   maxHilfe: 90,           // Zeichen je Hilfe und je gezieltem Satz: ein bis zwei kurze Sätze
-  bilder: { zehnerfeld: 10, zwanzigerfeld: 20, hunderterfeld: 100, rechenstrich: 100, stellenwerttafel: 1000000, stellenmaterial: 999, zahlkarten: 1000000, plaettchen: 20 },
+  bilder: { zehnerfeld: 10, zwanzigerfeld: 20, hunderterfeld: 100, rechenstrich: 100, sprungstrich: 100000, stellenwerttafel: 1000000, stellenmaterial: 999, zahlkarten: 1000000, plaettchen: 20 },
   // Geplant (Leitfaden Abschnitt 5): zahlenstrahl, punktefeld, uhr, muenzen. Ein neuer Typ braucht seine Grenze
   // hier, seine größte Zahl in groessteZahl und seine Zeichnung in app/spiel.mjs.
 };
@@ -203,7 +203,7 @@ export function groessteZahl(b) {
   switch (b.typ) {
     case 'plaettchen': case 'hunderterfeld': case 'stellenmaterial': return b.da ?? 0;
     case 'zehnerfeld': case 'zwanzigerfeld': return (b.da ?? 0) + (b.dazu ?? 0) + (b.leer ?? 0);
-    case 'rechenstrich': {   // von start aus alle Schritte gehen, die größte erreichte Zahl zählt
+    case 'rechenstrich': case 'sprungstrich': {   // von start aus alle Schritte gehen, die größte erreichte Zahl zählt
       let n = b.start, max = n;
       for (const x of b.schritte) { n += x; max = Math.max(max, n); }
       return max;
@@ -230,9 +230,10 @@ export function pruefeDarstellung(modul, aufgabe) {
     if (grenze === undefined || groesste === undefined) probleme.push(`Unbekanntes Bild ${b.typ}`);
     else if (groesste > grenze) probleme.push(`Bild ${b.typ} zu groß (${groesste} > ${grenze})`);
   }
-  // Ein Rechenstrich als Hilfebild beschriftet nur Zahlen der Aufgabe, keine Zahl der Lösung.
-  if (d.bildAlsHilfe?.typ === 'rechenstrich')
-    for (const n of d.bildAlsHilfe.beschriftet ?? []) if ([aufgabe.loesung].flat().includes(n)) probleme.push(`Rechenstrich beschriftet ${n} aus der Lösung`);
+  // Ein Rechenstrich (auch mit Sprüngen) als Hilfebild beschriftet nur Zahlen der Aufgabe, keine Zahl der Lösung.
+  // Steht dieselbe Zahl schon in der Rechenzeile (5000 + ☐ = 10 000), verrät sie nichts.
+  if (['rechenstrich', 'sprungstrich'].includes(d.bildAlsHilfe?.typ))
+    for (const n of d.bildAlsHilfe.beschriftet ?? []) if ([aufgabe.loesung].flat().includes(n) && !d.zeile.some((t) => t.zahl === n)) probleme.push(`Rechenstrich beschriftet ${n} aus der Lösung`);
   // Ein Hilfebild zeigt den Weg, rechnet aber nichts fertig aus: Eine Stellenwerttafel als Hilfe bleibt leer.
   if (d.bildAlsHilfe?.typ === 'stellenwerttafel' && (d.bildAlsHilfe.ziffern ?? []).some((z) => z !== null && z !== undefined))
     probleme.push('Stellenwerttafel als Hilfebild ist nicht leer');

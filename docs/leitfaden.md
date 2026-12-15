@@ -90,6 +90,7 @@ gezeichnet. Ein neuer Typ braucht alle drei.
 | `stellenmaterial` | Stellenwerte bis 999 | Hunderterplatten, Zehnerstangen, Einerpunkte. Bei 1Z 8E eine Stange und 8 Punkte |
 | `stellenwerttafel` | Stellenwerte, Bündeln, Stelle ablesen | Tafel mit Kürzeln. In der Frage mit Ziffern, als Hilfebild immer leer zum Eintragen |
 | `rechenstrich` | Nachbarzehner, später Plus und Minus | Strich mit Einerstrichen, beschriftet nur die Zahlen in `beschriftet`, die Zahlen der Aufgabe |
+| `sprungstrich` | Ergänzen und Rechnen in Schritten ab 100 | Rechenstrich ohne Einteilung, ein Bogen je Schritt, nicht maßstabsgetreu. Beschriftet nur die Zahlen der Aufgabe, die Bögen tragen keine Zahl (Entscheidung 70) |
 | `zahlkarten` | Ordnen | Karten mit den Zahlen |
 | geplant: `zahlenstrahl`, `punktefeld`, `uhr`, `muenzen` | Zahlenstrahl, Mal und Geteilt, Zeit, Geld | wie im Übungsheft |
 
@@ -98,9 +99,10 @@ Regeln:
 - **Das Hilfebild kommt mit Hilfe 2**, nicht vorher. Bei Hilfe 1 soll das Kind den Weg erst selbst gehen.
 - **Ein Hilfebild darf den Weg zeigen, aber nichts fertig ausrechnen.** Material wie 1 Stange und 8 Punkte ist
   erlaubt. Eine Stellenwerttafel als Hilfebild bleibt immer leer, sonst stünde die gesuchte Ziffer schon darin
-  (Stelle ablesen, Nachbarhunderter). `pruefeDarstellung` prüft das. Ein Rechenstrich beschriftet nur die Zahl der
+  (Stelle ablesen, Nachbarhunderter). `pruefeDarstellung` prüft das. Ein Rechenstrich, auch mit Sprüngen, beschriftet nur die Zahl der
   Aufgabe; `pruefeDarstellung` meldet eine Zahl der Lösung in `beschriftet`.
-- **Passend zum Zahlenraum:** Zwanzigerfeld bis 20, Hunderterfeld bis 100, Material bis 999, darüber nur die Tafel.
+- **Passend zum Zahlenraum:** Zwanzigerfeld bis 20, Hunderterfeld bis 100, Material bis 999, darüber die Tafel
+  und der Rechenstrich mit Sprüngen (bis 100 000).
 
 ## 6. Hilfen: drei Stufen
 
@@ -113,6 +115,8 @@ durch Fehlversuche:** Vor dem ersten Fehlversuch ist keine Hilfe zu sehen, und e
 | 2. falscher Antwort | **Hilfe 2**: der erste Schritt | mit den echten Zahlen der Aufgabe, der letzte Schritt bleibt offen und endet mit „?“. Dazu das Hilfebild. | „1Z = 10, 8E = 8. Zusammen: 10 + 8 = ?“ |
 | 3. falscher Antwort | **Lösung** | der kurze Rechenweg in einer Zeile, am Ende das Ergebnis. Die Frage ist zu Ende und zählt als falsch. | „10 + 8 = 18“ |
 
+- **Hilfe 2 nennt die Stelle**, wenn eine Ziffer für Zehner, Hunderter oder mehr steht: „Bei den Zehnern steht 9.
+  Bis 10Z fehlt 1Z. 1Z = ?“, nicht „Wie viele fehlen bis 10?“, sonst antwortet das Kind 1 statt 10 (Entscheidung 70).
 - **Höchstens drei Stufen, nicht immer drei eigene** (Entscheidung 58). Hilfe 1 und Hilfe 2 dürfen leer sein, wenn
   es für die Aufgabenform keine sinnvolle gibt, etwa wenn bei einer einschrittigen Aufgabe schon der erste Schritt
   die Lösung wäre. Lieber leer als eine Hilfe, die das Ergebnis verrät. Die Lösung ist nie leer.
@@ -128,7 +132,8 @@ durch Fehlversuche:** Vor dem ersten Fehlversuch ist keine Hilfe zu sehen, und e
 - **Hilfe 2 verrät nicht mehr als das Hilfebild.** Wo eine leere Tafel die Ziffer nicht verraten darf, nennt auch
   Hilfe 2 sie nicht: bei „Stelle ablesen“ der Weg zur Stelle („In 483 ist H die 3. Ziffer von rechts. Dort steht ?“).
 - **Gezielte Sätze sind freiwillig** (Entscheidung 59). Ein Modul nimmt einen Denkfehler nur auf, wo er
-  offensichtlich ist und sich an der Antwort sicher erkennen lässt, etwa eine vergessene Null (407 → 47). Ohne
+  offensichtlich ist und sich an der Antwort sicher erkennen lässt, etwa eine vergessene Null (407 → 47). „Eins
+  daneben“ ist nur dort ein Zählfehler, wo das Kind zählt, nicht bei 8500 + ☐ = 10 000 (Entscheidung 70). Ohne
   `fehler` sieht das Kind nach dem Fehlversuch nur die Hilfe. Jeder Eintrag in `fehler(aufgabe)` hat einen Satz
   (`<art>.fehler.<id>`), der genau diesen Denkfehler anspricht: „Prüfe die Nullen: Jede Stelle braucht eine
   Ziffer“, „Der Vorgänger kommt vorher, er ist kleiner.“ Ein Satz kommt je Frage nur einmal.

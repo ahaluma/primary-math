@@ -93,6 +93,25 @@ function bild(b, a, { antippen = false } = {}) {
       }
       return svg;
     }
+    case 'sprungstrich': {
+      // Rechenstrich ohne Einteilung, wie im Schulbuch: ein Bogen je Schritt von start aus. Nicht maßstabsgetreu,
+      // ein großer Schritt ist nur etwas breiter. Beschriftet sind nur die Zahlen in b.beschriftet (Teil und Ziel),
+      // die Bögen selbst tragen keine Zahl, sonst stünde die Lösung da.
+      const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), breite = 300;
+      svg.setAttribute('viewBox', `0 0 ${breite} 70`); svg.setAttribute('class', 'strich');
+      const gewicht = b.schritte.map((x) => 1 + Math.log10(x)), summe = gewicht.reduce((s, g) => s + g, 0);
+      const halte = [{ n: b.start, x: 10 }];
+      b.schritte.forEach((x, i) => halte.push({ n: halte.at(-1).n + x, x: halte.at(-1).x + (gewicht[i] / summe) * (breite - 20) }));
+      const neu = (tag, attr) => { const e = document.createElementNS(ns, tag); Object.entries(attr).forEach(([p, v]) => e.setAttribute(p, v)); svg.append(e); return e; };
+      neu('line', { x1: 10, y1: 45, x2: breite - 10, y2: 45 });
+      for (const [i, h] of halte.entries()) {
+        const markiert = (b.beschriftet ?? []).includes(h.n);
+        neu('line', { x1: h.x, y1: 37, x2: h.x, y2: 53, class: markiert ? 'markiert' : '' });
+        if (markiert) neu('text', { x: h.x, y: 68, 'text-anchor': 'middle' }).textContent = katalog.zahl(h.n);
+        if (i > 0) neu('path', { d: `M ${halte[i - 1].x} 42 Q ${(halte[i - 1].x + h.x) / 2} 8 ${h.x} 42`, class: 'bogen' });
+      }
+      return svg;
+    }
     default: return el('div', {}, b.typ);
   }
 }
