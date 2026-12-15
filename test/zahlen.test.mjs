@@ -101,7 +101,7 @@ test('Zahlen: Helfer und Beispiel', () => {
   const a = { art: 'zahlen', stufe: 4, variante: 'stellenwert', stellen: [{ k: 'H', z: 4 }, { k: 'Z', z: 0 }, { k: 'E', z: 7 }], loesung: 407 };
   assert.equal(hilfe(m, a, 1, 'nullen'), 'Prüfe die Nullen: Jede Stelle braucht eine Ziffer, auch wenn sie leer ist.');
   assert.equal(hilfe(m, a, 2), 'Schreibe die Ziffern von links nach rechts ab. Eine leere Stelle bekommt eine 0.');
-  assert.match(hilfe(m, a, 3), /4 H 0 Z 7 E → 407$/);
+  assert.match(hilfe(m, a, 3), /4H 0Z 7E → 407$/);
   // Beispiele: je Stufe und Variante eins, lösbar und immer gleich
   for (let st = 1; st <= ZAHLEN.length; st++) for (const v of ZAHLEN[st - 1].varianten) {
     const b = beispiel(m, st, v);

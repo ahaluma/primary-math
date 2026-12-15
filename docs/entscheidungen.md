@@ -125,6 +125,9 @@ Einzelheiten in [mehrsprachigkeit.md](mehrsprachigkeit.md).
 49. **Stapel nachstellen mit `?seed=`.** Mit `?seed=123` in der Adresse kommt immer derselbe Stapel. So lässt sich ein
     gemeldeter Fehler genau nachspielen. Anlass war ein Hänger nach der letzten richtigen Antwort einer Station:
     Die Oberfläche wollte die nächste Frage zeichnen, die es nicht mehr gab. Jetzt merkt sie sich die gezeigte Frage.
+50. **Stellenschreibweise wie im Schulbuch: 4Z 1E.** Ziffer und Stellenkürzel stehen ohne Lücke zusammen, eine
+    Lücke steht nur zwischen den Stellen. Das gilt in der Rechenzeile (auch vor einem Feld: ☐Z) und in den Texten
+    der Hilfen. Die Schreibweise macht der Katalog der Sprache, die Module liefern weiter Ziffer und Kürzel getrennt.
 
 ## Noch offen
 
