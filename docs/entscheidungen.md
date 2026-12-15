@@ -326,6 +326,27 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
       bei ihnen „Spielen“ und öffnet deren Stufenwahl. Ein „So geht das“ kommt je Art, Stufe und Variante.
     → [modell.md](modell.md#zweiter-knoten-zerlegen-und-ergänzen), [leitfaden.md](leitfaden.md)
 
+70. **Zerlegen und Ergänzen nach Prüfung gegen den Leitfaden nachgebessert** (15. Dezember 2026). Eine Prüfung
+    fand sechs Stellen, an denen der Knoten den Leitfaden noch nicht erfüllte. Alle sind behoben:
+    - Hilfe 2 in einem Schritt nennt ab den Zehnern die Stelle: „Bei den Zehnern steht 9. Bis 10Z fehlt 1Z.
+      1Z = ?“. Vorher fragte sie „Wie viele fehlen bis 10?“, und das Kind schrieb 1 statt 10 (auch 6 statt 60 bei
+      40 + ☐ = 100).
+    - Der Satz zu „jede Stelle zu 10“ heißt jetzt „Die letzte Ziffer, die keine 0 ist, ergänzt du zu 10, die Ziffern
+      davor zu 9.“ Er stimmt so auch bei 73 000 + ☐ = 100 000.
+    - „Eins daneben“ erkennt der Knoten nur noch, wo das Kind zählt (Zerlegen, zur 10, zum Zehner). Bei
+      8500 + ☐ = 10 000 ist 1499 kein Zählfehler. Der Satz beginnt nicht mehr mit „Fast!“, weil Hilfen nicht loben.
+    - Ab 10 000 hat die Hälfte der Lösungen eine Null im Innern (6050, 30 500), wie es Abschnitt 2 verlangt.
+    - Neues Hilfebild `sprungstrich` ab 100: der Rechenstrich ohne Einteilung, wie im Schulbuch, mit einem Bogen je
+      Schritt aus Hilfe 2. Beschriftet sind nur Teil und Ziel, die Bögen tragen keine Zahl. Grenze 100 000. Der
+      Rechenstrich mit Einerstrichen bleibt bis 100. `pruefeDarstellung` erlaubt in `beschriftet` eine Zahl, die
+      schon in der Rechenzeile steht, auch wenn sie gleich der Lösung ist (5000 + ☐ = 10 000).
+    - Das Beispiel für „Zerlegen bis 20“ geht über die 10: 11 = 9 + ☐ statt 13 = 10 + ☐.
+    - Die Varianten überschneiden sich nicht mehr: „zum Zehner“ geht bis 90, „zum Hunderter“ bis 900. Die 100 und
+      die 1000 haben ihre eigene Variante.
+    - Bleibt bewusst: Die Lösung lautet „50 = 48 + 2“, nicht „48 + 2 = 50“, weil sie mit der Zahl der Lösung enden
+      muss (Leitfaden Abschnitt 6).
+    → [modell.md](modell.md#zweiter-knoten-zerlegen-und-ergänzen), [leitfaden.md](leitfaden.md#5-bilder-material-wie-im-schulbuch)
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
