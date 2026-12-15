@@ -46,12 +46,13 @@ function el(tag, attr = {}, ...kinder) {
 // ---------- Bilder ----------
 const punkt = (voll) => el('span', { class: voll ? 'punkt voll' : 'punkt' });
 // Felder: erst die blauen Punkte (da), dann die dazugelegten in Rot (dazu), dann die weggenommenen durchgestrichen
-// (weg, beim Minus), der Rest leer.
+// (weg, beim Minus), der Rest leer. eins.i kreist einen Punkt ein, der anders ist als auf der Karte, eins.weg
+// streicht ihn dazu durch (Nachbaraufgaben, Entscheidung 74).
 const feldpunkt = (b, i) => {
-  const dazu = b.dazu ?? 0, weg = b.weg ?? 0;
-  if (i >= b.da && i < b.da + dazu) return el('span', { class: 'punkt voll dazu' });
-  if (i >= b.da + dazu && i < b.da + dazu + weg) return el('span', { class: 'punkt voll weg' });
-  return punkt(i < b.da);
+  const dazu = b.dazu ?? 0, weg = b.weg ?? 0, e = b.eins?.i === i ? ` eins${b.eins.weg ? ' weg' : ''}` : '';
+  if (i >= b.da && i < b.da + dazu) return el('span', { class: `punkt voll dazu${e}` });
+  if (i >= b.da + dazu && i < b.da + dazu + weg) return el('span', { class: `punkt voll weg${e}` });
+  return el('span', { class: `punkt${i < b.da ? ' voll' : ''}${e}` });
 };
 function raster(spalten, zellen, klasse = '') {
   return el('div', { class: `raster ${klasse}`, style: `grid-template-columns: repeat(${spalten}, 1fr)` }, zellen);
@@ -111,19 +112,30 @@ function bild(b, a, { antippen = false } = {}) {
       // ein großer Schritt ist nur etwas breiter. Beschriftet sind nur die Zahlen in b.beschriftet (Teil und Ziel),
       // die Bögen selbst tragen keine Zahl, sonst stünde die Lösung da.
       const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), breite = 300;
-      svg.setAttribute('viewBox', `0 0 ${breite} 70`); svg.setAttribute('class', 'strich');
+      svg.setAttribute('viewBox', `0 0 ${breite} 82`); svg.setAttribute('class', 'strich');
       // Minus (erster Schritt kleiner 0): Die Sprünge gehen von rechts nach links, start steht rechts. Jeder Schritt
-      // springt in seine eigene Richtung: 47 + 20 − 1 erst nach rechts, dann 1 zurück (Entscheidung 73).
-      const rueck = b.schritte.at(0) < 0, gewicht = b.schritte.map((x) => 1 + Math.log10(Math.abs(x)));
+      // springt in seine eigene Richtung: 47 + 20 − 1 erst nach rechts, dann 1 zurück (Entscheidung 73). Ein Schritt
+      // gegen die Richtung des ersten springt unter dem Strich, so kreuzen sich die Bögen nicht. Ein Schritt von 1 ist
+      // schmal und flach, jeder Bogen hat eine Pfeilspitze (Entscheidung 74).
+      const rueck = b.schritte.at(0) < 0, gewicht = b.schritte.map((x) => (Math.abs(x) === 1 ? 0.4 : 1 + Math.log10(Math.abs(x))));
       const summe = gewicht.reduce((s, g) => s + g, 0), halte = [{ n: b.start, x: rueck ? breite - 10 : 10 }];
       b.schritte.forEach((x, i) => halte.push({ n: halte.at(-1).n + x, x: halte.at(-1).x + Math.sign(x) * (gewicht[i] / summe) * (breite - 20) }));
-      const neu = (tag, attr) => { const e = document.createElementNS(ns, tag); Object.entries(attr).forEach(([p, v]) => e.setAttribute(p, v)); svg.append(e); return e; };
-      neu('line', { x1: 10, y1: 45, x2: breite - 10, y2: 45 });
+      const neu = (tag, attr, wo = svg) => { const e = document.createElementNS(ns, tag); Object.entries(attr).forEach(([p, v]) => e.setAttribute(p, v)); wo.append(e); return e; };
+      const marker = neu('marker', { id: 'pfeil', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse' }, neu('defs', {}));
+      neu('path', { d: 'M 0 0 L 10 5 L 0 10 z', class: 'pfeil' }, marker);
+      const y = 45;
+      neu('line', { x1: 10, y1: y, x2: breite - 10, y2: y });
       for (const [i, h] of halte.entries()) {
         const markiert = (b.beschriftet ?? []).includes(h.n);
-        neu('line', { x1: h.x, y1: 37, x2: h.x, y2: 53, class: markiert ? 'markiert' : '' });
-        if (markiert) neu('text', { x: h.x, y: 68, 'text-anchor': 'middle' }).textContent = katalog.zahl(h.n);
-        if (i > 0) neu('path', { d: `M ${halte[i - 1].x} 42 Q ${(halte[i - 1].x + h.x) / 2} 8 ${h.x} 42`, class: 'bogen' });
+        neu('line', { x1: h.x, y1: y - 8, x2: h.x, y2: y + 8, class: markiert ? 'markiert' : '' });
+        // Am Rand steht die Zahl nach innen, sonst wird sie abgeschnitten (347 ganz rechts)
+        const anker = h.x > breite - 30 ? 'end' : h.x < 30 ? 'start' : 'middle';
+        if (markiert) neu('text', { x: h.x, y: y + 32, 'text-anchor': anker }).textContent = katalog.zahl(h.n);
+        if (i > 0) {
+          const x = b.schritte[i - 1], gegen = Math.sign(x) !== Math.sign(b.schritte[0]), hoehe = Math.abs(x) === 1 ? 14 : 34;
+          const y0 = gegen ? y + 3 : y - 3, scheitel = gegen ? y0 + hoehe : y0 - hoehe;
+          neu('path', { d: `M ${halte[i - 1].x} ${y0} Q ${(halte[i - 1].x + h.x) / 2} ${scheitel} ${h.x} ${y0}`, class: 'bogen', 'marker-end': 'url(#pfeil)' });
+        }
       }
       return svg;
     }

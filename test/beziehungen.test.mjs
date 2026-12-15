@@ -57,7 +57,8 @@ test('Beziehungen: 200 Stapel je Stufe, verschieden, im Zahlenraum der Stufe', (
         if (st === 1) assert(groesse > 10 && teil < 10, `${name}: über die 10`);
         else assert((teil % 10) + (a.b % 10) >= 10, `${name}: Übergang`);
       }
-      if (a.variante === 'tausch' && st === 1) assert(a.a < a.b, `${name}: Tauschen lohnt sich`);
+      // Die kleine Zahl steht zuerst, auch bis 100 (Entscheidung 74): nie 70 + 28 = 28 + ☐
+      if (a.variante === 'tausch') assert(a.a < a.b, `${name}: Tauschen lohnt sich`);
     }
   }
 });
@@ -71,12 +72,27 @@ test('Beziehungen: Schreibweise der Zeile, Rechenkarte in der Frage, Hilfebild e
   assert.deepEqual(u.bild, { typ: 'rechenkarte', a: 8, b: 5, minus: false, c: 13 });
   assert.equal(groessteZahl(u.bild), 13);
   assert.deepEqual(u.bildAlsHilfe, { typ: 'zwanzigerfeld', da: 8, weg: 5, leer: 7 }, '13 − 5: 8 blau, 5 durchgestrichen');
-  assert.equal(sage(u.anweisung), 'Rechne mit der Umkehraufgabe.');
+  assert.equal(sage(u.anweisung), 'Rechne mit der Karte.', 'die Zeile ist die Umkehraufgabe, die Karte die bekannte Aufgabe');
+  assert.equal(sage(m.darstellung(karte('nachbar', 1, [6, '+', 7], [6, '+', 6])).anweisung), 'Rechne mit der Karte.');
   // Hilfsaufgabe bis 100: Rechenstrich mit dem Zehner der Karte, dann 1 zurück, beschriftet nur die erste Zahl
   const n = m.darstellung(karte('nachbar', 2, [47, '+', 19], [47, '+', 20]));
   assert.deepEqual(n.bildAlsHilfe, { typ: 'sprungstrich', start: 47, schritte: [20, -1], beschriftet: [47] });
   assert.deepEqual(m.darstellung(karte('nachbar', 2, [63, '-', 19], [63, '-', 20])).bildAlsHilfe.schritte, [-20, 1]);
   assert.deepEqual(pruefeDarstellung(m, karte('nachbar', 2, [47, '+', 19], [47, '+', 20])), []);
+  // Nachbar bis 20: das Feld zeigt die Karte und kreist den einen Punkt ein, der anders ist (Entscheidung 74)
+  const feld = (zeile, k) => m.darstellung(karte('nachbar', 1, zeile, k)).bildAlsHilfe;
+  assert.deepEqual(feld([6, '+', 7], [6, '+', 6]), { typ: 'zwanzigerfeld', da: 6, dazu: 7, leer: 7, eins: { i: 12 } }, '6 + 6 und einer mehr');
+  assert.deepEqual(feld([7, '+', 6], [6, '+', 6]), { typ: 'zwanzigerfeld', da: 7, dazu: 6, leer: 7, eins: { i: 6 } });
+  assert.deepEqual(feld([6, '+', 5], [6, '+', 6]), { typ: 'zwanzigerfeld', da: 6, dazu: 6, leer: 8, eins: { i: 11, weg: true } }, '6 + 6, einer weg');
+  assert.deepEqual(feld([9, '+', 6], [10, '+', 6]), { typ: 'zwanzigerfeld', da: 10, dazu: 6, leer: 4, eins: { i: 9, weg: true } }, '10 + 6, der zehnte weg');
+  assert.deepEqual(feld([15, '-', 9], [15, '-', 10]), { typ: 'zwanzigerfeld', da: 6, weg: 9, leer: 5, eins: { i: 5 } }, 'der Punkt, der jetzt bleibt');
+  assert.deepEqual(feld([12, '-', 7], [12, '-', 6]), { typ: 'zwanzigerfeld', da: 5, weg: 7, leer: 8, eins: { i: 5 } }, 'der Punkt, der jetzt mehr weggeht');
+  assert.deepEqual(feld([13, '-', 6], [12, '-', 6]), { typ: 'zwanzigerfeld', da: 7, weg: 6, leer: 7, eins: { i: 6 } });
+  for (const a of stapel(1).filter((x) => x.variante === 'nachbar')) {
+    const b = m.darstellung(a).bildAlsHilfe;
+    assert.equal(groessteZahl(b), 20, m.text(a));
+    assert(b.eins.i >= 0 && b.eins.i < 20 - b.leer, `${m.text(a)}: der eingekreiste Punkt liegt im Feld`);
+  }
   // Hilfebilder verraten nichts: Rechenstriche beschriften keine Lösung, im Feld steht kein Ergebnis als Zahl
   for (let st = 1; st <= 2; st++) for (const a of stapel(st, 10)) {
     const b = m.darstellung(a).bildAlsHilfe;
@@ -165,6 +181,13 @@ test('Beziehungen ist im Spiel wählbar und wird als eigene Art gespeichert', ()
 });
 
 test('Beziehungen: keine Nachbaraufgabe, die man ohne Karte rechnet', () => {
-  for (const a of stapel(1).filter((x) => x.variante === 'nachbar')) assert(a.karte.a >= 10 || a.karte.b === 10 || a.karte.c >= 10, `${m.text(a)}: Kernaufgabe ab 10`);
+  for (const a of stapel(1).filter((x) => x.variante === 'nachbar')) {
+    assert(a.karte.a >= 10 || a.karte.b === 10 || a.karte.c >= 10, `${m.text(a)}: Kernaufgabe ab 10`);
+    // Immer über die 10, nie genau 10: 19 − 9, 18 − 8 und 4 + 5 rechnet man ohne Karte (Entscheidung 74)
+    assert(a.minus ? a.a > 10 && a.loesung < 10 : a.loesung > 10, `${m.text(a)}: über die 10`);
+  }
+  for (const [zeile, c] of [['19 - 9', 10], ['18 - 8', 10], ['4 + 5', 9]]) {
+    for (let i = 0; i < 20; i++) { const x = m.aufgabe(zufall(i), c, 1, 'nachbar'); assert(!x || `${x.a} ${x.minus ? '-' : '+'} ${x.b}` !== zeile, zeile); }
+  }
   for (const a of stapel(2).filter((x) => x.variante === 'nachbar')) assert.notEqual(a.b, 11, m.text(a));
 });

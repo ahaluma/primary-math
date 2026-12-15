@@ -405,7 +405,8 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
       im selben Stapel (`text` ist die Zahlenfamilie).
     - Hilfebilder mit Hilfe 2: Zwanzigerfeld bis 20, Hunderterfeld bis 100, bei der Hilfsaufgabe der Rechenstrich mit
       zwei Sprüngen (+ 20, dann − 1). Dafür springt der `sprungstrich` jetzt je Schritt in dessen Richtung; vorher
-      gingen alle Schritte nach links, sobald einer negativ war. Im Browser geprüft.
+      gingen alle Schritte nach links, sobald einer negativ war. Nur im Code geprüft, nicht im Browser (berichtigt mit
+      Entscheidung 74, die die Zeichnung im Browser geprüft und verbessert hat).
     - Denkfehler: Gleichheitszeichen als „rechne aus“ (2 + 9 = 9 + 11), abgeschrieben, die Zahl, die weggeht
       (13 − 5 → 5), Rechenzeichen, Ergebnis der Karte übernommen (6 + 7 → 12) und falsche Richtung (15 − 9 → 4).
       Fallen sind nur das Gleichheitszeichen (jede Tauschaufgabe) und die falsche Richtung beim Minus mit geänderter
@@ -413,6 +414,28 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
     - Neue Ursachen `gleichheitszeichen` und `ausgleich_richtung` mit Wurzel in Stufe 1 dieses Knotens. Sie kommen bei
       den Gleichungen mit Platzhaltern (3 + ☐ = 8 → 11) und den Hilfsaufgaben im halbschriftlichen Rechnen wieder.
       Beide stehen im Bericht für Eltern.
+    → [modell.md](modell.md#vierter-knoten-tausch--umkehr--nachbaraufgaben), [leitfaden.md](leitfaden.md#5-bilder-material-wie-im-schulbuch)
+
+### Tausch-, Umkehr-, Nachbaraufgaben nach Prüfung gegen den Leitfaden nachgebessert (15. Dezember 2026)
+
+74. **Die Prüfung von Entscheidung 73 gegen Modell und Leitfaden fand sechs Punkte, alle sind behoben.**
+    - **Sprungstrich:** Bei 47 + 20 − 1 kreuzte der Bogen für − 1 den für + 20 und war fast halb so breit, ohne
+      Pfeilspitze war die Richtung nicht zu sehen. Jetzt hat jeder Bogen eine Pfeilspitze, ein Schritt gegen die
+      Richtung des ersten springt unter dem Strich, ein Schritt von 1 ist schmal und flach. Eine beschriftete Zahl am
+      Rand steht nach innen, 347 ganz rechts wurde abgeschnitten. Im Browser geprüft (Chromium, alle vier Fälle
+      47 ± 19/21 und 63 ± 19/21, dazu Plus und Minus 347 − 120).
+    - **Entscheidung 73** sagte „Im Browser geprüft“, geprüft war nur der Code. Dort berichtigt.
+    - **Tausch bis 100:** In etwa 31 % der Aufgaben stand die größere Zahl zuerst (70 + 28 = 28 + ☐), gegen die Regel
+      „kleine Zahl zuerst“. Jetzt ist die andere Zahl immer größer; glatte Zehner als Lösung nur 20 bis 40, darüber
+      gäbe es keine größere Zahl mit Einern im Zahlenraum.
+    - **Nachbar bis 20 nur über die 10:** 19 − 9, 18 − 8, 4 + 5 und 5 + 4 rechnet man ohne Karte (Leitfaden
+      Abschnitt 2). Die Lösung ist beim Plus über 10, beim Minus unter 10, nie genau 10.
+    - **Hilfebild Nachbar bis 20:** Statt nur 6 + 7 im Zwanzigerfeld zeigt es die Karte und kreist den einen Punkt ein,
+      der anders ist (`eins`): bei 6 + 7 den siebten roten, bei 6 + 5 den sechsten roten, durchgestrichen, bei 15 − 9
+      den Punkt, der jetzt bleibt.
+    - **Anweisung:** „Rechne mit der Umkehraufgabe.“ und „Rechne mit der Nachbaraufgabe.“ verwendeten die Begriffe
+      verkehrt herum, denn die Zeile ist die Umkehr- oder Nachbaraufgabe und die Karte die bekannte Aufgabe. Beide
+      heißen jetzt „Rechne mit der Karte.“.
     → [modell.md](modell.md#vierter-knoten-tausch--umkehr--nachbaraufgaben), [leitfaden.md](leitfaden.md#5-bilder-material-wie-im-schulbuch)
 
 ## Noch offen
