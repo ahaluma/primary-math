@@ -9,7 +9,7 @@ JavaScript-Code ohne Abhängigkeiten, mit Tests.
 
 **Spielen:** <https://ahaluma.github.io/primary-math/>. Zum Ausprobieren gibt es den ersten Knoten, Zahlen
 darstellen und ordnen, mit allen fünf Stufen. Das Spiel merkt sich jede Antwort auf dem Gerät, zeigt, welche
-Stufen gekonnt sind, und bringt in der nächsten Station mehr von dem, was beim Kind hakt (Entscheidung 61).
+Stufen gekonnt sind, und bringt in der nächsten Station mehr von dem, was beim Kind hakt (Entscheidungen 61 bis 63).
 Noch ohne Profil: ein Kind je Gerät, die Klasse wird beim ersten Start gewählt.
 Mit `?seed=123` hinter der Adresse kommt immer derselbe Stapel, etwa um einen Fehler nachzustellen.
 
@@ -38,7 +38,7 @@ Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen ste
 - **Leitfaden:** Jeder Knoten folgt [docs/leitfaden.md](docs/leitfaden.md): Hilfe 1 der Weg, Hilfe 2 der erste
   Schritt mit Bild, dann die Lösung; Beispiel als „So geht das“; Schreibweise und Material wie im Schulbuch.
   `npm test` prüft das für jeden Knoten unter `src/knoten/`.
-- **Anpassung:** Gespeichert wird je Frage Form, Ergebnis, Fehlversuche, erkannter Denkfehler und Zeit. Die
+- **Anpassung** (Regel 9): Gespeichert wird je Frage Form, Ergebnis, Fehlversuche, erkannter Denkfehler, Zeit und falsche Eingaben. Die
   nächste Station bringt schwere Formen öfter und lockt gezielt in wiederkehrende Fehler, etwa die vergessene Null.
   Fehler zählen nach Ursache über alle Stufen und Arten, bis das Kind sie viermal in Folge an zwei Tagen vermeidet.
   Hält sich ein Fehler, kommen Kontrastpaare, „Fehler finden“ und die Stufe, auf der er am einfachsten zu üben ist.

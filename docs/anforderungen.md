@@ -37,6 +37,9 @@ Station im `localStorage` (ein Kind je Gerät) und passt die nächste Station an
   - Richtklasse je Leitidee, etwa „Zahl und Operation: auf Höhe Klasse 3“ (`richtklasse`)
   - was heute dran ist: Wiederholungen nach einem Rückschritt, fällige Nachprüfungen und die Front (`heuteDran`)
   - Stufen, an denen das Kind hängt (`mitHilfen`, offene Rückschritte)
+  - Denkfehler nach Ursache mit Zustand, etwa „vergisst die Null in der Mitte einer Zahl, seit 3 Stationen“
+    (`denkfehler`, Entscheidung 62). Die Texte für Eltern fehlen noch: Bisher beschreibt `URSACHEN` jede Ursache
+    nur im Code.
 
 ## Hinweise zur Umsetzung
 

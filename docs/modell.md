@@ -1,6 +1,6 @@
 # Aufgabenwald: Modell der Abhängigkeiten
 
-Stand: 15. Dezember 2026, nach Entscheidung 61. Dies ist die eine vollständige Fassung des Modells (Entscheidung 60). Das Dokument [Aufgabenwald: Modell der Abhängigkeiten](https://claude.ai/artifact/NzvCYapVpbXuYUcZwCV6Fs) zeigt die Bilder und eine Kurzfassung und verweist für alles andere hierher.
+Stand: 15. Dezember 2026, nach Entscheidung 63. Dies ist die eine vollständige Fassung des Modells (Entscheidung 60). Das Dokument [Aufgabenwald: Modell der Abhängigkeiten](https://claude.ai/artifact/NzvCYapVpbXuYUcZwCV6Fs) zeigt die Bilder und eine Kurzfassung und verweist für alles andere hierher.
 
 ## Kurzfassung
 
@@ -9,6 +9,7 @@ Stand: 15. Dezember 2026, nach Entscheidung 61. Dies ist die eine vollständige 
 - **12 Arten starten sofort und parallel**, das sind die Wurzeln des Walds: Zahlen darstellen und ordnen, Uhr, Längen, Gewichte (ab Klasse 2), Muster, Zuordnungen, Lage und Wege, Ebene Figuren, Körper, Spiegeln, Alle Möglichkeiten finden, Zufall. Vier davon brauchen auch auf keiner höheren Stufe etwas anderes: Zahlen darstellen und ordnen, Lage und Wege, Ebene Figuren, Spiegeln und Symmetrie.
 - **Danach entscheidet die Front:** Sie enthält alles, dessen Voraussetzungen gerade erfüllt sind. Am ersten Schultag in Klasse 1 sind das 12 Arten, mit Gewichte aus Klasse 2, weil neue Knoten eine Klasse vorausgreifen dürfen. Wer alles Erreichbare parallel lernt, braucht mindestens 15 Lernrunden, so lang ist die längste Kette.
 - **Kanten zeigen auf Stufen, nicht auf ganze Arten**, und der Graph ist kein reiner Wald: Viele Arten haben mehrere Vorgänger. Gezeichnet wird der Wald über einen Hauptvorgänger je Art.
+- **Die Station passt sich an, die Bewertung nicht.** Formen, die haken, kommen öfter. Erkannte Denkfehler zählen nach Ursache über alle Stufen und Arten; hält sich eine Ursache, kommen Fallen, Kontrastpaare, „Fehler finden“ und ihre Wurzel-Stufe dazu (Regel 9, Entscheidungen 61 bis 63).
 
 ## Bausteine des Modells
 
@@ -127,6 +128,11 @@ Grundlage sind die Inhalte je Klasse und die Anforderungen am Ende von Klasse 4 
 6. **Rückschritt beim Scheitern:** Beantwortet ein Kind in zwei Stationen einer Stufe hintereinander weniger als 5 von 10 Fragen richtig, auch mit Hilfe, kommen ihre direkten Vorgänger wieder dran, jeder als **normale Station** auf genau der Stufe, die vorausgesetzt wird, mit der normalen Bewertung aus Regel 2. Eine eigene Prüfstation gibt es nicht (Entscheidung 59). Ist ein Vorgänger dort gekonnt, bleibt er gekonnt. Sonst wird er zurückgestuft und muss neu verdient werden, und die schwere Stufe wartet mit allem, was darauf aufbaut, bis er wieder sitzt. Sitzen alle Vorgänger, liegt es an der Stufe selbst: Es geht nicht weiter zurück, die Stufe bleibt in der Front und wird mit Beispiel und Hilfen weiter geübt. Hat eine Stufe keine Vorgänger, gilt das sofort. Scheitert das Kind auch an der zurückgestuften Stufe, geht es nach derselben Regel eine Ebene tiefer.
 7. **Start:** Wo das Kind beginnt, legt der Start im Profil fest (leicht, mittel oder stark, siehe [datenmodell.md](datenmodell.md)). Liegt er zu hoch, korrigiert ihn Regel 6. Liegt er zu tief, stellen die Eltern ihn höher. Eine Sprungprüfung gibt es nicht (Entscheidung 59).
 8. **Vergessen:** Jede gekonnte Stufe kommt **einmal nach 30 Tagen** wieder dran, als normale Station. Ist sie dort gekonnt, wird sie nicht mehr nachgeprüft. Sonst wird sie gezielt zurückgestuft wie in Regel 6. Eine Wiederholung, die nicht fällig ist (Regel 4), ändert nichts.
+9. **Anpassung:** Was eine Station bringt, richtet sich nach den gespeicherten Antworten des Kindes; wann eine Stufe gekonnt ist, nie (Entscheidungen 61 bis 63).
+   - Jede Form kommt mindestens einmal. Formen, bei denen das Kind in den letzten 3 Stationen der Stufe Hilfe brauchte oder auffällig langsam war, bekommen mehr Plätze.
+   - Erkannte Denkfehler zählen nach **Ursache** (`src/ursachen.mjs`), über alle Stufen und Arten: einmal gezeigt vermutet, zweimal erkannt, danach 4 Fallen in Folge ohne Hilfe an 2 Tagen überwunden. Erkannt heißt: bis zur Hälfte der Station lockt hinein. Überwunden heißt: eine Falle je Station frischt auf. Sehr schnelle Fehlversuche zählen als geraten.
+   - Hält sich eine erkannte Ursache, wird die Antwort stärker: nach 1 Station mit Fallen Kontrastpaare, nach 2 „Fehler finden“, nach 4 einmal ihre Wurzel-Stufe als Wiederholung (`heuteDran`, Grund `ursache`).
+   - Die Zahlen und alle Einzelheiten stehen in [datenmodell.md](datenmodell.md#anpassung-der-station).
 
 Ein Beispiel: Ein Kind in Klasse 3 scheitert zweimal an „Schriftlich addieren, mit Übertrag“. Als Nächstes kommt ihr direkter Vorgänger dran, die Stufe darunter, „ohne Übertrag“, als normale Station. Ist die nicht gekonnt, wird sie zurückgestuft. Scheitert das Kind auch an ihr zweimal, kommen deren Vorgänger dran, „Halbschriftlich rechnen bis 1000“ und „Zahlen bis 1000“. Wackelt das halbschriftliche Rechnen, wird es zurückgestuft und geübt. Schriftlich addieren wartet so lange. Zahlen bis 1000 bleibt gekonnt, weil es seine Station bestanden hat.
 
@@ -251,7 +257,7 @@ Die wichtigsten Funktionen:
 - **front(stand, klasse)**: für jede Art die niedrigste nicht gekonnte Stufe, wenn alles gekonnt ist, worauf sie aufbaut, und neue Knoten höchstens eine Klasse voraus. Laufzeit linear in der Zahl der Kanten.
 - **bewerteStation(antworten)** und **stufeGekonnt(stationen)**: Regel 2.
 
-Der ganze Hamburger Wald mit allen 41 Arten, Kanten und diesen Funktionen liegt in `src/hamburg.mjs`; `test/wald.test.mjs` prüft ihn, und `beispiele/wald-zeigen.mjs` zeigt Wurzeln, Wald und Front. Für Rückschritt, Start und Wegweiser gibt es dort `pruefziele`, `zurueckstufen`, `hochstufen` und `richtklasse`. Was eine Station im Lernstand bewirkt, auch beim Rückschritt und bei der Nachprüfung, rechnet `lernstand` in `src/datenmodell.mjs` aus. `beispiele/kinder.mjs` spielt Beispielkinder durch, eines geht zurück und eines greift vor.
+Der ganze Hamburger Wald mit allen 41 Arten, Kanten und diesen Funktionen liegt in `src/hamburg.mjs`; `test/wald.test.mjs` prüft ihn, und `beispiele/wald-zeigen.mjs` zeigt Wurzeln, Wald und Front. Für Rückschritt, Start und Wegweiser gibt es dort `pruefziele`, `zurueckstufen`, `hochstufen` und `richtklasse`. Was eine Station im Lernstand bewirkt, auch beim Rückschritt und bei der Nachprüfung, rechnet `lernstand` in `src/datenmodell.mjs` aus. `beispiele/kinder.mjs` spielt Beispielkinder durch, eines geht zurück und eines greift vor. Die Anpassung (Regel 9) rechnen `anpassung` und `denkfehler` in `src/datenmodell.mjs` aus den gespeicherten Antworten, mit den Ursachen aus `src/ursachen.mjs`; `station()` in `src/stationen.mjs` baut daraus den Stapel.
 
 ## Offene Fragen
 
