@@ -134,7 +134,6 @@ test('Zahlen: Prüfer rechnet nach, Schreibweisen, Denkfehler', () => {
   const st = (n) => m.aufgabe(zufall(1), n, 4, 'stellenwert');
   const a407 = st(407);
   assert(pruefe(m, a407, ' 0407 ').richtig, '„0407“ gilt wie 407');
-  assert(pruefe(m, a407, '४०७').richtig, 'Devanagari-Ziffern gelten wie 0 bis 9');
   assert.deepEqual(pruefe(m, a407, 47), { richtig: false, fehler: 'nullen' });
   assert.deepEqual(pruefe(m, a407, 704), { richtig: false, fehler: 'vertauscht' });
 

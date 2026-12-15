@@ -7,7 +7,7 @@ Code: [`src/datenmodell.mjs`](../src/datenmodell.mjs), Tests: [`test/datenmodell
 | Schicht | Wo | Gespeichert? | Inhalt |
 | --- | --- | --- | --- |
 | **Lehrplan** | `src/hamburg.mjs` | nein, fest im Code | Leitideen, Aufgabenarten mit Stufen, Kanten |
-| **Ereignisse** | Speicherstand | ja, nur angehängt | Was das Kind getan hat: Stationen, Prüfungen, Nachprüfungen, Sprünge, Klassenwechsel |
+| **Ereignisse** | Speicherstand | ja, nur angehängt | Was das Kind getan hat: Stationen und Klassenwechsel |
 | **Lernstand** | `lernstand(kind, ereignisse)` | nein, nachgerechnet | Was das Kind kann, was offen ist, was heute dran ist |
 
 Die Ereignisse sind die einzige Quelle der Wahrheit. Der Lernstand wird jedes Mal aus ihnen nachgerechnet.
@@ -38,20 +38,20 @@ danach wirken die Ereignisse.
 | `stark` | wie `mittel`, dazu in jeder Art die erste Stufe der eigenen Klasse | mitten in seiner Klasse |
 
 In Klasse 1 beginnen `leicht` und `mittel` beide ganz vorn. Die Stufen vom Start werden nicht nachgeprüft:
-Ob der Start passt, zeigen die ersten Stationen. Liegt er zu hoch, greift der Rückschritt, liegt er zu tief, geht
-es über Sprünge nach oben. Wird der Start im Profil geändert, wird der Lernstand mit dem neuen Start neu
+Ob der Start passt, zeigen die ersten Stationen. Liegt er zu hoch, greift der Rückschritt, liegt er zu tief,
+stellen die Eltern ihn höher. Eine Sprungprüfung gibt es nicht (Entscheidung 59). Wird der Start im Profil geändert, wird der Lernstand mit dem neuen Start neu
 nachgerechnet.
 
 ## Ereignisse
 
 Jedes Ereignis hat `id`, `kind` (die id des Kindes), `tag` (`JJJJ-MM-TT`) und `typ`.
 
+Es gibt nur zwei Typen (Entscheidung 59). Rückschritt und Nachprüfung brauchen keine eigenen Ereignisse, weil
+sie normale Stationen sind. Was eine Station bewirkt, rechnet der Lernstand aus.
+
 | Typ | Weitere Felder | Wirkung im Lernstand |
 | --- | --- | --- |
-| `station` | `art`, `stufe`, `antwortart` (`eingabe` oder `auswahl`), `seed`, `fragen`: 10 × `{ ergebnis, hilfen, antwort? }` | Bewertung nach Regel 2. Bestanden an zwei verschiedenen Tagen: Stufe gekonnt. Zweimal hintereinander gescheitert: Prüfung der direkten Vorgänger wird fällig, die Stufe wartet. |
-| `pruefung` | `art`, `stufe` (die gescheiterte), `ziele`: je direktem Vorgänger `{ art, stufe, antwortart, seed, fragen }` mit 5 Fragen | Ein Vorgänger sitzt bei mindestens 4 von 5 richtig ohne Hilfe, bei Auswahlfragen 5 von 5. Was nicht sitzt, wird gezielt zurückgestuft (Regel 6). Sitzen alle, bleibt die Stufe in der Front und wird mit Beispiel und Hilfen geübt (`mitHilfen`). |
-| `nachpruefung` | `art`, `stufe`, `bestanden` | Bestanden: nächster Abstand (7, 30, 90, dann alle 90 Tage). Nicht bestanden: gezielt zurückgestuft (Regel 9). |
-| `sprung` | `art`, `stufe` | Sprungprüfung oder Einstufung: Stufe und alles darunter gekonnt (Regel 7). |
+| `station` | `art`, `stufe`, `antwortart` (`eingabe` oder `auswahl`), `seed`, `fragen`: 10 × `{ ergebnis, hilfen, antwort? }` | Bewertung nach Regel 2 in [modell.md](modell.md). Noch nicht gekonnte Stufe: an zwei verschiedenen Tagen bestanden heißt gekonnt; zweimal hintereinander gescheitert heißt, die direkten Vorgänger kommen wieder dran (Regel 6). Gekonnte Stufe: zählt nur, wenn sie fällig ist (als Vorgänger in einem Rückschritt oder 30 Tage nach dem Gekonnt). Dann bleibt sie bei `gekonnt` gekonnt, sonst wird sie gezielt zurückgestuft. |
 | `klasse` | `klasse` | Das Kind kommt in eine andere Klasse. |
 
 `ergebnis` einer Frage ist `ohne` (richtig ohne Hilfe), `mit` (richtig mit Hilfe 1 oder 2) oder `falsch` (dreimal
@@ -66,15 +66,17 @@ Die Aufgaben selbst werden nicht gespeichert: Aus `art`, `stufe` und `seed` ents
 - `klasse`: die aktuelle Klasse
 - `stand`: Art → höchste gekonnte Stufe. Das ist die Eingabe für `front`, `klassenstand` und `richtklasse`.
 - `stufen`: je Stufe die Tage mit bestandener Station, Anzahl Stationen, Scheitern in Folge, seit wann
-  gekonnt und den Stand der Nachprüfung
-- `pruefungOffen`: Prüfungen, die nach zweimaligem Scheitern noch ausstehen
+  gekonnt (`gekonntSeit`) und ob die Nachprüfung bestanden ist (`nachgeprueft`)
+- `rueckschritte`: je Stufe, an der das Kind zweimal gescheitert ist, die direkten Vorgänger, die noch als Station
+  wiederholt werden müssen. Bis dahin wartet die Stufe.
 - `mitHilfen` je Stufe: alle Vorgänger saßen, die Stufe selbst hakt. Bis zur nächsten bestandenen Station
   zeigt die App dort Beispiel und Hilfen.
 
 Dazu gibt es:
 
 - `zustand(lernstand, art, stufe)`: `gesperrt`, `offen`, `in Arbeit` oder `gekonnt`
-- `heuteDran(kind, ereignisse, tag)`: offene Prüfungen, fällige Nachprüfungen und die Stufen zum Üben
+- `heuteDran(kind, ereignisse, tag)`: `wiederholen`, die gekonnten Stufen, die heute als Station dran sind, mit
+  `grund` `rueckschritt` oder `nachpruefen`, und `ueben`, die Front ohne wartende Stufen
 
 Nach dem Zurückstufen muss eine Stufe neu verdient werden, wieder an zwei Tagen. Das gilt auch für die
 Stufen darüber in derselben Art.
@@ -87,9 +89,10 @@ Stufen darüber in derselben Art.
 
 `speichern(kinder, ereignisse)` erzeugt den JSON-Text, `laden(text)` liest ihn wieder ein. Beim Laden prüft
 `pruefeSpeicherstand` alles, bevor etwas übernommen wird: Version, Felder und Typen, ob es jede Art und Stufe
-gibt, ob jedes Ereignis zu einem Kind gehört, keine doppelten ids, und bei Prüfungen, ob die Ziele wirklich
-direkte Vorgänger sind. Kaputte Daten werden abgelehnt, ohne dass etwas wirft.
+gibt, ob jedes Ereignis zu einem Kind gehört, keine doppelten ids. Kaputte Daten werden abgelehnt, ohne dass etwas wirft.
 
 ## Offen
 
+- Version 1 bleibt, obwohl die Ereignistypen `pruefung`, `nachpruefung` und `sprung` weggefallen sind: Bisher
+  speichert das Spiel nichts, es gibt also keine alten Speicherstände.
 - Wo gespeichert wird (im Browser, als Datei, auf einem Server), ist offen. Das Format ist davon unabhängig.

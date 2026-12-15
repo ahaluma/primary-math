@@ -1,9 +1,10 @@
 # Leitfaden: einen Knoten bauen
 
 Stand: 15. Dezember 2026. Diese Regeln gelten für **jeden Knoten und jede Station**, nicht nur für den ersten
-Knoten. Sie fassen zusammen, was am Knoten „Zahlen darstellen und ordnen“ und im Spiel festgelegt wurde
-(Entscheidungen 35 bis 58 in [entscheidungen.md](entscheidungen.md)). Das Modell dahinter steht in
-[modell.md](modell.md), die Mehrsprachigkeit in [mehrsprachigkeit.md](mehrsprachigkeit.md).
+Knoten. Sie stehen **nur hier**: [entscheidungen.md](entscheidungen.md) nennt zu jeder Entscheidung nur, was und
+wann entschieden wurde, und verweist für die Regel auf den Abschnitt hier. Wer einen Knoten baut, liest also nur
+diese Seite. Das Modell dahinter (Wald, Front, Rückschritt) steht in [modell.md](modell.md), die Mehrsprachigkeit in
+[mehrsprachigkeit.md](mehrsprachigkeit.md).
 
 Was sich prüfen lässt, prüft der Code: `pruefeDarstellung` und `pruefeHilfen` in `src/stationen.mjs`. Der Test
 `test/knoten.test.mjs` lädt jede Datei unter `src/knoten/` und prüft jedes Modul darin mit Stapeln aus allen
@@ -21,7 +22,7 @@ Einstellungen (Zahlenraum, Varianten), keine eigenen Programme. Das Modul liefer
 | `loesungen(z, stufe, variante, n)` | n Lösungen, die zur Stufe passen. Hier beginnt der Erzeuger. |
 | `aufgabe(z, lösung, stufe, variante)` | die Frage, rückwärts aus der Lösung gebaut, nur als Daten |
 | `istRichtig(aufgabe, antwort)` | rechnet die Bedingung der Aufgabe nach, statt mit der Lösung zu vergleichen |
-| `fehler(aufgabe)` | typische Denkfehler mit gezieltem Satz, siehe Abschnitt 6 |
+| `fehler(aufgabe)` | **freiwillig:** typische Denkfehler mit gezieltem Satz, siehe Abschnitt 6. Pflicht nur bei `auswahl`, weil die falschen Knöpfe daraus kommen |
 | `rechenweg(aufgabe)` | drei Schritte für die höchstens drei Hilfen, Hilfe 1 und 2 dürfen `null` sein, siehe Abschnitt 6 |
 | `einfachste(stufe, variante)` | die einfachste Aufgabe, die den Kniff der Stufe noch zeigt, für das Beispiel |
 | `text(aufgabe)` | sprachneutrale Kennung, an der der Stapel doppelte Fragen erkennt |
@@ -41,7 +42,7 @@ Ablauf aus `app/`. Ein Knoten zeichnet nichts selbst.
 - **Typische Fehler hervorlocken.** Die Zahlen so wählen, dass die bekannten Fehler vorkommen können: Nullen im
   Innern (407, 30 050, nie nur am Ende), Zahlendreher, Nachbarn an einer Stelle, Übergänge.
 - **Mehrere Lösungen erlaubt.** Der Prüfer nimmt jede Antwort an, die die Bedingung erfüllt. Gleichwertige
-  Schreibweisen zählen gleich: „07“, „1 000“, Devanagari-Ziffern.
+  Schreibweisen zählen gleich: „07“, „1 000“.
 
 ## 3. Darstellung einer Frage
 
@@ -121,9 +122,11 @@ durch Fehlversuche:** Vor dem ersten Fehlversuch ist keine Hilfe zu sehen, und e
   Hilfe daraus zusammen, mit dem gezielten Satz zur Antwort. Das Spiel (`app/ablauf.mjs`) und `hilfe()` lesen nur sie.
 - **Hilfe 2 verrät nicht mehr als das Hilfebild.** Wo eine leere Tafel die Ziffer nicht verraten darf, nennt auch
   Hilfe 2 sie nicht: bei „Stelle ablesen“ der Weg zur Stelle („In 483 ist H die 3. Ziffer von rechts. Dort steht ?“).
-- **Gezielte Sätze:** Jeder Eintrag in `fehler(aufgabe)` hat einen Satz (`<art>.fehler.<id>`), der genau diesen
-  Denkfehler anspricht: „Prüfe die Nullen: Jede Stelle braucht eine Ziffer“, „Der Vorgänger kommt vorher, er ist
-  kleiner.“ Nur Fehler aufnehmen, die sich an der Antwort sicher erkennen lassen. Ein Satz kommt je Frage nur einmal.
+- **Gezielte Sätze sind freiwillig** (Entscheidung 59). Ein Modul nimmt einen Denkfehler nur auf, wo er
+  offensichtlich ist und sich an der Antwort sicher erkennen lässt, etwa eine vergessene Null (407 → 47). Ohne
+  `fehler` sieht das Kind nach dem Fehlversuch nur die Hilfe. Jeder Eintrag in `fehler(aufgabe)` hat einen Satz
+  (`<art>.fehler.<id>`), der genau diesen Denkfehler anspricht: „Prüfe die Nullen: Jede Stelle braucht eine
+  Ziffer“, „Der Vorgänger kommt vorher, er ist kleiner.“ Ein Satz kommt je Frage nur einmal.
 - **Knapp, ohne Lob, nur Mathematik.** Ein bis zwei kurze Sätze je Hilfe, höchstens 90 Zeichen
   (`DARSTELLUNG.maxHilfe`), auch für gezielte Sätze. Die Zahlen der Aufgabe, keine Platzhalter. Große Zahlen
   werden bei den Tausendern geteilt statt Stelle für Stelle („644 Tausender und 550“).
@@ -160,8 +163,8 @@ Werten, der Katalog schreibt sie. Gespeichert werden nie Texte. Einzelheiten in 
 
 - [ ] die Datei unter `src/knoten/` liegt und `npm test` grün ist, also `test/knoten.test.mjs` das Modul mit allen
       Stufen geprüft hat (Darstellung, Hilfen, Beispiele, Denkfehler, Texte im Katalog)
-- [ ] eigene Tests die Einzelfälle prüfen: Schreibweisen, erkannte Denkfehler, Zahlenraum je Stufe, Hilfebilder
-      verraten nichts
+- [ ] eigene Tests die Einzelfälle prüfen: Schreibweisen, Zahlenraum je Stufe, Hilfebilder verraten nichts und,
+      wenn es welche gibt, erkannte Denkfehler
 - [ ] jede Variante ein „So geht das“ hat, das sich im Spiel gut liest
 - [ ] die Bilder Material wie im Schulbuch zeigen und das Hilfebild erst mit Hilfe 2 kommt
 - [ ] `docs/modell.md` den Knoten beschreibt (Stufen, Varianten, Bilder, Denkfehler) und jede Entscheidung mit Datum
@@ -170,8 +173,7 @@ Werten, der Katalog schreibt sie. Gespeichert werden nie Texte. Einzelheiten in 
 
 ## Offen
 
-- Die Entwürfe **Plus und Minus im Kopf** und **Zerlegen** in `src/stationen.mjs` sind älter als diese Regeln: zwei
-  Schritte im Rechenweg statt drei und deutsche Texte statt Meldungen. Sie werden nach diesem Leitfaden neu gebaut,
-  sobald sie als Knoten unter `src/knoten/` drankommen. Bis dahin prüft `test/knoten.test.mjs` sie nicht.
+- **Plus und Minus im Kopf** und **Zerlegen und Ergänzen** gab es als frühe Entwürfe. Sie sind entfernt
+  (Entscheidung 59) und werden nach diesem Leitfaden neu gebaut, wenn sie als Knoten drankommen.
 - Im Spiel ist bisher nur der Knoten Zahlen darstellen und ordnen wählbar. Weitere Knoten kommen in die Stufenwahl,
   sobald sie fertig sind.

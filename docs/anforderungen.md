@@ -33,8 +33,8 @@ darstellen und ordnen, hochkant, ohne Profil, ohne Speichern und noch nicht inst
 - **Bericht für Eltern** je Kind, aus dem Lernstand abgeleitet. Bausteine, die es im Modell schon gibt:
   - Klassenstand: je Klasse gekonnte von allen Stufen, was fehlt und was als Nächstes bereit ist (`klassenstand`)
   - Richtklasse je Leitidee, etwa „Zahl und Operation: auf Höhe Klasse 3“ (`richtklasse`)
-  - was heute dran ist, offene Prüfungen und fällige Nachprüfungen (`heuteDran`)
-  - Stufen, an denen das Kind hängt (`mitHilfen`, offene Prüfungen)
+  - was heute dran ist: Wiederholungen nach einem Rückschritt, fällige Nachprüfungen und die Front (`heuteDran`)
+  - Stufen, an denen das Kind hängt (`mitHilfen`, offene Rückschritte)
 
 ## Hinweise zur Umsetzung
 
