@@ -117,6 +117,11 @@ test('Zahlen: Stellenwert ab 4 Stellen, Hilfe 2 bei den Tausendern geteilt', () 
   assert.deepEqual(pruefeHilfen(m, a), []);
 });
 
+test('Zahlen: Hilfen bleiben auch bei den längsten Zahlwörtern kurz', () => {
+  // siebenhundertsiebenundzwanzig ist das längste Zahlwort unter 1000: vor und nach „tausend“
+  for (const l of [727727, 777777, 1727, 727000]) assert.deepEqual(pruefeHilfen(m, { art: 'zahlen', stufe: 5, variante: 'zahlwort', loesung: l }), [], `Zahlwort ${l}`);
+});
+
 test('Zahlen: gezielter Satz nach der Antwort, nicht nur nach der Art', () => {
   // Zwei Denkfehler heißen um_eins: Wer zu wenig zählt, bekommt den Satz zum Zuwenig
   const a = { art: 'zahlen', stufe: 1, variante: 'zahlbild', n: 7, loesung: 7 };

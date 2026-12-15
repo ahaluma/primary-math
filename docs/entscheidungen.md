@@ -223,7 +223,7 @@ nichts aus eulentour-gs übernehmen.
       dieselbe Art haben können (eins zu viel, eins zu wenig). Der Ersatzsatz ist eine Meldung (`hilfe.allgemein`).
     - **Strengere Prüfung:** Die Anweisung muss mit einem Verb aus `DARSTELLUNG.verben` beginnen. Der Zahlenraum gilt
       für jedes Bild (`groessteZahl`), auch Rechenstrich, Tafel und Zahlkarten. Jede Hilfe und jeder gezielte Satz hat
-      höchstens 90 Zeichen. Ein Rechenstrich als Hilfebild nennt in `beschriftet` die Zahlen, die er beschriftet, und
+      höchstens 90 Zeichen; dafür heißt Hilfe 1 beim Zahlwort jetzt „Vor „tausend“ steht …, danach …“. Ein Rechenstrich als Hilfebild nennt in `beschriftet` die Zahlen, die er beschriftet, und
       darf keine Zahl der Lösung beschriften.
 
 ## Noch offen

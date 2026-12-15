@@ -124,7 +124,7 @@ export const de = {
     'zahlen.weg.stelle.3': ({ st, k, l }) => `${stellen(st)} → bei ${k} steht ${l}`,
     'zahlen.weg.zahlwort.1': ({ l }) => {
       const t = Math.floor(l / 1000), r = l % 1000;
-      return `Teile bei „tausend“: ${t ? vorTausend(t) : ''} | tausend | ${r ? unter1000(r) : '(nichts)'}`;
+      return `Vor „tausend“ steht ${vorTausend(t)}, danach ${r ? unter1000(r) : 'nichts'}.`;   // höchstens 90 Zeichen
     },
     'zahlen.weg.zahlwort.2': ({ l }) => `${zahl(Math.floor(l / 1000))} Tausender = ${zahl(Math.floor(l / 1000) * 1000)}. Zusammen: ${zahl(Math.floor(l / 1000) * 1000)} + ${zahl(l % 1000)} = ?`,
     'zahlen.weg.zahlwort.3': ({ l }) => `${zahl(Math.floor(l / 1000) * 1000)} + ${zahl(l % 1000)} = ${zahl(l)}`,
