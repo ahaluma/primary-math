@@ -1,0 +1,59 @@
+# primary-math
+
+Mathe üben in der Grundschule, Klasse 1 bis 4, nach dem
+[Hamburger Bildungsplan Mathematik Grundschule 2022](https://epub.sub.uni-hamburg.de/epub/volltexte/2023/144943/pdf/mathematik_gs_2022.pdf).
+
+Das Projekt startet neu mit dem **Aufgabenwald**: einem Modell, das festlegt, welche Aufgaben ein Kind
+gerade üben kann, was parallel laufen darf und wohin es beim Scheitern zurückgeht. Noch gibt es keine
+Oberfläche, nur das Modell als reinen JavaScript-Code ohne Abhängigkeiten, mit Tests.
+
+Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen steht in
+[docs/modell.md](docs/modell.md).
+
+## Das Modell in Kürze
+
+- **Aufgabenart (Knoten):** eine Art von Aufgabe, die über die Klassen gleich bleibt und nur schwerer wird,
+  zum Beispiel „Plus und Minus im Kopf“ mit sieben Stufen von „bis 10“ (Klasse 1) bis „Tausender“ (Klasse 4).
+- **Stufe:** die Schwierigkeit innerhalb einer Art. Jede Stufe nennt ihre Klasse aus dem Bildungsplan.
+- **Kante:** „Art B auf Stufe s braucht Art A auf Stufe r“. Kanten zeigen auf Stufen, nicht auf ganze Arten.
+  Sie sind zwingend (sperren) oder empfohlen (bestimmen nur die Reihenfolge). Es gibt nur UND, keine Kreise.
+- **Wald:** Folgt man nur dem Hauptvorgänger jeder Art, entsteht ein Wald. Seine Wurzeln starten parallel.
+- **Front:** je Art die niedrigste nicht gekonnte Stufe, deren Voraussetzungen sitzen. Das ist, was das Kind
+  gerade üben kann.
+- **Klasse:** Neue Knoten öffnen nach Lernstand, höchstens eine Klasse voraus. Innerhalb eines offenen Knotens
+  entscheidet nur der Lernstand.
+- **Gekonnt:** Station mit 10 Fragen, mindestens 8 ohne Hilfe und 9 insgesamt richtig (bei Auswahlfragen
+  10 richtig, 9 ohne Hilfe), an zwei verschiedenen Tagen. Nachprüfung nach 7, 30 und 90 Tagen.
+- **Rückschritt:** Zweimal unter 5 von 10 richtig: die direkten Vorgänger werden geprüft, Schritt für Schritt.
+- **Station:** Ein Modul je Aufgabenart liefert Lösungen, Aufgabe (rückwärts aus der Lösung), Prüfer,
+  Rechenweg mit drei Hilfen, Beispiel und Darstellung. Die Stufen sind nur Einstellungen des Moduls.
+
+Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 149 Kanten (132 zwingend, 17 empfohlen).
+
+## Aufbau
+
+| Pfad | Inhalt |
+| --- | --- |
+| `src/hamburg.mjs` | Der Aufgabenwald: Arten, Stufen, Kanten und die Regeln (Front, Rückschritt, Klassenstand, Bewertung, Nachprüfen) |
+| `src/stationen.mjs` | Stationen: Erzeuger, Prüfer, Helfer, Beispiel und Darstellung, umgesetzt für Plus und Minus sowie Zerlegen |
+| `test/` | Tests mit `node:test` |
+| `beispiele/` | Kleine Skripte, die den Wald, Beispielkinder und Stationen zeigen |
+| `docs/modell.md` | Das Modell ausführlich |
+
+## Loslegen
+
+Node.js 20 oder neuer, sonst nichts.
+
+```sh
+npm test            # alle Tests
+npm run wald        # Wurzeln, Wald und Front am Start
+npm run kinder      # Beispielkinder: Rückschritt, Vorgreifen, Klassenstand
+npm run stationen   # Beispiele, Hilfen und ein Stapel Fragen
+```
+
+## Offen
+
+- Die Stufen für Klasse 4 sind ein Vorschlag, weil der Bildungsplan dort nur Themen nennt. Sie sollten mit
+  einer Lehrkraft oder einem Hamburger Schulbuch abgeglichen werden.
+- Welche Kanten zwingend und welche nur empfohlen sind, sollte eine Lehrkraft prüfen.
+- Stationen gibt es bisher nur für Plus und Minus im Kopf und Zerlegen und Ergänzen.
