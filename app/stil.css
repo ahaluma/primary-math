@@ -35,6 +35,8 @@ header { display: flex; justify-content: space-between; align-items: center; }
 .zeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; font-size: 2rem; font-weight: 700; }
 .zeile .wort { font-size: 1.3rem; font-weight: 600; max-width: 100%; overflow-wrap: anywhere; text-align: center; }
 .zeile .zeichen { color: #5b645f; }
+.zeile .stelle { display: inline-flex; align-items: center; gap: 1px; }
+.zeile .kuerzel { color: var(--gruen); }
 .feld { min-width: 64px; height: 56px; padding: 0 8px; border: 3px solid var(--rand); border-radius: 12px; background: #fff; font-size: 1.8rem; font-weight: 700; }
 .feld.aktiv { border-color: var(--blau); box-shadow: 0 0 0 3px #2f6fd633; }
 .meldung { margin: 0; padding: 8px 14px; border-radius: 12px; font-weight: 700; font-size: 1.15rem; text-align: center; }

@@ -26,7 +26,9 @@ function zahlwort(n) {
 }
 
 const NAME = { E: 'Einer', Z: 'Zehner', H: 'Hunderter', T: 'Tausender', ZT: 'Zehntausender', HT: 'Hunderttausender' };
-const stellen = (st) => st.map((s) => `${s.z} ${s.k}`).join(' ');
+// Stellenschreibweise wie im Schulbuch: Ziffer und Kürzel zusammen, Lücke nur zwischen den Stellen (4H 0Z 7E).
+const stelle = (z, k) => `${z}${k}`;
+const stellen = (st) => st.map((s) => stelle(s.z, s.k)).join(' ');
 
 export const de = {
   sprache: 'de', zahl, zahlwort,
@@ -67,7 +69,7 @@ export const de = {
     'zahlen.weg.nachbarn.1': ({ w, n }) => `Gesucht sind ${w === 10 ? 'Zehner' : 'Hunderter'}zahlen. Schau, wie viele ${w === 10 ? 'Zehner' : 'Hunderter'} ${zahl(n)} hat.`,
     'zahlen.weg.nachbarn.2': ({ n, l }) => `${zahl(l.at(0))} < ${zahl(n)} < ${zahl(l.at(1))}`,
     'zahlen.weg.buendeln.1': ({ k }) => (k === 'Z' ? '1 Zehner sind 10. 10 Zehner sind 1 Hunderter.' : '1 Hunderter sind 100. 10 Hunderter sind 1 Tausender.'),
-    'zahlen.weg.buendeln.2': ({ k, anzahl, l }) => `${anzahl} ${k} sind ${anzahl} · ${k === 'Z' ? 10 : 100} → ${zahl(l)}`,
+    'zahlen.weg.buendeln.2': ({ k, anzahl, l }) => `${stelle(anzahl, k)} sind ${anzahl} · ${k === 'Z' ? 10 : 100} → ${zahl(l)}`,
     'zahlen.weg.stelle.1': ({ n }) => `Schreibe ${zahl(n)} in die Stellenwerttafel und zähle von rechts: E, Z, H, T, ZT, HT.`,
     'zahlen.weg.stelle.2': ({ st, k, l }) => `${stellen(st)} → bei ${k} steht ${l}`,
     'zahlen.weg.zahlwort.1': ({ l }) => {

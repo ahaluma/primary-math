@@ -70,9 +70,11 @@ function bild(b, a) {
 }
 
 // ---------- Rechenzeile ----------
+// Ein Stellenkürzel (Z, E …) klebt an der Zahl oder dem Feld davor: 4Z 1E, nicht 4 Z 1 E.
+const istKuerzel = (teil) => teil.zeichen?.id === 'stelle.kurz';
 function zeile(d, felder, { aktivesFeld = -1, beimTippen } = {}) {
   let i = -1;
-  return el('div', { class: 'zeile' }, d.zeile.map((teil) => {
+  const teile = d.zeile.map((teil) => {
     if (teil.feld) {
       const k = ++i, w = felder.at(k) ?? '';
       return el('button', { class: `feld${k === aktivesFeld ? ' aktiv' : ''}${w === '' ? ' frei' : ''}`, 'aria-label': teil.feld,
@@ -80,8 +82,14 @@ function zeile(d, felder, { aktivesFeld = -1, beimTippen } = {}) {
     }
     if (teil.zahl !== undefined) return el('span', { class: 'zahl' }, katalog.zahl(teil.zahl));
     if (teil.wort) return el('span', { class: 'wort' }, sage(teil.wort, SPRACHE));
-    return el('span', { class: 'zeichen' }, sage(teil.zeichen, SPRACHE));
-  }));
+    return el('span', { class: istKuerzel(teil) ? 'kuerzel' : 'zeichen' }, sage(teil.zeichen, SPRACHE));
+  });
+  const gruppen = [];
+  teile.forEach((e, k) => {
+    if (k > 0 && istKuerzel(d.zeile.at(k))) gruppen.push(el('span', { class: 'stelle' }, gruppen.pop(), e));
+    else gruppen.push(e);
+  });
+  return el('div', { class: 'zeile' }, gruppen);
 }
 
 // ---------- Bildschirme ----------

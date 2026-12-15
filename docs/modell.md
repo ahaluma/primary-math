@@ -183,7 +183,7 @@ Knopf zum Vorlesen, Bild, Rechenzeile mit antippbaren Feldern und unten den Ziff
 Darüber liegen die Knöpfe „Hilfe“ und „Beispiel“. Der Ablauf einer Station steht in `app/ablauf.mjs`: Jede falsche
 Antwort bringt die nächste Hilfe, Hilfe 1 ist der Hinweis zum erkannten Denkfehler (sonst gleich Hilfe 2), Hilfe 3
 zeigt die restlichen Schritte. Ab Hilfe 1 erscheint das Hilfebild. Eine Frage endet mit `ohne`, `mit`, `loesung`
-oder `falsch` wie in der Station.
+oder `falsch` wie in der Station. Stellen schreibt das Spiel wie im Schulbuch zusammen: 4Z 1E (Entscheidung 50).
 
 ### Erster Knoten: Zahlen darstellen und ordnen
 
@@ -198,9 +198,9 @@ Aufgabenform mit eigenem Rechenweg. Der Erzeuger zieht zuerst die Lösung und ba
 | Stufe (Klasse) | Varianten | Lösung zuerst, dann die Frage | Bild | Beispiel (einfachste Aufgabe) |
 | --- | --- | --- | --- | --- |
 | S1 (K1) bis 10 | Menge zählen · Zahlbild · Zahlenreihe | Anzahl 1 bis 10 → Plättchen ungeordnet im 4×4-Raster, Zehnerfeld, Reihe vor- oder rückwärts mit Lücke | immer | 3 Plättchen · 6 im Zehnerfeld (5 und 1) · 1, 2, ☐, 4 |
-| S2 (K1) bis 20 | Stellenwert · Vorgänger und Nachfolger · Ordnen | 10 bis 20 → 1 Z 4 E = ☐ · ☐, 14, ☐ · drei Zahlen | Zwanzigerfeld als Hilfe | 1 Z 2 E · ☐, 12, ☐ · 12 < 13 < 21 |
-| S3 (K2) bis 100 | Hunderterfeld · Stellenwert · Nachbarzehner · Ordnen | 21 bis 100 → Zehnerstreifen und Einer · 4 Z 7 E · ☐ < 47 < ☐ · Zahlendreher 47, 74 | Hunderterfeld, Stellenwerttafel, Rechenstrich als Hilfe | 23 · 2 Z 3 E · 20 < 25 < 30 · 12 < 21 < 22 |
-| S4 (K3) bis 1000 | Stellenwert · Stelle ablesen · Nachbarhunderter · Bündeln · Ordnen | 4 H 0 Z 7 E · Z in 483 · ☐ < 483 < ☐ · 34 Z = ☐, 10 H = ☐ (Stufenzahlen) · 342, 324, 432 | Stellenwerttafel | 205 · Z in 123 · 200 < 250 < 300 · 12 Z = 120 · 123 < 132 < 213 |
+| S2 (K1) bis 20 | Stellenwert · Vorgänger und Nachfolger · Ordnen | 10 bis 20 → 1Z 4E = ☐ · ☐, 14, ☐ · drei Zahlen | Zwanzigerfeld als Hilfe | 1Z 2E · ☐, 12, ☐ · 12 < 13 < 21 |
+| S3 (K2) bis 100 | Hunderterfeld · Stellenwert · Nachbarzehner · Ordnen | 21 bis 100 → Zehnerstreifen und Einer · 4Z 7E · ☐ < 47 < ☐ · Zahlendreher 47, 74 | Hunderterfeld, Stellenwerttafel, Rechenstrich als Hilfe | 23 · 2Z 3E · 20 < 25 < 30 · 12 < 21 < 22 |
+| S4 (K3) bis 1000 | Stellenwert · Stelle ablesen · Nachbarhunderter · Bündeln · Ordnen | 4H 0Z 7E · Z in 483 · ☐ < 483 < ☐ · 34Z = ☐, 10H = ☐ (Stufenzahlen) · 342, 324, 432 | Stellenwerttafel | 205 · Z in 123 · 200 < 250 < 300 · 12Z = 120 · 123 < 132 < 213 |
 | S5 (K4) bis 1 000 000 | Stellenwert bis HT · Stelle ablesen · Zahlwort · Ordnen | 30 040 aus der Tafel · ZT in 30 719 · „dreihundertvierzigtausendfünfhundert“ = ☐ · 34 327, 33 427, 34 427 | Stellenwerttafel, leer als Hilfe | 30 040 · T in 12 345 · zweitausend · 12 000 < 12 100 < 21 000 |
 
 Damit die Aufgaben die typischen Fehler hervorlocken, haben etwa ein Drittel der Zahlen ab 100 eine Null im
@@ -219,7 +219,7 @@ dazwischen“. „0407“, „340 500“ und Devanagari-Ziffern wie „४०७
 | Stellenwert, Zahlwort | Nullen vergessen (407 → 47, 340 500 → 3405), Ziffern vertauscht |
 | Vorgänger und Nachfolger, Nachbarzehner und -hunderter | vertauscht, Vorgänger und Nachfolger statt Nachbarzehner, Nachbarzehner statt Nachbarhunderter |
 | Ordnen | absteigend statt aufsteigend, eine Zahl fehlt oder falsch abgeschrieben |
-| Bündeln | Null vergessen (34 Z → 34), eine Null zu viel (3400) |
+| Bündeln | Null vergessen (34Z → 34), eine Null zu viel (3400) |
 | Stelle ablesen | Ziffer einer anderen Stelle |
 
 **Helfer.** Hilfe 2 ist der erste Schritt und verrät die Lösung nie, Hilfe 3 der ganze Weg. Ein Bild, das erst
