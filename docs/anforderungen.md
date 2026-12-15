@@ -10,6 +10,10 @@ Stand: 15. Dezember 2026. Noch nichts davon ist gebaut. Die zugehörigen Entsche
 - Sie läuft nach der Installation **vollständig offline**. Alle Programmteile, Bilder und Schriften liegen auf dem Gerät.
 - Bedienung **hochkant**, mit dem Daumen, siehe „Darstellung einer Frage“ in [modell.md](modell.md).
 
+## Sprache
+
+- Die App wird mehrsprachig gebaut, zuerst nur Deutsch. Das Design steht in [mehrsprachigkeit.md](mehrsprachigkeit.md).
+
 ## Speicherung
 
 - **Alles lokal auf dem Gerät.** Kein Server, kein Konto, keine Daten verlassen das Gerät.
@@ -21,7 +25,8 @@ Stand: 15. Dezember 2026. Noch nichts davon ist gebaut. Die zugehörigen Entsche
 ## Elternseite
 
 - Eigener Bereich für Eltern, getrennt von der Ansicht des Kindes.
-- **Profile:** je Kind Name und Klasse. Profile lassen sich anlegen, **bearbeiten** und löschen.
+- **Profile:** je Kind Name, Klasse und **Start** (leicht, mittel oder stark, siehe [Datenmodell](datenmodell.md)).
+  Profile lassen sich anlegen, **bearbeiten** und löschen.
   - Ein Wechsel der Klasse wird als Ereignis `klasse` gespeichert, damit der Lernstand nachvollziehbar bleibt.
   - Eine Änderung des Namens ändert nur das Profil.
 - **Bericht für Eltern** je Kind, aus dem Lernstand abgeleitet. Bausteine, die es im Modell schon gibt:
