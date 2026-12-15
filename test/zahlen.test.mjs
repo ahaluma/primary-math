@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { zahlenModul as m, ZAHLEN } from '../src/knoten/zahlen.mjs';
-import { zufall, station, pruefe, hilfe, beispiel, knoepfe, pruefeDarstellung } from '../src/stationen.mjs';
+import { zufall, station, pruefe, hilfe, beispiel, knoepfe, pruefeDarstellung, pruefeHilfen } from '../src/stationen.mjs';
 import { arten } from '../src/hamburg.mjs';
 import { sage, istMeldung } from '../src/sprache/index.mjs';
 import { de } from '../src/sprache/de.mjs';
@@ -9,7 +9,6 @@ import { de } from '../src/sprache/de.mjs';
 // Alle Meldungen in einer Darstellung, einem Rechenweg oder einer Fehlerliste einsammeln.
 const meldungen = (x) => (istMeldung(x) ? [x] : Array.isArray(x) ? x.flatMap(meldungen)
   : x && typeof x === 'object' ? Object.values(x).flatMap(meldungen) : []);
-const loesungstext = (l) => (Array.isArray(l) ? l.join(' < ') : String(l));
 
 test('Zahlen: Stufen passen zum Wald', () => {
   assert.equal(ZAHLEN.length, arten.zahlen.stufen.length);
@@ -29,18 +28,7 @@ test('Zahlen: 200 Stapel je Stufe, alles aus einem Rechenweg', () => {
     for (const a of fr) {
       assert(pruefe(m, a, a.loesung).richtig, `Baulösung richtig: ${m.text(a)}`);
       assert.deepEqual(pruefeDarstellung(m, a), [], m.text(a));
-      const schritte = m.rechenweg(a).map((x) => sage(x)), [s1, s2, s3] = schritte;
-      assert.equal(schritte.length, 3, 'drei Hilfen: Weg, erster Schritt, Lösung');
-      // Hilfe 1 nennt nie das Ergebnis. Ausnahmen: einzelne Ziffern und Stufenzahlen (10 Hunderter sind 1000)
-      // kommen in jeder Erklärung vor.
-      const ohneLuecken = (t) => t.replace(/(\d) (?=\d{3}(\D|$))/g, '$1');
-      const verraten = new RegExp(`(^|\\D)${ohneLuecken(loesungstext(a.loesung))}(\\D|$)`).test(ohneLuecken(s1));
-      assert(!verraten || /^\d$/.test(String(a.loesung)) || [10, 100, 1000].includes(a.loesung), `Hilfe 1 verrät nichts: ${s1}`);
-      // Hilfe 2 rechnet mit den echten Zahlen, der letzte Schritt bleibt offen
-      assert(s2.includes('?'), `Hilfe 2 endet offen: ${s2}`);
-      // Die Lösung endet mit dem Ergebnis
-      const letzte = [a.loesung].flat().at(-1);
-      assert(ohneLuecken(s3).endsWith(String(letzte)), `Lösung endet mit ${letzte}: ${s3}`);
+      assert.deepEqual(pruefeHilfen(m, a), [], m.text(a));   // Regeln des Leitfadens für die Hilfen
       for (const x of [...meldungen(m.darstellung(a)), ...meldungen(m.rechenweg(a)), ...meldungen(m.fehler(a))])
         assert(de.texte[x.id], `Text für ${x.id} fehlt`);
       // Ein Bild, das erst als Hilfe kommt, zeigt die Lösung nicht schon fertig
@@ -119,6 +107,7 @@ test('Zahlen: Helfer und Beispiel', () => {
     const b = beispiel(m, st, v);
     assert(pruefe(m, b.aufgabe, b.loesung).richtig, `Beispiel ${st} ${v} ist lösbar`);
     assert.deepEqual(pruefeDarstellung(m, b.aufgabe), [], `Beispiel ${st} ${v}`);
+    assert.deepEqual(pruefeHilfen(m, b.aufgabe), [], `Beispiel ${st} ${v}: Hilfen`);
     assert.deepEqual(beispiel(m, st, v), b, 'immer dasselbe Beispiel');
   }
   assert.equal(beispiel(m, 5, 'zahlwort').schritte.at(2), '2000 + 0 = 2000');

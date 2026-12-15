@@ -153,6 +153,18 @@ nichts aus eulentour-gs übernehmen.
     kommt von selbst, wenn eine Variante in der Sitzung zum ersten Mal drankommt, und jederzeit über den Knopf
     „Beispiel“. In Klasse 1 wird es vorgelesen, sonst auf Knopfdruck.
 
+### Regeln für alle Knoten
+
+54. **Was am ersten Knoten festgelegt wurde, gilt für alle Knoten und Stationen.** Die Regeln stehen gesammelt im
+    [Leitfaden](leitfaden.md): Schreibweise wie im Schulbuch (50), Bilder als Material wie im Schulbuch (51), drei
+    Hilfen mit gezielten Sätzen und dreimal Abgeben (52), Beispiel als „So geht das“ (53), dazu Darstellung und
+    Mehrsprachigkeit. Das Hilfebild kommt bei allen Knoten erst mit Hilfe 2.
+    - **Der Code prüft die Regeln.** `pruefeHilfen` in `src/stationen.mjs` prüft wie `pruefeDarstellung` jede Frage:
+      drei Schritte, Hilfe 1 ohne Ergebnis, Hilfe 2 offen, Lösung mit Ergebnis, Stellen zusammengeschrieben, jeder
+      Denkfehler mit Satz. `test/knoten.test.mjs` prüft damit jedes Modul unter `src/knoten/` mit allen Stufen,
+      ohne dass ein neuer Knoten eigene Tests dafür braucht.
+    - Die Entwürfe Plus und Minus und Zerlegen sind älter und werden nach dem Leitfaden neu gebaut.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
