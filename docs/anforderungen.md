@@ -1,0 +1,44 @@
+# Anforderungen an die App
+
+Stand: 15. Dezember 2026. Noch nichts davon ist gebaut. Die zugehörigen Entscheidungen 25 bis 28 stehen in
+[entscheidungen.md](entscheidungen.md).
+
+## Plattform
+
+- Die App läuft im Browser und lässt sich auf **Android und iOS** auf dem Startbildschirm installieren
+  (installierbare Web-App mit Manifest und Service Worker).
+- Sie läuft nach der Installation **vollständig offline**. Alle Programmteile, Bilder und Schriften liegen auf dem Gerät.
+- Bedienung **hochkant**, mit dem Daumen, siehe „Darstellung einer Frage“ in [modell.md](modell.md).
+
+## Speicherung
+
+- **Alles lokal auf dem Gerät.** Kein Server, kein Konto, keine Daten verlassen das Gerät.
+- Gespeichert wird der Speicherstand aus dem [Datenmodell](datenmodell.md): Kinder und ihre Ereignisse.
+  Der Lernstand wird daraus nachgerechnet.
+- **Sicherung und Gerätewechsel** über Export und Import als Datei im Format des Speicherstands. Beim Import wird
+  alles geprüft, bevor etwas übernommen wird.
+
+## Elternseite
+
+- Eigener Bereich für Eltern, getrennt von der Ansicht des Kindes.
+- **Profile:** je Kind Name und Klasse. Profile lassen sich anlegen, **bearbeiten** und löschen.
+  - Ein Wechsel der Klasse wird als Ereignis `klasse` gespeichert, damit der Lernstand nachvollziehbar bleibt.
+  - Eine Änderung des Namens ändert nur das Profil.
+- **Bericht für Eltern** je Kind, aus dem Lernstand abgeleitet. Bausteine, die es im Modell schon gibt:
+  - Klassenstand: je Klasse gekonnte von allen Stufen, was fehlt und was als Nächstes bereit ist (`klassenstand`)
+  - Richtklasse je Leitidee, etwa „Zahl und Operation: auf Höhe Klasse 3“ (`richtklasse`)
+  - was heute dran ist, offene Prüfungen und fällige Nachprüfungen (`heuteDran`)
+  - Stufen, an denen das Kind hängt (`mitHilfen`, offene Prüfungen)
+
+## Hinweise zur Umsetzung
+
+- **iOS:** Safari kann Daten einer Website löschen, die länger nicht benutzt wurde. Für Web-Apps, die auf dem
+  Startbildschirm installiert sind, gilt das nach Angaben von Apple nicht. Die App sollte deshalb zur Installation
+  anleiten, beim Start dauerhaften Speicher anfragen (`navigator.storage.persist()`) und regelmäßig an eine
+  Sicherung als Datei erinnern.
+- **Speicher im Browser:** IndexedDB, weil der Speicherstand mit allen Ereignissen über die Jahre wächst.
+
+## Offen
+
+- Wie die Elternseite vor dem Kind geschützt wird.
+- Was genau der Bericht zeigt und in welcher Form.

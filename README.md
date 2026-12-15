@@ -42,6 +42,7 @@ Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 149 Kanten (132 zwingend
 | `beispiele/` | Kleine Skripte, die den Wald, Beispielkinder und Stationen zeigen |
 | `docs/modell.md` | Das Modell ausführlich |
 | `docs/entscheidungen.md` | Alle Entscheidungen mit Datum, wird bei jeder neuen Entscheidung sofort ergänzt |
+| `docs/anforderungen.md` | Anforderungen an die App: installierbar, offline, lokal, Elternseite, Bericht |
 | `docs/datenmodell.md` | Das Datenmodell: was gespeichert wird und was abgeleitet |
 
 ## Loslegen
@@ -63,6 +64,7 @@ Siehe auch [docs/entscheidungen.md](docs/entscheidungen.md).
 - Die Stufen für Klasse 4 sind ein Vorschlag, weil der Bildungsplan dort nur Themen nennt. Sie sollten mit
   einer Lehrkraft oder einem Hamburger Schulbuch abgeglichen werden.
 - Welche Kanten zwingend und welche nur empfohlen sind, sollte eine Lehrkraft prüfen.
+- Die App selbst ist noch nicht gebaut, die Anforderungen stehen in [docs/anforderungen.md](docs/anforderungen.md).
 - Stationen gibt es bisher nur für Plus und Minus im Kopf und Zerlegen und Ergänzen.
 
 ## Arbeitsweise
