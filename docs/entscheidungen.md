@@ -91,9 +91,7 @@ Einzelheiten in [mehrsprachigkeit.md](mehrsprachigkeit.md).
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
 - Prüfen lassen, welche der 149 Kanten zwingend und welche nur empfohlen sind.
 
-
 Vorschläge vom 15. Dezember 2026, noch nicht angenommen:
-
 
 - **Klasse 4:** Die jetzigen Stufen gelten und werden mit den KMK-Bildungsstandards Mathematik Primarbereich
   abgeglichen. Eine Lehrkraft prüft später, als Verbesserung, nicht als Voraussetzung.
