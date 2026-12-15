@@ -134,6 +134,11 @@ die Denkfehler einer Art zu den Ursachen.
 | `gleichheitszeichen` | | | | `gleichheitszeichen` (2 + 9 = 9 + 11) | Tausch, Umkehr, Nachbar Stufe 1 (Entscheidung 73) |
 | `ausgleich_richtung` | | | | `falsche_richtung` (15 − 9: 5 − 1) | Tausch, Umkehr, Nachbar Stufe 1 (Entscheidung 73) |
 
+Gleichungen mit Platzhaltern (Entscheidung 75) bringen keine neue Ursache: `gleichheitszeichen` (3 + ☐ = 8 → 11),
+`kleiner_von_groesser` (47 + ☐ = 63 → 24), `ohne_uebertrag` zu `uebertrag` (☐ − 7 = 25 → 22) und `um_eins` (bis 20)
+gehören zu den Ursachen oben. `umkehr_falsch`, `rechenzeichen`, `zwischenergebnis` und `nicht_umgedreht` wirken nur
+in dieser Art.
+
 `denkfehler(kind, ereignisse)` geht alle Stationen des Kindes der Reihe nach durch, über alle Arten und Stufen,
 und liefert je Ursache den Zustand:
 

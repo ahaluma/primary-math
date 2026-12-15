@@ -251,6 +251,49 @@ export const de = {
       ? (groesser ? 'Nimmst du weniger weg, bleibt mehr übrig.' : 'Nimmst du mehr weg, bleibt weniger übrig.')
       : `Prüfe die Richtung: Das Ergebnis wird ${groesser ? 'größer' : 'kleiner'} als auf der Karte.`),
 
+    // Gleichungen mit Platzhaltern (Entscheidung 75). In der Zeile fehlt eine Zahl, nicht das Ergebnis.
+    'platzhalter.anweisung': () => 'Ergänze die fehlende Zahl.',
+    // Ergänzen: von u bis o, über den Zehner in zwei Schritten (7 → 10 → 13)
+    'platzhalter.weg.plus.1': ({ a, c }) => `Wie viel fehlt von ${zahl(a)} bis ${zahl(c)}? Ergänze.`,
+    'platzhalter.weg.minus_weg.1': ({ a, c }) => `Wie viel kommt weg? Ergänze von ${zahl(c)} bis ${zahl(a)}.`,
+    'platzhalter.weg.ergaenzen.2': ({ u, o }) => `Von ${zahl(u)} bis ${zahl(o)}: ${zahl(o)} − ${zahl(u)} = ?`,
+    'platzhalter.weg.ergaenzen.3': ({ u, o, x }) => `${zahl(o)} − ${zahl(u)} = ${zahl(x)}`,
+    'platzhalter.weg.ergaenzen_zehner.2': ({ u, o, zehner, erster, zweiter }) => `Von ${zahl(u)} bis ${zahl(zehner)} sind ${zahl(erster)}. `
+      + `Von ${zahl(zehner)} bis ${zahl(o)} sind ${zahl(zweiter)}. ${zahl(erster)} + ${zahl(zweiter)} = ?`,
+    'platzhalter.weg.ergaenzen_zehner.3': ({ u, o, erster, zweiter, x }) => `Von ${zahl(u)} bis ${zahl(o)} sind ${zahl(erster)} + ${zahl(zweiter)} = ${zahl(x)}`,
+    // Rückwärts: Was weggenommen wurde, kommt wieder dazu (☐ − 7 = 25)
+    'platzhalter.weg.minus_start.1': () => 'Rechne rückwärts: Was weggenommen wurde, kommt wieder dazu.',
+    'platzhalter.weg.minus_start.2': ({ b, c }) => `Leg die ${zahl(b)} wieder dazu: ${zahl(c)} + ${zahl(b)} = ?`,
+    'platzhalter.weg.minus_start.3': ({ b, c, x }) => `${zahl(c)} + ${zahl(b)} = ${zahl(x)}`,
+    'platzhalter.weg.minus_start_zehner.1': () => 'Rechne rückwärts: Was weggenommen wurde, kommt wieder dazu.',
+    'platzhalter.weg.minus_start_zehner.2': ({ b, c, zehner, erster, zweiter }) => `Leg die ${zahl(b)} in Schritten dazu: ${zahl(c)} + ${zahl(erster)} = ${zahl(zehner)}. `
+      + `Dann ${zahl(zehner)} + ${zahl(zweiter)} = ?`,
+    'platzhalter.weg.minus_start_zehner.3': ({ c, erster, zweiter, x }) => `${zahl(c)} + ${zahl(erster)} + ${zahl(zweiter)} = ${zahl(x)}`,
+    // Mal und Geteilt: rückwärts mit der Umkehraufgabe
+    'platzhalter.weg.mal.1': ({ a, c }) => `Welche Zahl mal ${zahl(a)} ergibt ${zahl(c)}? Rechne mit Geteilt.`,
+    'platzhalter.weg.mal.2': ({ a, c }) => `Die Umkehraufgabe: ${zahl(c)} : ${zahl(a)} = ?`,
+    'platzhalter.weg.mal.3': ({ a, c, x }) => `${zahl(c)} : ${zahl(a)} = ${zahl(x)}`,
+    'platzhalter.weg.geteilt_start.1': () => 'Rechne rückwärts: Mal macht das Geteilt rückgängig.',
+    'platzhalter.weg.geteilt_start.2': ({ b, c }) => `Die Umkehraufgabe: ${zahl(c)} · ${zahl(b)} = ?`,
+    'platzhalter.weg.geteilt_start.3': ({ b, c, x }) => `${zahl(c)} · ${zahl(b)} = ${zahl(x)}`,
+    'platzhalter.weg.geteilt_weg.1': ({ a, c }) => `Welche Zahl mal ${zahl(c)} ergibt ${zahl(a)}?`,
+    'platzhalter.weg.geteilt_weg.2': ({ a, c }) => `Rechne mit Geteilt: ${zahl(a)} : ${zahl(c)} = ?`,
+    'platzhalter.weg.geteilt_weg.3': ({ a, c, x }) => `${zahl(a)} : ${zahl(c)} = ${zahl(x)}`,
+    // Zwei Schritte rückwärts: 3 · ☐ + 5 = 26 → 26 − 5 = 21, 21 : 3 = 7
+    'platzhalter.weg.zwei.1': ({ plus, geteilt }) => `Rechne rückwärts: erst das ${plus ? 'Plus' : 'Minus'} rückgängig, dann das ${geteilt ? 'Geteilt' : 'Mal'}.`,
+    'platzhalter.weg.zwei.2': ({ a, b, c, z, plus, geteilt }) => `${zahl(c)} ${plus ? '−' : '+'} ${zahl(b)} = ${zahl(z)}. `
+      + `Dann ${zahl(z)} ${geteilt ? '·' : ':'} ${zahl(a)} = ?`,
+    'platzhalter.weg.zwei.3': ({ a, b, c, z, x, plus, geteilt }) => `${zahl(c)} ${plus ? '−' : '+'} ${zahl(b)} = ${zahl(z)}, `
+      + `${zahl(z)} ${geteilt ? '·' : ':'} ${zahl(a)} = ${zahl(x)}`,
+    'platzhalter.fehler.gleichheitszeichen': () => 'Das Gleichheitszeichen heißt: Links und rechts ist gleich viel.',
+    'platzhalter.fehler.kleiner_von_groesser': () => 'Nicht die kleine Ziffer von der großen abziehen. Ergänze in Schritten.',
+    'platzhalter.fehler.umkehr_falsch': ({ geteilt }) => `Rechne rückwärts: ${geteilt ? 'Mal macht das Geteilt' : 'Plus macht das Minus'} rückgängig.`,
+    'platzhalter.fehler.ohne_uebertrag': () => 'Du kommst über den Zehner. Leg in Schritten dazu.',
+    'platzhalter.fehler.rechenzeichen': () => 'Rückwärts rechnest du hier mit Geteilt, nicht mit Minus.',
+    'platzhalter.fehler.zwischenergebnis': ({ geteilt }) => `Das ist erst der erste Schritt. Mach noch das ${geteilt ? 'Geteilt' : 'Mal'} rückgängig.`,
+    'platzhalter.fehler.nicht_umgedreht': () => 'Rückwärts dreht sich jedes Zeichen um: Aus Plus wird Minus, aus Mal wird Geteilt.',
+    'platzhalter.fehler.um_eins': () => 'Zähle noch einmal. Die Startzahl zählt nicht mit.',
+
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',
     'app.waehle_stufe': () => 'Wähle eine Stufe.',

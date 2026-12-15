@@ -97,7 +97,7 @@ gezeichnet. Ein neuer Typ braucht alle drei.
 | `sprungstrich` | Ergänzen und Rechnen in Schritten ab 100 | Rechenstrich ohne Einteilung, ein Bogen je Schritt, nicht maßstabsgetreu. Beschriftet nur die Zahlen der Aufgabe, die Bögen tragen keine Zahl (Entscheidung 70). Schritte unter 0 (Minus) gehen von rechts nach links (Entscheidung 71). Jeder Schritt springt in seine eigene Richtung: 47 + 20 − 1 erst nach rechts, dann 1 zurück (Entscheidung 73). Jeder Bogen hat eine Pfeilspitze, ein Schritt zurück springt unter dem Strich, ein Schritt von 1 ist schmal und flach (Entscheidung 74) |
 | `zahlkarten` | Ordnen | Karten mit den Zahlen |
 | `rechenkarte` | Tausch-, Umkehr-, Nachbaraufgaben: die bekannte Aufgabe | eine Karte wie in der Einspluseins-Tafel, mit Ergebnis: 8 + 5 = 13. Steht in der Frage über der Rechenzeile (Entscheidung 73) |
-| geplant: `zahlenstrahl`, `punktefeld`, `uhr`, `muenzen` | Zahlenstrahl, Mal und Geteilt, Zeit, Geld | wie im Übungsheft |
+| geplant: `zahlenstrahl`, `punktefeld`, `uhr`, `muenzen` | Zahlenstrahl, Mal und Geteilt (auch als Hilfebild für Gleichungen mit Platzhaltern, Stufen 3 und 4), Zeit, Geld | wie im Übungsheft |
 
 Regeln:
 
@@ -191,10 +191,11 @@ Werten, der Katalog schreibt sie. Gespeichert werden nie Texte. Einzelheiten in 
 
 ## Offen
 
-- **Zerlegen und Ergänzen** (Entscheidung 69), **Plus und Minus im Kopf** (Entscheidungen 71 und 72) und **Tausch-,
-  Umkehr-, Nachbaraufgaben** (Entscheidung 73) sind nach diesem Leitfaden neu gebaut, Plus und Minus nach dem
+- **Zerlegen und Ergänzen** (Entscheidung 69), **Plus und Minus im Kopf** (Entscheidungen 71 und 72), **Tausch-,
+  Umkehr-, Nachbaraufgaben** (Entscheidung 73) und **Gleichungen mit Platzhaltern** (Entscheidung 75) sind nach
+  diesem Leitfaden neu gebaut, Plus und Minus nach dem
   Entfernen des frühen Entwurfs (Entscheidung 59).
 - Im Spiel wählbar sind die Knoten in `src/module.mjs`: Zahlen darstellen und ordnen, Zerlegen und Ergänzen, Plus
-  und Minus im Kopf sowie Tausch-, Umkehr-, Nachbaraufgaben.
+  und Minus im Kopf, Tausch-, Umkehr-, Nachbaraufgaben sowie Gleichungen mit Platzhaltern.
   Ein fertiger Knoten kommt dort hinein und seine Datei in die Liste in `sw.js`, dann steht er in der Stufenwahl
   und hat auf der Karte den Knopf „Spielen“.

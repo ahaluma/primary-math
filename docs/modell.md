@@ -365,6 +365,58 @@ Hilfsaufgaben im halbschriftlichen Rechnen (63 − 19 = 63 − 20 + 1). Beide ha
 Knotens, wo sie zuerst vorkommen. `test/beziehungen.test.mjs` prüft die Einzelfälle, `npm run beziehungen` zeigt je
 Stufe Beispiele, einen Stapel und die Hilfen.
 
+### Fünfter Knoten: Gleichungen mit Platzhaltern
+
+Der fünfte Knoten ist **Gleichungen mit Platzhaltern** (`platzhalter`), in `src/knoten/platzhalter.mjs`
+(Entscheidung 75). Sein Hauptvorgänger sind die Tausch-, Umkehr-, Nachbaraufgaben (S1 für S1), dazu Plus und Minus
+im Kopf S5 für S2 und Einmaleins, Geteilt und Zahlen bis 1000 für S3. In der Rechenzeile fehlt eine Zahl, nicht das
+Ergebnis: Die Lücke steht immer links vom Gleichheitszeichen. Eine Variante ist die Stelle der Lücke, weil sie den
+Rechenweg vorgibt. Der Prüfer setzt die Antwort in die Lücke und rechnet nach.
+
+| Stufe (Klasse) | Variante | Aufgaben | Rechenweg | Hilfebild | Beispiel |
+| --- | --- | --- | --- | --- | --- |
+| S1 (K1) bis 20 | Plus | 3 + ☐ = 8 · ☐ + 6 = 15 | ergänzen, über die 10 in zwei Schritten | Zehner- oder Zwanzigerfeld, die Zahl, von der aus ergänzt wird, blau | 3 + ☐ = 8 |
+| | Minus, Lücke hinten | 12 − ☐ = 5 | ergänzen von 5 bis 12 | ebenso | 8 − ☐ = 5 |
+| | Minus, Lücke vorn | ☐ − 4 = 9 | rückwärts: 9 + 4 | Feld, 9 blau, 4 rot dazu | ☐ − 3 = 5 |
+| S2 (K2) bis 100 | Plus | 47 + ☐ = 63, immer über den Zehner | 47 → 50 → 63 | Rechenstrich mit Sprüngen, beschriftet 47 und 63 | 47 + ☐ = 52 |
+| | Minus, Lücke hinten | 63 − ☐ = 47 | 47 → 50 → 63 | ebenso | 52 − ☐ = 47 |
+| | Minus, Lücke vorn | ☐ − 7 = 25, einstellig über den Zehner | 25 + 5 + 2 | Rechenstrich mit Sprüngen ab 25 | ☐ − 7 = 25 |
+| S3 (K3) Mal und Geteilt | Mal | 6 · ☐ = 42 · ☐ · 6 = 42 | Umkehraufgabe 42 : 6 | keins (Punktefeld kommt mit dem Einmaleins) | 2 · ☐ = 6 |
+| | Geteilt, Lücke vorn | ☐ : 6 = 7 | Umkehraufgabe 7 · 6 | keins | ☐ : 2 = 3 |
+| | Geteilt, Lücke hinten | 42 : ☐ = 7 | 42 : 7 | keins | 6 : ☐ = 2 |
+| S4 (K4) zwei Schritte | Mal und Plus | 3 · ☐ + 5 = 26 | rückwärts: 26 − 5 = 21, 21 : 3 | keins | 2 · ☐ + 3 = 11 |
+| | Mal und Minus | 3 · ☐ − 4 = 17 | 17 + 4 = 21, 21 : 3 | keins | 2 · ☐ − 3 = 7 |
+| | Geteilt und Plus | ☐ : 3 + 5 = 12 | 12 − 5 = 7, 7 · 3 | keins | ☐ : 2 + 3 = 7 |
+
+Was den Kniff nicht zeigt, kommt nicht: bis 20 keine 10 in der Zeile und nicht + 1, nirgends zwei gleiche Zahlen,
+bis 100 nur Ergänzen über den Zehner, bei dem Stelle für Stelle abziehen schiefginge (47 + ☐ = 63, nicht
+43 + ☐ = 68), beim Mal kein mal 1, kein mal 10 und keine Quadratzahl.
+
+**Anweisung.** „Ergänze die fehlende Zahl.“ für alle Varianten, ohne Bild in der Frage.
+
+**Helfer.** Plus: „Wie viel fehlt von 47 bis 63? Ergänze.“, „Von 47 bis 50 sind 3. Von 50 bis 63 sind 13.
+3 + 13 = ?“, „Von 47 bis 63 sind 3 + 13 = 16“; ohne Zehner „Von 3 bis 8: 8 − 3 = ?“, „8 − 3 = 5“. Lücke vor dem Minus:
+„Rechne rückwärts: Was weggenommen wurde, kommt wieder dazu.“, „Leg die 7 in Schritten dazu: 25 + 5 = 30. Dann
+30 + 2 = ?“, „25 + 5 + 2 = 32“. Mal: „Welche Zahl mal 6 ergibt 42? Rechne mit Geteilt.“, „Die Umkehraufgabe:
+42 : 6 = ?“, „42 : 6 = 7“. Zwei Schritte: „Rechne rückwärts: erst das Plus rückgängig, dann das Mal.“, „26 − 5 = 21.
+Dann 21 : 3 = ?“, „26 − 5 = 21, 21 : 3 = 7“.
+
+**Denkfehler** (Hilfe 1 sagt den passenden Hinweis):
+
+| Denkfehler | Beispiel | Falle | Ursache |
+| --- | --- | --- | --- |
+| Gleichheitszeichen als „rechne aus“ | 3 + ☐ = 8 → 11 | ja, wenn die falsche Zahl im Zahlenraum liegt | `gleichheitszeichen` |
+| klein von groß beim Ergänzen | 47 + ☐ = 63 → 24 | ja (bis 100) | `kleiner_von_groesser` |
+| Übertrag vergessen | ☐ − 7 = 25 → 22 | ja (bis 100) | `uebertrag` |
+| mit dem Zeichen der Zeile statt rückwärts | ☐ − 4 = 9 → 5 · ☐ : 2 = 8 → 4 | ja | nur hier |
+| Minus statt Geteilt | 6 · ☐ = 42 → 36 · 42 : ☐ = 7 → 35 | nein | nur hier |
+| nur den ersten Schritt | 3 · ☐ + 5 = 26 → 21 | ja | nur hier |
+| rückwärts das Zeichen nicht umgedreht | 2 · ☐ + 4 = 14 → 9 | nein | nur hier |
+| eins daneben (bis 20) | 3 + ☐ = 8 → 6 | nein | `um_eins` |
+
+`test/platzhalter.test.mjs` prüft die Einzelfälle, `npm run platzhalter` zeigt je Stufe Beispiele, einen Stapel
+und die Hilfen.
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.
