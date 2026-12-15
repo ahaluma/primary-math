@@ -3,6 +3,7 @@
 // sobald er nach dem Leitfaden fertig ist, und seine Datei in die Liste in sw.js.
 import { zahlenModul } from './knoten/zahlen.mjs';
 import { zerlegenModul } from './knoten/zerlegen.mjs';
+import { plusminusModul } from './knoten/plusminus.mjs';
 
-export const MODULE = { zahlen: zahlenModul, zerlegen: zerlegenModul };
+export const MODULE = { zahlen: zahlenModul, zerlegen: zerlegenModul, plusminus: plusminusModul };
 export const SPIELBAR = Object.keys(MODULE);

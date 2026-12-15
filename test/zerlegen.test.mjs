@@ -176,7 +176,7 @@ test('Zerlegen: Beispiele zeigen den Kniff der Stufe', () => {
 });
 
 test('Zerlegen ist im Spiel wählbar und wird als eigene Art gespeichert', () => {
-  assert.deepEqual(SPIELBAR, ['zahlen', 'zerlegen']);
+  assert.ok(SPIELBAR.includes('zerlegen'));
   for (const [art, modul] of Object.entries(MODULE)) assert.equal(modul.art, art);
   const r = neueRunde(m, 3, 5);
   while (!r.fertig) antworte(r, [String(aktuelleFrage(r).loesung)]);

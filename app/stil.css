@@ -67,6 +67,8 @@ header { display: flex; justify-content: space-between; align-items: center; }
 .plaettchen { gap: 10px; }
 .plaettchen .punkt.voll { background: var(--rot); border-color: var(--rot); }
 .punkt.voll.dazu { background: var(--rot); border-color: var(--rot); }   /* zweiter Teil beim Zerlegen */
+/* weggenommen beim Minus: blasser Punkt, durchgestrichen */
+.punkt.voll.weg { background: linear-gradient(135deg, transparent 44%, var(--rot) 44%, var(--rot) 56%, transparent 56%), #b9cdf0; border-color: #9fb6ce; }
 button.punkt { padding: 0; }   /* antippbare Plättchen */
 .plaettchen .punkt.voll.gezaehlt { background: #f6c4bd; box-shadow: inset 0 0 0 5px var(--rot); }
 .zehnerfeld .punkt { width: 40px; height: 40px; }

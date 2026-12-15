@@ -267,6 +267,50 @@ Der Fehler „jede Stelle zu 10“ ist eine neue Ursache, weil er später auch b
 schriftlichen Subtrahieren vorkommt. Ihre Wurzel ist Zerlegen Stufe 3, zu 100 ergänzen. `test/zerlegen.test.mjs`
 prüft die Einzelfälle, `npm run zerlegen` zeigt je Stufe Beispiele, einen Stapel und die Hilfen.
 
+### Dritter Knoten: Plus und Minus im Kopf
+
+Der dritte Knoten ist **Plus und Minus im Kopf** (`plusminus`), in `src/knoten/plusminus.mjs` (Entscheidung 71).
+Sein Hauptvorgänger ist Zerlegen und Ergänzen S1. Jede Aufgabe ist „a + b = ☐“ oder „a − b = ☐“, die Lösung kommt
+zuerst, a und b werden darum gewählt. Der Prüfer rechnet a ± b nach. Eine Variante ist ein Rechenweg; bei
+`zehner` und `analog` entscheidet die Lösung oder der Zufall, ob Plus oder Minus kommt.
+
+| Stufe (Klasse) | Varianten | Aufgaben | Hilfebild | Beispiel |
+| --- | --- | --- | --- | --- |
+| S1 (K1) bis 10 | Plus · Minus | 6 + 3 · 8 − 3 | Zehnerfeld: erste Zahl blau, dazu rot, weg durchgestrichen | 3 + 2 · 5 − 2 |
+| S2 (K1) bis 20 ohne Übergang | Plus mit Einern · Minus mit Einern | 13 + 4 · 17 − 5, Einer nie 0 | Zwanzigerfeld | 12 + 3 · 15 − 3 |
+| S3 (K1) bis 20 mit Übergang | Plus über 10 · Minus über 10 | 8 + 5 · 13 − 5 | Zwanzigerfeld | 9 + 2 · 11 − 2 |
+| S4 (K2) bis 100 ohne Übergang | Plus mit Einern · Minus mit Einern · Zehner | 34 + 5 · 38 − 5 · 34 + 20, 70 − 40 | Hunderterfeld | 32 + 4 · 36 − 4 · 32 + 20 |
+| S5 (K2) bis 100 mit Übergang | Plus über den Zehner · Minus über den Zehner | 47 + 8 · 53 − 8 | Rechenstrich mit zwei Sprüngen (`sprungstrich`), bei Minus nach links | 48 + 3 · 51 − 3 |
+| S6 (K3) bis 1000 | Analogie · Plus über den Hunderter · Minus über den Hunderter | 80 + 50, 130 − 60, 300 + 400 · 380 + 40, 397 + 5 · 420 − 50, 403 − 6 | keins · Rechenstrich mit Sprüngen | 90 + 20 · 390 + 20 · 410 − 20 |
+| S7 (K4) bis 100 000 | Analogie · Plus über den Tausender · Minus über den Tausender | 45 000 + 8000, 13 000 − 6000 · 7800 + 400, 39 700 + 600 · 8200 − 400, 40 300 − 600 | keins · Rechenstrich mit Sprüngen | 9000 + 2000 · 4900 + 200 · 5100 − 200 |
+
+Beim Übergang geht die Aufgabe immer in zwei Schritten über die größte Stufenzahl dazwischen (`uebergang` im Modul):
+47 + 8 über 50, 397 + 5 über 400, 39 700 + 600 über 40 000. Ab S6 hat etwa die Hälfte der Plus-Lösungen eine Null im
+Innern (402, 40 300).
+
+**Helfer.** Bis 10: „Denk an das Zehnerfeld: Lege die erste Zahl, dann die zweite dazu.“, „Lege 6 Punkte, dann 3
+dazu. Wie viele sind es?“, „6 + 3 = 9“. Erst die Einer: „Rechne zuerst mit den Einern. Die Zehner bleiben.“,
+„4 + 5 = 9. Dann 30 + 9 = ?“, „34 + 5 = 39“. Erst die Zehner: „3Z + 2Z = 5Z. Dann 50 + 4 = ?“, ohne Einer
+„4Z + 3Z = 7Z. 7Z = ?“, also nach der Zahl gefragt, nicht nach der Ziffer (Entscheidung 70). Übergang: „Rechne in
+Schritten: erst bis zum nächsten Zehner, dann weiter.“ (bis 20: „erst bis 10“), „47 + 3 = 50. Dann 50 + 5 = ?“,
+„47 + 3 + 5 = 55“. Analogie: „Rechne mit Zehnern wie mit Einern.“, „8 + 5 = 13. Also 8Z + 5Z = 13Z. 13Z = ?“,
+„80 + 50 = 130“.
+
+**Denkfehler** (Hilfe 1 sagt den passenden Hinweis):
+
+| Denkfehler | Beispiel | Falle | Ursache |
+| --- | --- | --- | --- |
+| Übertrag vergessen, jede Stelle für sich | 47 + 8 → 45, 397 + 5 → 392 | ja, bei jedem Plus mit Übergang | `uebertrag` (neu) |
+| kleine Ziffer von der großen abgezogen | 53 − 8 → 55, 420 − 50 → 430 | ja, bei jedem Minus mit Übergang | `kleiner_von_groesser` (neu) |
+| Stellen vermischt | 34 + 5 → 84, 34 + 20 → 36 | ja, ohne Übergang bis 100 | nur hier |
+| Null weggelassen | 397 + 5 → 42, 80 + 50 → 13 | ja, bei jeder Lösung mit Null ab 10 | `null_platzhalter` |
+| Rechenzeichen vertauscht | 9 − 4 → 13 | nein | nur hier |
+| eins daneben | 8 + 5 → 12 oder 14, nur bis 20, wo das Kind zählt | nein | `um_eins` |
+
+`uebertrag` und `kleiner_von_groesser` sind neue Ursachen mit der Wurzel Plus und Minus S5, weil dieselben Fehler
+beim halbschriftlichen und schriftlichen Rechnen wiederkommen. `test/plusminus.test.mjs` prüft die Einzelfälle,
+`npm run plusminus` zeigt je Stufe Beispiele, einen Stapel und die Hilfen.
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.

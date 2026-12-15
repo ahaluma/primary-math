@@ -347,6 +347,27 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
       muss (Leitfaden Abschnitt 6).
     → [modell.md](modell.md#zweiter-knoten-zerlegen-und-ergänzen), [leitfaden.md](leitfaden.md#5-bilder-material-wie-im-schulbuch)
 
+### Dritter Knoten: Plus und Minus im Kopf (15. Dezember 2026)
+
+71. **Plus und Minus im Kopf ist der dritte Knoten, gebaut nach dem Leitfaden und im Spiel wählbar.** Er hängt an
+    Zerlegen und Ergänzen und ist Vorgänger von sehr vielen Arten (Einmaleins, Zahlenmauern, Platzhalter, Geld).
+    - Sieben Stufen wie im Wald. Eine Variante ist ein Rechenweg: bis 10 im Zehnerfeld legen, erst die Einer
+      (13 + 4, 34 + 5), erst die Zehner (34 + 20), Übergang in zwei Schritten über die größte Stufenzahl dazwischen
+      (8 + 5, 47 + 8, 397 + 5, 39 700 + 600) und Analogie (80 + 50 wie 8 + 5, 45 000 + 8000 wie 45 + 8). Plus und
+      Minus des Übergangs sind eigene Varianten, damit die Anpassung das schwerere Minus öfter bringen kann.
+    - Hilfe 2 fragt nach der Zahl, nicht nach der Ziffer („4Z + 3Z = 7Z. 7Z = ?“), wie Entscheidung 70 verlangt.
+      Die Lösung zeigt den kurzen Rechenweg und endet mit dem Ergebnis: „47 + 3 + 5 = 55“.
+    - Hilfebilder: Zehner-, Zwanziger- und Hunderterfeld bekommen `weg` für weggenommene Punkte (blass,
+      durchgestrichen), das Hunderterfeld auch `dazu`. Der `sprungstrich` kann nach links springen (Minus).
+      Analogieaufgaben haben kein Hilfebild. Im Browser geprüft.
+    - Denkfehler: Übertrag vergessen (47 + 8 → 45), kleine Ziffer von der großen (53 − 8 → 55), Stellen vermischt
+      (34 + 5 → 84), Null weggelassen (397 + 5 → 42), Rechenzeichen vertauscht, eins daneben nur bis 20. Die ersten
+      vier sind Fallen mit „Fehler finden“.
+    - Neue Ursachen `uebertrag` und `kleiner_von_groesser` mit Wurzel Plus und Minus Stufe 5, weil sie beim
+      halbschriftlichen und schriftlichen Rechnen wiederkommen. Beide stehen im Bericht für Eltern.
+    - Die Anweisung heißt „Rechne im Kopf.“, ohne Bild in der Frage.
+    → [modell.md](modell.md#dritter-knoten-plus-und-minus-im-kopf), [leitfaden.md](leitfaden.md#5-bilder-material-wie-im-schulbuch)
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
