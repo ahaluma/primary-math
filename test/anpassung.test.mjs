@@ -171,7 +171,7 @@ test('Speicher auf dem Gerät: Kind anlegen, Stationen merken, Stand und Anpassu
   const m = new Map(), ablage = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
   const s = oeffne(ablage);
   assert.equal(kindVon(s), null);
-  const kind = legeKindAn(ablage, s, 1);
+  const kind = legeKindAn(ablage, s, { name: 'Mia', klasse: 1 });
   assert.equal(gekonnteStufe(s, kind, 'zahlen'), 0);
   const fertig = (seed) => { const r = neueRunde(zahlenModul, 1, seed); while (!r.fertig) antworte(r, loesungAls(aktuelleFrage(r))); return alsStation(r); };
   merkeStation(ablage, s, kind, fertig(1));

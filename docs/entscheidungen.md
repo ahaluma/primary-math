@@ -111,10 +111,12 @@ Wie der Knoten gebaut ist, steht in [modell.md](modell.md#erster-knoten-zahlen-d
     `.nojekyll`. Kein Bauschritt. Die Browser-Module laden `src/` direkt, darum nur relative Importe ohne `node:`.
 45. **Erst nur der Knoten Zahlen darstellen und ordnen, Stufe frei wählbar.** Kein Profil, kein Wald und noch
     nichts gespeichert. Eine Runde ist eine Station mit 10 Fragen und endet mit der Bewertung aus `bewerteStation`.
+    (Geändert durch 61 und 66: Es wird gespeichert, und es gibt Profile.)
 46. ~~Hilfen im Spiel nach jeder falschen Antwort und über den Knopf „Hilfe“.~~ (Ersetzt durch 52 und 55.)
 47. **Auch die Knöpfe der Oberfläche sind Meldungen** (`app.*` im deutschen Katalog). Die Anweisung lässt sich
     vorlesen. → § 8
-48. **Noch ohne Service Worker**, damit beim Ausprobieren keine alte Fassung im Zwischenspeicher hängt.
+48. **Noch ohne Service Worker**, damit beim Ausprobieren keine alte Fassung im Zwischenspeicher hängt. (Geändert
+    durch 65: Service Worker, der zuerst das Netz fragt.)
 49. **Stapel nachstellen mit `?seed=`.** Mit `?seed=123` kommt immer derselbe Stapel, um einen gemeldeten Fehler
     nachzuspielen. Anlass war ein Hänger nach der letzten Antwort einer Station.
 50. **Stellenschreibweise wie im Schulbuch: 4Z 1E.** → § 4
@@ -251,10 +253,40 @@ Prüfliste), Anforderungen (Bericht mit Denkfehlern), README und das Dokument
 [Aufgabenwald: Modell der Abhängigkeiten](https://claude.ai/artifact/NzvCYapVpbXuYUcZwCV6Fs) (Abschnitt „Anpassung
 an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
 
+### Code an die Dokumente angeglichen (15. Dezember 2026)
+
+64. **Regel 4 ist gebaut: Die Front hat eine Reihenfolge, etwa jede fünfte Station frischt auf.** `heuteDran`
+    sortiert `ueben`: zuerst Stufen, die wackeln (mit Hilfen oder zuletzt nicht gekonnt), dann die Arten, die am
+    längsten nicht dran waren. Sind seit der letzten Station auf einer schon gekonnten Stufe 4 Stationen vergangen
+    (`WIEDERHOLEN_NACH`) und steht sonst nichts unter `wiederholen`, kommt die gekonnte Stufe der Art, die am
+    längsten nicht dran war, mit `grund` `auffrischen`. → Modell Regel 4, [datenmodell.md](datenmodell.md)
+65. **Installierbar und offline (Plattform, 26), mit Service Worker.** Ändert 48. `manifest.webmanifest` und
+    `sw.js` im Hauptordner. Der Service Worker fragt zuerst das Netz und nimmt nur ohne Netz den Zwischenspeicher,
+    damit beim Ausprobieren keine alte Fassung hängen bleibt, wie 48 es wollte. Beim Start fragt die App nach
+    dauerhaftem Speicher (`navigator.storage.persist()`). Als Symbol dient das Logo mit Frau Eule an der Tafel. Ein
+    Test prüft, dass jede Datei aus `app/` und `src/` in der Liste von `sw.js` steht.
+66. **Elternseite mit Profilen, Sicherung und Bericht (27, 28).** Ändert 45: Es gibt jetzt Profile.
+    - Beim ersten Start legt man ein Kind an (Vorname, Klasse, Start). Bei mehreren Kindern fragt die App „Wer
+      spielt?“, das aktive Kind steht unter `primary-math-kind`.
+    - „Für Eltern“ öffnet sich nach einer Malaufgabe mit Faktoren von 6 bis 9. Das ist die vorläufige Antwort auf
+      die offene Frage, wie die Elternseite vor dem Kind geschützt wird: Es hält jüngere Kinder ab und braucht
+      kein Passwort, das man vergessen kann.
+    - Profile lassen sich anlegen, bearbeiten und löschen. Eine neue Klasse wird als Ereignis `klasse` gespeichert,
+      der Name ändert nur das Profil. Löschen entfernt das Kind mit allen Stationen.
+    - Sicherung: „Als Datei speichern“ schreibt den Speicherstand als `primary-math-JJJJ-MM-TT.json`, „Aus Datei
+      laden“ prüft die Datei ganz und ersetzt erst dann alles auf dem Gerät.
+    - Der Bericht (`src/bericht.mjs`) zeigt Klassenstand, Richtklasse je Leitidee, was als Nächstes dran ist (aus
+      `heuteDran`), wo das Kind hängt und die Denkfehler nach Ursache in Worten für Eltern, mit Zustand.
+    - Gespeichert wird weiter im `localStorage`, nicht in IndexedDB. Ein Stand mit 1 000 Stationen ist etwa
+      1 MB groß, der Browser erlaubt rund 5 MB. Der Wechsel kommt, wenn der Stand in die Nähe davon wächst.
+    → [anforderungen.md](anforderungen.md), [datenmodell.md](datenmodell.md)
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
 - Prüfen lassen, ob jede der 132 Kanten wirklich gebraucht wird.
+- Anleitung zur Installation und Erinnerung an die Sicherung als Datei (Anforderungen, Hinweise zur Umsetzung).
+- Wechsel zu IndexedDB, wenn der Speicherstand groß wird (66).
 
 Vorschlag vom 15. Dezember 2026, noch nicht angenommen:
 

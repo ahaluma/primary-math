@@ -10,7 +10,8 @@ JavaScript-Code ohne Abhängigkeiten, mit Tests.
 **Spielen:** <https://ahaluma.github.io/primary-math/>. Zum Ausprobieren gibt es den ersten Knoten, Zahlen
 darstellen und ordnen, mit allen fünf Stufen. Das Spiel merkt sich jede Antwort auf dem Gerät, zeigt, welche
 Stufen gekonnt sind, und bringt in der nächsten Station mehr von dem, was beim Kind hakt (Entscheidungen 61 bis 63).
-Noch ohne Profil: ein Kind je Gerät, die Klasse wird beim ersten Start gewählt.
+Es lässt sich auf dem Startbildschirm installieren und läuft offline. Unter „Für Eltern“ gibt es Profile für
+mehrere Kinder, eine Sicherung als Datei und einen Bericht je Kind (Entscheidungen 64 bis 66).
 Mit `?seed=123` hinter der Adresse kommt immer derselbe Stapel, etwa um einen Fehler nachzustellen.
 
 Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen steht in
@@ -52,10 +53,11 @@ Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 132 Kanten.
 | `src/hamburg.mjs` | Der Aufgabenwald: Arten, Stufen, Kanten und die Regeln (Front, Rückschritt, Klassenstand, Bewertung) |
 | `src/ursachen.mjs` | Ursachen von Denkfehlern: welcher erkannte Fehler zu welcher Ursache gehört, über Arten hinweg |
 | `src/datenmodell.mjs` | Datenmodell: Kind, Ereignisse (Station, Klasse), daraus nachgerechneter Lernstand mit Rückschritt und Nachprüfung, Speicherstand mit Prüfung beim Laden |
+| `src/bericht.mjs` | Bericht für Eltern: Klassenstand, Richtklasse, was dran ist, wo es hängt, Denkfehler |
 | `src/stationen.mjs` | Stationen: Stapel, Prüfer, Helfer, Beispiel und Darstellung, gleich für alle Arten |
 | `src/knoten/` | Ein Modul je Aufgabenart. Vollständig: `zahlen.mjs`, Zahlen darstellen und ordnen, alle 5 Stufen |
 | `src/sprache/` | Mehrsprachigkeit: Meldungen, `sage` und der deutsche Katalog `de.mjs` |
-| `index.html`, `app/` | Das Spiel im Browser: `app/spiel.mjs` zeichnet, `app/ablauf.mjs` steuert eine Station, `app/speicher.mjs` speichert auf dem Gerät, `app/stil.css` |
+| `index.html`, `app/` | Das Spiel im Browser: `app/spiel.mjs` zeichnet, `app/ablauf.mjs` steuert eine Station, `app/speicher.mjs` speichert auf dem Gerät mit Profilen und Sicherung, `app/eltern.mjs` die Elternseite, `app/stil.css`. Dazu `manifest.webmanifest` und `sw.js` für Installation und offline |
 | `werkzeug/` | Kleiner Webserver für `npm start`, `tabellen.mjs` schreibt die Tabellen in `docs/modell.md` aus dem Code |
 | `test/` | Tests mit `node:test` |
 | `beispiele/` | Kleine Skripte, die den Wald, Beispielkinder und den ersten Knoten zeigen |
@@ -87,7 +89,7 @@ Siehe auch [docs/entscheidungen.md](docs/entscheidungen.md).
 - Die Stufen für Klasse 4 sind ein Vorschlag, weil der Bildungsplan dort nur Themen nennt. Sie sollten mit
   einer Lehrkraft oder einem Hamburger Schulbuch abgeglichen werden.
 - Ob jede Kante wirklich gebraucht wird, sollte eine Lehrkraft prüfen.
-- Die App selbst ist erst als Spiel zum Ausprobieren gebaut, die Anforderungen stehen in [docs/anforderungen.md](docs/anforderungen.md).
+- Was an der App noch fehlt (Anleitung zur Installation, Erinnerung an die Sicherung), steht in [docs/anforderungen.md](docs/anforderungen.md).
 - Vollständig umgesetzt ist bisher nur der Knoten Zahlen darstellen und ordnen. Die nächsten Knoten werden nach
   dem [Leitfaden](docs/leitfaden.md) gebaut.
 - Sprachen: Deutsch, dann Englisch. Was nur Nepali braucht (Devanagari-Ziffern, Lakh, Schrift), kommt danach.

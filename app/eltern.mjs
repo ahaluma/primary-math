@@ -1,0 +1,129 @@
+// Elternseite (Entscheidung 66): Profile der Kinder anlegen, bearbeiten und löschen, Sicherung als Datei und der
+// Bericht je Kind. Getrennt von der Ansicht des Kindes, hinter einer kleinen Rechenaufgabe.
+// Gezeichnet wird mit den Helfern aus app/spiel.mjs (u: { el, zeige, t, ablage, speicher, zumSpiel }).
+// Was gespeichert wird, entscheidet app/speicher.mjs; was der Bericht zeigt, src/bericht.mjs.
+import { kinderVon, legeKindAn, aendereKind, loescheKind, sicherung, dateiname, ladeSicherung } from './speicher.mjs';
+import { lernstand, STARTS } from '../src/datenmodell.mjs';
+import { bericht } from '../src/bericht.mjs';
+
+// Die Sperre: eine Aufgabe aus dem Einmaleins mit Faktoren von 6 bis 9. Sie hält jüngere Kinder ab, mehr nicht.
+export function sperre(u, weiter = () => elternseite(u)) {
+  const { el, zeige, t } = u, a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4);
+  const feld = el('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', class: 'eingabe', 'aria-label': t('eltern.oeffnen') });
+  const hinweis = el('p', { class: 'meldung schlecht', hidden: true }, t('eltern.sperre_falsch'));
+  const pruefe = (e) => {
+    e.preventDefault();
+    if (Number(feld.value.trim()) === a * b) return weiter();
+    hinweis.hidden = false; feld.value = '';
+  };
+  zeige(el('main', { class: 'start eltern' },
+    kopf(u, t('eltern.titel')),
+    el('form', { class: 'formular', onsubmit: pruefe },
+      el('label', {}, t('eltern.sperre', { a, b }), feld), hinweis,
+      el('button', { class: 'gross', type: 'submit' }, t('eltern.oeffnen')))));
+  feld.focus();
+}
+
+const kopf = (u, titel) => u.el('header', {},
+  u.el('button', { class: 'klein', onclick: u.zumSpiel }, '‹ ', u.t('eltern.zum_spiel')),
+  u.el('strong', {}, titel));
+
+export function elternseite(u, meldungText = null) {
+  const { el, zeige, t, speicher } = u, kinder = kinderVon(speicher);
+  zeige(el('main', { class: 'start eltern' },
+    kopf(u, t('eltern.titel')),
+    meldungText ? el('p', { class: `meldung ${meldungText.art}` }, meldungText.text) : null,
+    el('h2', {}, t('eltern.kinder')),
+    kinder.length ? null : el('p', {}, t('eltern.keine_kinder')),
+    el('div', { class: 'liste' }, kinder.map((k) => {
+      const ls = lernstand(k, speicher.ereignisse), stationen = speicher.ereignisse.filter((e) => e.kind === k.id && e.typ === 'station').length;
+      return el('div', { class: 'karte-kind' },
+        el('strong', {}, k.name),
+        el('span', {}, t('eltern.kind_zeile', { klasse: ls.klasse, start: k.start ?? 'mittel', stationen })),
+        el('div', { class: 'knoepfe' },
+          el('button', { onclick: () => zeigeBericht(u, k) }, t('eltern.bericht')),
+          el('button', { onclick: () => kindFormular(u, k) }, t('eltern.bearbeiten')),
+          el('button', { onclick: () => loeschenFragen(u, k) }, t('eltern.loeschen'))));
+    })),
+    el('button', { class: 'gross', onclick: () => kindFormular(u) }, t('eltern.kind_anlegen')),
+    el('h2', {}, t('eltern.sicherung')),
+    el('p', {}, t('eltern.sicherung_text')),
+    el('button', { class: 'gross zweit', onclick: () => herunterladen(u) }, t('eltern.sicherung_speichern')),
+    el('p', { class: 'klein-text' }, t('eltern.sicherung_ersetzt')),
+    el('label', { class: 'gross zweit datei' }, t('eltern.sicherung_laden'),
+      el('input', { type: 'file', accept: 'application/json,.json', onchange: (e) => hochladen(u, e.target.files?.[0]) }))));
+}
+
+// Anlegen (ohne kind) oder bearbeiten. Beim ersten Start legt das Spiel so das erste Kind an (fertig führt dann
+// ins Spiel). Eine neue Klasse wird als Ereignis gespeichert, Name und Start ändern nur das Profil.
+export function kindFormular(u, kind = null, fertig = () => elternseite(u)) {
+  const { el, zeige, t, ablage, speicher } = u;
+  const klasseJetzt = kind ? lernstand(kind, speicher.ereignisse).klasse : null;
+  const name = el('input', { type: 'text', maxlength: 40, autocomplete: 'off', class: 'eingabe', value: kind?.name ?? '' });
+  const klasse = el('select', { class: 'eingabe' }, [1, 2, 3, 4].map((k) => el('option', { value: k, selected: k === (klasseJetzt ?? 1) }, t('app.klasse', { k }))));
+  const start = el('select', { class: 'eingabe' }, STARTS.map((s) => el('option', { value: s, selected: s === (kind?.start ?? 'mittel') }, t(`eltern.start.${s}`))));
+  const fehler = el('p', { class: 'meldung schlecht', hidden: true }, t('eltern.name_fehlt'));
+  const sichern = (e) => {
+    e.preventDefault();
+    const werte = { name: name.value.trim(), klasse: Number(klasse.value), start: start.value };
+    if (!werte.name || werte.name.length > 40) { fehler.hidden = false; return; }
+    if (kind) aendereKind(ablage, speicher, kind.id, werte);
+    else legeKindAn(ablage, speicher, werte);
+    fertig();
+  };
+  zeige(el('main', { class: 'start eltern' },
+    kind || kinderVon(speicher).length ? kopf(u, kind ? kind.name : t('eltern.neues_kind')) : el('h1', {}, t('app.titel')),
+    el('form', { class: 'formular', onsubmit: sichern },
+      el('label', {}, t('eltern.name'), name), fehler,
+      el('label', {}, t('eltern.klasse'), klasse),
+      kind ? el('p', { class: 'klein-text' }, t('eltern.klasse_hinweis')) : null,
+      el('label', {}, t('eltern.start'), start),
+      el('button', { class: 'gross', type: 'submit' }, kind ? t('eltern.speichern') : t('eltern.kind_anlegen')),
+      kinderVon(speicher).length ? el('button', { class: 'gross zweit', type: 'button', onclick: () => elternseite(u) }, t('eltern.abbrechen')) : null)));
+  if (!kind) name.focus();
+}
+
+function loeschenFragen(u, kind) {
+  const { el, zeige, t, ablage, speicher } = u;
+  zeige(el('main', { class: 'start eltern' },
+    kopf(u, kind.name),
+    el('p', { class: 'meldung schlecht' }, t('eltern.wirklich_loeschen', { name: kind.name })),
+    el('button', { class: 'gross rot', onclick: () => { loescheKind(ablage, speicher, kind.id); elternseite(u); } }, t('eltern.ja_loeschen')),
+    el('button', { class: 'gross zweit', onclick: () => elternseite(u) }, t('eltern.abbrechen'))));
+}
+
+function herunterladen(u) {
+  const url = URL.createObjectURL(new Blob([sicherung(u.speicher)], { type: 'application/json' }));
+  const a = u.el('a', { href: url, download: dateiname() });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function hochladen(u, datei) {
+  if (!datei) return;
+  const r = ladeSicherung(u.ablage, u.speicher, await datei.text());
+  elternseite(u, r.ok ? { art: 'gut', text: u.t('eltern.sicherung_geladen', r) } : { art: 'schlecht', text: u.t('eltern.sicherung_kaputt') });
+}
+
+function zeigeBericht(u, kind) {
+  const { el, zeige, t, speicher } = u, b = bericht(kind, speicher.ereignisse);
+  const liste = (xs, leer) => (xs.length ? el('ul', {}, xs.map((x) => el('li', {}, x))) : el('p', {}, leer));
+  const stufe = (x) => t('bericht.stufe', x);
+  zeige(el('main', { class: 'start eltern bericht' },
+    kopf(u, t('bericht.titel', { name: kind.name })),
+    el('p', {}, t('bericht.ueberblick', b)),
+    el('h2', {}, t('bericht.heute')),
+    liste([
+      ...b.wiederholen.map((w) => `${stufe(w)} (${t(`bericht.grund.${w.grund}`)})`),
+      ...b.ueben.map((x) => (x.wackelt ? `${stufe(x)} (${t('bericht.wackelt')})` : stufe(x))),
+    ], '–'),
+    el('h2', {}, t('bericht.denkfehler')),
+    liste(b.denkfehler.map((d) => `${t(`bericht.ursache.${d.ursache}`)} ${t(`bericht.zustand.${d.zustand}`, d)}.`), t('bericht.keine_denkfehler')),
+    el('h2', {}, t('bericht.haengt')),
+    liste(b.haengt.map((h) => `${stufe(h)}: ${t(`bericht.haengt.${h.grund}`)}`), t('bericht.nichts_haengt')),
+    el('h2', {}, t('bericht.klassen')),
+    liste(b.klassen.map((k) => t('bericht.klasse', k)), '–'),
+    el('h2', {}, t('bericht.richtklasse')),
+    liste(b.richtklasse.map((r) => t('bericht.leitidee', r)), t('bericht.keine_richtklasse')),
+    el('button', { class: 'gross zweit', onclick: () => elternseite(u) }, t('app.zurueck'))));
+}

@@ -2,11 +2,14 @@
 // Was richtig ist und welche Hilfe kommt, entscheidet app/ablauf.mjs; hier wird nur gezeichnet.
 // Alle Texte kommen aus dem Sprachkatalog (src/sprache/), Zahlen schreibt der Katalog.
 // Jede fertige Station wird auf dem Gerät gespeichert (app/speicher.mjs). Daraus kommen der Stand in der
-// Stufenwahl und die Anpassung der nächsten Station (Entscheidung 61).
+// Stufenwahl und die Anpassung der nächsten Station (Entscheidung 61). Mehrere Kinder je Gerät; Profile, Sicherung
+// und Bericht stehen auf der Elternseite (app/eltern.mjs, Entscheidung 66). Installierbar und offline über
+// manifest.webmanifest und sw.js (Entscheidung 65).
 import { zahlenModul, ZAHLEN } from '../src/knoten/zahlen.mjs';
 import { sage, kataloge, meldung } from '../src/sprache/index.mjs';
 import { neueRunde, aktuelleFrage, antworte, hilfebildZeigen, beispiel, vollstaendig, zaehle, frageGezeigt, alsStation } from './ablauf.mjs';
-import { oeffne, kindVon, legeKindAn, merkeStation, gekonnteStufe, anpassungFuer } from './speicher.mjs';
+import { oeffne, kindVon, kinderVon, waehleKind, merkeStation, gekonnteStufe, anpassungFuer } from './speicher.mjs';
+import { sperre, kindFormular } from './eltern.mjs';
 
 const SPRACHE = 'de';
 const katalog = kataloge[SPRACHE];
@@ -117,22 +120,31 @@ function zeile(d, felder, { aktivesFeld = -1, beimTippen } = {}) {
 // ---------- Bildschirme ----------
 function zeige(...inhalt) { wurzel.replaceChildren(...inhalt); }
 
-// Beim ersten Start: die Klasse des Kindes. Sie bestimmt, welche Stufen am Anfang als gekonnt gelten (startStand).
-function klassenwahl() {
+// Für die Elternseite: die Helfer dieser Datei und der Weg zurück ins Spiel.
+const umgebung = { el, zeige, t, ablage, speicher, zumSpiel: () => stufenwahl() };
+const aktivesKind = () => kindVon(speicher, ablage);
+
+// Mehrere Kinder, keins gewählt: Wer spielt? Dazu der Weg zur Elternseite.
+function werSpielt() {
   zeige(el('main', { class: 'start' },
     el('h1', {}, t('app.titel')),
-    el('p', {}, t('app.welche_klasse')),
-    el('div', { class: 'klassen' }, [1, 2, 3, 4].map((k) => el('button', { class: 'gross', onclick: () => { legeKindAn(ablage, speicher, k); stufenwahl(); } },
-      t('app.klasse', { k }))))));
+    el('p', {}, t('app.wer_spielt')),
+    el('div', { class: 'liste' }, kinderVon(speicher).map((k) => el('button', { class: 'gross', onclick: () => { waehleKind(ablage, k.id); stufenwahl(); } }, k.name))),
+    el('button', { class: 'klein eltern-link', onclick: () => sperre(umgebung) }, t('app.eltern'))));
 }
 
 // Gekonnte Stufen sind markiert, die erste nicht gekonnte ist hervorgehoben. Wählen darf das Kind jede Stufe.
+// Beim ersten Start wird das erste Kind angelegt (Name, Klasse, Start), ohne Sperre: Es gibt noch nichts zu schützen.
 function stufenwahl() {
   runde = null;
-  const kind = kindVon(speicher);
-  if (!kind) return klassenwahl();
+  if (!kinderVon(speicher).length) return kindFormular(umgebung, null, stufenwahl);
+  const kind = aktivesKind();
+  if (!kind) return werSpielt();
   const gekonnt = gekonnteStufe(speicher, kind, 'zahlen');
   zeige(el('main', { class: 'start' },
+    el('header', {},
+      el('strong', {}, kind.name),
+      kinderVon(speicher).length > 1 ? el('button', { class: 'klein', onclick: () => { waehleKind(ablage, ''); werSpielt(); } }, t('app.wechseln')) : null),
     el('h1', {}, t('app.titel')),
     el('h2', {}, t('wald.art', { art: 'zahlen' })),
     el('p', {}, t('app.waehle_stufe')),
@@ -140,14 +152,15 @@ function stufenwahl() {
       class: `stufe${i + 1 <= gekonnt ? ' gekonnt' : ''}${i === gekonnt ? ' naechste' : ''}`, onclick: () => starte(i + 1) },
     el('strong', {}, t('app.stufe', { n: i + 1 })), el('span', {}, t('app.klasse', { k: e.klasse })),
     el('small', {}, t('wald.stufe', { art: 'zahlen', stufe: i + 1 })),
-    i + 1 <= gekonnt ? el('em', {}, '✓ ', t('app.gekonnt')) : i === gekonnt ? el('em', {}, t('app.weiter_hier')) : null)))));
+    i + 1 <= gekonnt ? el('em', {}, '✓ ', t('app.gekonnt')) : i === gekonnt ? el('em', {}, t('app.weiter_hier')) : null))),
+    el('button', { class: 'klein eltern-link', onclick: () => sperre(umgebung) }, t('app.eltern'))));
 }
 
 function starte(stufe) {
   // ?seed=123 in der Adresse ergibt immer denselben Stapel, zum Nachstellen von Fehlern.
   const vorgabe = Number(new URLSearchParams(location.search).get('seed'));
   const seed = Number.isInteger(vorgabe) && vorgabe > 0 ? vorgabe : crypto.getRandomValues(new Uint32Array(1))[0];
-  runde = neueRunde(zahlenModul, stufe, seed, SPRACHE, { anpassung: anpassungFuer(speicher, kindVon(speicher), 'zahlen', stufe) });
+  runde = neueRunde(zahlenModul, stufe, seed, SPRACHE, { anpassung: anpassungFuer(speicher, aktivesKind(), 'zahlen', stufe) });
   neueFrage();
 }
 
@@ -310,7 +323,7 @@ function zeigeBeispiel(weiter = frage) {
 
 function ergebnis() {
   const z = zaehle(runde), stufe = runde.stufe;
-  merkeStation(ablage, speicher, kindVon(speicher), alsStation(runde));
+  merkeStation(ablage, speicher, aktivesKind(), alsStation(runde));
   zeige(el('main', { class: 'ende' },
     el('h1', {}, t(`app.bewertung.${runde.bewertung}`)),
     el('div', { class: 'fortschritt gross' }, runde.ergebnisse.map((e) => el('span', { class: `schritt ${e}` }))),
@@ -321,3 +334,8 @@ function ergebnis() {
 
 document.title = t('app.titel');
 stufenwahl();
+
+// Installierbar und offline (Entscheidung 65). Dazu bittet das Spiel um dauerhaften Speicher, damit der Browser
+// die Stationen nicht von sich aus löscht (Hinweis iOS in docs/anforderungen.md).
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+navigator.storage?.persist?.().catch(() => {});

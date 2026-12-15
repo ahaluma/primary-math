@@ -61,7 +61,8 @@ test('sitzen alle Vorgänger, bleibt die Stufe mit Beispiel und Hilfen in der Fr
   assert.equal(lernstand(ben, alle).stand.get('zerlegen'), 1, 'normale Bewertung: 8 ohne und 1 mit Hilfe sitzt');
   const dran = heuteDran(ben, alle, '2026-12-04');
   assert.deepEqual(dran.wiederholen, []);
-  assert.deepEqual(dran.ueben.find((x) => x.art === 'zerlegen'), { art: 'zerlegen', stufe: 2, mitHilfen: true });
+  assert.deepEqual(dran.ueben.find((x) => x.art === 'zerlegen'), { art: 'zerlegen', stufe: 2, mitHilfen: true, wackelt: true, zuletzt: '2026-12-04' });
+  assert.equal(dran.ueben.at(0).art, 'zerlegen', 'was wackelt, kommt zuerst (Regel 4)');
   const spaeter = [...alle, sb('zerlegen', 2, 9, 1, '2026-12-05')];
   assert.equal(heuteDran(ben, spaeter, '2026-12-05').ueben.find((x) => x.art === 'zerlegen').mitHilfen, false, 'nach Bestehen ohne Sonderhilfe');
 });
@@ -79,7 +80,7 @@ test('zweimal gescheitert ohne Vorgänger: gleich mit Beispiel und Hilfen weiter
   const alle = [station('zahlen', 1, 1, 0, '2026-12-02'), station('zahlen', 1, 2, 0, '2026-12-03')];
   const dran = heuteDran(kind, alle, '2026-12-03');
   assert.deepEqual(dran.wiederholen, []);
-  assert.deepEqual(dran.ueben.find((x) => x.art === 'zahlen'), { art: 'zahlen', stufe: 1, mitHilfen: true });
+  assert.deepEqual(dran.ueben.find((x) => x.art === 'zahlen'), { art: 'zahlen', stufe: 1, mitHilfen: true, wackelt: true, zuletzt: '2026-12-03' });
 });
 
 test('Nachprüfung einmal nach 30 Tagen, als normale Station', () => {
@@ -151,4 +152,30 @@ test('Start im Profil: leicht, mittel, stark', async () => {
   assert.deepEqual(l.stand, startStand(3, 'mittel'));
   assert.deepEqual(heuteDran(k3, [], '2027-06-01').wiederholen, []);
   assert.throws(() => neuesKind('Ali', 3, { start: 'sehr stark' }));
+});
+
+// ---------- Regel 4: Auswahl in der Front (Entscheidung 64) ----------
+
+test('Front in Reihenfolge: was wackelt zuerst, dann was am längsten nicht dran war', () => {
+  const k = neuesKind('Ida', 1, { id: 'kind_ida', tag: '2026-12-01' });
+  const st = (art, stufe, ohne, mit, tag) => neuesEreignis(k, 'station', { art, stufe, seed: 1, fragen: fragen(ohne, mit) }, { id: `ev_${++n}`, tag });
+  const evs = [st('uhr', 1, 10, 0, '2026-12-01'), st('lage', 1, 6, 1, '2026-12-02'), st('figuren', 1, 10, 0, '2026-12-03')];
+  const { ueben } = heuteDran(k, evs, '2026-12-04');
+  assert.equal(ueben.at(0).art, 'lage', 'die letzte Station dort war nicht gekonnt');
+  assert.equal(ueben.at(0).wackelt, true);
+  const nie = ueben.filter((x) => x.zuletzt === null).map((x) => x.art);
+  assert.deepEqual(ueben.slice(1, 1 + nie.length).map((x) => x.art), [...nie].sort(), 'noch nie dran: danach, nach Art');
+  assert.deepEqual(ueben.slice(1 + nie.length).map((x) => x.art), ['uhr', 'figuren'], 'dann der älteste Tag zuerst');
+});
+
+test('Etwa jede fünfte Station frischt eine gekonnte Stufe auf', () => {
+  const k = neuesKind('Ida', 2, { id: 'kind_ida', tag: '2026-12-01' });   // Klasse 1 gilt als gekonnt
+  const st = (art, stufe, tag) => neuesEreignis(k, 'station', { art, stufe, seed: 1, fragen: fragen(6, 1) }, { id: `ev_${++n}`, tag });
+  const vier = ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04'].map((t) => st('zahlen', 3, t));
+  assert.deepEqual(heuteDran(k, vier.slice(0, 3), '2026-12-05').wiederholen, [], 'nach 3 Stationen noch nicht');
+  const [w] = heuteDran(k, vier, '2026-12-05').wiederholen;
+  assert.equal(w.grund, 'auffrischen');
+  assert.notEqual(w.art, 'zahlen', 'eine Art, die noch nie dran war, vor der gerade geübten');
+  // Eine Station auf der gekonnten Stufe setzt die Zählung zurück
+  assert.deepEqual(heuteDran(k, [...vier, st(w.art, w.stufe, '2026-12-05')], '2026-12-06').wiederholen, []);
 });

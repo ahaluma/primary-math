@@ -1,7 +1,7 @@
-// Speichern auf dem Gerät (Entscheidung 61): ein Kind und seine Ereignisse als Speicherstand im localStorage.
+// Speichern auf dem Gerät (Entscheidungen 61 und 66): die Kinder und ihre Ereignisse als Speicherstand im localStorage.
 // Nichts verlässt das Gerät. Das Format und die Prüfung beim Laden kommen aus src/datenmodell.mjs.
 // ablage ist im Browser window.localStorage, im Test ein einfaches Objekt mit getItem und setItem.
-import { speichern, laden, neuesKind, neuesEreignis, lernstand, anpassung } from '../src/datenmodell.mjs';
+import { speichern, laden, neuesKind, neuesEreignis, pruefeKind, lernstand, anpassung, heute } from '../src/datenmodell.mjs';
 
 export const SCHLUESSEL = 'primary-math';
 
@@ -18,13 +18,61 @@ export function oeffne(ablage) {
 
 const sichere = (ablage, s) => ablage.setItem(SCHLUESSEL, speichern(s.kinder, s.ereignisse));
 
-// Bisher gibt es ein Kind je Gerät: Es wird beim ersten Start mit seiner Klasse angelegt.
-export const kindVon = (s) => s.kinder.at(0) ?? null;
+// Mehrere Kinder je Gerät (Entscheidung 66). Welches gerade spielt, steht unter einem eigenen Schlüssel: Es gehört
+// zum Gerät, nicht zum Speicherstand, und kommt deshalb nicht in die Sicherung.
+export const AKTIV = `${SCHLUESSEL}-kind`;
 
-export function legeKindAn(ablage, s, klasse) {
-  s.kinder = [neuesKind('Kind', klasse)];
+export const kinderVon = (s) => s.kinder;
+export function kindVon(s, ablage) {
+  const id = ablage?.getItem(AKTIV);
+  return s.kinder.find((k) => k.id === id) ?? (s.kinder.length === 1 ? s.kinder.at(0) : null);
+}
+export const waehleKind = (ablage, id) => ablage.setItem(AKTIV, id);
+
+// Ein Kind anlegen: Name, Klasse und Start (leicht, mittel, stark). Es spielt danach gleich.
+export function legeKindAn(ablage, s, { name, klasse, start = 'mittel' }, tag) {
+  const kind = neuesKind(name, klasse, { start, ...(tag ? { tag } : {}) });
+  s.kinder.push(kind);
   sichere(ablage, s);
-  return s.kinder.at(0);
+  waehleKind(ablage, kind.id);
+  return kind;
+}
+
+// Ein Profil bearbeiten. Name und Start ändern nur das Profil; der Lernstand wird mit dem neuen Start
+// nachgerechnet. Eine neue Klasse wird als Ereignis 'klasse' gespeichert, damit der Lernstand nachvollziehbar bleibt.
+export function aendereKind(ablage, s, id, { name, start, klasse }, tag) {
+  const i = s.kinder.findIndex((k) => k.id === id);
+  if (i < 0) throw new Error('Kind gibt es nicht');
+  const neu = { ...s.kinder[i], ...(name !== undefined ? { name: String(name).trim() } : {}), ...(start !== undefined ? { start } : {}) };
+  const fehler = pruefeKind(neu);
+  if (fehler.length) throw new Error(fehler.join('; '));
+  s.kinder[i] = neu;
+  if (klasse !== undefined && klasse !== lernstand(neu, s.ereignisse).klasse)
+    s.ereignisse.push(neuesEreignis(neu, 'klasse', { klasse }, tag ? { tag } : {}));
+  sichere(ablage, s);
+  return neu;
+}
+
+// Ein Kind mit allen seinen Stationen löschen.
+export function loescheKind(ablage, s, id) {
+  s.kinder = s.kinder.filter((k) => k.id !== id);
+  s.ereignisse = s.ereignisse.filter((e) => e.kind !== id);
+  sichere(ablage, s);
+  if (ablage.getItem(AKTIV) === id) ablage.setItem(AKTIV, '');
+}
+
+// Sicherung als Datei: der Speicherstand als Text. Laden prüft alles, bevor etwas übernommen wird; bei einem
+// Fehler bleibt alles, wie es war.
+export const sicherung = (s) => speichern(s.kinder, s.ereignisse);
+export const dateiname = (tag = heute()) => `primary-math-${tag}.json`;
+export function ladeSicherung(ablage, s, text) {
+  const neu = laden(text);
+  if (!neu.ok) return neu;
+  s.kinder = neu.kinder;
+  s.ereignisse = neu.ereignisse;
+  sichere(ablage, s);
+  if (!s.kinder.some((k) => k.id === ablage.getItem(AKTIV))) ablage.setItem(AKTIV, '');
+  return { ok: true, kinder: s.kinder.length, ereignisse: s.ereignisse.length };
 }
 
 // Eine fertige Station (alsStation in app/ablauf.mjs) wird als Ereignis angehängt und sofort gespeichert.

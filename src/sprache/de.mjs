@@ -1,6 +1,6 @@
 // Deutscher Katalog: id → Text. Jede Meldung, die ein Modul liefert, muss hier stehen (der Test prüft das).
 // Die Funktionen bekommen die Werte der Meldung und den Katalog selbst (für Zahlen und Zahlwörter).
-import { arten } from '../hamburg.mjs';
+import { arten, LEITIDEEN } from '../hamburg.mjs';
 
 // 340500 → '340 500': Intl.NumberFormat gruppiert erst ab 5 Stellen ('min2'), statt des Punkts steht wie im
 // Schulbuch eine Lücke.
@@ -150,7 +150,6 @@ export const de = {
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',
     'app.waehle_stufe': () => 'Wähle eine Stufe.',
-    'app.welche_klasse': () => 'In welche Klasse gehst du?',
     'app.gekonnt': () => 'gekonnt',
     'app.weiter_hier': () => 'Hier geht es weiter',
     'app.stufe': ({ n }) => `Stufe ${n}`,
@@ -177,5 +176,71 @@ export const de = {
     'app.bewertung.gescheitert': () => 'Das war schwer. Schau dir das Beispiel an.',
     'app.nochmal': () => 'Noch einmal',
     'app.andere_stufe': () => 'Andere Stufe',
+    'app.wer_spielt': () => 'Wer spielt?',
+    'app.wechseln': () => 'Wechseln',
+    'app.eltern': () => 'Für Eltern',
+
+    // Elternseite (Entscheidung 66). Die Eltern sehen die Sprache des Geräts; bisher gibt es nur Deutsch.
+    'eltern.titel': () => 'Für Eltern',
+    'eltern.sperre': ({ a, b }) => `Damit Kinder hier nichts ändern: Wie viel ist ${a} · ${b}?`,
+    'eltern.sperre_falsch': () => 'Das stimmt nicht.',
+    'eltern.oeffnen': () => 'Öffnen',
+    'eltern.zum_spiel': () => 'Zum Spiel',
+    'eltern.kinder': () => 'Kinder',
+    'eltern.keine_kinder': () => 'Noch kein Kind angelegt.',
+    'eltern.kind_anlegen': () => 'Kind anlegen',
+    'eltern.neues_kind': () => 'Neues Kind',
+    'eltern.bearbeiten': () => 'Bearbeiten',
+    'eltern.bericht': () => 'Bericht',
+    'eltern.loeschen': () => 'Löschen',
+    'eltern.speichern': () => 'Speichern',
+    'eltern.abbrechen': () => 'Abbrechen',
+    'eltern.name': () => 'Vorname',
+    'eltern.klasse': () => 'Klasse',
+    'eltern.start': () => 'Start',
+    'eltern.start.leicht': () => 'leicht: wiederholt die Klasse davor',
+    'eltern.start.mittel': () => 'mittel: am Anfang der Klasse',
+    'eltern.start.stark': () => 'stark: mitten in der Klasse',
+    'eltern.klasse_hinweis': () => 'Eine neue Klasse wird ab heute vermerkt, das bisher Gelernte bleibt.',
+    'eltern.name_fehlt': () => 'Bitte einen Vornamen eingeben (höchstens 40 Zeichen).',
+    'eltern.kind_zeile': ({ klasse, start, stationen }) => `Klasse ${klasse} · Start ${start} · ${stationen} ${stationen === 1 ? 'Station' : 'Stationen'}`,
+    'eltern.wirklich_loeschen': ({ name }) => `${name} wirklich löschen? Alle Stationen gehen verloren. Das lässt sich nicht rückgängig machen, außer mit einer Sicherung.`,
+    'eltern.ja_loeschen': () => 'Ja, löschen',
+    'eltern.sicherung': () => 'Sicherung',
+    'eltern.sicherung_text': () => 'Alles bleibt auf diesem Gerät. Eine Sicherung als Datei schützt vor Verlust und hilft beim Gerätewechsel.',
+    'eltern.sicherung_speichern': () => 'Als Datei speichern',
+    'eltern.sicherung_laden': () => 'Aus Datei laden',
+    'eltern.sicherung_ersetzt': () => 'Laden ersetzt alle Kinder und Stationen auf diesem Gerät durch die aus der Datei.',
+    'eltern.sicherung_geladen': ({ kinder, ereignisse }) => `Geladen: ${kinder} ${kinder === 1 ? 'Kind' : 'Kinder'}, ${ereignisse} Einträge.`,
+    'eltern.sicherung_kaputt': () => 'Die Datei passt nicht. Es wurde nichts geändert.',
+
+    // Bericht für Eltern
+    'bericht.titel': ({ name }) => `Bericht für ${name}`,
+    'bericht.ueberblick': ({ klasse, stationen, zuletzt }) => `Klasse ${klasse}. ${stationen} ${stationen === 1 ? 'Station' : 'Stationen'}` +
+      (zuletzt ? `, zuletzt am ${zuletzt.split('-').reverse().join('.')}.` : '.'),
+    'bericht.klassen': () => 'Gelernt je Klasse',
+    'bericht.klasse': ({ klasse, gekonnt, gesamt, fertig }) => `Klasse ${klasse}: ${gekonnt} von ${gesamt} Stufen${fertig ? ', fertig' : ''}`,
+    'bericht.richtklasse': () => 'Auf Höhe welcher Klasse',
+    'bericht.leitidee': ({ leitidee, klasse }) => `${LEITIDEEN[leitidee]}: Klasse ${klasse}`,
+    'bericht.keine_richtklasse': () => 'Noch keine Stufe gekonnt.',
+    'bericht.heute': () => 'Als Nächstes',
+    'bericht.stufe': ({ art, stufe }) => `${arten[art].name}, Stufe ${stufe}: ${arten[art].stufen.at(stufe - 1).text}`,
+    'bericht.grund.rueckschritt': () => 'wiederholen, weil eine schwerere Stufe darauf aufbaut',
+    'bericht.grund.ursache': () => 'wiederholen, weil sich ein Denkfehler hält',
+    'bericht.grund.nachpruefen': () => 'nach 30 Tagen nachprüfen',
+    'bericht.grund.auffrischen': () => 'auffrischen',
+    'bericht.wackelt': () => 'wackelt noch',
+    'bericht.haengt': () => 'Hier hakt es',
+    'bericht.haengt.mitHilfen': () => 'wird mit Beispiel und Hilfen weiter geübt',
+    'bericht.haengt.rueckschritt': () => 'wartet, bis die Grundlagen wieder sitzen',
+    'bericht.nichts_haengt': () => 'Nichts Auffälliges.',
+    'bericht.denkfehler': () => 'Typische Denkfehler',
+    'bericht.keine_denkfehler': () => 'Bisher kein wiederkehrender Denkfehler.',
+    'bericht.ursache.null_platzhalter': () => 'Vergisst die Null in einer Zahl (47 statt 407) oder schreibt eine zu viel.',
+    'bericht.ursache.zahlendreher': () => 'Vertauscht Zehner und Einer (64 statt 46).',
+    'bericht.ursache.um_eins': () => 'Verzählt sich um eins.',
+    'bericht.zustand.vermutet': () => 'einmal aufgefallen',
+    'bericht.zustand.erkannt': ({ gezeigt }) => `${gezeigt}-mal aufgefallen, wird gezielt geübt`,
+    'bericht.zustand.ueberwunden': () => 'überwunden, wird ab und zu aufgefrischt',
   },
 };
