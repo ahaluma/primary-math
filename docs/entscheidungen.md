@@ -63,12 +63,22 @@ Jede Entscheidung zum Modell steht hier mit Datum, sobald sie gefallen ist. Die 
 
 Die Anforderungen im Einzelnen stehen in [anforderungen.md](anforderungen.md).
 
+### Kindprofil
+
+29. **Start im Profil: leicht, mittel oder stark.** Das Profil legt fest, wo das Kind im Wald beginnt.
+    Standard ist mittel. Was die drei Werte bedeuten, ist ein Vorschlag (siehe unten), im Code schon so umgesetzt.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
 - Prüfen lassen, welche der 149 Kanten zwingend und welche nur empfohlen sind.
 
 Vorschläge vom 15. Dezember 2026, noch nicht angenommen:
+
+- **Bedeutung des Starts:** leicht = alles bis zwei Klassen unter der eigenen gilt als gekonnt, das Kind wiederholt
+  die Klasse davor. mittel = alle früheren Klassen gelten als gekonnt, das Kind beginnt am Anfang seiner Klasse.
+  stark = wie mittel, dazu die erste Stufe der eigenen Klasse in jeder Art, das Kind beginnt mitten in seiner Klasse.
+  Die Stufen vom Start werden nicht nachgeprüft, ein zu hoher Start wird über den Rückschritt korrigiert.
 
 - **Klasse 4:** Die jetzigen Stufen gelten und werden mit den KMK-Bildungsstandards Mathematik Primarbereich
   abgeglichen. Eine Lehrkraft prüft später, als Verbesserung, nicht als Voraussetzung.

@@ -127,3 +127,26 @@ test('Speicherstand: kaputte oder fremde Daten werden abgelehnt, ohne zu werfen'
   assert.deepEqual(pruefeSpeicherstand({ version: VERSION, kinder: [kind, kind], ereignisse: [] }), ['zwei Kinder mit derselben id']);
   assert(pruefeSpeicherstand({ version: VERSION, kinder: [kind], ereignisse: [null, 5, 'x'] }).length >= 3);
 });
+
+test('Start im Profil: leicht, mittel, stark', async () => {
+  const { startStand, lernstand: ls } = await import('../src/datenmodell.mjs');
+  const { arten } = await import('../src/hamburg.mjs');
+  const klasseDerHoechsten = (stand) => Math.max(0, ...[...stand].filter(([, s]) => s).map(([a, s]) => arten[a].stufen[s - 1].klasse));
+  // Klasse 1: leicht und mittel beginnen bei null, stark mit der ersten Stufe jeder Art aus Klasse 1
+  assert.equal(startStand(1, 'leicht').size, 0);
+  assert.equal(startStand(1, 'mittel').size, 0);
+  assert(startStand(1, 'stark').get('zahlen') >= 1, 'stark beginnt mitten in Klasse 1');
+  // Klasse 3
+  assert.equal(klasseDerHoechsten(startStand(3, 'leicht')), 1);
+  assert.equal(klasseDerHoechsten(startStand(3, 'mittel')), 2);
+  assert.equal(klasseDerHoechsten(startStand(3, 'stark')), 3);
+  assert.equal(startStand(3, 'mittel').get('plusminus'), 5, 'Plus und Minus bis 100 mit Übergang gekonnt');
+  assert.equal(startStand(3, 'stark').get('plusminus'), 6);
+  // mittel ist Standard, und nichts vom Start wird nachgeprüft
+  const k3 = neuesKind('Ali', 3, { id: 'kind_ali', tag: '2026-12-01' });
+  assert.equal(k3.start, 'mittel');
+  const l = ls(k3, []);
+  assert.deepEqual(l.stand, startStand(3, 'mittel'));
+  assert.deepEqual(heuteDran(k3, [], '2027-06-01').nachpruefen, []);
+  assert.throws(() => neuesKind('Ali', 3, { start: 'sehr stark' }));
+});
