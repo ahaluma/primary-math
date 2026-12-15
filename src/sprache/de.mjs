@@ -30,6 +30,8 @@ const NAME = { E: 'Einer', Z: 'Zehner', H: 'Hunderter', T: 'Tausender', ZT: 'Zeh
 // Stellenschreibweise wie im Schulbuch: Ziffer und Kürzel zusammen, Lücke nur zwischen den Stellen (4H 0Z 7E).
 const stelle = (z, k) => `${z}${k}`;
 const stellen = (st) => st.map((s) => stelle(s.z, s.k)).join(' ');
+// Stufenzahl → Kürzel, für Sätze wie „bis zum nächsten Hunderter“ (Zerlegen und Ergänzen)
+const KUERZEL = { 1: 'E', 10: 'Z', 100: 'H', 1000: 'T', 10000: 'ZT', 100000: 'HT' };
 const WERT = { E: 1, Z: 10, H: 100, T: 1000, ZT: 10000, HT: 100000 };
 const werteDerStellen = (st) => st.map((s) => zahl(s.z * WERT[s.k]));
 
@@ -146,6 +148,33 @@ export const de = {
     'zahlen.fehler.null_vergessen': ({ k }) => `Ein ${NAME[k]} ist ${k === 'Z' ? 10 : 100}, nicht 1.`,
     'zahlen.fehler.zu_viele_nullen': () => 'Eine Null zu viel. Prüfe die Stellen.',
     'zahlen.fehler.andere_stelle': () => 'Das ist eine andere Stelle. Zähle von rechts: Einer, Zehner, Hunderter …',
+
+    // Zerlegen und Ergänzen (Entscheidung 69): Anweisungen
+    'zerlegen.anweisung.zerlegen': () => 'Zerlege die Zahl.',
+    'zerlegen.anweisung.ergaenzen': ({ ganz }) => `Ergänze bis ${zahl(ganz)}.`,
+    // Zerlegen bis 20: von der gegebenen Zahl aus weiterzählen. Hilfe 1 nennt keine Zahl, weil der Teil auch
+    // die Lösung sein kann (8 = 4 + 4).
+    'zerlegen.weg.zerlegen.1': () => 'Zähle von der kleineren Zahl aus weiter bis zur größeren.',
+    'zerlegen.weg.zerlegen.2': ({ teil, ganz }) => `Zähle von ${teil} bis ${ganz} weiter. Wie viele Schritte?`,
+    'zerlegen.weg.zerlegen.3': ({ teil, ganz, l }) => `${ganz} = ${teil} + ${l}`,
+    // Partnerzahlen der 10 im Zehnerfeld
+    'zerlegen.weg.zur_zehn.1': () => 'Wie viele fehlen bis zur vollen Zehn? Denk an die Partnerzahlen.',
+    'zerlegen.weg.zur_zehn.2': ({ teil }) => `Im Zehnerfeld ${teil === 1 ? 'ist 1 Punkt' : `sind ${teil} Punkte`}. Wie viele Felder sind leer?`,
+    'zerlegen.weg.zur_zehn.3': ({ teil, l }) => `10 = ${teil} + ${l}`,
+    // Ein Schritt: 47 + ☐ = 50 über die Ziffer, die zu 10 ergänzt wird (7 und 3 sind 10)
+    'zerlegen.weg.ein_schritt.1': ({ u, p }) => `Schau auf die ${NAME[KUERZEL[u]]}: Wie viele fehlen bis zum nächsten ${NAME[KUERZEL[p]]}?`,
+    'zerlegen.weg.ein_schritt.2': ({ u, ziffer }) => `Bei den ${NAME[KUERZEL[u]]}n steht ${ziffer}. Wie viele fehlen bis 10?`,
+    'zerlegen.weg.ein_schritt.3': ({ teil, ganz, l }) => `${zahl(ganz)} = ${zahl(teil)} + ${zahl(l)}`,
+    // In Schritten: 35 + 5 = 40. 40 + 60 = 100. Zusammen: 5 + 60 = ?
+    'zerlegen.weg.schritte.1': ({ p, ganz }) => `Rechne in Schritten: erst bis zum nächsten ${NAME[KUERZEL[p]]}, dann bis ${zahl(ganz)}.`,
+    'zerlegen.weg.schritte.2': ({ schritte }) => `${schritte.map((s) => `${zahl(s.von)} + ${zahl(s.plus)} = ${zahl(s.bis)}`).join('. ')}. Zusammen: ${schritte.map((s) => zahl(s.plus)).join(' + ')} = ?`,
+    'zerlegen.weg.schritte.3': ({ schritte, l }) => `${schritte.map((s) => zahl(s.plus)).join(' + ')} = ${zahl(l)}`,
+    // Hinweise zu erkannten Denkfehlern
+    'zerlegen.fehler.jede_stelle_zehn': () => 'Nur die letzte Stelle ergänzt du zu 10, die Stellen davor zu 9.',
+    'zerlegen.fehler.addiert': () => 'Nicht zusammenzählen: Gesucht ist der Teil, der noch fehlt.',
+    'zerlegen.fehler.ganzes': () => 'Das ist die ganze Zahl. Gesucht ist der Teil, der fehlt.',
+    'zerlegen.fehler.um_eins': () => 'Fast! Zähle die Schritte noch einmal. Die Startzahl zählt nicht mit.',
+    'zerlegen.fehler.nullen': () => 'Prüfe die Nullen: Jede Stelle braucht eine Ziffer, auch wenn sie leer ist.',
 
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',
@@ -268,6 +297,7 @@ export const de = {
     'bericht.ursache.null_platzhalter': () => 'Vergisst die Null in einer Zahl (47 statt 407) oder schreibt eine zu viel.',
     'bericht.ursache.zahlendreher': () => 'Vertauscht Zehner und Einer (64 statt 46).',
     'bericht.ursache.um_eins': () => 'Verzählt sich um eins.',
+    'bericht.ursache.stellen_einzeln': () => 'Ergänzt jede Stelle für sich zu 10 (37 + 73 = 100).',
     'bericht.zustand.vermutet': () => 'einmal aufgefallen',
     'bericht.zustand.erkannt': ({ gezeigt }) => `${gezeigt}-mal aufgefallen, wird gezielt geübt`,
     'bericht.zustand.ueberwunden': () => 'überwunden, wird ab und zu aufgefrischt',
