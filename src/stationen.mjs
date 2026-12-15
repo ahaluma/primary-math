@@ -262,7 +262,7 @@ export function knoepfe(modul, aufgabe, z, wieviele = 3) {
 export const DARSTELLUNG = {
   maxWoerter: 6,          // Anweisung: Verb zuerst, höchstens 6 Wörter
   maxZeilenTeile: 7,      // Rechenzeile passt hochkant in eine Zeile
-  bilder: { zehnerfeld: 10, zwanzigerfeld: 20, hunderterfeld: 100, rechenstrich: 100, stellenwerttafel: 1000000, zahlkarten: 1000000, muenzen: 20, uhr: 1, plaettchen: 20 },
+  bilder: { zehnerfeld: 10, zwanzigerfeld: 20, hunderterfeld: 100, rechenstrich: 100, stellenwerttafel: 1000000, stellenmaterial: 999, zahlkarten: 1000000, muenzen: 20, uhr: 1, plaettchen: 20 },
 };
 export function pruefeDarstellung(modul, aufgabe) {
   const d = modul.darstellung(aufgabe), probleme = [];

@@ -198,9 +198,9 @@ Aufgabenform mit eigenem Rechenweg. Der Erzeuger zieht zuerst die Lösung und ba
 | Stufe (Klasse) | Varianten | Lösung zuerst, dann die Frage | Bild | Beispiel (einfachste Aufgabe) |
 | --- | --- | --- | --- | --- |
 | S1 (K1) bis 10 | Menge zählen · Zahlbild · Zahlenreihe | Anzahl 1 bis 10 → Plättchen ungeordnet im 4×4-Raster, Zehnerfeld, Reihe vor- oder rückwärts mit Lücke | immer | 3 Plättchen · 6 im Zehnerfeld (5 und 1) · 1, 2, ☐, 4 |
-| S2 (K1) bis 20 | Stellenwert · Vorgänger und Nachfolger · Ordnen | 10 bis 20 → 1Z 4E = ☐ · ☐, 14, ☐ · drei Zahlen | Zwanzigerfeld als Hilfe | 1Z 2E · ☐, 12, ☐ · 12 < 13 < 21 |
-| S3 (K2) bis 100 | Hunderterfeld · Stellenwert · Nachbarzehner · Ordnen | 21 bis 100 → Zehnerstreifen und Einer · 4Z 7E · ☐ < 47 < ☐ · Zahlendreher 47, 74 | Hunderterfeld, Stellenwerttafel, Rechenstrich als Hilfe | 23 · 2Z 3E · 20 < 25 < 30 · 12 < 21 < 22 |
-| S4 (K3) bis 1000 | Stellenwert · Stelle ablesen · Nachbarhunderter · Bündeln · Ordnen | 4H 0Z 7E · Z in 483 · ☐ < 483 < ☐ · 34Z = ☐, 10H = ☐ (Stufenzahlen) · 342, 324, 432 | Stellenwerttafel | 205 · Z in 123 · 200 < 250 < 300 · 12Z = 120 · 123 < 132 < 213 |
+| S2 (K1) bis 20 | Stellenwert · Vorgänger und Nachfolger · Ordnen | 10 bis 20 → 1Z 4E = ☐ · ☐, 14, ☐ · drei Zahlen | Zwanzigerfeld als Hilfe (Vorgänger), Zehnerstange und Einerpunkte als Hilfe (Stellenwert) | 1Z 2E · ☐, 12, ☐ · 12 < 13 < 21 |
+| S3 (K2) bis 100 | Hunderterfeld · Stellenwert · Nachbarzehner · Ordnen | 21 bis 100 → Zehnerstreifen und Einer · 4Z 7E · ☐ < 47 < ☐ · Zahlendreher 47, 74 | Hunderterfeld, Stellenwerttafel, als Hilfe Rechenstrich und Zehnerstangen mit Einerpunkten | 23 · 2Z 3E · 20 < 25 < 30 · 12 < 21 < 22 |
+| S4 (K3) bis 1000 | Stellenwert · Stelle ablesen · Nachbarhunderter · Bündeln · Ordnen | 4H 0Z 7E · Z in 483 · ☐ < 483 < ☐ · 34Z = ☐, 10H = ☐ (Stufenzahlen) · 342, 324, 432 | Stellenwerttafel, beim Stellenwert Hunderterplatten, Zehnerstangen und Einerpunkte als Hilfe | 205 · Z in 123 · 200 < 250 < 300 · 12Z = 120 · 123 < 132 < 213 |
 | S5 (K4) bis 1 000 000 | Stellenwert bis HT · Stelle ablesen · Zahlwort · Ordnen | 30 040 aus der Tafel · ZT in 30 719 · „dreihundertvierzigtausendfünfhundert“ = ☐ · 34 327, 33 427, 34 427 | Stellenwerttafel, leer als Hilfe | 30 040 · T in 12 345 · zweitausend · 12 000 < 12 100 < 21 000 |
 
 Damit die Aufgaben die typischen Fehler hervorlocken, haben etwa ein Drittel der Zahlen ab 100 eine Null im

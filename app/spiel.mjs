@@ -47,6 +47,12 @@ function bild(b, a) {
     case 'stellenwerttafel': return el('table', { class: 'tafel' },
       el('tr', {}, b.stellen.map((k) => el('th', {}, t('stelle.kurz', { k })))),
       el('tr', {}, b.ziffern.map((z) => el('td', {}, z ?? ''))));
+    case 'stellenmaterial': {
+      // Hunderterplatte (10 × 10), Zehnerstange (10 Würfel), Einerpunkt. Leere Stellen zeigen nichts.
+      const stueck = { H: () => el('span', { class: 'platte' }), Z: () => el('span', { class: 'stange' }), E: () => el('span', { class: 'einer' }) };
+      return el('div', { class: 'material' }, b.stellen.filter((s) => s.z > 0 && stueck[s.k]).map((s) =>
+        el('div', { class: `gruppe ${s.k}` }, Array.from({ length: s.z }, stueck[s.k]))));
+    }
     case 'zahlkarten': return el('div', { class: 'karten' }, b.zahlen.map((z) => el('span', { class: 'karte' }, katalog.zahl(z))));
     case 'rechenstrich': {
       // Strich mit Einerstrichen von start bis start + Schritte. Beschriftet ist nur die Zahl der Aufgabe,

@@ -42,6 +42,8 @@ test('Zahlen: 200 Stapel je Stufe, alles aus einem Rechenweg', () => {
       const hb = m.darstellung(a).bildAlsHilfe;
       if (hb?.typ === 'stellenwerttafel' && typeof a.loesung === 'number' && a.loesung >= 10)
         assert.notEqual(Number(hb.ziffern.map((z) => z ?? '').join('')), a.loesung, `Hilfebild verrät die Lösung: ${m.text(a)}`);
+      // Material beim Stellenwert: genau die Stellen der Aufgabe, als Stangen und Punkte
+      if (hb?.typ === 'stellenmaterial') assert.equal(hb.da, a.loesung, `Material passt nicht: ${m.text(a)}`);
       // Kein Denkfehler trifft die richtige Antwort
       for (const f of m.fehler(a)) assert(!f.trifft(a.loesung), `${f.art} trifft die Lösung bei ${m.text(a)}`);
     }

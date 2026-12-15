@@ -128,6 +128,9 @@ Einzelheiten in [mehrsprachigkeit.md](mehrsprachigkeit.md).
 50. **Stellenschreibweise wie im Schulbuch: 4Z 1E.** Ziffer und Stellenkürzel stehen ohne Lücke zusammen, eine
     Lücke steht nur zwischen den Stellen. Das gilt in der Rechenzeile (auch vor einem Feld: ☐Z) und in den Texten
     der Hilfen. Die Schreibweise macht der Katalog der Sprache, die Module liefern weiter Ziffer und Kürzel getrennt.
+51. **Hilfebild beim Stellenwert: Material wie im Schulbuch.** Bei „1Z 8E = ☐“ zeigt die Hilfe eine Zehnerstange
+    und 8 Einerpunkte, ab Stufe 4 auch Hunderterplatten (bis drei Stellen). Neues Bild `stellenmaterial`. Es löst
+    in Stufe 2 das Zwanzigerfeld ab, Stufe 5 bekommt kein Material, weil es dort zu groß würde.
 
 ## Noch offen
 

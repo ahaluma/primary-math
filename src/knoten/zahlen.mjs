@@ -287,6 +287,8 @@ export const zahlenModul = {
     const anw = (id, werte) => meldung(`zahlen.anweisung.${id}`, werte), ein = (felder) => ({ art: 'ziffern', felder });
     const tafel = (n) => ({ typ: 'stellenwerttafel', stellen: stellenVon(n).map((s) => s.k), ziffern: stellenVon(n).map((s) => s.z) });
     const leereTafel = (stellen) => ({ typ: 'stellenwerttafel', stellen, ziffern: stellen.map(() => null) });
+    // Material wie im Schulbuch: Hunderterplatten, Zehnerstangen und Einerpunkte (4Z 7E → 4 Stangen, 7 Punkte).
+    const material = (st) => ({ typ: 'stellenmaterial', da: ausStellen(st), stellen: st.map(({ k, z }) => ({ k, z })) });
     switch (a.variante) {
       case 'menge': return { anweisung: anw('plaettchen'), zeile: [{ feld: 'anzahl' }],
         bild: { typ: 'plaettchen', da: a.orte.length, orte: a.orte, raster: [4, 4] }, eingabe: ein(['anzahl']) };
@@ -302,9 +304,10 @@ export const zahlenModul = {
         if (a.stellen.length <= 2) return { anweisung: anw('zahl'),
           zeile: [...a.stellen.flatMap((s) => [{ zahl: s.z }, { zeichen: kurz(s.k) }]), { zeichen: '=' }, { feld: 'zahl' }],
           bild: a.stufe === 3 ? tafel(l) : null,
-          bildAlsHilfe: a.stufe === 2 ? { typ: 'zwanzigerfeld', da: l, dazu: 0, weg: 0 } : null, eingabe: ein(['zahl']) };
+          bildAlsHilfe: material(a.stellen), eingabe: ein(['zahl']) };
         return { anweisung: anw('tafel'), zeile: [{ feld: 'zahl' }],
-          bild: { typ: 'stellenwerttafel', stellen: a.stellen.map((s) => s.k), ziffern: a.stellen.map((s) => s.z) }, eingabe: ein(['zahl']) };
+          bild: { typ: 'stellenwerttafel', stellen: a.stellen.map((s) => s.k), ziffern: a.stellen.map((s) => s.z) },
+          bildAlsHilfe: a.stellen.length <= 3 ? material(a.stellen) : null, eingabe: ein(['zahl']) };
       }
       case 'vorgaenger_nachfolger': return { anweisung: anw('vorgaenger_nachfolger'),
         zeile: [{ feld: 'vorgaenger' }, { zeichen: ',' }, { zahl: a.n }, { zeichen: ',' }, { feld: 'nachfolger' }],
