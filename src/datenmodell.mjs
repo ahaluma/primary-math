@@ -15,7 +15,8 @@ import { arten, front, pruefziele, zurueckstufen, hochstufen, bewerteStation, vo
 export const VERSION = 1;
 
 /**
- * @typedef {{ id: string, name: string, klasse: 1|2|3|4, vorgriff?: number, angelegt: string }} Kind
+ * @typedef {{ id: string, name: string, klasse: 1|2|3|4, start?: 'leicht'|'mittel'|'stark', vorgriff?: number, angelegt: string }} Kind
+ *   klasse: Klasse beim Anlegen. start: wo das Kind im Wald beginnt (Standard 'mittel'), siehe startStand.
  *   vorgriff: wie viele Klassen voraus neue Knoten öffnen dürfen (Standard 1).
  * @typedef {'ohne'|'mit'|'loesung'|'falsch'} Ergebnis
  *   ohne = richtig ohne Hilfe, mit = richtig mit Hilfe 1 oder 2, loesung = erst nach gezeigter Lösung, falsch.
@@ -35,6 +36,24 @@ export const VERSION = 1;
  * @typedef {StationEreignis|PruefungEreignis|NachpruefungEreignis|SprungEreignis|KlasseEreignis} Ereignis
  */
 
+export const STARTS = ['leicht', 'mittel', 'stark'];
+
+// Wo ein Kind im Wald beginnt. Als gekonnt gelten am Anfang:
+//   leicht  alle Stufen bis zwei Klassen unter der eigenen. Das Kind wiederholt die Klasse davor.
+//   mittel  alle Stufen der früheren Klassen. Das Kind beginnt am Anfang seiner Klasse.
+//   stark   wie mittel, dazu in jeder Art die erste Stufe der eigenen Klasse. Das Kind beginnt mitten in seiner Klasse.
+// Liegt der Start zu hoch, greift der Rückschritt; liegt er zu tief, geht es über Sprünge nach oben.
+export function startStand(klasse, start = 'mittel') {
+  let stand = new Map();
+  const bis = start === 'leicht' ? klasse - 2 : klasse - 1;
+  for (const [a, { stufen }] of Object.entries(arten)) {
+    let n = stufen.filter((x) => x.klasse <= bis).length;
+    if (start === 'stark' && stufen[n]?.klasse === klasse) n++;
+    if (n) stand = hochstufen(stand, a, n);
+  }
+  return stand;
+}
+
 export const ERGEBNISSE = ['ohne', 'mit', 'loesung', 'falsch'];
 export const EREIGNISTYPEN = ['station', 'pruefung', 'nachpruefung', 'sprung', 'klasse'];
 
@@ -44,8 +63,8 @@ let zaehler = 0;
 const neueId = (praefix) => `${praefix}_${Date.now().toString(36)}${(zaehler++).toString(36)}`;
 export const heute = (jetzt = new Date()) => jetzt.toISOString().slice(0, 10);
 
-export function neuesKind(name, klasse, { id = neueId('kind'), tag = heute(), vorgriff = 1 } = {}) {
-  const kind = { id, name: String(name).trim(), klasse, vorgriff, angelegt: tag };
+export function neuesKind(name, klasse, { id = neueId('kind'), tag = heute(), start = 'mittel', vorgriff = 1 } = {}) {
+  const kind = { id, name: String(name).trim(), klasse, start, vorgriff, angelegt: tag };
   const fehler = pruefeKind(kind);
   if (fehler.length) throw new Error(fehler.join('; '));
   return kind;
@@ -71,6 +90,7 @@ export function pruefeKind(k) {
   if (!istId(k.id)) f.push('Kind: id fehlt oder ungültig');
   if (typeof k.name !== 'string' || !k.name.trim() || k.name.length > 40) f.push('Kind: Name fehlt oder ist zu lang');
   if (!istKlasse(k.klasse)) f.push('Kind: Klasse muss 1 bis 4 sein');
+  if (k.start !== undefined && !STARTS.includes(k.start)) f.push('Kind: start muss leicht, mittel oder stark sein');
   if (k.vorgriff !== undefined && !(k.vorgriff === Infinity || (Number.isInteger(k.vorgriff) && k.vorgriff >= 0 && k.vorgriff <= 3))) f.push('Kind: vorgriff ungültig');
   if (!istTag(k.angelegt)) f.push('Kind: angelegt ist kein Datum');
   return f;
@@ -170,7 +190,9 @@ const key = (a, s) => `${a}:${s}`;
  *   pruefungOffen  Liste { art, stufe, ziele } nach zweimaligem Scheitern, bis eine Prüfung dazu kommt
  */
 export function lernstand(kind, ereignisse) {
-  let klasse = kind.klasse, stand = new Map();
+  // Der Start wirkt wie eine Einstufung beim Anlegen. Diese Stufen werden nicht nachgeprüft: Ob der Start passt,
+  // zeigen die ersten Stationen, und der Rückschritt korrigiert ihn.
+  let klasse = kind.klasse, stand = startStand(kind.klasse, kind.start ?? 'mittel');
   const stufen = new Map(), pruefungOffen = [];
   const st = (a, s) => { const k = key(a, s); if (!stufen.has(k)) stufen.set(k, { bestandenAn: [], scheiternInFolge: 0, stationen: 0 }); return stufen.get(k); };
   const gekonnt = (a, s) => (stand.get(a) ?? 0) >= s;

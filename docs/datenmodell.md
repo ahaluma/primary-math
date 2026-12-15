@@ -22,8 +22,25 @@ Kinder. Eine Stufe wird im Speicherstand immer nur über ihre Art und Nummer gen
 | `id` | Text | eindeutige Kennung |
 | `name` | Text, höchstens 40 Zeichen | Vorname |
 | `klasse` | 1 bis 4 | Klasse beim Anlegen, bestimmt den Start der Einstufung |
+| `start` | `leicht`, `mittel` oder `stark`, Standard `mittel` | wo das Kind im Wald beginnt, siehe unten |
 | `vorgriff` | Zahl, Standard 1 | wie viele Klassen voraus neue Knoten öffnen dürfen (Regel 5) |
 | `angelegt` | Datum `JJJJ-MM-TT` | |
+
+### Start
+
+`startStand(klasse, start)` legt fest, was am Anfang als gekonnt gilt. Der Lernstand beginnt mit diesem Stand,
+danach wirken die Ereignisse.
+
+| Start | Gilt am Anfang als gekonnt | Das Kind beginnt |
+| --- | --- | --- |
+| `leicht` | alle Stufen bis zwei Klassen unter der eigenen | in der Klasse vor seiner eigenen |
+| `mittel` | alle Stufen der früheren Klassen | am Anfang seiner Klasse |
+| `stark` | wie `mittel`, dazu in jeder Art die erste Stufe der eigenen Klasse | mitten in seiner Klasse |
+
+In Klasse 1 beginnen `leicht` und `mittel` beide ganz vorn. Die Stufen vom Start werden nicht nachgeprüft:
+Ob der Start passt, zeigen die ersten Stationen. Liegt er zu hoch, greift der Rückschritt, liegt er zu tief, geht
+es über Sprünge nach oben. Wird der Start im Profil geändert, wird der Lernstand mit dem neuen Start neu
+nachgerechnet.
 
 ## Ereignisse
 

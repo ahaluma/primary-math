@@ -63,6 +63,29 @@ Jede Entscheidung zum Modell steht hier mit Datum, sobald sie gefallen ist. Die 
 
 Die Anforderungen im Einzelnen stehen in [anforderungen.md](anforderungen.md).
 
+### Kindprofil
+
+29. **Start im Profil: leicht, mittel oder stark.** Das Profil legt fest, wo das Kind im Wald beginnt.
+    Standard ist mittel.
+    - **leicht:** Alles bis zwei Klassen unter der eigenen gilt als gekonnt, das Kind wiederholt die Klasse davor.
+    - **mittel:** Alle früheren Klassen gelten als gekonnt, das Kind beginnt am Anfang seiner Klasse.
+    - **stark:** Wie mittel, dazu die erste Stufe der eigenen Klasse in jeder Art, das Kind beginnt mitten in seiner Klasse.
+
+    Die Stufen vom Start werden nicht nachgeprüft. Ein zu hoher Start wird über den Rückschritt korrigiert,
+    ein zu tiefer über Sprünge.
+
+### Mehrsprachigkeit
+
+30. **Mehrsprachig von Anfang an.** Module liefern Meldungen `{ id, werte }` statt fertiger Sätze. Je Sprache gibt
+    es einen Katalog, `sage(meldung, sprache)` macht den Text, mit Deutsch als Rückfall.
+31. **Zahlen, Mehrzahl und Rechenzeichen schreibt der Katalog**, nicht das Modul.
+32. **Gespeichert werden nie Texte**, nur ids und Werte.
+33. **Das Kind hat seine Sprache im Profil**, die Elternseite folgt dem Gerät. Code und Doku bleiben Deutsch.
+
+34. **Sprachen: Deutsch, dann Englisch und Nepali.**
+
+Einzelheiten in [mehrsprachigkeit.md](mehrsprachigkeit.md).
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
