@@ -41,7 +41,11 @@ Ablauf aus `app/`. Ein Knoten zeichnet nichts selbst.
 - **Im Zahlenraum der Stufe.** Jede Lösung, die eine Zahl ist, liegt im Zahlenraum der Stufe, auch beim Bündeln
   (Stufe 4: 100 bis 1000). Ausgenommen ist nur eine einzelne Ziffer als Lösung (Stelle ablesen).
 - **Typische Fehler hervorlocken.** Die Zahlen so wählen, dass die bekannten Fehler vorkommen können: Nullen im
-  Innern (407, 30 050, nie nur am Ende), Zahlendreher, Nachbarn an einer Stelle, Übergänge.
+  Innern (407, 30 050, nie nur am Ende), Zahlendreher, Nachbarn an einer Stelle, Übergänge. Welche Fehler je
+  Aufgabenart typisch sind, steht in der Übersicht
+  [Typical mistakes per task type](https://claude.ai/artifact/KUgGjsWjkE5b43gmJFJ6Ys). Am meisten bringen die, die
+  eine einzige falsche Zahl ergeben: Sie lassen sich erkennen (`fehler`), hervorlocken (`fallen`) und vormachen
+  (`vormachen`).
 - **Mehrere Lösungen erlaubt.** Der Prüfer nimmt jede Antwort an, die die Bedingung erfüllt. Gleichwertige
   Schreibweisen zählen gleich: „07“, „1 000“.
 
@@ -167,6 +171,9 @@ Werten, der Katalog schreibt sie. Gespeichert werden nie Texte. Einzelheiten in 
 - [ ] eigene Tests die Einzelfälle prüfen: Schreibweisen, Zahlenraum je Stufe, Hilfebilder verraten nichts und,
       wenn es welche gibt, erkannte Denkfehler
 - [ ] jede Variante ein „So geht das“ hat, das sich im Spiel gut liest
+- [ ] die typischen Fehler der Art aus der Übersicht geprüft sind: erkennbare in `fehler`, mit `fallen` und
+      `vormachen`, wo eine Aufgabe sie hervorlocken kann, und jeder Fehler mit einer Ursache, die es schon gibt
+      (etwa die Null als Platzhalter), in `ZUORDNUNG` in `src/ursachen.mjs`
 - [ ] die Bilder Material wie im Schulbuch zeigen und das Hilfebild erst mit Hilfe 2 kommt
 - [ ] `docs/modell.md` den Knoten beschreibt (Stufen, Varianten, Bilder, Denkfehler) und jede Entscheidung mit Datum
       in `docs/entscheidungen.md` steht

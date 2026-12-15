@@ -244,6 +244,13 @@ Keine neue Entscheidung. Nach 59 wurden alle Dokumente gegen den Code geprüft u
 noch nicht gebaut ist: Die Auswahl in der Front (lange nicht dran, wackelt, jede fünfte Station eine Wiederholung)
 ist geplant, `heuteDran` liefert die Front bisher ohne Reihenfolge. Mehrzahl schreibt der deutsche Katalog von Hand.
 
+### Dokumente nach 63 abgeglichen (15. Dezember 2026)
+
+Keine neue Entscheidung. Modell (neue Regel 9 „Anpassung“ und Kurzfassung), Leitfaden (typische Fehler je Art,
+Prüfliste), Anforderungen (Bericht mit Denkfehlern), README und das Dokument
+[Aufgabenwald: Modell der Abhängigkeiten](https://claude.ai/artifact/NzvCYapVpbXuYUcZwCV6Fs) (Abschnitt „Anpassung
+an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
