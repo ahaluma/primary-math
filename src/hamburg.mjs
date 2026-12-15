@@ -468,6 +468,20 @@ export function bewerteStation(antworten, antwortart = 'eingabe') {
   return 'weiter';
 }
 
+// Prüfstation nach zweimaligem Scheitern: 5 Fragen je direktem Vorgänger, auf genau der Stufe, die die
+// gescheiterte Stufe voraussetzt. Ein Vorgänger sitzt bei mindestens 4 von 5 richtig ohne Hilfe, bei
+// Auswahlfragen mit 2 bis 3 Knöpfen bei 5 von 5. Antworten mit Hilfe zählen hier nicht: Die Prüfung soll
+// zeigen, was das Kind allein kann. Sitzen alle Vorgänger, liegt es an der Stufe selbst: Sie bleibt in der
+// Front und wird mit Beispiel und Hilfen weiter geübt, es geht nicht weiter zurück.
+export const PRUEFSTATION = { fragenJeZiel: 5, eingabe: { ohneHilfe: 4 }, auswahl: { ohneHilfe: 5 } };
+
+export function vorgaengerSitzt(antworten, antwortart = 'eingabe') {
+  if (antworten.length !== PRUEFSTATION.fragenJeZiel) throw new Error(`Eine Prüfung hat ${PRUEFSTATION.fragenJeZiel} Fragen je Vorgänger`);
+  const grenze = PRUEFSTATION[antwortart];
+  if (!grenze) throw new Error(`Unbekannte Antwortart: ${antwortart}`);
+  return antworten.filter((a) => a === 'ohne').length >= grenze.ohneHilfe;
+}
+
 // Eine Stufe ist erst gekonnt, wenn das Kind ihre Station an zwei verschiedenen Tagen bestanden hat.
 // So zählt ein Glückstreffer nicht, und das Können hält mindestens über Nacht.
 // stationen: [{ tag: 'JJJJ-MM-TT', antworten: [...], antwortart }]

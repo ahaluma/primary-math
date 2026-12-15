@@ -10,7 +10,7 @@
 //
 // Ein Speicherstand ist ein JSON-Objekt: { version, kinder: [Kind], ereignisse: [Ereignis] }.
 
-import { arten, front, pruefziele, zurueckstufen, hochstufen, bewerteStation, STATION, NACHPRUEFEN_NACH_TAGEN } from './hamburg.mjs';
+import { arten, front, pruefziele, zurueckstufen, hochstufen, bewerteStation, vorgaengerSitzt, STATION, PRUEFSTATION, NACHPRUEFEN_NACH_TAGEN } from './hamburg.mjs';
 
 export const VERSION = 1;
 
@@ -24,8 +24,9 @@ export const VERSION = 1;
  *   antwortart: 'eingabe'|'auswahl', seed: number, fragen: Frage[] }} StationEreignis
  *   Der Stapel lässt sich aus art, stufe und seed jederzeit neu erzeugen, darum werden die Aufgaben nicht gespeichert.
  * @typedef {{ id: string, kind: string, tag: string, typ: 'pruefung', art: string, stufe: number,
- *   ziele: { art: string, stufe: number, sitzt: boolean }[] }} PruefungEreignis
- *   Kurze Prüfstation nach zweimaligem Scheitern an (art, stufe). ziele sind ihre direkten Vorgänger.
+ *   ziele: { art: string, stufe: number, antwortart: 'eingabe'|'auswahl', seed: number, fragen: Frage[] }[] }} PruefungEreignis
+ *   Kurze Prüfstation nach zweimaligem Scheitern an (art, stufe): je direktem Vorgänger 5 Fragen auf genau
+ *   der vorausgesetzten Stufe. Ob ein Vorgänger sitzt, wird beim Nachrechnen bestimmt (vorgaengerSitzt).
  * @typedef {{ id: string, kind: string, tag: string, typ: 'nachpruefung', art: string, stufe: number, bestanden: boolean }} NachpruefungEreignis
  * @typedef {{ id: string, kind: string, tag: string, typ: 'sprung', art: string, stufe: number }} SprungEreignis
  *   Sprungprüfung oder Einstufung bestanden: die Stufe und alles darunter gelten als gekonnt.
@@ -75,6 +76,18 @@ export function pruefeKind(k) {
   return f;
 }
 
+function pruefeFragen(fragen, anzahl, wo) {
+  if (!Array.isArray(fragen) || fragen.length !== anzahl) return [`${wo}: braucht genau ${anzahl} Fragen`];
+  const f = [];
+  fragen.forEach((q, i) => {
+    if (!q || !ERGEBNISSE.includes(q.ergebnis)) f.push(`${wo}: Frage ${i + 1} ohne gültiges Ergebnis`);
+    else if (![0, 1, 2, 3].includes(q.hilfen)) f.push(`${wo}: Frage ${i + 1} hilfen muss 0 bis 3 sein`);
+    else if (q.ergebnis === 'ohne' && q.hilfen > 0) f.push(`${wo}: Frage ${i + 1} ist „ohne Hilfe“, hat aber Hilfen`);
+    else if (q.ergebnis === 'mit' && (q.hilfen < 1 || q.hilfen > 2)) f.push(`${wo}: Frage ${i + 1} „mit Hilfe“ braucht Hilfe 1 oder 2`);
+  });
+  return f;
+}
+
 export function pruefeEreignis(e) {
   if (!e || typeof e !== 'object') return ['Ereignis ist kein Objekt'];
   const f = [], wo = `Ereignis ${istId(e.id) ? e.id : '?'}`;
@@ -90,21 +103,19 @@ export function pruefeEreignis(e) {
   if (e.typ === 'station') {
     if (!['eingabe', 'auswahl'].includes(e.antwortart)) f.push(`${wo}: antwortart ungültig`);
     if (!Number.isInteger(e.seed)) f.push(`${wo}: seed fehlt`);
-    if (!Array.isArray(e.fragen) || e.fragen.length !== STATION.fragen) f.push(`${wo}: eine Station hat ${STATION.fragen} Fragen`);
-    else e.fragen.forEach((q, i) => {
-      if (!q || !ERGEBNISSE.includes(q.ergebnis)) f.push(`${wo}: Frage ${i + 1} ohne gültiges Ergebnis`);
-      else if (![0, 1, 2, 3].includes(q.hilfen)) f.push(`${wo}: Frage ${i + 1} hilfen muss 0 bis 3 sein`);
-      else if (q.ergebnis === 'ohne' && q.hilfen > 0) f.push(`${wo}: Frage ${i + 1} ist „ohne Hilfe“, hat aber Hilfen`);
-      else if (q.ergebnis === 'mit' && (q.hilfen < 1 || q.hilfen > 2)) f.push(`${wo}: Frage ${i + 1} „mit Hilfe“ braucht Hilfe 1 oder 2`);
-    });
+    f.push(...pruefeFragen(e.fragen, STATION.fragen, wo));
   }
   if (e.typ === 'pruefung') {
     if (!Array.isArray(e.ziele) || !e.ziele.length) f.push(`${wo}: Prüfung ohne Ziele`);
     else {
       const erlaubt = stufeGibtEs(e.art, e.stufe) ? new Set(pruefziele(e.art, e.stufe).map(([a, s]) => `${a}:${s}`)) : new Set();
       for (const z of e.ziele) {
-        if (!z || !stufeGibtEs(z.art, z.stufe) || typeof z.sitzt !== 'boolean') f.push(`${wo}: Ziel ungültig`);
-        else if (!erlaubt.has(`${z.art}:${z.stufe}`)) f.push(`${wo}: ${z.art} ${z.stufe} ist kein direkter Vorgänger`);
+        if (!z || !stufeGibtEs(z.art, z.stufe)) { f.push(`${wo}: Ziel ungültig`); continue; }
+        const zw = `${wo}, Ziel ${z.art} ${z.stufe}`;
+        if (!erlaubt.has(`${z.art}:${z.stufe}`)) f.push(`${zw}: kein direkter Vorgänger`);
+        if (!['eingabe', 'auswahl'].includes(z.antwortart)) f.push(`${zw}: antwortart ungültig`);
+        if (!Number.isInteger(z.seed)) f.push(`${zw}: seed fehlt`);
+        f.push(...pruefeFragen(z.fragen, PRUEFSTATION.fragenJeZiel, zw));
       }
     }
   }
@@ -154,7 +165,8 @@ const key = (a, s) => `${a}:${s}`;
  *   klasse       aktuelle Klasse
  *   stand        Map Art → höchste gekonnte Stufe (das, was front() und die anderen Regeln erwarten)
  *   stufen       Map 'art:stufe' → { bestandenAn: Tage mit bestandener Station, scheiternInFolge,
- *                                    stationen: Anzahl, gekonntSeit?, nachpruefung?: { zuletzt, bestanden } }
+ *                                    stationen: Anzahl, gekonntSeit?, nachpruefung?: { zuletzt, bestanden },
+ *                                    mitHilfen?: true, wenn alle Vorgänger saßen und die Stufe selbst hakt }
  *   pruefungOffen  Liste { art, stufe, ziele } nach zweimaligem Scheitern, bis eine Prüfung dazu kommt
  */
 export function lernstand(kind, ereignisse) {
@@ -179,6 +191,7 @@ export function lernstand(kind, ereignisse) {
       const bewertung = bewerteStation(e.fragen.map((q) => q.ergebnis), e.antwortart);
       if (bewertung === 'gekonnt') {
         x.scheiternInFolge = 0;
+        delete x.mitHilfen;
         if (!x.bestandenAn.includes(e.tag)) x.bestandenAn.push(e.tag);
         if (x.bestandenAn.length >= 2) { const vorher = stand; stand = hochstufen(stand, e.art, e.stufe); nachHochstufen(vorher, e.tag); }
       } else if (bewertung === 'gescheitert') {
@@ -192,7 +205,10 @@ export function lernstand(kind, ereignisse) {
     } else if (e.typ === 'pruefung') {
       const i = pruefungOffen.findIndex((p) => p.art === e.art && p.stufe === e.stufe);
       if (i >= 0) pruefungOffen.splice(i, 1);
-      for (const z of e.ziele) if (!z.sitzt && gekonnt(z.art, z.stufe)) { stand = zurueckstufen(stand, z.art, z.stufe); vergessen(z.art, z.stufe); }
+      const wackelt = e.ziele.filter((z) => !vorgaengerSitzt(z.fragen.map((q) => q.ergebnis), z.antwortart));
+      for (const z of wackelt) if (gekonnt(z.art, z.stufe)) { stand = zurueckstufen(stand, z.art, z.stufe); vergessen(z.art, z.stufe); }
+      // Sitzen alle Vorgänger, liegt es an der Stufe selbst: weiter üben, mit Beispiel und Hilfen.
+      if (!wackelt.length) x.mitHilfen = true;
     } else if (e.typ === 'nachpruefung') {
       if (!gekonnt(e.art, e.stufe)) continue;
       if (e.bestanden) { x.nachpruefung = { zuletzt: e.tag, bestanden: (x.nachpruefung?.bestanden ?? 0) + 1 }; }
@@ -226,6 +242,7 @@ export function heuteDran(kind, ereignisse, tag = heute()) {
   nachpruefen.sort((x, y) => x.art.localeCompare(y.art) || x.stufe - y.stufe);
   const gesperrt = new Set(ls.pruefungOffen.map((p) => key(p.art, p.stufe)));
   const ueben = front(ls.stand, ls.klasse, kind.vorgriff ?? 1)
-    .filter(([a, s]) => !gesperrt.has(key(a, s))).map(([art, stufe]) => ({ art, stufe }));
+    .filter(([a, s]) => !gesperrt.has(key(a, s)))
+    .map(([art, stufe]) => ({ art, stufe, mitHilfen: !!ls.stufen.get(key(art, stufe))?.mitHilfen }));
   return { pruefungen: ls.pruefungOffen, nachpruefen, ueben };
 }

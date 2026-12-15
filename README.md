@@ -24,7 +24,8 @@ Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen ste
   entscheidet nur der Lernstand.
 - **Gekonnt:** Station mit 10 Fragen, mindestens 8 ohne Hilfe und 9 insgesamt richtig (bei Auswahlfragen
   10 richtig, 9 ohne Hilfe), an zwei verschiedenen Tagen. Nachprüfung nach 7, 30 und 90 Tagen.
-- **Rückschritt:** Zweimal unter 5 von 10 richtig: die direkten Vorgänger werden geprüft, Schritt für Schritt.
+- **Rückschritt:** Zweimal unter 5 von 10 richtig: Prüfstation mit 5 Fragen je direktem Vorgänger. Er sitzt bei
+  4 von 5 ohne Hilfe (Auswahl 5 von 5), sonst wird er zurückgestuft. Sitzen alle, wird die Stufe mit Hilfen geübt.
 - **Station:** Ein Modul je Aufgabenart liefert Lösungen, Aufgabe (rückwärts aus der Lösung), Prüfer,
   Rechenweg mit drei Hilfen, Beispiel und Darstellung. Die Stufen sind nur Einstellungen des Moduls.
 

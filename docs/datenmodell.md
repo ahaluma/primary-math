@@ -32,7 +32,7 @@ Jedes Ereignis hat `id`, `kind` (die id des Kindes), `tag` (`JJJJ-MM-TT`) und `t
 | Typ | Weitere Felder | Wirkung im Lernstand |
 | --- | --- | --- |
 | `station` | `art`, `stufe`, `antwortart` (`eingabe` oder `auswahl`), `seed`, `fragen`: 10 × `{ ergebnis, hilfen, antwort? }` | Bewertung nach Regel 2. Bestanden an zwei verschiedenen Tagen: Stufe gekonnt. Zweimal hintereinander gescheitert: Prüfung der direkten Vorgänger wird fällig, die Stufe wartet. |
-| `pruefung` | `art`, `stufe` (die gescheiterte), `ziele`: `{ art, stufe, sitzt }` je direktem Vorgänger | Was nicht sitzt, wird gezielt zurückgestuft (Regel 6). |
+| `pruefung` | `art`, `stufe` (die gescheiterte), `ziele`: je direktem Vorgänger `{ art, stufe, antwortart, seed, fragen }` mit 5 Fragen | Ein Vorgänger sitzt bei mindestens 4 von 5 richtig ohne Hilfe, bei Auswahlfragen 5 von 5. Was nicht sitzt, wird gezielt zurückgestuft (Regel 6). Sitzen alle, bleibt die Stufe in der Front und wird mit Beispiel und Hilfen geübt (`mitHilfen`). |
 | `nachpruefung` | `art`, `stufe`, `bestanden` | Bestanden: nächster Abstand (7, 30, 90, dann alle 90 Tage). Nicht bestanden: gezielt zurückgestuft (Regel 9). |
 | `sprung` | `art`, `stufe` | Sprungprüfung oder Einstufung: Stufe und alles darunter gekonnt (Regel 7). |
 | `klasse` | `klasse` | Das Kind kommt in eine andere Klasse. |
@@ -50,6 +50,8 @@ Die Aufgaben selbst werden nicht gespeichert: Aus `art`, `stufe` und `seed` ents
 - `stufen`: je Stufe die Tage mit bestandener Station, Anzahl Stationen, Scheitern in Folge, seit wann
   gekonnt und den Stand der Nachprüfung
 - `pruefungOffen`: Prüfungen, die nach zweimaligem Scheitern noch ausstehen
+- `mitHilfen` je Stufe: alle Vorgänger saßen, die Stufe selbst hakt. Bis zur nächsten bestandenen Station
+  zeigt die App dort Beispiel und Hilfen.
 
 Dazu gibt es:
 
@@ -72,6 +74,4 @@ direkte Vorgänger sind. Kaputte Daten werden abgelehnt, ohne dass etwas wirft.
 
 ## Offen
 
-- Wie viele Fragen eine kurze Prüfstation hat und ab wann ein Vorgänger dort „sitzt“, ist noch nicht
-  festgelegt. Das Datenmodell speichert deshalb nur das Ergebnis `sitzt` je Ziel.
 - Wo gespeichert wird (im Browser, als Datei, auf einem Server), ist offen. Das Format ist davon unabhängig.

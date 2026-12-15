@@ -12,6 +12,8 @@ const fragen = (ohne, mit = 0) => [
   ...Array(mit).fill({ ergebnis: 'mit', hilfen: 1 }),
   ...Array(10 - ohne - mit).fill({ ergebnis: 'falsch', hilfen: 0 }),
 ];
+const ziel = (art, stufe, ohne, antwortart = 'eingabe') => ({ art, stufe, antwortart, seed: 7,
+  fragen: [...Array(ohne).fill({ ergebnis: 'ohne', hilfen: 0 }), ...Array(5 - ohne).fill({ ergebnis: 'mit', hilfen: 1 })] });
 const station = (art, stufe, ohne, mit, tag) => ev('station', { art, stufe, antwortart: 'eingabe', seed: n, fragen: fragen(ohne, mit) }, tag);
 
 test('ein neues Kind beginnt bei den Wurzeln', () => {
@@ -41,13 +43,34 @@ test('zweimal gescheitert: Prüfung der Vorgänger, die Stufe wartet', () => {
   assert.deepEqual(dran.pruefungen[0].ziele, [{ art: 'plusminus', stufe: 1 }]);
   assert(!dran.ueben.some((x) => x.art === 'plusminus'), 'die schwere Stufe wartet');
   // Prüfung: Plus und Minus bis 10 sitzt nicht → zurückgestuft
-  alle = [...alle, ev('pruefung', { art: 'plusminus', stufe: 2, ziele: [{ art: 'plusminus', stufe: 1, sitzt: false }] }, '2026-12-05')];
+  alle = [...alle, ev('pruefung', { art: 'plusminus', stufe: 2, ziele: [ziel('plusminus', 1, 3)] }, '2026-12-05')];
   const ls = lernstand(kind, alle);
   assert.equal(ls.stand.get('plusminus'), 0);
   assert.equal(ls.pruefungOffen.length, 0);
   assert.equal(ls.stand.get('zerlegen'), 2, 'anderes bleibt gekonnt');
   dran = heuteDran(kind, alle, '2026-12-05');
   assert(dran.ueben.some((x) => x.art === 'plusminus' && x.stufe === 1));
+});
+
+test('Prüfstation: 5 Fragen je Vorgänger, sitzt ab 4 ohne Hilfe, bei Auswahl 5', () => {
+  const basis = [ev('sprung', { art: 'zerlegen', stufe: 2 }, '2026-12-01'), ev('sprung', { art: 'plusminus', stufe: 1 }, '2026-12-01'),
+    station('plusminus', 2, 1, 0, '2026-12-02'), station('plusminus', 2, 1, 0, '2026-12-03')];
+  const mit = (z) => lernstand(kind, [...basis, ev('pruefung', { art: 'plusminus', stufe: 2, ziele: [z] }, '2026-12-03')]);
+  assert.equal(mit(ziel('plusminus', 1, 4)).stand.get('plusminus'), 1, '4 von 5 ohne Hilfe sitzt');
+  assert.equal(mit(ziel('plusminus', 1, 3)).stand.get('plusminus'), 0, '3 ohne + 2 mit Hilfe sitzt nicht');
+  assert.equal(mit(ziel('plusminus', 1, 4, 'auswahl')).stand.get('plusminus'), 0, 'Auswahl braucht 5 von 5');
+  assert.equal(mit(ziel('plusminus', 1, 5, 'auswahl')).stand.get('plusminus'), 1);
+  assert.throws(() => ev('pruefung', { art: 'plusminus', stufe: 2, ziele: [{ ...ziel('plusminus', 1, 5), fragen: fragen(10) }] }, '2026-12-03'), /genau 5 Fragen/);
+});
+
+test('sitzen alle Vorgänger, bleibt die Stufe mit Beispiel und Hilfen in der Front', () => {
+  const alle = [ev('sprung', { art: 'zerlegen', stufe: 2 }, '2026-12-01'), ev('sprung', { art: 'plusminus', stufe: 1 }, '2026-12-01'),
+    station('plusminus', 2, 1, 0, '2026-12-02'), station('plusminus', 2, 1, 0, '2026-12-03'),
+    ev('pruefung', { art: 'plusminus', stufe: 2, ziele: [ziel('plusminus', 1, 5)] }, '2026-12-03')];
+  const pm = heuteDran(kind, alle, '2026-12-04').ueben.find((x) => x.art === 'plusminus');
+  assert.deepEqual(pm, { art: 'plusminus', stufe: 2, mitHilfen: true });
+  const spaeter = [...alle, station('plusminus', 2, 9, 1, '2026-12-04')];
+  assert.equal(heuteDran(kind, spaeter, '2026-12-04').ueben.find((x) => x.art === 'plusminus').mitHilfen, false, 'nach Bestehen ohne Sonderhilfe');
 });
 
 test('eine Station mit „weiter“ unterbricht die Folge des Scheiterns', () => {
@@ -79,7 +102,7 @@ test('Ereignisse werden beim Anlegen geprüft', () => {
   assert.throws(() => ev('station', { art: 'gibtsnicht', stufe: 1, antwortart: 'eingabe', seed: 1, fragen: fragen(10) }, '2026-12-01'));
   assert.throws(() => ev('station', { art: 'zahlen', stufe: 9, antwortart: 'eingabe', seed: 1, fragen: fragen(10) }, '2026-12-01'));
   assert.throws(() => ev('station', { art: 'zahlen', stufe: 1, antwortart: 'eingabe', seed: 1, fragen: fragen(5) .slice(0, 9) }, '2026-12-01'));
-  assert.throws(() => ev('pruefung', { art: 'plusminus', stufe: 2, ziele: [{ art: 'geld', stufe: 1, sitzt: true }] }, '2026-12-01'), /kein direkter Vorgänger/);
+  assert.throws(() => ev('pruefung', { art: 'plusminus', stufe: 2, ziele: [ziel('geld', 1, 5)] }, '2026-12-01'), /kein direkter Vorgänger/);
   assert.deepEqual(pruefeEreignis({ id: 'x', kind: 'k', tag: '2026-12-01', typ: 'station', art: 'zahlen', stufe: 1, antwortart: 'eingabe', seed: 1,
     fragen: [{ ergebnis: 'ohne', hilfen: 2 }, ...fragen(9)] }).length, 1);
   assert.throws(() => neuesKind('', 1));
