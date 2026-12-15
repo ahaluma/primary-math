@@ -10,6 +10,7 @@ import { sage, kataloge, meldung } from '../src/sprache/index.mjs';
 import { neueRunde, aktuelleFrage, antworte, hilfebildZeigen, beispiel, vollstaendig, zaehle, frageGezeigt, alsStation } from './ablauf.mjs';
 import { oeffne, sicherungFaellig, kindVon, kinderVon, waehleKind, merkeStation, gekonnteStufe, anpassungFuer } from './speicher.mjs';
 import { sperre, kindFormular } from './eltern.mjs';
+import { zeigeKarte } from './karte.mjs';
 
 const SPRACHE = 'de';
 const katalog = kataloge[SPRACHE];
@@ -131,6 +132,10 @@ const elternLink = () => el('button', { class: 'klein eltern-link', onclick: () 
   t(sicherungFaellig(ablage, speicher).faellig ? 'app.eltern_sicherung' : 'app.eltern'));
 const aktivesKind = () => kindVon(speicher, ablage);
 
+// Arten, die schon ein Modul haben und sich spielen lassen. Die Karte zeigt nur bei diesen den Knopf Spielen.
+const SPIELBAR = ['zahlen'];
+const zurKarte = () => zeigeKarte({ el, zeige, t, speicher, kind: aktivesKind(), zumSpiel: stufenwahl, spielbar: SPIELBAR, spielen: () => stufenwahl() });
+
 // Mehrere Kinder, keins gewählt: Wer spielt? Dazu der Weg zur Elternseite.
 function werSpielt() {
   zeige(el('main', { class: 'start' },
@@ -140,6 +145,7 @@ function werSpielt() {
     elternLink()));
 }
 
+// Oben führt ein Knopf zur Karte mit allen Aufgabenarten (Entscheidung 68).
 // Gekonnte Stufen sind markiert, die erste nicht gekonnte ist hervorgehoben. Wählen darf das Kind jede Stufe.
 // Beim ersten Start wird das erste Kind angelegt (Name, Klasse, Start), ohne Sperre: Es gibt noch nichts zu schützen.
 function stufenwahl() {
@@ -153,6 +159,7 @@ function stufenwahl() {
       el('strong', {}, kind.name),
       kinderVon(speicher).length > 1 ? el('button', { class: 'klein', onclick: () => { waehleKind(ablage, ''); werSpielt(); } }, t('app.wechseln')) : null),
     el('h1', {}, t('app.titel')),
+    el('button', { class: 'gross zweit karte-link', onclick: zurKarte }, t('app.karte')),
     el('h2', {}, t('wald.art', { art: 'zahlen' })),
     el('p', {}, t('app.waehle_stufe')),
     el('div', { class: 'stufen' }, ZAHLEN.map((e, i) => el('button', {

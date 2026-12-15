@@ -12,6 +12,8 @@ darstellen und ordnen, mit allen fünf Stufen. Das Spiel merkt sich jede Antwort
 Stufen gekonnt sind, und bringt in der nächsten Station mehr von dem, was beim Kind hakt (Entscheidungen 61 bis 63).
 Es lässt sich auf dem Startbildschirm installieren und läuft offline. Unter „Für Eltern“ gibt es Profile für
 mehrere Kinder, eine Sicherung als Datei und einen Bericht je Kind (Entscheidungen 64 bis 66).
+„Meine Karte“ zeigt alle 41 Aufgabenarten als Punkte: gekonnt, offen
+oder noch zu, mit Linien für das, was wohin führt. Ein Tipp auf einen Punkt zeigt, was darin steckt (Entscheidung 68).
 Mit `?seed=123` hinter der Adresse kommt immer derselbe Stapel, etwa um einen Fehler nachzustellen.
 
 Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen steht in
@@ -53,11 +55,12 @@ Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 132 Kanten.
 | `src/hamburg.mjs` | Der Aufgabenwald: Arten, Stufen, Kanten und die Regeln (Front, Rückschritt, Klassenstand, Bewertung) |
 | `src/ursachen.mjs` | Ursachen von Denkfehlern: welcher erkannte Fehler zu welcher Ursache gehört, über Arten hinweg |
 | `src/datenmodell.mjs` | Datenmodell: Kind, Ereignisse (Station, Klasse), daraus nachgerechneter Lernstand mit Rückschritt und Nachprüfung, Speicherstand mit Prüfung beim Laden |
+| `src/karte.mjs` | Karte: Lage der Punkte und Linien, je Art gekonnt, offen oder zu, nächste Stufe und was fehlt |
 | `src/bericht.mjs` | Bericht für Eltern: Klassenstand, Richtklasse, was dran ist, wo es hängt, Denkfehler |
 | `src/stationen.mjs` | Stationen: Stapel, Prüfer, Helfer, Beispiel und Darstellung, gleich für alle Arten |
 | `src/knoten/` | Ein Modul je Aufgabenart. Vollständig: `zahlen.mjs`, Zahlen darstellen und ordnen, alle 5 Stufen |
 | `src/sprache/` | Mehrsprachigkeit: Meldungen, `sage` und der deutsche Katalog `de.mjs` |
-| `index.html`, `app/` | Das Spiel im Browser: `app/spiel.mjs` zeichnet, `app/ablauf.mjs` steuert eine Station, `app/speicher.mjs` speichert auf dem Gerät mit Profilen und Sicherung, `app/eltern.mjs` die Elternseite, `app/stil.css`. Dazu `manifest.webmanifest` und `sw.js` für Installation und offline |
+| `index.html`, `app/` | Das Spiel im Browser: `app/spiel.mjs` zeichnet, `app/ablauf.mjs` steuert eine Station, `app/speicher.mjs` speichert auf dem Gerät mit Profilen und Sicherung, `app/eltern.mjs` die Elternseite, `app/karte.mjs` die Karte, `app/stil.css`. Dazu `manifest.webmanifest` und `sw.js` für Installation und offline |
 | `werkzeug/` | Kleiner Webserver für `npm start`, `tabellen.mjs` schreibt die Tabellen in `docs/modell.md` aus dem Code |
 | `test/` | Tests mit `node:test` |
 | `beispiele/` | Kleine Skripte, die den Wald, Beispielkinder und den ersten Knoten zeigen |

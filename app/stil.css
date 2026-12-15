@@ -143,3 +143,44 @@ main > .anweisung, main > .zeile { flex: none; }
 /* Erinnerung an die Sicherung (Entscheidung 67) */
 .meldung.erinnerung { background: #fdf0c8; color: #6b4e00; display: flex; flex-direction: column; gap: 10px; }
 .meldung.erinnerung p { margin: 0; }
+
+/* Karte (Entscheidung 68): Punkte und Linien, nach Klassen geordnet, unten ein kleines Fenster zum gewählten Punkt. */
+.karte-link { align-self: stretch; max-width: none; }
+.kartenseite { position: relative; overflow: hidden; }
+.kartenseite h1 { margin: 4px 0 0; }
+.legende { display: flex; gap: 14px; flex-wrap: wrap; font-weight: 600; font-size: .95rem; flex: none; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.zeichen-gekonnt { background: var(--gruen); }
+.zeichen-offen { background: var(--blau); box-shadow: 0 0 0 3px #2f6fd640; }
+.zeichen-zu { border: 2px solid #a9a395; background: var(--hell); }
+.kartenflaeche { flex: 1 1 auto; min-height: 0; overflow-y: auto; background: #fff; border: 2px solid var(--rand); border-radius: 14px; }
+.kartenbild { display: block; width: 100%; height: auto; }
+.kartenbild .band line { stroke: var(--rand); stroke-width: 1; stroke-dasharray: 4 4; }
+.kartenbild .band text { font-size: 13px; font-weight: 700; fill: #8a8577; }
+.kartenbild .linie { stroke: #d6d1c4; stroke-width: 1.5; }
+.kartenbild .linie.frei { stroke: #8fbfa5; }
+.kartenbild .linie.nah { stroke: var(--text); stroke-width: 2.5; }
+.punkt-knoten { cursor: pointer; outline: none; }
+.punkt-knoten .tippflaeche { fill: transparent; }
+.punkt-knoten .kreis { stroke-width: 2.5; }
+.punkt-knoten.gekonnt .kreis { fill: var(--gruen); stroke: var(--gruen); }
+.punkt-knoten.offen .kreis { fill: var(--blau); stroke: #fff; filter: drop-shadow(0 0 3px #2f6fd6aa); }
+.punkt-knoten.zu .kreis { fill: var(--hell); stroke: #a9a395; }
+.punkt-knoten .haken { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.punkt-knoten .auswahl { fill: none; stroke: var(--gelb); stroke-width: 3; }
+.punkt-knoten:focus-visible .kreis { stroke: var(--gelb); }
+.fenster { position: absolute; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-height: 60%; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: #fff; border-radius: 16px;
+  border: 2px solid var(--rand); box-shadow: 0 6px 24px #0003; }
+.fenster > strong { font-size: 1.2rem; color: var(--gruen); padding-right: 32px; }
+.fenster p { margin: 0; line-height: 1.35; }
+.fenster p.gut { color: var(--gruen); font-weight: 700; }
+.fenster ul { margin: 0; padding-left: 20px; }
+.fenster .gross { align-self: center; margin-top: 6px; }
+.fenster .schliessen { position: absolute; top: 6px; right: 8px; border: none; background: none; font-size: 1.8rem; line-height: 1; color: #5b645f; padding: 4px 8px; }
+.stufenpunkte { display: flex; gap: 5px; }
+.stufenpunkte i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--gruen); }
+.stufenpunkte i.voll { background: var(--gruen); }
+/* Mit offenem Fenster lässt sich die Karte weiter scrollen, damit jeder Punkt über dem Fenster stehen kann. */
+.kartenflaeche.mit-fenster { padding-bottom: 55vh; }

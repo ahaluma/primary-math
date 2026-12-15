@@ -146,6 +146,10 @@ Jede Stufe hat das Feld `klasse`. Es legt fest, zu welcher Klasse die Stufe im B
 
 So sieht man auch Kinder, die vorgreifen. Ein Kind in Klasse 2 kann bei Klasse 1 noch zwei Stufen offen haben, etwa Zahlenstrahl bis 20, und gleichzeitig schon das Einmaleins üben. Die Lehrerin kann offene Stufen einer früheren Klasse bevorzugen, damit keine Lücke zurückbleibt. Im Code macht das `klassenstand(stand)`.
 
+### Karte
+
+Für das Kind gibt es eine Karte aller Arten (Entscheidung 68): Jede Art ist ein Punkt, gekonnt, offen oder noch zu. Linien führen von einer Art zu den Arten, deren erste Stufe sie braucht. Klasse 1 steht oben, Klasse 4 unten. Ein Tipp auf einen Punkt zeigt die gekonnten Stufen, die nächste Stufe und was dafür noch fehlt. Offen heißt hier: Der Knoten ist aufgegangen, es sitzt schon eine Stufe oder seine erste Stufe steht in der Front. Ob die nächste Stufe gerade geübt werden kann, steht im Fenster. Im Code macht das `karte(kind, ereignisse)` in `src/karte.mjs`.
+
 ## Stationen: Erzeuger, Prüfer, Helfer, Beispiel
 
 **Grundidee:** Jede Aufgabenart hat genau ein Modul mit einem Rechenweg. Ihre Stufen sind keine eigenen Programme, sondern Einstellungen desselben Moduls: Zahlenraum, mit oder ohne Übergang, welche Varianten. Das passt zum Knoten, der über die Klassen nur schwerer wird. Prüfer, Helfer und Beispiel lesen alle denselben Rechenweg und können sich deshalb nicht widersprechen.

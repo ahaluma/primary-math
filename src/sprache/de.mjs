@@ -180,6 +180,27 @@ export const de = {
     'app.wechseln': () => 'Wechseln',
     'app.eltern': () => 'Für Eltern',
     'app.eltern_sicherung': () => 'Für Eltern: Sicherung fällig',
+    'app.karte': () => 'Meine Karte',
+
+    // Karte (Entscheidung 68). Das Kind liest sie, deshalb kurze Sätze.
+    'karte.titel': () => 'Meine Karte',
+    'karte.gekonnt': ({ n }) => `${n} gekonnt`,
+    'karte.offen': ({ n }) => `${n} offen`,
+    'karte.zu': ({ n }) => `${n} noch zu`,
+    'karte.tippen': () => 'Tippe auf einen Punkt.',
+    'karte.schliessen': () => 'Schließen',
+    'karte.leitidee': ({ leitidee }) => LEITIDEEN[leitidee],
+    'karte.ab': ({ k }) => `ab Klasse ${k}`,
+    'karte.stufen': ({ gekonnt, stufen }) => `${gekonnt} von ${stufen} Stufen gekonnt.`,
+    'karte.alles_gekonnt': () => 'Alles gekonnt!',
+    'karte.naechste': ({ stufe, text, klasse }) => `Als Nächstes: Stufe ${stufe}, ${text} (Klasse ${klasse}).`,
+    'karte.bereit': () => 'Hier kannst du weiter üben.',
+    'karte.anfangen': () => 'Hier kannst du anfangen.',
+    'karte.fehlt': () => 'Erst muss das sitzen:',
+    'karte.fehlt_stufe': ({ art, stufe }) => `${arten[art].name}, Stufe ${stufe}`,
+    'karte.ab_klasse': ({ k }) => `Geht ab Klasse ${k} auf.`,
+    'karte.spielen': () => 'Spielen',
+    'karte.bald': () => 'Diese Aufgaben kommen bald.',
 
     // Elternseite (Entscheidung 66). Die Eltern sehen die Sprache des Geräts; bisher gibt es nur Deutsch.
     'eltern.titel': () => 'Für Eltern',

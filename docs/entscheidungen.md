@@ -291,6 +291,24 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
       Wann zuletzt gesichert wurde, steht unter `primary-math-sicherung`, nicht im Speicherstand.
     → [anforderungen.md](anforderungen.md), [datenmodell.md](datenmodell.md)
 
+### Karte des Lernstands (15. Dezember 2026)
+
+68. **Eine Karte zeigt alle Aufgabenarten als Punkte und Linien.** Erreichbar über „Meine Karte“ in der Stufenwahl.
+    - Jede der 41 Arten ist ein Punkt, ohne Beschriftung. Drei Aussehen: **gekonnt** (alle Stufen sitzen, grün mit
+      Haken), **offen** (eine Stufe sitzt schon oder die erste Stufe steht in der Front, blau mit Schein) und
+      **noch zu** (grau, hohl). Oben steht, wie viele es von jedem sind.
+    - Linien zeigen nur, was einen Knoten öffnet: die Kanten auf Stufe 1, 41 Linien statt 89. Kanten auf höhere
+      Stufen stehen im Fenster. Eine Linie ist grün, wenn die Voraussetzung gekonnt ist.
+    - Geordnet nach Klasse (Klasse der ersten Stufe), Klasse 1 oben. In einer Klasse stehen die Arten in Reihen nach
+      der Tiefe, damit Linien nach unten führen; innerhalb einer Reihe nah bei ihren Nachbarn. Die Lage ist für alle
+      Kinder gleich (`lage` in `src/karte.mjs`), damit ein Kind seine Karte wiedererkennt.
+    - Ein Tipp auf einen Punkt öffnet ein kleines Fenster: Name, Leitidee, gekonnte von allen Stufen, die nächste
+      Stufe mit Klasse, ob sie jetzt geübt werden kann, sonst was erst sitzen muss (direkte Voraussetzungen) und ab
+      welcher Klasse ein Knoten aufgeht (Regel 5). Bei offenen Knoten mit Modul der Knopf „Spielen“, sonst „Diese
+      Aufgaben kommen bald“. Bisher hat nur Zahlen darstellen und ordnen ein Modul.
+    - Alles wird aus dem Lernstand nachgerechnet, gespeichert wird nichts Neues.
+    → [modell.md](modell.md#karte)
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
