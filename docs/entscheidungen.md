@@ -68,10 +68,22 @@ Die Anforderungen im Einzelnen stehen in [anforderungen.md](anforderungen.md).
 29. **Start im Profil: leicht, mittel oder stark.** Das Profil legt fest, wo das Kind im Wald beginnt.
     Standard ist mittel. Was die drei Werte bedeuten, ist ein Vorschlag (siehe unten), im Code schon so umgesetzt.
 
+### Mehrsprachigkeit
+
+30. **Mehrsprachig von Anfang an.** Module liefern Meldungen `{ id, werte }` statt fertiger Sätze. Je Sprache gibt
+    es einen Katalog, `sage(meldung, sprache)` macht den Text, mit Deutsch als Rückfall.
+31. **Zahlen, Mehrzahl und Rechenzeichen schreibt der Katalog**, nicht das Modul.
+32. **Gespeichert werden nie Texte**, nur ids und Werte.
+33. **Das Kind hat seine Sprache im Profil**, die Elternseite folgt dem Gerät. Code und Doku bleiben Deutsch.
+
+Einzelheiten in [mehrsprachigkeit.md](mehrsprachigkeit.md).
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
 - Prüfen lassen, welche der 149 Kanten zwingend und welche nur empfohlen sind.
+
+- Welche Sprachen nach Deutsch dazukommen.
 
 Vorschläge vom 15. Dezember 2026, noch nicht angenommen:
 

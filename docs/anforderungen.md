@@ -10,6 +10,10 @@ Stand: 15. Dezember 2026. Noch nichts davon ist gebaut. Die zugehörigen Entsche
 - Sie läuft nach der Installation **vollständig offline**. Alle Programmteile, Bilder und Schriften liegen auf dem Gerät.
 - Bedienung **hochkant**, mit dem Daumen, siehe „Darstellung einer Frage“ in [modell.md](modell.md).
 
+## Sprache
+
+- Die App wird mehrsprachig gebaut, zuerst nur Deutsch. Das Design steht in [mehrsprachigkeit.md](mehrsprachigkeit.md).
+
 ## Speicherung
 
 - **Alles lokal auf dem Gerät.** Kein Server, kein Konto, keine Daten verlassen das Gerät.

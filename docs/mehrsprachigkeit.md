@@ -1,0 +1,43 @@
+# Mehrsprachigkeit
+
+Stand: 15. Dezember 2026. Ein Entwurf für das Design, damit alles Neue gleich mehrsprachig gebaut wird.
+Übersetzungen gibt es noch keine, die erste Sprache ist Deutsch. Welche Sprachen dazukommen, ist offen.
+Die Grundlage in `src/sprache/` entsteht zusammen mit dem ersten vollständigen Knoten.
+
+## Grundsätze
+
+1. **Module liefern keine Sätze, sondern Meldungen.** Eine Meldung ist `{ id, werte }`, zum Beispiel
+   `{ id: 'zahlen.hilfe.menge.1', werte: { n: 7 } }`. Das gilt für Anweisungen, Hilfen und Rechenwege,
+   Hinweise zu Denkfehlern, Beispiele und Kürzel wie Z, E, H (im Englischen T, O, H).
+2. **Ein Katalog je Sprache:** `src/sprache/de.mjs`, später etwa `en.mjs` oder `tr.mjs`. Er ordnet jeder id eine
+   Funktion zu, die aus den Werten den Text macht.
+3. **Eine gemeinsame Funktion `sage(meldung, sprache)`** in `src/sprache/index.mjs`. Fehlt eine id in einer Sprache,
+   kommt der deutsche Text. Ein Test prüft, dass es jede id im deutschen Katalog gibt.
+4. **Zahlen, Mehrzahl und Zeichen schreibt der Katalog.** Tausendertrennung und Dezimalzeichen über
+   `Intl.NumberFormat`, Mehrzahl über `Intl.PluralRules`. Auch Rechenzeichen kommen aus dem Katalog: Die Module
+   liefern nur eine Kennung wie `plus`, `minus`, `mal`, `geteilt`, der Katalog macht daraus `·` oder `×`, `:` oder `÷`.
+5. **Sprachgebundene Aufgaben** wie „Zahlwort als Zahl schreiben“ brauchen je Sprache eine eigene
+   Zahlwort-Funktion im Katalog.
+6. **Gespeichert werden nie Texte**, nur ids und Werte. Ein Speicherstand bleibt so in jeder Sprache gültig.
+7. **Sprach-Codes nach BCP 47**, also `de`, `en`, `tr`.
+
+## Wer welche Sprache sieht
+
+- **Kind:** die Sprache aus seinem Profil (geplantes Feld `sprache`, Standard `de`). Das Vorlesen in Klasse 1
+  nutzt dieselbe Sprache.
+- **Elternseite und Bericht:** die Sprache des Geräts, umstellbar auf der Elternseite. Eltern und Kind können so
+  verschiedene Sprachen haben.
+
+## Was Deutsch bleibt
+
+- Kennungen im Code, Kommentare und die Dokumentation bleiben Deutsch (siehe `CLAUDE.md`).
+- Der Lehrplan folgt dem Hamburger Bildungsplan. Eine andere Sprache übersetzt die Texte, nicht den Lehrplan.
+
+## Später zu beachten
+
+- **Darstellung:** Längere Wörter in anderen Sprachen dürfen die Regeln aus „Darstellung einer Frage“ nicht
+  brechen. `pruefeDarstellung` prüft die Länge der Anweisung je Sprache, sobald es eine zweite gibt.
+- **Schrift von rechts nach links** (etwa Arabisch): Die Oberfläche nutzt von Anfang an logische Richtungen
+  (Anfang und Ende statt links und rechts). Die Rechenzeile selbst bleibt von links nach rechts.
+- **Schreibweisen im Unterricht** unterscheiden sich je Land, etwa beim schriftlichen Rechnen. Das gehört zum
+  Katalog oder später zu einer eigenen Einstellung, nicht in die Module.
