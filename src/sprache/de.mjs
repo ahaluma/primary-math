@@ -167,6 +167,7 @@ export const de = {
     'app.fertig': () => 'Fertig',
     'app.zurueck': () => 'Zurück',
     'app.richtig': () => 'Richtig!',
+    'app.vorgemacht': ({ wert }) => `Ole hat ${zahl(wert)} geschrieben. Das stimmt nicht. Schreibe es richtig.`,
     'app.nicht_ganz': () => 'Noch nicht. Versuch es noch einmal.',
     'app.loesung_war': ({ l }) => `Die Lösung war ${l}.`,
     'app.weiter': () => 'Weiter',

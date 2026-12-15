@@ -182,6 +182,8 @@ function vorlesen(text) {
 
 function frage() {
   const a = runde.fragen.at(gezeigt), d = zahlenModul.darstellung(a), anweisung = sage(d.anweisung, SPRACHE);
+  // Fehler finden (Entscheidung 63): Eine falsche Antwort steht schon da, das Kind schreibt sie richtig.
+  const vorgemacht = a.vorgemacht !== undefined ? t('app.vorgemacht', { wert: a.vorgemacht }) : null;
   const fortschritt = el('div', { class: 'fortschritt' }, runde.fragen.map((_, i) =>
     el('span', { class: `schritt ${runde.ergebnisse[i] ?? (i === gezeigt ? 'jetzt' : '')}` })));
   const hilfen = runde.frage.texte;
@@ -194,6 +196,7 @@ function frage() {
       el('span', {}, t('app.frage_von', { nr: gezeigt + 1, von: runde.fragen.length }))),
     fortschritt,
     el('p', { class: 'anweisung' }, anweisung),
+    vorgemacht ? el('p', { class: 'vorgemacht' }, vorgemacht) : null,
     el('section', { class: 'aufgabe' },
       bild(d.bild, a, { antippen: !gesperrt }),
       meldungText ? el('p', { class: `meldung ${meldungText.art}` }, meldungText.text) : null,
@@ -201,7 +204,7 @@ function frage() {
     zeile(d, werte, { aktivesFeld: aktiv, beimTippen: (k) => { aktiv = k; frage(); } }),
     el('div', { class: 'werkzeuge' },
       el('button', { onclick: () => zeigeBeispiel(frage), disabled: gesperrt }, '👀 ', t('app.beispiel')),
-      el('button', { onclick: () => vorlesen(anweisung), 'aria-label': t('app.vorlesen') }, '🔊')),
+      el('button', { onclick: () => vorlesen([anweisung, vorgemacht].filter(Boolean).join(' ')), 'aria-label': t('app.vorlesen') }, '🔊')),
     ziffernblock()));
   // Neue Hilfen stehen unten: nach unten scrollen, damit die neueste Hilfe samt Hilfebild zu sehen ist, aber nie
   // weiter, als dass sie oben beginnt. So bleibt vom Bild der Aufgabe so viel wie möglich stehen.

@@ -22,7 +22,8 @@ Einstellungen (Zahlenraum, Varianten), keine eigenen Programme. Das Modul liefer
 | `aufgabe(z, lösung, stufe, variante)` | die Frage, rückwärts aus der Lösung gebaut, nur als Daten |
 | `istRichtig(aufgabe, antwort)` | rechnet die Bedingung der Aufgabe nach, statt mit der Lösung zu vergleichen |
 | `fehler(aufgabe)` | **freiwillig:** typische Denkfehler mit gezieltem Satz, siehe Abschnitt 6. Das Spiel speichert, welcher erkannt wurde |
-| `fallen(aufgabe)` | **freiwillig:** die Denkfehler, in die diese Aufgabe locken kann, etwa `nullen` bei 407. Jeder muss auch in `fehler` stehen. Kehrt ein Fehler beim Kind wieder, nimmt der Stapel mehr solche Aufgaben (Entscheidung 61) |
+| `fallen(aufgabe)` | **freiwillig:** die Denkfehler, in die diese Aufgabe locken kann, etwa `nullen` bei 407. Jeder muss auch in `fehler` stehen. Ist die Ursache beim Kind erkannt, nimmt der Stapel mehr solche Aufgaben (Entscheidungen 61 und 62). Hat ein Denkfehler dieselbe Ursache wie einer in einer anderen Art, gehört er in `ZUORDNUNG` in `src/ursachen.mjs`, sonst wirkt er nur in seiner Art |
+| `vormachen(aufgabe, fehler)` | **freiwillig:** die falsche Antwort, die ein Denkfehler aus `fallen` bei dieser Aufgabe ergibt, etwa 47 bei 407. Damit zeigt das Spiel „Fehler finden“, wenn sich eine Ursache hält (Entscheidung 63) |
 | `rechenweg(aufgabe)` | drei Schritte für die höchstens drei Hilfen, Hilfe 1 und 2 dürfen `null` sein, siehe Abschnitt 6 |
 | `einfachste(stufe, variante)` | die einfachste Aufgabe, die den Kniff der Stufe noch zeigt, für das Beispiel |
 | `text(aufgabe)` | sprachneutrale Kennung, an der der Stapel doppelte Fragen erkennt |

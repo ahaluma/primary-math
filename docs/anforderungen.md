@@ -20,8 +20,8 @@ Station im `localStorage` (ein Kind je Gerät) und passt die nächste Station an
 
 - **Alles lokal auf dem Gerät.** Kein Server, kein Konto, keine Daten verlassen das Gerät.
 - Gespeichert wird der Speicherstand aus dem [Datenmodell](datenmodell.md): Kinder und ihre Ereignisse.
-  Der Lernstand wird daraus nachgerechnet. Je Frage auch Form, erkannter Denkfehler und Zeit, damit das Spiel die
-  Stationen an das Kind anpassen kann (Entscheidung 61).
+  Der Lernstand wird daraus nachgerechnet. Je Frage auch Form, erkannter Denkfehler, Zeit und die
+  falschen Eingaben, damit das Spiel die Stationen an das Kind anpassen kann (Entscheidungen 61 und 62).
 - **Sicherung und Gerätewechsel** über Export und Import als Datei im Format des Speicherstands. Beim Import wird
   alles geprüft, bevor etwas übernommen wird.
 

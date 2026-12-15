@@ -40,6 +40,8 @@ Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen ste
   `npm test` prüft das für jeden Knoten unter `src/knoten/`.
 - **Anpassung:** Gespeichert wird je Frage Form, Ergebnis, Fehlversuche, erkannter Denkfehler und Zeit. Die
   nächste Station bringt schwere Formen öfter und lockt gezielt in wiederkehrende Fehler, etwa die vergessene Null.
+  Fehler zählen nach Ursache über alle Stufen und Arten, bis das Kind sie viermal in Folge an zwei Tagen vermeidet.
+  Hält sich ein Fehler, kommen Kontrastpaare, „Fehler finden“ und die Stufe, auf der er am einfachsten zu üben ist.
 
 Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 132 Kanten.
 
@@ -48,6 +50,7 @@ Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 132 Kanten.
 | Pfad | Inhalt |
 | --- | --- |
 | `src/hamburg.mjs` | Der Aufgabenwald: Arten, Stufen, Kanten und die Regeln (Front, Rückschritt, Klassenstand, Bewertung) |
+| `src/ursachen.mjs` | Ursachen von Denkfehlern: welcher erkannte Fehler zu welcher Ursache gehört, über Arten hinweg |
 | `src/datenmodell.mjs` | Datenmodell: Kind, Ereignisse (Station, Klasse), daraus nachgerechneter Lernstand mit Rückschritt und Nachprüfung, Speicherstand mit Prüfung beim Laden |
 | `src/stationen.mjs` | Stationen: Stapel, Prüfer, Helfer, Beispiel und Darstellung, gleich für alle Arten |
 | `src/knoten/` | Ein Modul je Aufgabenart. Vollständig: `zahlen.mjs`, Zahlen darstellen und ordnen, alle 5 Stufen |

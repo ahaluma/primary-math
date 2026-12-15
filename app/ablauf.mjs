@@ -29,9 +29,10 @@ export const LEERE_HILFE = null;
 
 // hilfen: wie viele Hilfen zu sehen sind, immer gleich der Zahl der Fehlversuche (höchstens 2).
 // fehler: die erkannten Denkfehler der Fehlversuche. seit: wann die Frage erschienen ist.
-const neueFrage = (uhr) => ({ hilfen: 0, fehlversuche: 0, texte: [], fehler: [], seit: uhr() });
+// falsche: die falschen Eingaben, so wie sie gespeichert werden (Entscheidung 62).
+const neueFrage = (uhr) => ({ hilfen: 0, fehlversuche: 0, texte: [], fehler: [], falsche: [], seit: uhr() });
 
-// anpassung: { gewichte, fallen } aus den gespeicherten Antworten (anpassung in src/datenmodell.mjs), damit die
+// anpassung: { gewichte, fallen, auffrischen } aus den gespeicherten Antworten (anpassung in src/datenmodell.mjs), damit die
 // Station mehr von dem bringt, was beim Kind hakt (Entscheidung 61). uhr liefert Millisekunden, im Test fest.
 export function neueRunde(modul, stufe, seed, sprache = 'de', { anpassung, uhr = Date.now } = {}) {
   return { modul, stufe, seed, sprache, uhr, fragen: station(modul, zufall(seed), stufe, 10, anpassung), nr: 0,
@@ -68,10 +69,12 @@ function naechsteHilfe(r, antwort) {
 
 // Was über die Antwort gespeichert wird (Frage im Datenmodell, Entscheidung 61).
 function abschliessen(r, ergebnis) {
-  const { frage } = r;
+  const { frage } = r, a = aktuelleFrage(r), falle = r.modul.fallen?.(a) ?? [];
   r.ergebnisse.push(ergebnis);
-  r.antworten.push({ ergebnis, hilfen: frage.fehlversuche, variante: aktuelleFrage(r).variante,
-    ...(frage.fehler.length ? { fehler: frage.fehler } : {}), sekunden: Math.max(0, Math.round((r.uhr() - frage.seit) / 1000)) });
+  r.antworten.push({ ergebnis, hilfen: frage.fehlversuche, variante: a.variante,
+    ...(frage.fehler.length ? { fehler: frage.fehler } : {}), sekunden: Math.max(0, Math.round((r.uhr() - frage.seit) / 1000)),
+    ...(falle.length ? { falle } : {}), ...(frage.falsche.length ? { antworten: frage.falsche } : {}),
+    ...(a.vorgemacht !== undefined ? { vorgemacht: true } : {}) });
   r.nr += 1;
   r.frage = neueFrage(r.uhr);
   if (r.nr >= r.fragen.length) {
@@ -91,6 +94,7 @@ export function antworte(r, werte) {
     return { richtig: true, ergebnis: abschliessen(r, h === 0 ? 'ohne' : 'mit') };
   }
   r.frage.fehlversuche += 1;
+  r.frage.falsche.push(werte.map((w) => String(w).trim()).join(',').slice(0, 40));
   const { fehler } = pruefe(r.modul, a, antwort);
   if (fehler !== 'unbekannt' && !r.frage.fehler.includes(fehler)) r.frage.fehler.push(fehler);
   if (r.frage.fehlversuche >= VERSUCHE) {
