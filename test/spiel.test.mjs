@@ -15,6 +15,7 @@ test('Alles richtig ohne Hilfe: Station gekonnt', () => {
     const r = neueRunde(zahlenModul, stufe, 42 + stufe);
     while (!r.fertig) assert.deepEqual(antworte(r, loesungAls(aktuelleFrage(r))), { richtig: true, ergebnis: 'ohne' });
     assert.equal(r.bewertung, 'gekonnt');
+    assert.equal(aktuelleFrage(r), null, 'nach der letzten Antwort gibt es keine aktuelle Frage, die Oberfläche zeigt die beantwortete');
     assert.deepEqual(zaehle(r), { ohne: 10, richtig: 10, fragen: 10 });
   }
 });
