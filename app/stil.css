@@ -14,6 +14,10 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 1
 .start h1 { margin: 16px 0 0; color: var(--gruen); font-size: 2rem; }
 .start h2 { margin: 0; font-size: 1.1rem; font-weight: 600; }
 .stufen { display: flex; flex-direction: column; gap: 10px; }
+/* Reiter der spielbaren Arten über der Stufenwahl (Entscheidung 69) */
+.arten { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.arten .art { flex: 1 1 140px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--gruen); background: #fff; color: var(--gruen); font-weight: 600; }
+.arten .art.gewaehlt { background: var(--gruen); color: #fff; }
 .stufe { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; text-align: left; padding: 14px 16px;
   border: 2px solid var(--rand); border-radius: 16px; background: #fff; }
 .stufe strong { font-size: 1.25rem; color: var(--gruen); }
@@ -62,6 +66,7 @@ header { display: flex; justify-content: space-between; align-items: center; }
 .punkt.voll { background: var(--blau); border-color: var(--blau); }
 .plaettchen { gap: 10px; }
 .plaettchen .punkt.voll { background: var(--rot); border-color: var(--rot); }
+.punkt.voll.dazu { background: var(--rot); border-color: var(--rot); }   /* zweiter Teil beim Zerlegen */
 button.punkt { padding: 0; }   /* antippbare Plättchen */
 .plaettchen .punkt.voll.gezaehlt { background: #f6c4bd; box-shadow: inset 0 0 0 5px var(--rot); }
 .zehnerfeld .punkt { width: 40px; height: 40px; }

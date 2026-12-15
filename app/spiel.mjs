@@ -5,7 +5,7 @@
 // Stufenwahl und die Anpassung der nächsten Station (Entscheidung 61). Mehrere Kinder je Gerät; Profile, Sicherung
 // und Bericht stehen auf der Elternseite (app/eltern.mjs, Entscheidung 66). Installierbar und offline über
 // manifest.webmanifest und sw.js (Entscheidung 65).
-import { zahlenModul, ZAHLEN } from '../src/knoten/zahlen.mjs';
+import { MODULE, SPIELBAR } from '../src/module.mjs';
 import { sage, kataloge, meldung } from '../src/sprache/index.mjs';
 import { neueRunde, aktuelleFrage, antworte, hilfebildZeigen, beispiel, vollstaendig, zaehle, frageGezeigt, alsStation } from './ablauf.mjs';
 import { oeffne, sicherungFaellig, kindVon, kinderVon, waehleKind, merkeStation, gekonnteStufe, anpassungFuer } from './speicher.mjs';
@@ -45,6 +45,7 @@ function el(tag, attr = {}, ...kinder) {
 
 // ---------- Bilder ----------
 const punkt = (voll) => el('span', { class: voll ? 'punkt voll' : 'punkt' });
+const feldpunkt = (b, i) => (i >= b.da && i < b.da + (b.dazu ?? 0) ? el('span', { class: 'punkt voll dazu' }) : punkt(i < b.da));
 function raster(spalten, zellen, klasse = '') {
   return el('div', { class: `raster ${klasse}`, style: `grid-template-columns: repeat(${spalten}, 1fr)` }, zellen);
 }
@@ -61,8 +62,9 @@ function bild(b, a, { antippen = false } = {}) {
       }));
       return raster(sp, Array.from({ length: sp * ze }, (_, i) => (b.orte.includes(i) ? plaettchen(i) : el('span', { class: 'leer' }))), 'plaettchen');
     }
-    case 'zehnerfeld': return raster(5, Array.from({ length: 10 }, (_, i) => punkt(i < b.da)), 'zehnerfeld');
-    case 'zwanzigerfeld': return raster(10, Array.from({ length: 20 }, (_, i) => punkt(i < b.da)), 'zwanzigerfeld');
+    // Der Teil in Blau, ein zweiter Teil (dazu, etwa beim Zerlegen) in Rot, der Rest leer
+    case 'zehnerfeld': return raster(5, Array.from({ length: 10 }, (_, i) => feldpunkt(b, i)), 'zehnerfeld');
+    case 'zwanzigerfeld': return raster(10, Array.from({ length: 20 }, (_, i) => feldpunkt(b, i)), 'zwanzigerfeld');
     case 'hunderterfeld': return raster(10, Array.from({ length: 100 }, (_, i) => punkt(i < b.da)), 'hunderterfeld');
     case 'stellenwerttafel': return el('table', { class: 'tafel' },
       el('tr', {}, b.stellen.map((k) => el('th', {}, t('stelle.kurz', { k })))),
@@ -132,9 +134,11 @@ const elternLink = () => el('button', { class: 'klein eltern-link', onclick: () 
   t(sicherungFaellig(ablage, speicher).faellig ? 'app.eltern_sicherung' : 'app.eltern'));
 const aktivesKind = () => kindVon(speicher, ablage);
 
-// Arten, die schon ein Modul haben und sich spielen lassen. Die Karte zeigt nur bei diesen den Knopf Spielen.
-const SPIELBAR = ['zahlen'];
-const zurKarte = () => zeigeKarte({ el, zeige, t, speicher, kind: aktivesKind(), zumSpiel: stufenwahl, spielbar: SPIELBAR, spielen: () => stufenwahl() });
+// Arten, die schon ein Modul haben und sich spielen lassen (src/module.mjs, Entscheidung 69). Die Karte zeigt nur bei
+// diesen den Knopf Spielen; er führt zur Stufenwahl dieser Art. art: die Art, deren Stufen gerade zur Wahl stehen.
+let art = 'zahlen';
+const waehleArt = (a) => { if (MODULE[a]) art = a; stufenwahl(); };
+const zurKarte = () => zeigeKarte({ el, zeige, t, speicher, kind: aktivesKind(), zumSpiel: stufenwahl, spielbar: SPIELBAR, spielen: waehleArt });
 
 // Mehrere Kinder, keins gewählt: Wer spielt? Dazu der Weg zur Elternseite.
 function werSpielt() {
@@ -145,7 +149,8 @@ function werSpielt() {
     elternLink()));
 }
 
-// Oben führt ein Knopf zur Karte mit allen Aufgabenarten (Entscheidung 68).
+// Oben führt ein Knopf zur Karte mit allen Aufgabenarten (Entscheidung 68). Darunter die spielbaren Arten als
+// Reiter (Entscheidung 69), dann die Stufen der gewählten Art.
 // Gekonnte Stufen sind markiert, die erste nicht gekonnte ist hervorgehoben. Wählen darf das Kind jede Stufe.
 // Beim ersten Start wird das erste Kind angelegt (Name, Klasse, Start), ohne Sperre: Es gibt noch nichts zu schützen.
 function stufenwahl() {
@@ -153,19 +158,22 @@ function stufenwahl() {
   if (!kinderVon(speicher).length) return kindFormular(umgebung, null, stufenwahl);
   const kind = aktivesKind();
   if (!kind) return werSpielt();
-  const gekonnt = gekonnteStufe(speicher, kind, 'zahlen');
+  const gekonnt = gekonnteStufe(speicher, kind, art);
   zeige(el('main', { class: 'start' },
     el('header', {},
       el('strong', {}, kind.name),
       kinderVon(speicher).length > 1 ? el('button', { class: 'klein', onclick: () => { waehleKind(ablage, ''); werSpielt(); } }, t('app.wechseln')) : null),
     el('h1', {}, t('app.titel')),
     el('button', { class: 'gross zweit karte-link', onclick: zurKarte }, t('app.karte')),
-    el('h2', {}, t('wald.art', { art: 'zahlen' })),
+    SPIELBAR.length > 1 ? el('nav', { class: 'arten' }, SPIELBAR.map((a) => el('button', {
+      class: `art${a === art ? ' gewaehlt' : ''}`, 'aria-pressed': a === art ? 'true' : 'false', onclick: () => waehleArt(a) },
+    t('wald.art', { art: a })))) : null,
+    el('h2', {}, t('wald.art', { art })),
     el('p', {}, t('app.waehle_stufe')),
-    el('div', { class: 'stufen' }, ZAHLEN.map((e, i) => el('button', {
+    el('div', { class: 'stufen' }, MODULE[art].stufen.map((e, i) => el('button', {
       class: `stufe${i + 1 <= gekonnt ? ' gekonnt' : ''}${i === gekonnt ? ' naechste' : ''}`, onclick: () => starte(i + 1) },
     el('strong', {}, t('app.stufe', { n: i + 1 })), el('span', {}, t('app.klasse', { k: e.klasse })),
-    el('small', {}, t('wald.stufe', { art: 'zahlen', stufe: i + 1 })),
+    el('small', {}, t('wald.stufe', { art, stufe: i + 1 })),
     i + 1 <= gekonnt ? el('em', {}, '✓ ', t('app.gekonnt')) : i === gekonnt ? el('em', {}, t('app.weiter_hier')) : null))),
     elternLink()));
 }
@@ -174,18 +182,18 @@ function starte(stufe) {
   // ?seed=123 in der Adresse ergibt immer denselben Stapel, zum Nachstellen von Fehlern.
   const vorgabe = Number(new URLSearchParams(location.search).get('seed'));
   const seed = Number.isInteger(vorgabe) && vorgabe > 0 ? vorgabe : crypto.getRandomValues(new Uint32Array(1))[0];
-  runde = neueRunde(zahlenModul, stufe, seed, SPRACHE, { anpassung: anpassungFuer(speicher, aktivesKind(), 'zahlen', stufe) });
+  runde = neueRunde(MODULE[art], stufe, seed, SPRACHE, { anpassung: anpassungFuer(speicher, aktivesKind(), art, stufe) });
   neueFrage();
 }
 
 function neueFrage() {
   if (runde.fertig) return ergebnis();
   gezeigt = runde.nr;
-  const d = zahlenModul.darstellung(aktuelleFrage(runde));
+  const d = runde.modul.darstellung(aktuelleFrage(runde));
   werte = d.eingabe.felder.map(() => '');
   aktiv = 0; meldungText = null; gesperrt = false; angetippt = new Set();
   // Neue Variante in dieser Sitzung: erst das Beispiel, dann die Frage
-  if (!gesehen.has(`${runde.stufe}:${aktuelleFrage(runde).variante}`)) return zeigeBeispiel(ersteAnsicht);
+  if (!gesehen.has(`${runde.modul.art}:${runde.stufe}:${aktuelleFrage(runde).variante}`)) return zeigeBeispiel(ersteAnsicht);
   ersteAnsicht();
 }
 
@@ -193,10 +201,10 @@ function neueFrage() {
 function ersteAnsicht() {
   frageGezeigt(runde);
   frage();
-  if (klasse1()) vorlesen(sage(zahlenModul.darstellung(runde.fragen.at(gezeigt)).anweisung, SPRACHE));
+  if (klasse1()) vorlesen(sage(runde.modul.darstellung(runde.fragen.at(gezeigt)).anweisung, SPRACHE));
 }
 
-const klasse1 = () => ZAHLEN.at(runde.stufe - 1).klasse === 1;
+const klasse1 = () => runde.modul.stufen.at(runde.stufe - 1).klasse === 1;
 
 // Vorlesen mit der Sprachausgabe des Browsers, in der Sprache des Katalogs. Die Vorlese-Fassung des Katalogs
 // spricht Zeichen als Wörter: „5 + 1 = ?“ → „5 plus 1 gleich wie viel?“.
@@ -208,7 +216,7 @@ function vorlesen(text) {
 }
 
 function frage() {
-  const a = runde.fragen.at(gezeigt), d = zahlenModul.darstellung(a), anweisung = sage(d.anweisung, SPRACHE);
+  const a = runde.fragen.at(gezeigt), d = runde.modul.darstellung(a), anweisung = sage(d.anweisung, SPRACHE);
   // Fehler finden (Entscheidung 63): Eine falsche Antwort steht schon da, das Kind schreibt sie richtig.
   const vorgemacht = a.vorgemacht !== undefined ? t('app.vorgemacht', { wert: a.vorgemacht }) : null;
   const fortschritt = el('div', { class: 'fortschritt' }, runde.fragen.map((_, i) =>
@@ -293,9 +301,9 @@ function abgeben() {
     if (klasse1()) vorlesen([r.gezielt, r.loesungText].filter(Boolean).join(' '));
     zeige(el('main', { class: 'frage' }, el('section', { class: 'aufgabe' },
       el('p', { class: 'meldung schlecht' }, t('app.loesung_war', { l: zahlText(a.loesung) })),
-      bild(zahlenModul.darstellung(a).bild, a),
-      bild(zahlenModul.darstellung(a).bildAlsHilfe, a),
-      zeile(zahlenModul.darstellung(a), [a.loesung].flat().map(String)),
+      bild(runde.modul.darstellung(a).bild, a),
+      bild(runde.modul.darstellung(a).bildAlsHilfe, a),
+      zeile(runde.modul.darstellung(a), [a.loesung].flat().map(String)),
       hilfenListe([...(r.gezielt ? [{ art: 'gezielt', text: r.gezielt }] : []), { art: 'loesung', text: r.loesungText }]),
       el('button', { class: 'gross', onclick: neueFrage }, t('app.weiter')))));
   } else {
@@ -312,8 +320,8 @@ function abgeben() {
 // Variante zum ersten Mal drankommt, und jederzeit über den Knopf „Beispiel“. In Klasse 1 wird es vorgelesen.
 const gesehen = new Set();
 function zeigeBeispiel(weiter = frage) {
-  const b = beispiel(runde), d = zahlenModul.darstellung(b.aufgabe);
-  gesehen.add(`${runde.stufe}:${b.aufgabe.variante}`);
+  const b = beispiel(runde), d = runde.modul.darstellung(b.aufgabe);
+  gesehen.add(`${runde.modul.art}:${runde.stufe}:${b.aufgabe.variante}`);
   const [, erster, loesung] = b.schritte.length >= 3 ? b.schritte : [null, ...b.schritte];
   const anweisung = sage(d.anweisung, SPRACHE);
   const vorlesenText = [anweisung, erster ? `${t('app.so_rechnest_du')} ${erster}` : null, loesung].filter(Boolean).join(' ');

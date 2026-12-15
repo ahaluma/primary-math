@@ -2,7 +2,7 @@
 // Erst das Netz, dann der Zwischenspeicher: Mit Netz kommt immer die neueste Fassung (so hängt beim Ausprobieren
 // keine alte Fassung fest, der Grund für Entscheidung 48), ohne Netz die zuletzt geladene.
 // DATEIEN muss jede Datei enthalten, die das Spiel braucht. test/spiel.test.mjs prüft das.
-const SPEICHER = 'primary-math-2';
+const SPEICHER = 'primary-math-3';
 const DATEIEN = [
   './',
   'index.html',
@@ -20,7 +20,9 @@ const DATEIEN = [
   'src/datenmodell.mjs',
   'src/hamburg.mjs',
   'src/karte.mjs',
+  'src/module.mjs',
   'src/knoten/zahlen.mjs',
+  'src/knoten/zerlegen.mjs',
   'src/sprache/de.mjs',
   'src/sprache/index.mjs',
   'src/stationen.mjs',

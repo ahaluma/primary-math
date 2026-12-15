@@ -123,11 +123,12 @@ Gewicht verteilt (`plan`). Bis zur Hälfte der Fragen locken in einen Fehler aus
 Ohne Eintrag ist die Ursache `art.fehler` und gilt nur in dieser Art. `fehlerZu(art, ursachen)` liefert umgekehrt
 die Denkfehler einer Art zu den Ursachen.
 
-| Ursache | Denkfehler bei Zahlen | Wurzel |
-| --- | --- | --- |
-| `null_platzhalter` | `nullen`, `null_vergessen`, `zu_viele_nullen` | Zahlen Stufe 4 |
-| `zahlendreher` | `vertauscht` bei Stellenwert, Zahlwort und Hunderterfeld | Zahlen Stufe 3 |
-| `um_eins` | `um_eins` | Zahlen Stufe 1 |
+| Ursache | Denkfehler bei Zahlen | bei Zerlegen und Ergänzen | Wurzel |
+| --- | --- | --- | --- |
+| `null_platzhalter` | `nullen`, `null_vergessen`, `zu_viele_nullen` | `nullen` (60 → 6) | Zahlen Stufe 4 |
+| `zahlendreher` | `vertauscht` bei Stellenwert, Zahlwort und Hunderterfeld | | Zahlen Stufe 3 |
+| `um_eins` | `um_eins` | `um_eins` | Zahlen Stufe 1 |
+| `stellen_einzeln` | | `jede_stelle_zehn` (37 + 73 = 100) | Zerlegen Stufe 3 (Entscheidung 69) |
 
 `denkfehler(kind, ereignisse)` geht alle Stationen des Kindes der Reihe nach durch, über alle Arten und Stufen,
 und liefert je Ursache den Zustand:

@@ -18,6 +18,10 @@ export const URSACHEN = {
   zahlendreher: { text: 'Ziffern vertauscht, weil im Deutschen die Einer zuerst gesprochen werden (64 statt 46)',
     wurzel: { art: 'zahlen', stufe: 3 } },   // Zehner und Einer bis 100
   um_eins: { text: 'Um eins verzählt, oft weil die Startzahl mitgezählt wird', wurzel: { art: 'zahlen', stufe: 1 } },
+  // Kommt beim Ergänzen zuerst vor und später beim Abziehen über Stufenzahlen (1000 − 643) und beim schriftlichen
+  // Subtrahieren über Nullen (Entscheidung 69).
+  stellen_einzeln: { text: 'Jede Stelle für sich zu 10 ergänzt, ohne den Übertrag (37 + 73 = 100 statt 37 + 63)',
+    wurzel: { art: 'zerlegen', stufe: 3 } },   // zu 100 ergänzen
 };
 
 // Welcher erkannte Denkfehler zu welcher Ursache gehört, je Art und Variante. '*' gilt für alle Varianten der Art.
@@ -30,6 +34,9 @@ export const ZUORDNUNG = {
     stellenwert: { vertauscht: 'zahlendreher' },
     zahlwort: { vertauscht: 'zahlendreher' },
     hunderterfeld: { vertauscht: 'zahlendreher' },
+  },
+  zerlegen: {
+    '*': { jede_stelle_zehn: 'stellen_einzeln', um_eins: 'um_eins', nullen: 'null_platzhalter' },
   },
 };
 

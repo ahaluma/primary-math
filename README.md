@@ -7,8 +7,8 @@ Das Projekt startet neu mit dem **Aufgabenwald**: einem Modell, das festlegt, we
 gerade üben kann, was parallel laufen darf und wohin es beim Scheitern zurückgeht. Das Modell ist reiner
 JavaScript-Code ohne Abhängigkeiten, mit Tests.
 
-**Spielen:** <https://ahaluma.github.io/primary-math/>. Zum Ausprobieren gibt es den ersten Knoten, Zahlen
-darstellen und ordnen, mit allen fünf Stufen. Das Spiel merkt sich jede Antwort auf dem Gerät, zeigt, welche
+**Spielen:** <https://ahaluma.github.io/primary-math/>. Zum Ausprobieren gibt es zwei Knoten mit je fünf Stufen:
+Zahlen darstellen und ordnen sowie Zerlegen und Ergänzen (Entscheidung 69), wählbar oben in der Stufenwahl. Das Spiel merkt sich jede Antwort auf dem Gerät, zeigt, welche
 Stufen gekonnt sind, und bringt in der nächsten Station mehr von dem, was beim Kind hakt (Entscheidungen 61 bis 63).
 Es lässt sich auf dem Startbildschirm installieren und läuft offline. Unter „Für Eltern“ gibt es Profile für
 mehrere Kinder, eine Sicherung als Datei und einen Bericht je Kind (Entscheidungen 64 bis 66).
@@ -58,7 +58,8 @@ Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 132 Kanten.
 | `src/karte.mjs` | Karte: Lage der Punkte und Linien, je Art gekonnt, offen oder zu, nächste Stufe und was fehlt |
 | `src/bericht.mjs` | Bericht für Eltern: Klassenstand, Richtklasse, was dran ist, wo es hängt, Denkfehler |
 | `src/stationen.mjs` | Stationen: Stapel, Prüfer, Helfer, Beispiel und Darstellung, gleich für alle Arten |
-| `src/knoten/` | Ein Modul je Aufgabenart. Vollständig: `zahlen.mjs`, Zahlen darstellen und ordnen, alle 5 Stufen |
+| `src/knoten/` | Ein Modul je Aufgabenart. Vollständig: `zahlen.mjs`, Zahlen darstellen und ordnen, und `zerlegen.mjs`, Zerlegen und Ergänzen, je alle 5 Stufen |
+| `src/module.mjs` | Die Arten, die sich im Spiel spielen lassen |
 | `src/sprache/` | Mehrsprachigkeit: Meldungen, `sage` und der deutsche Katalog `de.mjs` |
 | `index.html`, `app/` | Das Spiel im Browser: `app/spiel.mjs` zeichnet, `app/ablauf.mjs` steuert eine Station, `app/speicher.mjs` speichert auf dem Gerät mit Profilen und Sicherung, `app/eltern.mjs` die Elternseite, `app/karte.mjs` die Karte, `app/stil.css`. Dazu `manifest.webmanifest` und `sw.js` für Installation und offline |
 | `werkzeug/` | Kleiner Webserver für `npm start`, `tabellen.mjs` schreibt die Tabellen in `docs/modell.md` aus dem Code |
@@ -81,6 +82,7 @@ npm start           # Spiel lokal unter http://localhost:8080
 npm run wald        # Wurzeln, Wald und Front am Start
 npm run kinder      # Beispielkinder: Rückschritt, Vorgreifen, Klassenstand
 npm run zahlen      # erster Knoten: je Stufe Beispiele, ein Stapel und die Hilfen
+npm run zerlegen    # zweiter Knoten, Zerlegen und Ergänzen, ebenso
 npm run tabellen    # Tabellen der Arten in docs/modell.md aus dem Code neu schreiben
 ```
 
@@ -93,8 +95,8 @@ Siehe auch [docs/entscheidungen.md](docs/entscheidungen.md).
   einer Lehrkraft oder einem Hamburger Schulbuch abgeglichen werden.
 - Ob jede Kante wirklich gebraucht wird, sollte eine Lehrkraft prüfen.
 - Die Anforderungen an die App stehen in [docs/anforderungen.md](docs/anforderungen.md).
-- Vollständig umgesetzt ist bisher nur der Knoten Zahlen darstellen und ordnen. Die nächsten Knoten werden nach
-  dem [Leitfaden](docs/leitfaden.md) gebaut.
+- Vollständig umgesetzt sind die Knoten Zahlen darstellen und ordnen sowie Zerlegen und Ergänzen. Die nächsten
+  Knoten werden nach dem [Leitfaden](docs/leitfaden.md) gebaut, als nächster wohl Plus und Minus im Kopf.
 - Sprachen: Deutsch, dann Englisch. Was nur Nepali braucht (Devanagari-Ziffern, Lakh, Schrift), kommt danach.
 
 ## Online stellen (GitHub Pages)

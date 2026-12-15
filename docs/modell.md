@@ -228,6 +228,44 @@ offen, die Lösung endet mit dem Ergebnis. Dazu kommt: Jede Meldung hat einen de
 trifft die richtige Antwort, die Zahlen bleiben im Zahlenraum der Stufe, Hilfebilder verraten nichts, und jedes
 Beispiel ist lösbar und immer gleich. `npm run zahlen` zeigt je Stufe die Beispiele, einen Stapel und die Hilfen.
 
+### Zweiter Knoten: Zerlegen und Ergänzen
+
+Der zweite Knoten ist **Zerlegen und Ergänzen** (`zerlegen`), in `src/knoten/zerlegen.mjs` (Entscheidung 69). Jede
+Stufe braucht dieselbe Stufe von Zahlen, und er ist Vorgänger von Plus und Minus im Kopf. Jede Aufgabe ist
+„ganz = teil + Lösung“, gezeigt als Zerlegung (7 = 3 + ☐) oder als Ergänzung (35 + ☐ = 100). Der Prüfer rechnet
+teil + Antwort = ganz nach.
+
+| Stufe (Klasse) | Varianten | Lösung zuerst, dann die Frage | Hilfebild | Beispiel |
+| --- | --- | --- | --- | --- |
+| S1 (K1) Partnerzahlen bis 10 | Zerlegen · zur 10 | Teil 1 bis 9 → 7 = 3 + ☐ · 8 + ☐ = 10, auch ☐ + 8 = 10 | Zehnerfeld: Teil blau, fehlender Teil rot | 5 = 2 + ☐ · 8 + ☐ = 10 |
+| S2 (K1) bis 20 | Zerlegen · zum Zehner | höchstens 10 Schritte → 15 = 7 + ☐ · 14 + ☐ = 20, 7 + ☐ = 10 | Zwanzigerfeld | 13 = 10 + ☐ · 18 + ☐ = 20 |
+| S3 (K2) bis 100 | zum Zehner · zu 100 | 47 + ☐ = 50 · 35 + ☐ = 100, ein Viertel glatte Zehner (40 + ☐) | Rechenstrich vom Zehner davor bis zum Ziel, beschriftet 47 und 50 · Hunderterfeld | 48 + ☐ = 50 · 85 + ☐ = 100 |
+| S4 (K3) bis 1000 | zum Hunderter · zu 1000 | 437 + ☐ = 500 · 643 + ☐ = 1000, die Hälfte glatte Zehner (340 + ☐) | keins | 485 + ☐ = 500 · 850 + ☐ = 1000 |
+| S5 (K4) bis 100 000 | zu 10 000 · zu 100 000 | 3700 + ☐ = 10 000 · 64 000 + ☐ = 100 000 | keins | 8500 + ☐ = 10 000 · 85 000 + ☐ = 100 000 |
+
+Ab 100 sind die Beispiele und die meisten Aufgaben so gewählt, dass zwei oder drei Schritte nötig sind (35 → 40 →
+100), denn dort passiert der typische Fehler. Bis 20 reicht ein Schritt.
+
+**Helfer.** Zerlegen: Hilfe 1 „Zähle von der kleineren Zahl aus weiter bis zur größeren“ (ohne Zahl, weil der Teil
+auch die Lösung sein kann: 8 = 4 + 4), Hilfe 2 „Zähle von 3 bis 7 weiter. Wie viele Schritte?“, Lösung „7 = 3 + 4“.
+Ergänzen in einem Schritt: „Schau auf die Einer: Wie viele fehlen bis zum nächsten Zehner?“, „Bei den Einern steht 7.
+Wie viele fehlen bis 10?“, „50 = 47 + 3“. Ergänzen in Schritten (`schritte` im Modul): „Rechne in Schritten: erst bis
+zum nächsten Zehner, dann bis 100.“, „35 + 5 = 40. 40 + 60 = 100. Zusammen: 5 + 60 = ?“, „5 + 60 = 65“.
+
+**Denkfehler** (Hilfe 1 sagt den passenden Hinweis):
+
+| Denkfehler | Beispiel | Falle | Ursache |
+| --- | --- | --- | --- |
+| jede Stelle zu 10 ergänzt | 37 + ☐ = 100 → 73, 643 + ☐ = 1000 → 467 | ja, wo es genau eine solche Zahl gibt (keine Null im Innern, mindestens zwei Stellen) | `stellen_einzeln` |
+| Null weggelassen | 340 + ☐ = 1000 → 66 | ja, bei jeder Lösung mit Null ab 10 | `null_platzhalter` |
+| eins daneben, Startzahl mitgezählt | 7 = 3 + ☐ → 5 | nein | `um_eins` |
+| zusammengezählt statt ergänzt | 7 = 3 + ☐ → 10 | nein | nur hier |
+| das Ganze geschrieben | 35 + ☐ = 100 → 100 | nein | nur hier |
+
+Der Fehler „jede Stelle zu 10“ ist eine neue Ursache, weil er später auch beim Abziehen von Stufenzahlen und beim
+schriftlichen Subtrahieren vorkommt. Ihre Wurzel ist Zerlegen Stufe 3, zu 100 ergänzen. `test/zerlegen.test.mjs`
+prüft die Einzelfälle, `npm run zerlegen` zeigt je Stufe Beispiele, einen Stapel und die Hilfen.
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.

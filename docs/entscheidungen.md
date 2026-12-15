@@ -309,6 +309,23 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
     - Alles wird aus dem Lernstand nachgerechnet, gespeichert wird nichts Neues.
     → [modell.md](modell.md#karte)
 
+### Zweiter Knoten: Zerlegen und Ergänzen (15. Dezember 2026)
+
+69. **Zerlegen und Ergänzen ist der zweite Knoten, gebaut nach dem Leitfaden und im Spiel wählbar.** Er kommt
+    direkt nach Zahlen und vor Plus und Minus im Kopf, liegt also auf dem Weg, den fast jedes Kind geht.
+    - Jede Aufgabe ist „ganz = teil + Lösung“: bis 20 als Zerlegung (7 = 3 + ☐), sonst als Ergänzung bis zum
+      nächsten Zehner, Hunderter oder zur Stufenzahl (35 + ☐ = 100, 643 + ☐ = 1000, 64 000 + ☐ = 100 000). Zwei
+      Varianten je Stufe. Ergänzt wird in Schritten wie im Schulbuch, Hilfe 2 zeigt die Schritte.
+    - Hilfebilder bis 20 im Zehner- und Zwanzigerfeld (fehlender Teil rot, `dazu`), bis 100 Rechenstrich und
+      Hunderterfeld, darüber keins.
+    - Denkfehler: jede Stelle zu 10 ergänzt (37 → 73), Null weggelassen, eins daneben, zusammengezählt, das Ganze
+      geschrieben. Die ersten beiden sind Fallen mit „Fehler finden“.
+    - Neue Ursache `stellen_einzeln` mit Wurzel Zerlegen Stufe 3, weil derselbe Fehler später beim Abziehen und
+      schriftlichen Subtrahieren wiederkommt. Sie steht auch im Bericht für Eltern.
+    - Im Spiel: `src/module.mjs` nennt alle spielbaren Arten. Die Stufenwahl zeigt sie als Reiter, die Karte zeigt
+      bei ihnen „Spielen“ und öffnet deren Stufenwahl. Ein „So geht das“ kommt je Art, Stufe und Variante.
+    → [modell.md](modell.md#zweiter-knoten-zerlegen-und-ergänzen), [leitfaden.md](leitfaden.md)
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

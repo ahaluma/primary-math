@@ -181,7 +181,8 @@ Werten, der Katalog schreibt sie. Gespeichert werden nie Texte. Einzelheiten in 
 
 ## Offen
 
-- **Plus und Minus im Kopf** und **Zerlegen und Ergänzen** gab es als frühe Entwürfe. Sie sind entfernt
-  (Entscheidung 59) und werden nach diesem Leitfaden neu gebaut, wenn sie als Knoten drankommen.
-- Im Spiel ist bisher nur der Knoten Zahlen darstellen und ordnen wählbar. Weitere Knoten kommen in die Stufenwahl,
-  sobald sie fertig sind.
+- **Plus und Minus im Kopf** gab es als frühen Entwurf. Er ist entfernt (Entscheidung 59) und wird nach diesem
+  Leitfaden neu gebaut, wenn er als Knoten drankommt. **Zerlegen und Ergänzen** ist so neu gebaut (Entscheidung 69).
+- Im Spiel wählbar sind die Knoten in `src/module.mjs`: Zahlen darstellen und ordnen sowie Zerlegen und Ergänzen.
+  Ein fertiger Knoten kommt dort hinein und seine Datei in die Liste in `sw.js`, dann steht er in der Stufenwahl
+  und hat auf der Karte den Knopf „Spielen“.
