@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdir } from 'node:fs/promises';
-import { zufall, station, pruefe, beispiel, pruefeDarstellung, pruefeHilfen, plusminus } from '../src/stationen.mjs';
+import { zufall, station, pruefe, beispiel, pruefeDarstellung, pruefeHilfen } from '../src/stationen.mjs';
 import { arten } from '../src/hamburg.mjs';
 import { istMeldung, kataloge } from '../src/sprache/index.mjs';
 import { de } from '../src/sprache/de.mjs';
@@ -41,8 +41,11 @@ for (const { datei, m } of module) {
         // Rechenzeichen und Stellenkürzel in der Rechenzeile sind Meldungen, das Zeichen schreibt der Katalog
         for (const teil of m.darstellung(a).zeile.filter((t) => t.zeichen !== undefined))
           assert.ok(istMeldung(teil.zeichen), `Zeichen ${teil.zeichen} nicht aus dem Katalog: ${name}`);
-        for (const f of m.fehler(a)) assert.ok(!f.trifft(a.loesung), `Denkfehler ${f.art} trifft die Lösung: ${name}`);
-        for (const x of [...meldungen(m.darstellung(a)), ...meldungen(m.rechenweg(a)), ...meldungen(m.fehler(a))])
+        // Denkfehler sind freiwillig (Entscheidung 59). Wenn es sie gibt, trifft keiner die richtige Antwort.
+        const fehler = m.fehler?.(a) ?? [];
+        for (const f of fehler) assert.ok(!f.trifft(a.loesung), `Denkfehler ${f.art} trifft die Lösung: ${name}`);
+        if (m.antwortart === 'auswahl') assert.ok(fehler.some((f) => f.wert !== undefined), `Auswahl braucht Denkfehler für die Knöpfe: ${name}`);
+        for (const x of [...meldungen(m.darstellung(a)), ...meldungen(m.rechenweg(a)), ...meldungen(fehler)])
           assert.ok(de.texte[x.id], `Text für ${x.id} fehlt`);
       }
     }
@@ -50,10 +53,10 @@ for (const { datei, m } of module) {
 }
 
 test('pruefeHilfen erkennt Verstöße', () => {
-  // Der Entwurf Plus und Minus hat noch zwei Schritte statt drei
-  assert.match(pruefeHilfen(plusminus, { art: 'plusminus', a: 11, b: 9, op: '+', loesung: 20 }).join(), /2 statt 3/);
   const modul = (schritte, fehler = []) => ({ rechenweg: () => schritte, fehler: () => fehler });
   const a = { loesung: 47 };
+  assert.match(pruefeHilfen(modul(['Zähle die Zehner.', '40 + 7 = 47']), a).join(), /2 statt 3/);
+  assert.deepEqual(pruefeHilfen({ rechenweg: () => [null, null, '40 + 7 = 47'] }, a), [], 'ohne fehler() und mit leeren Hilfen');
   assert.deepEqual(pruefeHilfen(modul(['Zähle die Zehner.', '4Z = 40. 40 + 7 = ?', '40 + 7 = 47']), a), []);
   assert.match(pruefeHilfen(modul(['Es sind 47.', '40 + 7 = ?', '40 + 7 = 47']), a).join(), /Hilfe 1 nennt/);
   assert.match(pruefeHilfen(modul(['Zähle.', '40 + 7', '40 + 7 = 47']), a).join(), /nicht offen/);

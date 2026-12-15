@@ -252,28 +252,28 @@ export const arten = {
   ] },
 };
 
-// [von, vonStufe, nach, nachStufe] ist zwingend: Die Stufe öffnet sich erst, wenn der Vorgänger gekonnt ist.
-// [von, vonStufe, nach, nachStufe, 'e'] ist empfohlen: Sie sperrt nichts, lenkt aber die Reihenfolge.
-// Alle Kanten gelten als UND. Erste zwingende Kante auf Stufe 1 = Hauptvorgänger.
+// [von, vonStufe, nach, nachStufe]: Die Stufe öffnet sich erst, wenn der Vorgänger gekonnt ist.
+// Jede Kante sperrt, alle gelten als UND. Die Reihenfolge darüber hinaus gibt die Klasse (Entscheidung 59).
+// Erste Kante auf Stufe 1 einer Art = Hauptvorgänger.
 export const kanten = [
   // Zahl und Operation
   ['zahlen', 2, 'zahlenstrahl', 1], ['zahlen', 3, 'zahlenstrahl', 2], ['zahlen', 4, 'zahlenstrahl', 3], ['zahlen', 5, 'zahlenstrahl', 4],
   ['zahlen', 1, 'zerlegen', 1], ['zahlen', 2, 'zerlegen', 2], ['zahlen', 3, 'zerlegen', 3], ['zahlen', 4, 'zerlegen', 4], ['zahlen', 5, 'zerlegen', 5],
-  ['zahlen', 2, 'verdoppeln', 1], ['plusminus', 2, 'verdoppeln', 1, 'e'], ['zahlen', 3, 'verdoppeln', 2], ['zahlen', 4, 'verdoppeln', 3],
+  ['zahlen', 2, 'verdoppeln', 1], ['zahlen', 3, 'verdoppeln', 2], ['zahlen', 4, 'verdoppeln', 3],
   ['verdoppeln', 1, 'teilbarkeit', 1], ['zahlen', 3, 'teilbarkeit', 2], ['einmaleins', 4, 'teilbarkeit', 3], ['zahlen', 4, 'teilbarkeit', 3],
   ['zerlegen', 1, 'plusminus', 1], ['zerlegen', 2, 'plusminus', 3], ['zahlen', 3, 'plusminus', 4], ['zerlegen', 3, 'plusminus', 5],
   ['zahlen', 4, 'plusminus', 6], ['zerlegen', 4, 'plusminus', 6], ['zahlen', 5, 'plusminus', 7],
   ['plusminus', 2, 'beziehungen', 1], ['plusminus', 4, 'beziehungen', 2],
   ['beziehungen', 1, 'platzhalter', 1], ['plusminus', 5, 'platzhalter', 2], ['beziehungen', 2, 'platzhalter', 2], ['teilen', 1, 'platzhalter', 3], ['einmaleins', 4, 'platzhalter', 3], ['zahlen', 4, 'platzhalter', 3],
-  ['plusminus', 3, 'einmaleins', 1], ['verdoppeln', 1, 'einmaleins', 1, 'e'], ['zahlen', 3, 'einmaleins', 1], ['verdoppeln', 2, 'einmaleins', 3, 'e'],
+  ['plusminus', 3, 'einmaleins', 1], ['zahlen', 3, 'einmaleins', 1],
   ['einmaleins', 2, 'teilen', 1], ['einmaleins', 4, 'teilen', 2], ['grosseseins', 3, 'teilen', 3],
   ['einmaleins', 4, 'grosseseins', 1], ['zahlen', 4, 'grosseseins', 1], ['halbschriftlich', 3, 'grosseseins', 2], ['zahlen', 5, 'grosseseins', 3],
   ['einmaleins', 4, 'rechengesetze', 1], ['plusminus', 5, 'rechengesetze', 1], ['grosseseins', 1, 'rechengesetze', 2], ['grosseseins', 3, 'rechengesetze', 3],
   ['plusminus', 4, 'halbschriftlich', 1], ['plusminus', 6, 'halbschriftlich', 2], ['einmaleins', 4, 'halbschriftlich', 3], ['grosseseins', 1, 'halbschriftlich', 3], ['zahlen', 5, 'halbschriftlich', 4],
-  ['zahlen', 4, 'runden', 1], ['zahlenstrahl', 3, 'runden', 1, 'e'], ['plusminus', 6, 'runden', 2], ['zahlen', 5, 'runden', 3], ['grosseseins', 3, 'runden', 3],
+  ['zahlen', 4, 'runden', 1], ['plusminus', 6, 'runden', 2], ['zahlen', 5, 'runden', 3], ['grosseseins', 3, 'runden', 3],
   ['halbschriftlich', 2, 'schriftlichPlus', 1], ['zahlen', 4, 'schriftlichPlus', 1], ['zahlen', 5, 'schriftlichPlus', 3],
   ['schriftlichPlus', 1, 'schriftlichMinus', 1], ['schriftlichPlus', 2, 'schriftlichMinus', 2], ['zahlen', 5, 'schriftlichMinus', 3],
-  ['grosseseins', 2, 'schriftlichMal', 1], ['schriftlichPlus', 2, 'schriftlichMal', 1], ['runden', 2, 'schriftlichMal', 1, 'e'],
+  ['grosseseins', 2, 'schriftlichMal', 1], ['schriftlichPlus', 2, 'schriftlichMal', 1],
   ['schriftlichMal', 1, 'schriftlichGeteilt', 1], ['teilen', 2, 'schriftlichGeteilt', 1], ['schriftlichMinus', 2, 'schriftlichGeteilt', 1],
   ['plusminus', 1, 'sach', 1], ['plusminus', 4, 'sach', 2], ['einmaleins', 4, 'sach', 3], ['teilen', 1, 'sach', 3],
   ['geld', 4, 'sach', 4], ['laengen', 3, 'sach', 4], ['halbschriftlich', 2, 'sach', 4], ['runden', 2, 'sach', 5], ['komma', 1, 'sach', 5],
@@ -285,35 +285,32 @@ export const kanten = [
   ['zahlen', 4, 'massen', 2], ['grosseseins', 1, 'massen', 2], ['zahlen', 5, 'massen', 3],
   ['massen', 2, 'hohlmasse', 1], ['brueche', 1, 'hohlmasse', 2],
   ['geld', 4, 'komma', 1], ['laengen', 3, 'komma', 2], ['massen', 2, 'komma', 2],
-  ['teilen', 2, 'brueche', 1], ['uhr', 2, 'brueche', 1, 'e'], ['zeitspannen', 2, 'brueche', 1, 'e'], ['massen', 2, 'brueche', 1],
+  ['teilen', 2, 'brueche', 1], ['massen', 2, 'brueche', 1],
   // Muster und Strukturen
-  ['plusminus', 2, 'muster', 2], ['zahlen', 3, 'muster', 3], ['zahlen', 4, 'muster', 4], ['zahlen', 5, 'muster', 5], ['platzhalter', 3, 'muster', 5, 'e'],
+  ['plusminus', 2, 'muster', 2], ['zahlen', 3, 'muster', 3], ['zahlen', 4, 'muster', 4], ['zahlen', 5, 'muster', 5],
   ['plusminus', 3, 'mauern', 1], ['plusminus', 5, 'mauern', 2], ['platzhalter', 2, 'mauern', 3], ['plusminus', 6, 'mauern', 4],
-  ['einmaleins', 2, 'zuordnungen', 2], ['geld', 2, 'zuordnungen', 2, 'e'], ['einmaleins', 4, 'zuordnungen', 3], ['grosseseins', 3, 'zuordnungen', 4], ['zeitspannen', 2, 'zuordnungen', 4, 'e'],
+  ['einmaleins', 2, 'zuordnungen', 2], ['einmaleins', 4, 'zuordnungen', 3], ['grosseseins', 3, 'zuordnungen', 4],
   // Raum und Form
   ['lage', 1, 'wuerfelbau', 1], ['zahlen', 1, 'wuerfelbau', 2], ['lage', 2, 'wuerfelbau', 3], ['lage', 3, 'wuerfelbau', 4],
   ['figuren', 2, 'flaeche', 1], ['plusminus', 2, 'flaeche', 1], ['einmaleins', 4, 'flaeche', 3], ['laengen', 2, 'flaeche', 3],
-  ['figuren', 2, 'koerper', 2], ['wuerfelbau', 2, 'koerper', 2, 'e'], ['figuren', 3, 'koerper', 4], ['wuerfelbau', 3, 'koerper', 4],
-  ['figuren', 1, 'symmetrie', 2, 'e'], ['lage', 2, 'symmetrie', 3, 'e'],
-  ['symmetrie', 3, 'vergroessern', 1], ['einmaleins', 4, 'vergroessern', 1], ['flaeche', 2, 'vergroessern', 1, 'e'], ['laengen', 3, 'vergroessern', 2],
+  ['figuren', 2, 'koerper', 2], ['figuren', 3, 'koerper', 4], ['wuerfelbau', 3, 'koerper', 4],
+  ['symmetrie', 3, 'vergroessern', 1], ['einmaleins', 4, 'vergroessern', 1], ['laengen', 3, 'vergroessern', 2],
   // Daten und Zufall
-  ['zahlen', 1, 'daten', 1], ['zahlen', 3, 'daten', 2], ['einmaleins', 2, 'daten', 3], ['zahlen', 4, 'daten', 3], ['runden', 1, 'daten', 4, 'e'],
+  ['zahlen', 1, 'daten', 1], ['zahlen', 3, 'daten', 2], ['einmaleins', 2, 'daten', 3], ['zahlen', 4, 'daten', 3],
   ['einmaleins', 2, 'kombinatorik', 3],
-  ['daten', 1, 'zufall', 2], ['daten', 2, 'zufall', 3], ['kombinatorik', 2, 'zufall', 4, 'e'],
-  ['zahlen', 1, 'nim', 1], ['plusminus', 2, 'nim', 2, 'e'],
+  ['daten', 1, 'zufall', 2], ['daten', 2, 'zufall', 3],
+  ['zahlen', 1, 'nim', 1],
 ];
 
 // ---------- Algorithmen ----------
 const key = (a, s) => `${a}:${s}`;
-export const zwingend = kanten.filter((k) => k[4] !== 'e');
-export const empfohlen = kanten.filter((k) => k[4] === 'e');
 
 export function vorgaenger() {
   const v = new Map();
   for (const [a, { stufen }] of Object.entries(arten))
     stufen.forEach((_, i) => v.set(key(a, i + 1), i ? [key(a, i)] : []));
-  for (const [a, r, b, st] of kanten) if (!v.has(key(a, r)) || !v.has(key(b, st))) throw new Error(`Stufe fehlt: ${a} ${r} → ${b} ${st}`);
-  for (const [a, r, b, st] of zwingend) {
+  for (const [a, r, b, st] of kanten) {
+    if (!v.has(key(a, r)) || !v.has(key(b, st))) throw new Error(`Stufe fehlt: ${a} ${r} → ${b} ${st}`);
     v.get(key(b, st)).push(key(a, r));
   }
   return v;
@@ -335,15 +332,15 @@ export function pruefen() {
 }
 
 // Unabhängige Arten: keine einzige Kante zeigt auf sie.
-export const wurzeln = () => Object.keys(arten).filter(a => !zwingend.some(([, , b]) => b === a));
+export const wurzeln = () => Object.keys(arten).filter(a => !kanten.some(([, , b]) => b === a));
 
 // Arten, deren erste Stufe nichts braucht, aber höhere Stufen schon: sie starten auch sofort.
-export const sofort = () => Object.keys(arten).filter(a => !zwingend.some(([, , b, st]) => b === a && st === 1));
+export const sofort = () => Object.keys(arten).filter(a => !kanten.some(([, , b, st]) => b === a && st === 1));
 
 // Der Wald: jede Art hängt an ihrem Hauptvorgänger.
 export function hauptvorgaenger() {
   const h = {};
-  for (const [a, , b, st] of zwingend) if (st === 1 && !(b in h)) h[b] = a;
+  for (const [a, , b, st] of kanten) if (st === 1 && !(b in h)) h[b] = a;
   return h;
 }
 
@@ -379,13 +376,14 @@ export function front(stand, klasse, vorgriff = 1) {
   });
 }
 
-// Rückschritt, Teil 1: Ein Kind scheitert an (art, stufe). Was soll es kurz prüfen?
-// Die direkten Vorgänger dieser Stufe: die eigene Stufe darunter und jede Kante, die hierher zeigt.
+// Rückschritt, Teil 1: Ein Kind scheitert zweimal an (art, stufe). Was kommt wieder dran?
+// Die direkten Vorgänger dieser Stufe: die eigene Stufe darunter und jede Kante, die hierher zeigt. Jeder kommt
+// als normale Station mit der normalen Bewertung (Entscheidung 59), keine eigene Prüfstation.
 export function pruefziele(art, stufe) {
   return vorgaenger().get(key(art, stufe)).map((n) => { const [a, st] = n.split(':'); return [a, +st]; });
 }
 
-// Rückschritt, Teil 2: Eine Vorgängerstufe ist auch gescheitert. Sie gilt als nicht mehr gekonnt,
+// Rückschritt, Teil 2: Eine Vorgängerstufe ist in ihrer Station nicht gekonnt. Sie gilt als nicht mehr gekonnt,
 // damit kommt sie in die Front zurück; alles, was auf ihr aufbaut, wartet, bis sie wieder sitzt.
 // Gekonnte Stufen anderer Arten bleiben, wie sie sind: Es wird nur gezielt zurückgestuft.
 export function zurueckstufen(stand, art, stufe) {
@@ -394,8 +392,8 @@ export function zurueckstufen(stand, art, stufe) {
   return neu;
 }
 
-// Sprung nach vorn: Ein Kind löst eine Stufe sicher, die noch nicht in seiner Front lag
-// (Sprungprüfung, Einstufung, Eltern). Dann gelten sie und alle ihre Vorgänger als gekonnt.
+// Eine Stufe wird gekonnt: Sie und alle ihre Vorgänger gelten als gekonnt. Gebraucht für den Start im Profil
+// (startStand) und wenn eine Station an zwei Tagen bestanden ist. Eine Sprungprüfung gibt es nicht (Entscheidung 59).
 export function hochstufen(stand, art, stufe) {
   const v = vorgaenger(), neu = new Map(stand), gesehen = new Set(), offen = [key(art, stufe)];
   while (offen.length) {
@@ -437,16 +435,6 @@ export function klassenstand(stand) {
   return r;
 }
 
-// Reihenfolge in der Front: Empfohlene Kanten sperren nichts. Stufen, deren empfohlene Vorgänger schon sitzen,
-// kommen zuerst; die anderen bleiben wählbar und nennen, was noch helfen würde.
-export function frontSortiert(stand, klasse, vorgriff = 1) {
-  const ok = gekonntIn(stand);
-  return front(stand, klasse, vorgriff)
-    .map(([a, st]) => ({ art: a, stufe: st,
-      hilftNoch: empfohlen.filter(([, , b, s]) => b === a && s === st).filter(([v, r]) => !ok(key(v, r))).map(([v, r]) => [v, r]) }))
-    .sort((x, y) => x.hilftNoch.length - y.hilftNoch.length);
-}
-
 // ---------- Station: wann eine Stufe gekonnt oder gescheitert ist ----------
 // Eine Station ist ein Durchgang durch eine Stufe mit 10 Fragen, jedes Mal neu erzeugt. Jede Frage endet
 // 'ohne' (richtig ohne Hilfe), 'mit' (richtig nach Hilfe 1 oder 2) oder 'falsch' (dreimal falsch, dann steht die
@@ -468,20 +456,6 @@ export function bewerteStation(antworten, antwortart = 'eingabe') {
   return 'weiter';
 }
 
-// Prüfstation nach zweimaligem Scheitern: 5 Fragen je direktem Vorgänger, auf genau der Stufe, die die
-// gescheiterte Stufe voraussetzt. Ein Vorgänger sitzt bei mindestens 4 von 5 richtig ohne Hilfe, bei
-// Auswahlfragen mit 2 bis 3 Knöpfen bei 5 von 5. Antworten mit Hilfe zählen hier nicht: Die Prüfung soll
-// zeigen, was das Kind allein kann. Sitzen alle Vorgänger, liegt es an der Stufe selbst: Sie bleibt in der
-// Front und wird mit Beispiel und Hilfen weiter geübt, es geht nicht weiter zurück.
-export const PRUEFSTATION = { fragenJeZiel: 5, eingabe: { ohneHilfe: 4 }, auswahl: { ohneHilfe: 5 } };
-
-export function vorgaengerSitzt(antworten, antwortart = 'eingabe') {
-  if (antworten.length !== PRUEFSTATION.fragenJeZiel) throw new Error(`Eine Prüfung hat ${PRUEFSTATION.fragenJeZiel} Fragen je Vorgänger`);
-  const grenze = PRUEFSTATION[antwortart];
-  if (!grenze) throw new Error(`Unbekannte Antwortart: ${antwortart}`);
-  return antworten.filter((a) => a === 'ohne').length >= grenze.ohneHilfe;
-}
-
 // Eine Stufe ist erst gekonnt, wenn das Kind ihre Station an zwei verschiedenen Tagen bestanden hat.
 // So zählt ein Glückstreffer nicht, und das Können hält mindestens über Nacht.
 // stationen: [{ tag: 'JJJJ-MM-TT', antworten: [...], antwortart }]
@@ -490,14 +464,7 @@ export function stufeGekonnt(stationen) {
   return tage.size >= 2;
 }
 
-// Nachprüfen: Eine gekonnte Stufe kommt nach 7, 30 und 90 Tagen kurz wieder dran, danach alle 90 Tage.
-// Besteht das Kind die Nachprüfung nicht, wird die Stufe nach Regel 9 gezielt zurückgestuft (zurueckstufen).
-export const NACHPRUEFEN_NACH_TAGEN = [7, 30, 90];
-const tageZwischen = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
-// verlauf: Map 'art:stufe' → { zuletzt: 'JJJJ-MM-TT', bestanden: Anzahl bestandener Nachprüfungen }
-export function faelligeNachpruefungen(verlauf, heute) {
-  return [...verlauf].filter(([, x]) => {
-    const abstand = NACHPRUEFEN_NACH_TAGEN.at(Math.min(x.bestanden, NACHPRUEFEN_NACH_TAGEN.length - 1));
-    return tageZwischen(x.zuletzt, heute) >= abstand;
-  }).map(([n]) => { const [a, st] = n.split(':'); return [a, +st]; });
-}
+// Nachprüfen: Eine gekonnte Stufe kommt einmal nach 30 Tagen wieder dran, als normale Station. Besteht das Kind
+// sie, bleibt die Stufe gekonnt und wird nicht mehr nachgeprüft; sonst wird sie gezielt zurückgestuft
+// (zurueckstufen). Ausgewertet wird das im Lernstand (src/datenmodell.mjs, Entscheidung 59).
+export const NACHPRUEFEN_NACH_TAGEN = 30;

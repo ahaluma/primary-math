@@ -10,7 +10,6 @@
     "test": "node --test test/*.test.mjs",
     "wald": "node beispiele/wald-zeigen.mjs",
     "kinder": "node beispiele/kinder.mjs",
-    "stationen": "node beispiele/stationen-zeigen.mjs",
     "zahlen": "node beispiele/zahlen-zeigen.mjs"
   }
 }

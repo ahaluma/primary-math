@@ -20,40 +20,42 @@ Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen ste
   zum Beispiel „Plus und Minus im Kopf“ mit sieben Stufen von „bis 10“ (Klasse 1) bis „Tausender“ (Klasse 4).
 - **Stufe:** die Schwierigkeit innerhalb einer Art. Jede Stufe nennt ihre Klasse aus dem Bildungsplan.
 - **Kante:** „Art B auf Stufe s braucht Art A auf Stufe r“. Kanten zeigen auf Stufen, nicht auf ganze Arten.
-  Sie sind zwingend (sperren) oder empfohlen (bestimmen nur die Reihenfolge). Es gibt nur UND, keine Kreise.
+  Jede Kante sperrt. Es gibt nur UND, keine Kreise. Die Reihenfolge darüber hinaus gibt die Klasse.
 - **Wald:** Folgt man nur dem Hauptvorgänger jeder Art, entsteht ein Wald. Seine Wurzeln starten parallel.
 - **Front:** je Art die niedrigste nicht gekonnte Stufe, deren Voraussetzungen sitzen. Das ist, was das Kind
   gerade üben kann.
 - **Klasse:** Neue Knoten öffnen nach Lernstand, höchstens eine Klasse voraus. Innerhalb eines offenen Knotens
   entscheidet nur der Lernstand.
 - **Gekonnt:** Station mit 10 Fragen, mindestens 8 ohne Hilfe und 9 insgesamt richtig (bei Auswahlfragen
-  10 richtig, 9 ohne Hilfe), an zwei verschiedenen Tagen. Nachprüfung nach 7, 30 und 90 Tagen.
-- **Rückschritt:** Zweimal unter 5 von 10 richtig: Prüfstation mit 5 Fragen je direktem Vorgänger. Er sitzt bei
-  4 von 5 ohne Hilfe (Auswahl 5 von 5), sonst wird er zurückgestuft. Sitzen alle, wird die Stufe mit Hilfen geübt.
+  10 richtig, 9 ohne Hilfe), an zwei verschiedenen Tagen. Eine Nachprüfung nach 30 Tagen, als normale Station.
+- **Rückschritt:** Zweimal unter 5 von 10 richtig: Die direkten Vorgänger kommen als normale Stationen wieder dran.
+  Wer dort nicht gekonnt ist, wird zurückgestuft. Sitzen alle, wird die Stufe mit Hilfen geübt.
+- **Start:** Leicht, mittel oder stark im Profil legt fest, wo das Kind beginnt. Eine Sprungprüfung gibt es nicht.
 - **Station:** Ein Modul je Aufgabenart liefert Lösungen, Aufgabe (rückwärts aus der Lösung), Prüfer,
-  Rechenweg mit drei Hilfen, Beispiel und Darstellung. Die Stufen sind nur Einstellungen des Moduls.
+  Rechenweg mit drei Hilfen, Beispiel und Darstellung, auf Wunsch auch typische Denkfehler. Die Stufen sind nur
+  Einstellungen des Moduls.
 - **Leitfaden:** Jeder Knoten folgt [docs/leitfaden.md](docs/leitfaden.md): Hilfe 1 der Weg, Hilfe 2 der erste
   Schritt mit Bild, dann die Lösung; Beispiel als „So geht das“; Schreibweise und Material wie im Schulbuch.
   `npm test` prüft das für jeden Knoten unter `src/knoten/`.
 
-Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 149 Kanten (132 zwingend, 17 empfohlen).
+Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 132 Kanten.
 
 ## Aufbau
 
 | Pfad | Inhalt |
 | --- | --- |
-| `src/hamburg.mjs` | Der Aufgabenwald: Arten, Stufen, Kanten und die Regeln (Front, Rückschritt, Klassenstand, Bewertung, Nachprüfen) |
-| `src/datenmodell.mjs` | Datenmodell: Kind, Ereignisse, daraus nachgerechneter Lernstand, Speicherstand mit Prüfung beim Laden |
-| `src/stationen.mjs` | Stationen: Stapel, Prüfer, Helfer, Beispiel und Darstellung für alle Arten, dazu die Entwürfe Plus und Minus sowie Zerlegen |
+| `src/hamburg.mjs` | Der Aufgabenwald: Arten, Stufen, Kanten und die Regeln (Front, Rückschritt, Klassenstand, Bewertung) |
+| `src/datenmodell.mjs` | Datenmodell: Kind, Ereignisse (Station, Klasse), daraus nachgerechneter Lernstand mit Rückschritt und Nachprüfung, Speicherstand mit Prüfung beim Laden |
+| `src/stationen.mjs` | Stationen: Stapel, Prüfer, Helfer, Beispiel und Darstellung, gleich für alle Arten |
 | `src/knoten/` | Ein Modul je Aufgabenart. Vollständig: `zahlen.mjs`, Zahlen darstellen und ordnen, alle 5 Stufen |
 | `src/sprache/` | Mehrsprachigkeit: Meldungen, `sage` und der deutsche Katalog `de.mjs` |
 | `index.html`, `app/` | Das Spiel im Browser: `app/spiel.mjs` zeichnet, `app/ablauf.mjs` steuert eine Station, `app/stil.css` |
 | `werkzeug/server.mjs` | Kleiner Webserver für `npm start` |
 | `test/` | Tests mit `node:test` |
-| `beispiele/` | Kleine Skripte, die den Wald, Beispielkinder und Stationen zeigen |
-| `docs/leitfaden.md` | Leitfaden für jeden neuen Knoten: Hilfen, Beispiel, Schreibweise, Bilder, Tests |
+| `beispiele/` | Kleine Skripte, die den Wald, Beispielkinder und den ersten Knoten zeigen |
+| `docs/leitfaden.md` | Leitfaden für jeden Knoten: Hilfen, Beispiel, Schreibweise, Bilder, Tests. Die Regeln stehen nur hier |
 | `docs/modell.md` | Das Modell ausführlich |
-| `docs/entscheidungen.md` | Alle Entscheidungen mit Datum, wird bei jeder neuen Entscheidung sofort ergänzt |
+| `docs/entscheidungen.md` | Alle Entscheidungen mit Datum, je eine Zeile mit Verweis auf die Regel, wird sofort ergänzt |
 | `docs/anforderungen.md` | Anforderungen an die App: installierbar, offline, lokal, Elternseite, Bericht |
 | `docs/mehrsprachigkeit.md` | Design für Mehrsprachigkeit: Meldungen, Kataloge je Sprache |
 | `docs/datenmodell.md` | Das Datenmodell: was gespeichert wird und was abgeleitet |
@@ -67,7 +69,6 @@ npm test            # alle Tests
 npm start           # Spiel lokal unter http://localhost:8080
 npm run wald        # Wurzeln, Wald und Front am Start
 npm run kinder      # Beispielkinder: Rückschritt, Vorgreifen, Klassenstand
-npm run stationen   # Beispiele, Hilfen und ein Stapel Fragen
 npm run zahlen      # erster Knoten: je Stufe Beispiele, ein Stapel und die Hilfen
 ```
 
@@ -78,10 +79,11 @@ Siehe auch [docs/entscheidungen.md](docs/entscheidungen.md).
 
 - Die Stufen für Klasse 4 sind ein Vorschlag, weil der Bildungsplan dort nur Themen nennt. Sie sollten mit
   einer Lehrkraft oder einem Hamburger Schulbuch abgeglichen werden.
-- Welche Kanten zwingend und welche nur empfohlen sind, sollte eine Lehrkraft prüfen.
+- Ob jede Kante wirklich gebraucht wird, sollte eine Lehrkraft prüfen.
 - Die App selbst ist erst als Spiel zum Ausprobieren gebaut, die Anforderungen stehen in [docs/anforderungen.md](docs/anforderungen.md).
-- Vollständig umgesetzt ist bisher nur der Knoten Zahlen darstellen und ordnen. Für Plus und Minus im Kopf und
-  Zerlegen und Ergänzen gibt es Entwürfe, die noch deutsche Texte statt Meldungen liefern.
+- Vollständig umgesetzt ist bisher nur der Knoten Zahlen darstellen und ordnen. Die nächsten Knoten werden nach
+  dem [Leitfaden](docs/leitfaden.md) gebaut.
+- Sprachen: Deutsch, dann Englisch. Was nur Nepali braucht (Devanagari-Ziffern, Lakh, Schrift), kommt danach.
 
 ## Online stellen (GitHub Pages)
 

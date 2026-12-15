@@ -147,9 +147,6 @@ export const de = {
     'zahlen.fehler.zu_viele_nullen': () => 'Eine Null zu viel. Prüfe die Stellen.',
     'zahlen.fehler.andere_stelle': () => 'Das ist eine andere Stelle. Zähle von rechts: Einer, Zehner, Hunderter …',
 
-    // Hilfe 1, wenn ein Modul keinen Weg hat (ältere Entwürfe mit zwei Schritten und ohne erkannten Denkfehler)
-    'hilfe.allgemein': () => 'Zerlege die Aufgabe in kleinere Schritte.',
-
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',
     'app.waehle_stufe': () => 'Wähle eine Stufe.',

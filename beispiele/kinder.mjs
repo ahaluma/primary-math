@@ -1,16 +1,16 @@
-// Spielt Beispielkinder durch: Rückschritt, Vorgreifen, Klassenstand, Station bewerten, Nachprüfen.
+// Spielt Beispielkinder durch: Rückschritt, Vorgreifen, Klassenstand, Station bewerten.
 import { front, pruefziele, zurueckstufen, hochstufen, richtklasse, arten } from '../src/hamburg.mjs';
 const zeig = (st) => [...st].filter(([, v]) => v).map(([a, v]) => `${a} ${v}`).join(', ');
 // Kind A: Klasse 3, scheitert an „Schriftlich addieren“ Stufe 2 (mit Übertrag)
 let a = hochstufen(new Map(), 'halbschriftlich', 2);
 a = hochstufen(a, 'schriftlichPlus', 1);
-console.log('A prüft nach Scheitern an schriftlichPlus 2:', pruefziele('schriftlichPlus', 2));
-console.log('A prüft eine Ebene tiefer bei schriftlichPlus 1:', pruefziele('schriftlichPlus', 1));
+console.log('A wiederholt nach zweimal Scheitern an schriftlichPlus 2:', pruefziele('schriftlichPlus', 2));
+console.log('A wiederholt eine Ebene tiefer bei schriftlichPlus 1:', pruefziele('schriftlichPlus', 1));
 // angenommen: halbschriftlich 2 wackelt
 a = zurueckstufen(a, 'halbschriftlich', 2);
 console.log('A Front enthält halbschriftlich 2?', front(a).some(([x, s]) => x === 'halbschriftlich' && s === 2), '| schriftlichPlus 2?', front(a).some(([x, s]) => x === 'schriftlichPlus' && s === 2));
 console.log('A Richtklasse', richtklasse(a));
-// Kind B: Klasse 2, sehr schnell, besteht Sprungprüfung Kleines Einmaleins 4 und Zehner-Einmaleins 1 (Klasse 3)
+// Kind B: Klasse 2, sehr schnell, kann schon Kleines Einmaleins 4 und Zehner-Einmaleins 1 (Klasse 3)
 let b = hochstufen(new Map(), 'einmaleins', 4);
 b = hochstufen(b, 'grosseseins', 1);
 console.log('B gekonnt:', zeig(b));
@@ -26,10 +26,9 @@ import { bewerteStation } from '../src/hamburg.mjs';
 const st = (o, m) => [...Array(o).fill('ohne'), ...Array(m).fill('mit'), ...Array(10 - o - m).fill('falsch')];
 console.log('8 ohne + 1 mit:', bewerteStation(st(8, 1)), '| 8 ohne + 0 mit:', bewerteStation(st(8, 0)), '| 7 ohne + 3 mit:', bewerteStation(st(7, 3)), '| 2 ohne + 2 mit:', bewerteStation(st(2, 2)));
 console.log('Auswahl 9 ohne + 1 mit:', bewerteStation(st(9, 1), 'auswahl'), '| Auswahl 8 ohne + 2 mit:', bewerteStation(st(8, 2), 'auswahl'), '| Auswahl 9 ohne + 0 mit:', bewerteStation(st(9, 0), 'auswahl'));
-import { stufeGekonnt, faelligeNachpruefungen } from '../src/hamburg.mjs';
+import { stufeGekonnt } from '../src/hamburg.mjs';
 const gut = st(9, 1);
 console.log('zweimal am selben Tag:', stufeGekonnt([{ tag: '2026-12-15', antworten: gut }, { tag: '2026-12-15', antworten: gut }]), '| an zwei Tagen:', stufeGekonnt([{ tag: '2026-12-15', antworten: gut }, { tag: '2026-12-16', antworten: gut }]));
-console.log('fällig am 2027-01-20:', faelligeNachpruefungen(new Map([['einmaleins:2', { zuletzt: '2026-12-16', bestanden: 0 }], ['zahlen:3', { zuletzt: '2027-01-01', bestanden: 1 }]]), '2027-01-20'));
 // Kind D: Klasse 2, alles bis Klasse 2 gekonnt, dazu Zehner-Einmaleins und halbschriftlich Mal
 let dd = new Map();
 for (const [a, x] of Object.entries(arten)) { const n = x.stufen.filter((s) => s.klasse <= 2).length; if (n) dd = hochstufen(dd, a, n); }

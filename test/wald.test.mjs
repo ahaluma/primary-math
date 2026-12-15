@@ -1,20 +1,19 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  arten, kanten, zwingend, empfohlen, pruefen, wurzeln, sofort, front, hochstufen, zurueckstufen,
-  pruefziele, klassenstand, bewerteStation, stufeGekonnt, faelligeNachpruefungen,
+  arten, kanten, pruefen, wurzeln, sofort, front, hochstufen, zurueckstufen,
+  pruefziele, klassenstand, bewerteStation, stufeGekonnt,
 } from '../src/hamburg.mjs';
 
 test('der Wald hat keine Kreise und keine Kanten auf fehlende Stufen', () => {
   assert.deepEqual(pruefen().fehler, []);
 });
 
-test('Größe des Hamburger Walds: 41 Arten, 143 Stufen, 149 Kanten (132 zwingend, 17 empfohlen)', () => {
+test('Größe des Hamburger Walds: 41 Arten, 143 Stufen, 132 Kanten, jede sperrt', () => {
   assert.equal(Object.keys(arten).length, 41);
   assert.equal(Object.values(arten).reduce((n, a) => n + a.stufen.length, 0), 143);
-  assert.equal(kanten.length, 149);
-  assert.equal(zwingend.length, 132);
-  assert.equal(empfohlen.length, 17);
+  assert.equal(kanten.length, 132);
+  assert(kanten.every((k) => k.length === 4), 'keine empfohlenen Kanten mehr (Entscheidung 59)');
 });
 
 test('Wurzeln: 12 Arten starten sofort, 4 sind auf allen Stufen unabhängig', () => {
@@ -23,7 +22,7 @@ test('Wurzeln: 12 Arten starten sofort, 4 sind auf allen Stufen unabhängig', ()
 });
 
 test('keine Stufe setzt etwas aus einer späteren Klasse voraus', () => {
-  for (const [a, r, b, s] of zwingend)
+  for (const [a, r, b, s] of kanten)
     assert(arten[a].stufen[r - 1].klasse <= arten[b].stufen[s - 1].klasse, `${a}:${r} → ${b}:${s}`);
 });
 
@@ -79,13 +78,8 @@ test('Station bewerten: 8 ohne Hilfe und 9 insgesamt, Auswahl 10 und 9 ohne Hilf
   assert.equal(bewerteStation(st(9, 0), 'auswahl'), 'weiter');
 });
 
-test('gekonnt erst nach zwei verschiedenen Tagen; Nachprüfung nach 7, 30, 90 Tagen', () => {
+test('gekonnt erst nach zwei verschiedenen Tagen', () => {
   const gut = [...Array(9).fill('ohne'), 'mit'];
   assert.equal(stufeGekonnt([{ tag: '2026-12-15', antworten: gut }, { tag: '2026-12-15', antworten: gut }]), false);
   assert.equal(stufeGekonnt([{ tag: '2026-12-15', antworten: gut }, { tag: '2026-12-16', antworten: gut }]), true);
-  const faellig = faelligeNachpruefungen(new Map([
-    ['einmaleins:2', { zuletzt: '2026-12-16', bestanden: 0 }],
-    ['zahlen:3', { zuletzt: '2027-01-01', bestanden: 1 }],
-  ]), '2027-01-20');
-  assert.deepEqual(faellig, [['einmaleins', 2]]);
 });
