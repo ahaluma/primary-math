@@ -193,7 +193,7 @@ export const DARSTELLUNG = {
   verben: ['Zähle', 'Schreibe', 'Ergänze', 'Ordne', 'Rechne', 'Zerlege'],
   maxZeilenTeile: 7,      // Rechenzeile passt hochkant in eine Zeile
   maxHilfe: 90,           // Zeichen je Hilfe und je gezieltem Satz: ein bis zwei kurze Sätze
-  bilder: { zehnerfeld: 10, zwanzigerfeld: 20, hunderterfeld: 100, rechenstrich: 100, sprungstrich: 100000, stellenwerttafel: 1000000, stellenmaterial: 999, zahlkarten: 1000000, plaettchen: 20 },
+  bilder: { zehnerfeld: 10, zwanzigerfeld: 20, hunderterfeld: 100, rechenstrich: 100, sprungstrich: 100000, stellenwerttafel: 1000000, stellenmaterial: 999, zahlkarten: 1000000, plaettchen: 20, rechenkarte: 1000000 },
   // Geplant (Leitfaden Abschnitt 5): zahlenstrahl, punktefeld, uhr, muenzen. Ein neuer Typ braucht seine Grenze
   // hier, seine größte Zahl in groessteZahl und seine Zeichnung in app/spiel.mjs.
 };
@@ -214,6 +214,7 @@ export function groessteZahl(b) {
     }
     case 'stellenwerttafel': return Math.max(10 ** b.stellen.length - 1, ...(b.zahlen ?? []));   // so viel passt hinein
     case 'zahlkarten': return Math.max(...b.zahlen);
+    case 'rechenkarte': return Math.max(b.a, b.b, b.c);   // die bekannte Aufgabe (Tausch-, Umkehr-, Nachbaraufgaben)
     default: return undefined;
   }
 }

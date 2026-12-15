@@ -4,6 +4,7 @@
 import { zahlenModul } from './knoten/zahlen.mjs';
 import { zerlegenModul } from './knoten/zerlegen.mjs';
 import { plusminusModul } from './knoten/plusminus.mjs';
+import { beziehungenModul } from './knoten/beziehungen.mjs';
 
-export const MODULE = { zahlen: zahlenModul, zerlegen: zerlegenModul, plusminus: plusminusModul };
+export const MODULE = { zahlen: zahlenModul, zerlegen: zerlegenModul, plusminus: plusminusModul, beziehungen: beziehungenModul };
 export const SPIELBAR = Object.keys(MODULE);

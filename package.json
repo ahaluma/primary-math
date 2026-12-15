@@ -13,6 +13,7 @@
     "kinder": "node beispiele/kinder.mjs",
     "zahlen": "node beispiele/zahlen-zeigen.mjs",
     "zerlegen": "node beispiele/zerlegen-zeigen.mjs",
-    "plusminus": "node beispiele/plusminus-zeigen.mjs"
+    "plusminus": "node beispiele/plusminus-zeigen.mjs",
+    "beziehungen": "node beispiele/beziehungen-zeigen.mjs"
   }
 }

@@ -84,6 +84,11 @@ function bild(b, a, { antippen = false } = {}) {
         el('div', { class: `gruppe ${s.k} ${s.teil ?? ''}`.trim() }, Array.from({ length: s.z }, stueck[s.k]))));
     }
     case 'zahlkarten': return el('div', { class: 'karten' }, b.zahlen.map((z) => el('span', { class: 'karte' }, katalog.zahl(z))));
+    // Rechenkarte: die bekannte Aufgabe mit Ergebnis, wie eine Karte der Einspluseins-Tafel (Entscheidung 73)
+    case 'rechenkarte': return el('div', { class: 'rechenkarte' },
+      el('span', { class: 'zahl' }, katalog.zahl(b.a)), el('span', { class: 'zeichen' }, t(b.minus ? 'zeichen.minus' : 'zeichen.plus')),
+      el('span', { class: 'zahl' }, katalog.zahl(b.b)), el('span', { class: 'zeichen' }, t('zeichen.gleich')),
+      el('span', { class: 'zahl' }, katalog.zahl(b.c)));
     case 'rechenstrich': {
       // Strich mit Einerstrichen von start bis start + Schritte. Beschriftet sind nur die Zahlen in b.beschriftet,
       // die Zahlen der Aufgabe; pruefeDarstellung meldet eine Zahl der Lösung dort.
@@ -107,10 +112,11 @@ function bild(b, a, { antippen = false } = {}) {
       // die Bögen selbst tragen keine Zahl, sonst stünde die Lösung da.
       const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), breite = 300;
       svg.setAttribute('viewBox', `0 0 ${breite} 70`); svg.setAttribute('class', 'strich');
-      // Minus (Schritte kleiner 0): Die Sprünge gehen von rechts nach links, start steht rechts.
-      const rueck = b.schritte.some((x) => x < 0), gewicht = b.schritte.map((x) => 1 + Math.log10(Math.abs(x)));
+      // Minus (erster Schritt kleiner 0): Die Sprünge gehen von rechts nach links, start steht rechts. Jeder Schritt
+      // springt in seine eigene Richtung: 47 + 20 − 1 erst nach rechts, dann 1 zurück (Entscheidung 73).
+      const rueck = b.schritte.at(0) < 0, gewicht = b.schritte.map((x) => 1 + Math.log10(Math.abs(x)));
       const summe = gewicht.reduce((s, g) => s + g, 0), halte = [{ n: b.start, x: rueck ? breite - 10 : 10 }];
-      b.schritte.forEach((x, i) => halte.push({ n: halte.at(-1).n + x, x: halte.at(-1).x + (rueck ? -1 : 1) * (gewicht[i] / summe) * (breite - 20) }));
+      b.schritte.forEach((x, i) => halte.push({ n: halte.at(-1).n + x, x: halte.at(-1).x + Math.sign(x) * (gewicht[i] / summe) * (breite - 20) }));
       const neu = (tag, attr) => { const e = document.createElementNS(ns, tag); Object.entries(attr).forEach(([p, v]) => e.setAttribute(p, v)); svg.append(e); return e; };
       neu('line', { x1: 10, y1: 45, x2: breite - 10, y2: 45 });
       for (const [i, h] of halte.entries()) {

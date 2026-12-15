@@ -123,14 +123,16 @@ Gewicht verteilt (`plan`). Bis zur Hälfte der Fragen locken in einen Fehler aus
 Ohne Eintrag ist die Ursache `art.fehler` und gilt nur in dieser Art. `fehlerZu(art, ursachen)` liefert umgekehrt
 die Denkfehler einer Art zu den Ursachen.
 
-| Ursache | Denkfehler bei Zahlen | bei Zerlegen und Ergänzen | bei Plus und Minus | Wurzel |
-| --- | --- | --- | --- | --- |
-| `null_platzhalter` | `nullen`, `null_vergessen`, `zu_viele_nullen` | `nullen` (60 → 6) | `nullen` (402 → 42) | Zahlen Stufe 4 |
-| `zahlendreher` | `vertauscht` bei Stellenwert, Zahlwort und Hunderterfeld | | | Zahlen Stufe 3 |
-| `um_eins` | `um_eins` | `um_eins` | `um_eins` (bis 20) | Zahlen Stufe 1 |
-| `stellen_einzeln` | | `jede_stelle_zehn` (37 + 73 = 100) | | Zerlegen Stufe 3 (Entscheidung 69) |
-| `uebertrag` | | | `ohne_uebertrag` (47 + 8 = 45) | Plus und Minus Stufe 3 (Entscheidungen 71 und 72) |
-| `kleiner_von_groesser` | | | `kleiner_von_groesser` (53 − 8 = 55) | Plus und Minus Stufe 3 (Entscheidungen 71 und 72) |
+| Ursache | Denkfehler bei Zahlen | bei Zerlegen und Ergänzen | bei Plus und Minus | bei Tausch, Umkehr, Nachbar | Wurzel |
+| --- | --- | --- | --- | --- | --- |
+| `null_platzhalter` | `nullen`, `null_vergessen`, `zu_viele_nullen` | `nullen` (60 → 6) | `nullen` (402 → 42) | | Zahlen Stufe 4 |
+| `zahlendreher` | `vertauscht` bei Stellenwert, Zahlwort und Hunderterfeld | | | | Zahlen Stufe 3 |
+| `um_eins` | `um_eins` | `um_eins` | `um_eins` (bis 20) | | Zahlen Stufe 1 |
+| `stellen_einzeln` | | `jede_stelle_zehn` (37 + 73 = 100) | | | Zerlegen Stufe 3 (Entscheidung 69) |
+| `uebertrag` | | | `ohne_uebertrag` (47 + 8 = 45) | | Plus und Minus Stufe 3 (Entscheidungen 71 und 72) |
+| `kleiner_von_groesser` | | | `kleiner_von_groesser` (53 − 8 = 55) | | Plus und Minus Stufe 3 (Entscheidungen 71 und 72) |
+| `gleichheitszeichen` | | | | `gleichheitszeichen` (2 + 9 = 9 + 11) | Tausch, Umkehr, Nachbar Stufe 1 (Entscheidung 73) |
+| `ausgleich_richtung` | | | | `falsche_richtung` (15 − 9: 5 − 1) | Tausch, Umkehr, Nachbar Stufe 1 (Entscheidung 73) |
 
 `denkfehler(kind, ereignisse)` geht alle Stationen des Kindes der Reihe nach durch, über alle Arten und Stufen,
 und liefert je Ursache den Zustand:
