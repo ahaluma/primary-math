@@ -41,6 +41,7 @@ Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 149 Kanten (132 zwingend
 | `test/` | Tests mit `node:test` |
 | `beispiele/` | Kleine Skripte, die den Wald, Beispielkinder und Stationen zeigen |
 | `docs/modell.md` | Das Modell ausführlich |
+| `docs/entscheidungen.md` | Alle Entscheidungen mit Datum, wird bei jeder neuen Entscheidung sofort ergänzt |
 | `docs/datenmodell.md` | Das Datenmodell: was gespeichert wird und was abgeleitet |
 
 ## Loslegen
@@ -56,7 +57,15 @@ npm run stationen   # Beispiele, Hilfen und ein Stapel Fragen
 
 ## Offen
 
+Siehe auch [docs/entscheidungen.md](docs/entscheidungen.md).
+
+
 - Die Stufen für Klasse 4 sind ein Vorschlag, weil der Bildungsplan dort nur Themen nennt. Sie sollten mit
   einer Lehrkraft oder einem Hamburger Schulbuch abgeglichen werden.
 - Welche Kanten zwingend und welche nur empfohlen sind, sollte eine Lehrkraft prüfen.
 - Stationen gibt es bisher nur für Plus und Minus im Kopf und Zerlegen und Ergänzen.
+
+## Arbeitsweise
+
+Jede Entscheidung wird sofort dokumentiert: in `docs/entscheidungen.md` mit Datum, dazu in `docs/modell.md`
+oder `docs/datenmodell.md` und, wo nötig, im README. Code, Tests und Dokumentation ändern sich im selben Commit.
