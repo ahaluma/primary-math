@@ -1,6 +1,6 @@
 # Aufgabenwald: Modell der Abhängigkeiten
 
-Stand: 15. Dezember 2026, nach Entscheidung 63. Dies ist die eine vollständige Fassung des Modells (Entscheidung 60). Das Dokument [Aufgabenwald: Modell der Abhängigkeiten](https://claude.ai/artifact/NzvCYapVpbXuYUcZwCV6Fs) zeigt die Bilder und eine Kurzfassung und verweist für alles andere hierher.
+Stand: 15. Dezember 2026, nach Entscheidung 73. Dies ist die eine vollständige Fassung des Modells (Entscheidung 60). Das Dokument [Aufgabenwald: Modell der Abhängigkeiten](https://claude.ai/artifact/NzvCYapVpbXuYUcZwCV6Fs) zeigt die Bilder und eine Kurzfassung und verweist für alles andere hierher.
 
 ## Kurzfassung
 
@@ -317,6 +317,50 @@ Schritten: erst bis zum nächsten Zehner, dann weiter.“ (bis 20: „erst bis 1
 schriftlichen Rechnen wiederkommen. Ihre Wurzel ist Plus und Minus S3, bis 20 mit Übergang: Dort kommen sie zuerst
 vor (8 + 8 → 6, 13 − 8 → 15), und dort sind sie am einfachsten zu üben (Entscheidung 72). `test/plusminus.test.mjs` prüft die Einzelfälle,
 `npm run plusminus` zeigt je Stufe Beispiele, einen Stapel und die Hilfen.
+
+### Vierter Knoten: Tausch-, Umkehr-, Nachbaraufgaben
+
+Der vierte Knoten ist **Tausch-, Umkehr-, Nachbaraufgaben** (`beziehungen`), in `src/knoten/beziehungen.mjs`
+(Entscheidung 73). Sein Vorgänger ist Plus und Minus im Kopf (S2 für S1, S4 für S2), sein Nachfolger sind die
+Gleichungen mit Platzhaltern. Das Kind rechnet nicht neu, es nutzt eine Aufgabe, die es schon kennt. Die steht auf
+einer **Rechenkarte** (Bild `rechenkarte`, neu) über der Rechenzeile, wie eine Karte der Einspluseins-Tafel. Eine
+Variante ist eine Beziehung. Der Prüfer rechnet nach: bei Tausch a + b = b + Antwort, sonst a ± b = Antwort.
+
+| Stufe (Klasse) | Variante | Aufgaben | Karte | Hilfebild | Beispiel |
+| --- | --- | --- | --- | --- | --- |
+| S1 (K1) bis 20 | Tausch | 2 + 9 = 9 + ☐, die kleine Zahl zuerst, das Tauschen lohnt sich | keine | Zwanzigerfeld | 2 + 8 = 8 + ☐ |
+| | Umkehr | 13 − 5 = ☐ · 8 + 5 = ☐, immer über die 10 | 8 + 5 = 13 · 13 − 5 = 8 | Zwanzigerfeld | 11 − 3, Karte 8 + 3 = 11 |
+| | Nachbar | 6 + 7 aus 6 + 6 · 9 + 6 aus 10 + 6 · 15 − 9 aus 15 − 10 · 12 − 7 aus 12 − 6 | Verdoppeln ab 5 + 5, mit 10, Halbieren ab 10 | Zwanzigerfeld | 5 + 6, Karte 5 + 5 = 10 |
+| S2 (K2) bis 100 | Tausch | 6 + 47 = 47 + ☐ · 30 + 46 = 46 + ☐ | keine | Hunderterfeld | 4 + 31 = 31 + ☐ |
+| | Umkehr | 61 − 27 = ☐ · 34 + 27 = ☐, neu gerechnet mit Übergang | 34 + 27 = 61 · 61 − 27 = 34 | Hunderterfeld | 52 − 25, Karte 27 + 25 = 52 |
+| | Nachbar (Hilfsaufgabe) | 47 + 19 · 47 + 21 · 63 − 19 · 63 − 21, nicht + 11 | mit glattem Zehner: 47 + 20 = 67 | Rechenstrich mit zwei Sprüngen: + 20, dann − 1 | 30 + 19, Karte 30 + 20 = 50 |
+
+Nachbaraufgaben unterscheiden sich von der Karte immer um 1. Das ist hier der Kniff, keine Aufgabe, die ihn nicht
+zeigt. Was man ohne Karte rechnet, kommt nicht: 10 in der Zeile (10 + 9), Verdopplungen unter 5 + 5, Halbieren
+unter 10, zwei gleiche Zahlen (9 + 9), bis 100 die + 11. Eine Umkehraufgabe und ihre Karte bilden eine Zahlenfamilie:
+15 − 7 mit Karte 8 + 7 und 8 + 7 mit Karte 15 − 7 kommen nicht im selben Stapel (`text` ist die Familie).
+
+**Helfer.** Tausch: „Bei Plus darfst du die Zahlen tauschen. Das Ergebnis bleibt gleich.“, „Beide Seiten sind 11:
+2 + 9 = 9 + ?“, „2 + 9 = 9 + 2“. Umkehr: „Schau auf die Karte: Minus macht das Plus rückgängig.“, „8 + 5 = 13. Nimm
+die 5 wieder weg: 13 − 5 = ?“, „8 + 5 = 13, also 13 − 5 = 8“. Nachbar: „Nimm das Ergebnis der Karte. Eine Zahl ist um 1
+anders. Was ändert sich?“, „6 + 6 = 12. 7 ist 1 mehr als 6. Also 12 + 1 = ?“ oder beim Minus „63 − 20 = 43. Du nimmst
+1 weniger weg. Also 43 + 1 = ?“, „63 − 20 = 43, also 63 − 19 = 44“.
+
+**Denkfehler** (Hilfe 1 sagt den passenden Hinweis):
+
+| Denkfehler | Beispiel | Falle | Ursache |
+| --- | --- | --- | --- |
+| Gleichheitszeichen als „rechne aus“ | 2 + 9 = 9 + 11 | ja, bei jeder Tauschaufgabe | `gleichheitszeichen` (neu) |
+| abgeschrieben | 2 + 9 = 9 + 9 | nein | nur hier |
+| die Zahl, die weggeht | 13 − 5 → 5 (Karte 8 + 5 = 13) | nein | nur hier |
+| Rechenzeichen vertauscht | 13 − 5 → 18 | nein | nur hier |
+| Ergebnis der Karte übernommen | 6 + 7 → 12 | nein | nur hier |
+| in die falsche Richtung ausgeglichen | 15 − 9 → 4, 63 − 19 → 42 | ja, nur beim Minus mit geänderter zweiter Zahl; beim Plus schreibt niemand 6 + 7 = 11 | `ausgleich_richtung` (neu) |
+
+`gleichheitszeichen` kommt bei den Gleichungen mit Platzhaltern wieder (3 + ☐ = 8 → 11), `ausgleich_richtung` bei den
+Hilfsaufgaben im halbschriftlichen Rechnen (63 − 19 = 63 − 20 + 1). Beide haben ihre Wurzel in Stufe 1 dieses
+Knotens, wo sie zuerst vorkommen. `test/beziehungen.test.mjs` prüft die Einzelfälle, `npm run beziehungen` zeigt je
+Stufe Beispiele, einen Stapel und die Hilfen.
 
 ## Datenformat und Algorithmen
 

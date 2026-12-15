@@ -27,6 +27,13 @@ export const URSACHEN = {
     wurzel: { art: 'plusminus', stufe: 3 } },   // bis 20 mit Übergang, wo er zuerst vorkommt (Entscheidung 72)
   kleiner_von_groesser: { text: 'Beim Minus an jeder Stelle die kleinere Ziffer von der größeren abgezogen (53 − 8 = 55)',
     wurzel: { art: 'plusminus', stufe: 3 } },
+  // Tausch-, Umkehr-, Nachbaraufgaben (Entscheidung 73). Das Gleichheitszeichen als „rechne aus“ kommt bei den
+  // Gleichungen mit Platzhaltern wieder (3 + ☐ = 8 → 11), die falsche Richtung bei Hilfsaufgaben im halbschriftlichen
+  // Rechnen (63 − 19 = 63 − 20 + 1).
+  gleichheitszeichen: { text: 'Das Gleichheitszeichen als „rechne aus“ gelesen statt als „gleich viel“ (2 + 9 = 9 + 11)',
+    wurzel: { art: 'beziehungen', stufe: 1 } },
+  ausgleich_richtung: { text: 'Bei einer Nachbar- oder Hilfsaufgabe in die falsche Richtung ausgeglichen (15 − 9: 5 − 1 statt 5 + 1)',
+    wurzel: { art: 'beziehungen', stufe: 1 } },
 };
 
 // Welcher erkannte Denkfehler zu welcher Ursache gehört, je Art und Variante. '*' gilt für alle Varianten der Art.
@@ -45,6 +52,9 @@ export const ZUORDNUNG = {
   },
   plusminus: {
     '*': { um_eins: 'um_eins', nullen: 'null_platzhalter', ohne_uebertrag: 'uebertrag', kleiner_von_groesser: 'kleiner_von_groesser' },
+  },
+  beziehungen: {
+    '*': { gleichheitszeichen: 'gleichheitszeichen', falsche_richtung: 'ausgleich_richtung' },
   },
 };
 

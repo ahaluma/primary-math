@@ -384,6 +384,37 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
       finden“ zeigt nicht 11 + 6 = 71.
     → [modell.md](modell.md#dritter-knoten-plus-und-minus-im-kopf), [leitfaden.md](leitfaden.md#2-aufgaben)
 
+### Vierter Knoten: Tausch-, Umkehr-, Nachbaraufgaben (15. Dezember 2026)
+
+73. **Tausch-, Umkehr-, Nachbaraufgaben ist der vierte Knoten, gebaut nach dem Leitfaden und im Spiel wählbar.**
+    Er hängt an Plus und Minus im Kopf (S2 und S4) und ist Vorgänger der Gleichungen mit Platzhaltern. Gewählt, weil
+    er in Klasse 1 liegt und direkt nach Plus und Minus kommt; das README nannte ihn als nächsten.
+    - Zwei Stufen wie im Wald, bis 20 und bis 100, je drei Varianten: Tausch (2 + 9 = 9 + ☐), Umkehr (Karte
+      8 + 5 = 13, dann 13 − 5 = ☐) und Nachbar (Karte 6 + 6 = 12, dann 6 + 7 = ☐; bis 100 die Hilfsaufgabe mit
+      glattem Zehner, Karte 47 + 20 = 67, dann 47 + 19 = ☐).
+    - Neues Bild `rechenkarte`: die bekannte Aufgabe mit Ergebnis, in der Frage über der Rechenzeile. Die Rechenzeile
+      allein fasst nur 7 Teile, für zwei Aufgaben reicht das nicht. Grenze 1 000 000, größte Zahl die größte der Karte.
+    - Die Rechenzeile der Tauschaufgabe ist „2 + 9 = 9 + ☐“. So prüft der Prüfer die Beziehung selbst, und das
+      Gleichheitszeichen heißt „gleich viel“. Anweisung „Ergänze die Tauschaufgabe.“, sonst „Rechne mit der
+      Umkehraufgabe.“ und „Rechne mit der Nachbaraufgabe.“, beide Verben stehen schon in der Liste.
+    - Nur Aufgaben, bei denen die Beziehung hilft: Tausch mit der kleinen Zahl zuerst (bis 100 Einer oder ein glatter
+      Zehner, 6 + 47, 30 + 46; deshalb ist die Lösung dort nie zweistellig mit Einern), Umkehr bis 20 immer
+      über die 10 und bis 100 mit Übergang, Nachbar um Kernaufgaben ab 10 (5 + 5, 10 + 6, 12 − 6), keine 10 in der
+      Zeile, keine zwei gleichen Zahlen, bis 100 keine + 11. Nachbaraufgaben sind immer um 1 anders als die Karte;
+      das ist ihr Kniff und keine Ausnahme von Entscheidung 72. Eine Umkehraufgabe und ihre Gegenrichtung kommen nicht
+      im selben Stapel (`text` ist die Zahlenfamilie).
+    - Hilfebilder mit Hilfe 2: Zwanzigerfeld bis 20, Hunderterfeld bis 100, bei der Hilfsaufgabe der Rechenstrich mit
+      zwei Sprüngen (+ 20, dann − 1). Dafür springt der `sprungstrich` jetzt je Schritt in dessen Richtung; vorher
+      gingen alle Schritte nach links, sobald einer negativ war. Im Browser geprüft.
+    - Denkfehler: Gleichheitszeichen als „rechne aus“ (2 + 9 = 9 + 11), abgeschrieben, die Zahl, die weggeht
+      (13 − 5 → 5), Rechenzeichen, Ergebnis der Karte übernommen (6 + 7 → 12) und falsche Richtung (15 − 9 → 4).
+      Fallen sind nur das Gleichheitszeichen (jede Tauschaufgabe) und die falsche Richtung beim Minus mit geänderter
+      zweiter Zahl, weil Kinder dort genau diesen Fehler machen. Beim Plus schreibt niemand 6 + 7 = 11.
+    - Neue Ursachen `gleichheitszeichen` und `ausgleich_richtung` mit Wurzel in Stufe 1 dieses Knotens. Sie kommen bei
+      den Gleichungen mit Platzhaltern (3 + ☐ = 8 → 11) und den Hilfsaufgaben im halbschriftlichen Rechnen wieder.
+      Beide stehen im Bericht für Eltern.
+    → [modell.md](modell.md#vierter-knoten-tausch--umkehr--nachbaraufgaben), [leitfaden.md](leitfaden.md#5-bilder-material-wie-im-schulbuch)
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

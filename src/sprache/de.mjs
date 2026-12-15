@@ -34,6 +34,8 @@ const stellen = (st) => st.map((s) => stelle(s.z, s.k)).join(' ');
 const KUERZEL = { 1: 'E', 10: 'Z', 100: 'H', 1000: 'T', 10000: 'ZT', 100000: 'HT' };
 const WERT = { E: 1, Z: 10, H: 100, T: 1000, ZT: 10000, HT: 100000 };
 const punkte = (n) => (n === 1 ? '1 Punkt' : `${n} Punkte`);
+// Eine Aufgabe der Rechenkarte als Text: { a, b, minus, c } → „8 + 5 = 13“
+const rechnung = ({ a, b, minus, c }) => `${zahl(a)} ${minus ? '−' : '+'} ${zahl(b)} = ${zahl(c)}`;
 const werteDerStellen = (st) => st.map((s) => zahl(s.z * WERT[s.k]));
 
 // Vorlese-Fassung eines Textes für die Sprachausgabe (Klasse 1): Zeichen und Stellenkürzel als Wörter,
@@ -222,6 +224,32 @@ export const de = {
     'plusminus.fehler.um_eins': () => 'Zähle noch einmal. Die Startzahl zählt nicht mit.',
     'plusminus.fehler.nullen': () => 'Prüfe die Nullen: Jede Stelle braucht eine Ziffer, auch wenn sie leer ist.',
 
+    // Tausch-, Umkehr-, Nachbaraufgaben (Entscheidung 73). Die bekannte Aufgabe steht auf der Rechenkarte (karte).
+    'beziehungen.anweisung.tausch': () => 'Ergänze die Tauschaufgabe.',
+    'beziehungen.anweisung.umkehr': () => 'Rechne mit der Umkehraufgabe.',
+    'beziehungen.anweisung.nachbar': () => 'Rechne mit der Nachbaraufgabe.',
+    'beziehungen.weg.tausch.1': () => 'Bei Plus darfst du die Zahlen tauschen. Das Ergebnis bleibt gleich.',
+    'beziehungen.weg.tausch.2': ({ a, b, summe }) => `Beide Seiten sind ${summe}: ${a} + ${b} = ${b} + ?`,
+    'beziehungen.weg.tausch.3': ({ a, b }) => `${a} + ${b} = ${b} + ${a}`,
+    'beziehungen.weg.umkehr.1': ({ minus }) => (minus ? 'Schau auf die Karte: Minus macht das Plus rückgängig.'
+      : 'Schau auf die Karte: Plus macht das Minus rückgängig.'),
+    'beziehungen.weg.umkehr.2': ({ a, b, minus, karte }) => `${rechnung(karte)}. ${minus ? `Nimm die ${b} wieder weg` : `Leg die ${b} wieder dazu`}: `
+      + `${a} ${minus ? '−' : '+'} ${b} = ?`,
+    'beziehungen.weg.umkehr.3': ({ a, b, c, minus, karte }) => `${rechnung(karte)}, also ${a} ${minus ? '−' : '+'} ${b} = ${c}`,
+    'beziehungen.weg.nachbar.1': () => 'Nimm das Ergebnis der Karte. Eine Zahl ist um 1 anders. Was ändert sich?',
+    'beziehungen.weg.nachbar.2': ({ karte, alt, neu, wirkung, wegNehmen }) => `${rechnung(karte)}. `
+      + (wegNehmen ? `Du nimmst 1 ${neu > alt ? 'mehr' : 'weniger'} weg.` : `${neu} ist 1 ${neu > alt ? 'mehr' : 'weniger'} als ${alt}.`)
+      + ` Also ${karte.c} ${wirkung > 0 ? '+' : '−'} 1 = ?`,
+    'beziehungen.weg.nachbar.3': ({ a, b, c, minus, karte }) => `${rechnung(karte)}, also ${a} ${minus ? '−' : '+'} ${b} = ${c}`,
+    'beziehungen.fehler.gleichheitszeichen': () => 'Das Gleichheitszeichen heißt: Links und rechts ist gleich viel.',
+    'beziehungen.fehler.abgeschrieben': () => 'Rechts stehen dieselben Zahlen wie links, nur getauscht.',
+    'beziehungen.fehler.andere_zahl': ({ b }) => `Die ${b} nimmst du weg. Es bleibt die andere Zahl von der Karte.`,
+    'beziehungen.fehler.rechenzeichen': () => 'Schau auf das Rechenzeichen: Plus heißt dazu, Minus heißt weg.',
+    'beziehungen.fehler.wie_karte': () => 'Eine Zahl ist anders als auf der Karte. Also ändert sich das Ergebnis.',
+    'beziehungen.fehler.falsche_richtung': ({ groesser, wegNehmen }) => (wegNehmen
+      ? (groesser ? 'Nimmst du weniger weg, bleibt mehr übrig.' : 'Nimmst du mehr weg, bleibt weniger übrig.')
+      : `Prüfe die Richtung: Das Ergebnis wird ${groesser ? 'größer' : 'kleiner'} als auf der Karte.`),
+
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',
     'app.waehle_stufe': () => 'Wähle eine Stufe.',
@@ -345,6 +373,8 @@ export const de = {
     'bericht.ursache.um_eins': () => 'Verzählt sich um eins.',
     'bericht.ursache.uebertrag': () => 'Vergisst beim Plusrechnen den Übergang über den Zehner (47 + 8 = 45).',
     'bericht.ursache.kleiner_von_groesser': () => 'Zieht beim Minusrechnen die kleine Ziffer von der großen ab (53 − 8 = 55).',
+    'bericht.ursache.gleichheitszeichen': () => 'Liest das Gleichheitszeichen als „rechne aus“ (2 + 9 = 9 + 11).',
+    'bericht.ursache.ausgleich_richtung': () => 'Gleicht bei einer Nachbaraufgabe in die falsche Richtung aus (15 − 9: 5 − 1 statt 5 + 1).',
     'bericht.ursache.stellen_einzeln': () => 'Ergänzt jede Stelle für sich zu 10 (37 + 73 = 100).',
     'bericht.zustand.vermutet': () => 'einmal aufgefallen',
     'bericht.zustand.erkannt': ({ gezeigt }) => `${gezeigt}-mal aufgefallen, wird gezielt geübt`,
