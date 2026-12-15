@@ -238,7 +238,7 @@ export function pruefe(modul, aufgabe, antwort) {
 }
 
 // Helfer in drei Stufen (Entscheidung 52): 1 der Weg ohne Ergebnis, davor der gezielte Satz zum erkannten
-// Denkfehler; 2 der erste Schritt mit den echten Zahlen, am Ende „?“; 3 die Lösung (dann zählt 'loesung').
+// Denkfehler; 2 der erste Schritt mit den echten Zahlen, am Ende „?“; 3 die Lösung, nach dem dritten Fehlversuch.
 // Module mit drei Schritten im Rechenweg liefern genau das. Ältere Entwürfe mit zwei Schritten: 1 nur der
 // Hinweis zum Fehler, 2 ihr erster Schritt, 3 ihr zweiter.
 export function hilfe(modul, aufgabe, n, fehlerart, sprache) {
@@ -268,7 +268,9 @@ export function knoepfe(modul, aufgabe, z, wieviele = 3) {
 export const DARSTELLUNG = {
   maxWoerter: 6,          // Anweisung: Verb zuerst, höchstens 6 Wörter
   maxZeilenTeile: 7,      // Rechenzeile passt hochkant in eine Zeile
-  bilder: { zehnerfeld: 10, zwanzigerfeld: 20, hunderterfeld: 100, rechenstrich: 100, stellenwerttafel: 1000000, stellenmaterial: 999, zahlkarten: 1000000, muenzen: 20, uhr: 1, plaettchen: 20 },
+  bilder: { zehnerfeld: 10, zwanzigerfeld: 20, hunderterfeld: 100, rechenstrich: 100, stellenwerttafel: 1000000, stellenmaterial: 999, zahlkarten: 1000000, plaettchen: 20 },
+  // Geplant (Leitfaden Abschnitt 5): zahlenstrahl, punktefeld, uhr, muenzen. Ein neuer Typ braucht seine Grenze
+  // hier und seine Zeichnung in app/spiel.mjs.
 };
 export function pruefeDarstellung(modul, aufgabe) {
   const d = modul.darstellung(aufgabe), probleme = [];
@@ -287,6 +289,9 @@ export function pruefeDarstellung(modul, aufgabe) {
     if (grenze === undefined) probleme.push(`Unbekanntes Bild ${b.typ}`);
     else if ((b.da ?? 0) + (b.dazu ?? 0) + (b.leer ?? 0) > grenze) probleme.push(`Bild ${b.typ} zu groß`);
   }
+  // Ein Hilfebild zeigt den Weg, rechnet aber nichts fertig aus: Eine Stellenwerttafel als Hilfe bleibt leer.
+  if (d.bildAlsHilfe?.typ === 'stellenwerttafel' && (d.bildAlsHilfe.ziffern ?? []).some((z) => z !== null && z !== undefined))
+    probleme.push('Stellenwerttafel als Hilfebild ist nicht leer');
   // Vollständig: Die Aufgabe muss mit dem Gezeigten lösbar sein; das Kind tippt die Antwort in die Felder.
   // Probe: Setzt man die Lösung in die Felder, muss istRichtig gelten.
   const antwort = antwortteile === 1 ? aufgabe.loesung : aufgabe.loesung;
@@ -296,22 +301,26 @@ export function pruefeDarstellung(modul, aufgabe) {
 
 // ---------- Regeln für die Hilfen, für jede Frage prüfbar (Leitfaden: docs/leitfaden.md) ----------
 // Gilt für jeden Knoten unter src/knoten/. Die Entwürfe Plus und Minus und Zerlegen oben erfüllen sie noch nicht.
-//   - drei Schritte: der Weg ohne Ergebnis, der erste Schritt mit den echten Zahlen und „?“, die Lösung
-//   - Hilfe 1 nennt nie das Ergebnis (einzelne Ziffern und Stufenzahlen 10, 100, 1000 ausgenommen)
-//   - die Lösung endet mit dem Ergebnis
+//   - drei Schritte: der Weg ohne Ergebnis, der erste Schritt mit den echten Zahlen und „?“ am Ende, die Lösung
+//   - Hilfe 1 nennt keine Zahl der Lösung, auch keine einzelne Ziffer. Ausgenommen sind nur die Stufenzahlen
+//     1, 10, 100 und 1000, die in jeder Erklärung vorkommen („um 1 größer“, „10 Zehner sind 1 Hunderter“).
+//     Eine Ziffer innerhalb einer größeren Zahl zählt nicht (die 8 in 483).
+//   - die Lösung nennt jede Zahl der Lösung und endet mit der letzten
 //   - Stellen wie im Schulbuch: 4Z 1E, nie 4 Z 1 E
 //   - jeder Denkfehler hat einen gezielten Satz
+// Geprüft wird in jeder Sprache, für die es einen Katalog gibt.
 const ohneLuecken = (t) => String(t).replace(/(\d) (?=\d{3}(\D|$))/g, '$1');
 const STELLE_GETRENNT = /\d (E|Z|H|T|ZT|HT)(\s|$|[.,:;])/;
+const STUFENZAHLEN = [1, 10, 100, 1000];
+const nennt = (text, n) => new RegExp(`(^|[^\\d])${n}([^\\d]|$)`).test(ohneLuecken(text));
 export function pruefeHilfen(modul, aufgabe, sprache = 'de') {
   const probleme = [], schritte = modul.rechenweg(aufgabe).map((x) => sage(x, sprache));
   if (schritte.length !== 3) return [`Rechenweg hat ${schritte.length} statt 3 Schritte`];
-  const [weg, erster, loesung] = schritte.map(String), l = aufgabe.loesung;
-  const ergebnis = ohneLuecken(Array.isArray(l) ? l.join(' < ') : l);
-  const genannt = new RegExp(`(^|\\D)${ergebnis}(\\D|$)`).test(ohneLuecken(weg));
-  if (genannt && !/^\d$/.test(ergebnis) && ![10, 100, 1000].includes(l)) probleme.push(`Hilfe 1 nennt das Ergebnis: ${weg}`);
-  if (!erster.includes('?')) probleme.push(`Hilfe 2 endet nicht offen: ${erster}`);
-  const letzte = String([l].flat().at(-1));
+  const [weg, erster, loesung] = schritte.map(String), teile = [aufgabe.loesung].flat();
+  for (const n of teile) if (!STUFENZAHLEN.includes(n) && nennt(weg, n)) probleme.push(`Hilfe 1 nennt ${n} aus der Lösung: ${weg}`);
+  if (!erster.trim().endsWith('?')) probleme.push(`Hilfe 2 endet nicht offen mit „?“: ${erster}`);
+  for (const n of teile) if (!nennt(loesung, n)) probleme.push(`Lösung nennt ${n} nicht: ${loesung}`);
+  const letzte = String(teile.at(-1));
   if (!ohneLuecken(loesung).replace(/[.!]$/, '').endsWith(letzte)) probleme.push(`Lösung endet nicht mit ${letzte}: ${loesung}`);
   for (const t of schritte) if (STELLE_GETRENNT.test(t)) probleme.push(`Stelle getrennt geschrieben: ${t}`);
   for (const f of modul.fehler(aufgabe)) if (!f.hinweis || !String(sage(f.hinweis, sprache)).trim()) probleme.push(`Denkfehler ${f.art} ohne Satz`);

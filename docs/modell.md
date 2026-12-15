@@ -155,7 +155,7 @@ So sieht man auch Kinder, die vorgreifen. Ein Kind in Klasse 2 kann bei Klasse 1
 | **Lösungen** `loesungen(z, stufe, variante, n)` | n Lösungen, die zur Stufe passen. Hier beginnt der Erzeuger. |
 | **Aufgabe** `aufgabe(z, lösung, stufe, variante)` | Die Frage, rückwärts aus der Lösung gebaut, nur als Daten. Mit demselben Startwert entsteht derselbe Stapel. |
 | **Prüfer** `istRichtig(aufgabe, antwort)` | Erfüllt die gewählte Antwort die Bedingung der Aufgabe? Dazu kommt `fehler(aufgabe)`, die Liste typischer Denkfehler. Daraus sagt der Prüfer bei einer falschen Antwort, welcher Fehler es vermutlich war. |
-| **Helfer** `rechenweg(aufgabe)` | Die Schritte zu der Lösung, aus der die Aufgabe gebaut wurde, in drei Hilfen (Entscheidung 52): Hilfe 1 ist der Weg ohne Ergebnis, davor ein gezielter Satz, wenn ein typischer Fehler erkannt wird. Hilfe 2 ist der erste Schritt mit den echten Zahlen, der letzte bleibt offen („?“). Hilfe 3 ist die Lösung, der kurze Weg mit dem Ergebnis. Nach Hilfe 3 zählt die Antwort nie als richtig. |
+| **Helfer** `rechenweg(aufgabe)` | Die Schritte zu der Lösung, aus der die Aufgabe gebaut wurde, in drei Hilfen (Entscheidung 52): Hilfe 1 ist der Weg ohne Ergebnis, davor ein gezielter Satz, wenn ein typischer Fehler erkannt wird. Hilfe 2 ist der erste Schritt mit den echten Zahlen, der letzte bleibt offen („?“). Hilfe 3 ist die Lösung, der kurze Weg mit dem Ergebnis. Sie kommt erst nach dem dritten Fehlversuch, danach ist die Frage zu Ende und zählt als falsch (Entscheidung 55). |
 | **Beispiel** `einfachste(stufe, variante)` | Die einfachste Aufgabe der Stufe, vollständig vorgerechnet. Sie zählt nie. Gezeigt wird sie als „So geht das“: die Aufgabe mit eingetragener Lösung, darunter Hilfe 2 und die Lösung (Entscheidung 53). |
 | **Knöpfe** | Nur bei Aufgaben mit genau einer Lösung: die richtige Antwort, dazu die typischen Fehler als falsche Knöpfe. |
 
@@ -182,12 +182,13 @@ Das Spiel läuft hochkant. Die 10 Fragen einer Station kommen einzeln nacheinand
 
 **Im Spiel** (`app/`, Entscheidungen 44 bis 48) zeichnet `app/spiel.mjs` genau diese vier Teile: Anweisung mit
 Knopf zum Vorlesen, Bild, Rechenzeile mit antippbaren Feldern und unten den Ziffernblock mit Löschen und Fertig.
-Darüber liegen die Knöpfe „Hilfe“ und „Beispiel“. Der Ablauf einer Station steht in `app/ablauf.mjs`: Jede falsche
+Darüber liegt der Knopf „Beispiel“. Der Ablauf einer Station steht in `app/ablauf.mjs`: Jede falsche
 Antwort bringt die nächste Hilfe, das Kind gibt höchstens dreimal ab: nach der ersten Hilfe 1 (mit gezieltem Satz
 davor, wenn ein Denkfehler erkannt wird), nach der zweiten Hilfe 2 mit dem Hilfebild, nach der dritten steht die
-Lösung und die Frage zählt als `falsch`. Der Knopf „Hilfe“ holt die nächste Stufe auch ohne Antwort. Kommt eine
+Lösung und die Frage zählt als `falsch`. Vor dem ersten Fehlversuch ist keine Hilfe zu sehen, einen Knopf „Hilfe“
+gibt es nicht (Entscheidung 55). In Klasse 1 liest das Spiel die Anweisung von selbst vor. Kommt eine
 Variante in der Sitzung zum ersten Mal dran, steht vor der Frage „So geht das“ mit dem Beispiel, danach führt
-„Jetzt ich“ zur Frage. Eine Frage endet mit `ohne`, `mit`, `loesung` oder `falsch` wie in der Station. Stellen schreibt das Spiel wie im Schulbuch zusammen: 4Z 1E (Entscheidung 50). Das alles gilt für jeden Knoten, siehe [Leitfaden](leitfaden.md).
+„Jetzt ich“ zur Frage. Eine Frage endet mit `ohne`, `mit` oder `falsch` wie in der Station. Stellen schreibt das Spiel wie im Schulbuch zusammen: 4Z 1E (Entscheidung 50). Das alles gilt für jeden Knoten, siehe [Leitfaden](leitfaden.md).
 
 ### Erster Knoten: Zahlen darstellen und ordnen
 
@@ -202,8 +203,8 @@ Aufgabenform mit eigenem Rechenweg. Der Erzeuger zieht zuerst die Lösung und ba
 | Stufe (Klasse) | Varianten | Lösung zuerst, dann die Frage | Bild | Beispiel (einfachste Aufgabe) |
 | --- | --- | --- | --- | --- |
 | S1 (K1) bis 10 | Menge zählen · Zahlbild · Zahlenreihe | Anzahl 1 bis 10 → Plättchen ungeordnet im 4×4-Raster, Zehnerfeld, Reihe vor- oder rückwärts mit Lücke | immer | 3 Plättchen · 6 im Zehnerfeld (5 und 1) · 1, 2, ☐, 4 |
-| S2 (K1) bis 20 | Stellenwert · Vorgänger und Nachfolger · Ordnen | 10 bis 20 → 1Z 4E = ☐ · ☐, 14, ☐ · drei Zahlen | Zwanzigerfeld als Hilfe (Vorgänger), Zehnerstange und Einerpunkte als Hilfe (Stellenwert) | 1Z 2E · ☐, 12, ☐ · 12 < 13 < 21 |
-| S3 (K2) bis 100 | Hunderterfeld · Stellenwert · Nachbarzehner · Ordnen | 21 bis 100 → Zehnerstreifen und Einer · 4Z 7E · ☐ < 47 < ☐ · Zahlendreher 47, 74 | Hunderterfeld, Stellenwerttafel, als Hilfe Rechenstrich und Zehnerstangen mit Einerpunkten | 23 · 2Z 3E · 20 < 25 < 30 · 12 < 21 < 22 |
+| S2 (K1) bis 20 | Stellenwert · Vorgänger und Nachfolger · Ordnen | 10 bis 20 → 1Z 4E = ☐ · ☐, 14, ☐ · drei Zahlen | Zwanzigerfeld als Hilfe (Vorgänger), Zehnerstange und Einerpunkte als Hilfe (Stellenwert) | 1Z 2E · ☐, 12, ☐ · 12 < 13 < 14 |
+| S3 (K2) bis 100 | Hunderterfeld · Stellenwert · Nachbarzehner · Ordnen | 21 bis 100 → Zehnerstreifen und Einer · 4Z 7E · ☐ < 47 < ☐ · Zahlendreher 47, 74 | Hunderterfeld, Stellenwerttafel, als Hilfe Rechenstrich und Zehnerstangen mit Einerpunkten | 23 · 2Z 3E · 20 < 25 < 30 · 23 < 32 < 33 |
 | S4 (K3) bis 1000 | Stellenwert · Stelle ablesen · Nachbarhunderter · Bündeln · Ordnen | 4H 0Z 7E · Z in 483 · ☐ < 483 < ☐ · 34Z = ☐, 10H = ☐ (Stufenzahlen) · 342, 324, 432 | Stellenwerttafel, beim Stellenwert Hunderterplatten, Zehnerstangen und Einerpunkte als Hilfe | 205 · Z in 123 · 200 < 250 < 300 · 12Z = 120 · 123 < 132 < 213 |
 | S5 (K4) bis 1 000 000 | Stellenwert bis HT · Stelle ablesen · Zahlwort · Ordnen | 30 040 aus der Tafel · ZT in 30 719 · „dreihundertvierzigtausendfünfhundert“ = ☐ · 34 327, 33 427, 34 427 | Stellenwerttafel, leer als Hilfe | 30 040 · T in 12 345 · zweitausend · 12 000 < 12 100 < 21 000 |
 
@@ -229,7 +230,8 @@ dazwischen“. „0407“, „340 500“ und Devanagari-Ziffern wie „४०७
 **Helfer.** Je Variante drei Meldungen `zahlen.weg.<variante>.1` bis `.3`: der Weg ohne Ergebnis, der erste
 Schritt mit den echten Zahlen und „?“ am Ende (etwa „1Z = 10, 8E = 8. Zusammen: 10 + 8 = ?“), die Lösung
 („10 + 8 = 18“). Ein Bild, das erst
-als Hilfe kommt, zeigt die Lösung nicht schon fertig: Beim Bündeln und beim Zahlwort ist die Stellenwerttafel leer.
+als Hilfe kommt, zeigt die Lösung nicht schon fertig: Eine Stellenwerttafel als Hilfebild ist immer leer, beim
+Bündeln, beim Zahlwort, beim Ablesen einer Stelle und bei den Nachbarhundertern (Entscheidung 56).
 
 **Mehrsprachig.** Alles, was das Kind liest, ist eine Meldung `{ id, werte }`: Anweisung, Hilfen, Fehlerhinweise,
 Stellenkürzel (Z, E heißen im Englischen T, O) und das Zahlwort. Der deutsche Katalog `src/sprache/de.mjs` macht
