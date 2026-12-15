@@ -179,6 +179,7 @@ export const de = {
     'app.wer_spielt': () => 'Wer spielt?',
     'app.wechseln': () => 'Wechseln',
     'app.eltern': () => 'Für Eltern',
+    'app.eltern_sicherung': () => 'Für Eltern: Sicherung fällig',
 
     // Elternseite (Entscheidung 66). Die Eltern sehen die Sprache des Geräts; bisher gibt es nur Deutsch.
     'eltern.titel': () => 'Für Eltern',
@@ -212,6 +213,13 @@ export const de = {
     'eltern.sicherung_laden': () => 'Aus Datei laden',
     'eltern.sicherung_ersetzt': () => 'Laden ersetzt alle Kinder und Stationen auf diesem Gerät durch die aus der Datei.',
     'eltern.sicherung_geladen': ({ kinder, ereignisse }) => `Geladen: ${kinder} ${kinder === 1 ? 'Kind' : 'Kinder'}, ${ereignisse} Einträge.`,
+    'eltern.sicherung_gespeichert': () => 'Die Sicherung ist gespeichert. Am besten an einem zweiten Ort ablegen, etwa in einer Cloud oder per Mail an sich selbst.',
+    'eltern.sicherung_faellig': ({ neu, zuletzt }) => `${neu} neue Stationen ${zuletzt ? `seit der letzten Sicherung am ${zuletzt.split('-').reverse().join('.')}` : 'und noch keine Sicherung'}. Jetzt sichern?`,
+    'eltern.installieren': () => 'Auf den Startbildschirm',
+    'eltern.installieren_warum': () => 'Installiert startet das Spiel wie eine App, läuft ohne Internet, und der Browser löscht die Stationen nicht von sich aus.',
+    'eltern.installieren_knopf': () => 'Installieren',
+    'eltern.installieren_ios': () => 'In Safari auf das Teilen-Symbol tippen (oder auf „…“ und dann „Teilen“), dann „Zum Home-Bildschirm“ wählen.',
+    'eltern.installieren_andere': () => 'Im Menü des Browsers (⋮) „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.',
     'eltern.sicherung_kaputt': () => 'Die Datei passt nicht. Es wurde nichts geändert.',
 
     // Bericht für Eltern

@@ -8,7 +8,7 @@
 import { zahlenModul, ZAHLEN } from '../src/knoten/zahlen.mjs';
 import { sage, kataloge, meldung } from '../src/sprache/index.mjs';
 import { neueRunde, aktuelleFrage, antworte, hilfebildZeigen, beispiel, vollstaendig, zaehle, frageGezeigt, alsStation } from './ablauf.mjs';
-import { oeffne, kindVon, kinderVon, waehleKind, merkeStation, gekonnteStufe, anpassungFuer } from './speicher.mjs';
+import { oeffne, sicherungFaellig, kindVon, kinderVon, waehleKind, merkeStation, gekonnteStufe, anpassungFuer } from './speicher.mjs';
 import { sperre, kindFormular } from './eltern.mjs';
 
 const SPRACHE = 'de';
@@ -121,7 +121,14 @@ function zeile(d, felder, { aktivesFeld = -1, beimTippen } = {}) {
 function zeige(...inhalt) { wurzel.replaceChildren(...inhalt); }
 
 // Für die Elternseite: die Helfer dieser Datei und der Weg zurück ins Spiel.
-const umgebung = { el, zeige, t, ablage, speicher, zumSpiel: () => stufenwahl() };
+// angebot: das Ereignis beforeinstallprompt, wenn der Browser das Installieren anbietet (Chrome, Edge, Android).
+let angebot = null;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); angebot = e; });
+addEventListener('appinstalled', () => { angebot = null; });
+const umgebung = { el, zeige, t, ablage, speicher, zumSpiel: () => stufenwahl(), angebot: () => angebot };
+// Der Link zur Elternseite sagt dazu, wenn eine Sicherung fällig ist (Entscheidung 67).
+const elternLink = () => el('button', { class: 'klein eltern-link', onclick: () => sperre(umgebung) },
+  t(sicherungFaellig(ablage, speicher).faellig ? 'app.eltern_sicherung' : 'app.eltern'));
 const aktivesKind = () => kindVon(speicher, ablage);
 
 // Mehrere Kinder, keins gewählt: Wer spielt? Dazu der Weg zur Elternseite.
@@ -130,7 +137,7 @@ function werSpielt() {
     el('h1', {}, t('app.titel')),
     el('p', {}, t('app.wer_spielt')),
     el('div', { class: 'liste' }, kinderVon(speicher).map((k) => el('button', { class: 'gross', onclick: () => { waehleKind(ablage, k.id); stufenwahl(); } }, k.name))),
-    el('button', { class: 'klein eltern-link', onclick: () => sperre(umgebung) }, t('app.eltern'))));
+    elternLink()));
 }
 
 // Gekonnte Stufen sind markiert, die erste nicht gekonnte ist hervorgehoben. Wählen darf das Kind jede Stufe.
@@ -153,7 +160,7 @@ function stufenwahl() {
     el('strong', {}, t('app.stufe', { n: i + 1 })), el('span', {}, t('app.klasse', { k: e.klasse })),
     el('small', {}, t('wald.stufe', { art: 'zahlen', stufe: i + 1 })),
     i + 1 <= gekonnt ? el('em', {}, '✓ ', t('app.gekonnt')) : i === gekonnt ? el('em', {}, t('app.weiter_hier')) : null))),
-    el('button', { class: 'klein eltern-link', onclick: () => sperre(umgebung) }, t('app.eltern'))));
+    elternLink()));
 }
 
 function starte(stufe) {

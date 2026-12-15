@@ -104,3 +104,37 @@ test('Installierbar und offline: Manifest, Symbole und jede Datei im Service Wor
   const spiel = await readFile(new URL('app/spiel.mjs', wurzel), 'utf8');
   assert.match(spiel, /serviceWorker\.register\('sw\.js'\)/);
 });
+
+test('Erinnerung an die Sicherung: nach 10 neuen Stationen und 7 Tagen (Entscheidung 67)', async () => {
+  const { sicherungFaellig, merkeSicherung, ERINNERN } = await import('../app/speicher.mjs');
+  const ablage = neueAblage(), s = oeffne(ablage);
+  const mia = legeKindAn(ablage, s, { name: 'Mia', klasse: 1 }, '2026-12-01');
+  const station = () => merkeStation(ablage, s, mia, { art: 'zahlen', stufe: 1, seed: 1, fragen: fragen(10, 0) });
+  for (let i = 0; i < ERINNERN.stationen - 1; i++) station();
+  assert.equal(sicherungFaellig(ablage, s, '2026-12-01').faellig, false, '9 Stationen: noch nicht');
+  station();
+  assert.deepEqual(sicherungFaellig(ablage, s, '2026-12-01'), { faellig: true, neu: 10, zuletzt: null }, 'nie gesichert: nach 10 Stationen');
+  merkeSicherung(ablage, s, '2026-12-01');
+  for (let i = 0; i < 12; i++) station();
+  assert.equal(sicherungFaellig(ablage, s, '2026-12-05').faellig, false, '12 neue, aber erst 4 Tage');
+  assert.deepEqual(sicherungFaellig(ablage, s, '2026-12-08'), { faellig: true, neu: 12, zuletzt: '2026-12-01' });
+  // Laden aus einer Datei zählt als Sicherung
+  ladeSicherung(ablage, s, sicherung(s));
+  assert.equal(sicherungFaellig(ablage, s).faellig, false);
+  ablage.setItem('primary-math-sicherung', 'kaputt');
+  assert.equal(sicherungFaellig(ablage, s).neu, 22, 'kaputter Eintrag: wie nie gesichert');
+});
+
+test('Anleitung zum Installieren je Gerät (Entscheidung 67)', async () => {
+  const { wieInstallieren } = await import('../app/eltern.mjs');
+  const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1';
+  const ipad = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15';
+  const android = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36';
+  assert.equal(wieInstallieren({ ua: iphone }), 'ios');
+  assert.equal(wieInstallieren({ ua: ipad, touch: 5 }), 'ios', 'iPad meldet sich als Mac');
+  assert.equal(wieInstallieren({ ua: ipad, touch: 0 }), 'andere', 'echter Mac');
+  assert.equal(wieInstallieren({ ua: android, angebot: true }), 'knopf');
+  assert.equal(wieInstallieren({ ua: android }), 'andere');
+  assert.equal(wieInstallieren({ ua: iphone, standalone: true }), 'fertig');
+  for (const w of ['ios', 'andere']) assert.equal(typeof de.texte[`eltern.installieren_${w}`], 'function');
+});

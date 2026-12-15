@@ -2,7 +2,7 @@
 // Bericht je Kind. Getrennt von der Ansicht des Kindes, hinter einer kleinen Rechenaufgabe.
 // Gezeichnet wird mit den Helfern aus app/spiel.mjs (u: { el, zeige, t, ablage, speicher, zumSpiel }).
 // Was gespeichert wird, entscheidet app/speicher.mjs; was der Bericht zeigt, src/bericht.mjs.
-import { kinderVon, legeKindAn, aendereKind, loescheKind, sicherung, dateiname, ladeSicherung } from './speicher.mjs';
+import { kinderVon, legeKindAn, aendereKind, loescheKind, sicherung, dateiname, ladeSicherung, merkeSicherung, sicherungFaellig } from './speicher.mjs';
 import { lernstand, STARTS } from '../src/datenmodell.mjs';
 import { bericht } from '../src/bericht.mjs';
 
@@ -24,15 +24,44 @@ export function sperre(u, weiter = () => elternseite(u)) {
   feld.focus();
 }
 
+// Wie sich die App auf dem Startbildschirm installieren lässt (Entscheidung 67):
+// 'fertig' schon installiert, 'knopf' der Browser bietet es an (beforeinstallprompt), 'ios' über Teilen in Safari,
+// 'andere' über das Menü des Browsers.
+export function wieInstallieren({ ua = '', touch = 0, standalone = false, angebot = false } = {}) {
+  if (standalone) return 'fertig';
+  if (angebot) return 'knopf';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touch > 1)) return 'ios';
+  return 'andere';
+}
+
+function installieren(u) {
+  const { el, t } = u;
+  const weg = wieInstallieren({
+    ua: navigator.userAgent, touch: navigator.maxTouchPoints ?? 0, angebot: !!u.angebot?.(),
+    standalone: matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true,
+  });
+  if (weg === 'fertig') return null;
+  return [
+    el('h2', {}, t('eltern.installieren')),
+    el('p', {}, t('eltern.installieren_warum')),
+    weg === 'knopf'
+      ? el('button', { class: 'gross zweit', onclick: async () => { await u.angebot()?.prompt(); elternseite(u); } }, t('eltern.installieren_knopf'))
+      : el('p', {}, t(`eltern.installieren_${weg}`)),
+  ];
+}
+
 const kopf = (u, titel) => u.el('header', {},
   u.el('button', { class: 'klein', onclick: u.zumSpiel }, '‹ ', u.t('eltern.zum_spiel')),
   u.el('strong', {}, titel));
 
 export function elternseite(u, meldungText = null) {
-  const { el, zeige, t, speicher } = u, kinder = kinderVon(speicher);
+  const { el, zeige, t, speicher } = u, kinder = kinderVon(speicher), faellig = sicherungFaellig(u.ablage, speicher);
   zeige(el('main', { class: 'start eltern' },
     kopf(u, t('eltern.titel')),
     meldungText ? el('p', { class: `meldung ${meldungText.art}` }, meldungText.text) : null,
+    faellig.faellig && !meldungText ? el('div', { class: 'meldung erinnerung' },
+      el('p', {}, t('eltern.sicherung_faellig', faellig)),
+      el('button', { class: 'gross', onclick: () => herunterladen(u) }, t('eltern.sicherung_speichern'))) : null,
     el('h2', {}, t('eltern.kinder')),
     kinder.length ? null : el('p', {}, t('eltern.keine_kinder')),
     el('div', { class: 'liste' }, kinder.map((k) => {
@@ -51,7 +80,8 @@ export function elternseite(u, meldungText = null) {
     el('button', { class: 'gross zweit', onclick: () => herunterladen(u) }, t('eltern.sicherung_speichern')),
     el('p', { class: 'klein-text' }, t('eltern.sicherung_ersetzt')),
     el('label', { class: 'gross zweit datei' }, t('eltern.sicherung_laden'),
-      el('input', { type: 'file', accept: 'application/json,.json', onchange: (e) => hochladen(u, e.target.files?.[0]) }))));
+      el('input', { type: 'file', accept: 'application/json,.json', onchange: (e) => hochladen(u, e.target.files?.[0]) })),
+    installieren(u)));
 }
 
 // Anlegen (ohne kind) oder bearbeiten. Beim ersten Start legt das Spiel so das erste Kind an (fertig führt dann
@@ -97,6 +127,8 @@ function herunterladen(u) {
   const a = u.el('a', { href: url, download: dateiname() });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+  merkeSicherung(u.ablage, u.speicher);
+  elternseite(u, { art: 'gut', text: u.t('eltern.sicherung_gespeichert') });
 }
 
 async function hochladen(u, datei) {

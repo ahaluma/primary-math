@@ -163,7 +163,9 @@ gibt, ob jedes Ereignis zu einem Kind gehört, keine doppelten ids. Kaputte Date
 
 Das Spiel speichert im `localStorage` des Browsers unter `primary-math` (`app/speicher.mjs`), nach jeder fertigen
 Station. Eine abgebrochene Station wird nicht gespeichert. Ist der Stand kaputt, beginnt das Spiel leer und hebt
-den alten Text unter `primary-math-kaputt` auf. Das Kind, das gerade spielt, steht unter `primary-math-kind`.
+den alten Text unter `primary-math-kaputt` auf. Das Kind, das gerade spielt, steht unter `primary-math-kind`, die letzte Sicherung als Datei (Tag und Anzahl
+Stationen, für die Erinnerung, Entscheidung 67) unter `primary-math-sicherung`. Beides gehört zum Gerät und kommt
+nicht in die Sicherung.
 
 Auf der Elternseite lässt sich der Speicherstand als Datei sichern und wieder laden (Entscheidung 66). Beim Laden
 wird die Datei mit `laden` ganz geprüft, erst dann ersetzt sie alles auf dem Gerät.
