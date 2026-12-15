@@ -122,6 +122,9 @@ Einzelheiten in [mehrsprachigkeit.md](mehrsprachigkeit.md).
     vorlesen (Sprachausgabe des Browsers).
 48. **Noch ohne Service Worker.** Installieren und offline kommen mit der eigentlichen App, damit beim Ausprobieren
     keine alte Fassung im Zwischenspeicher hängt.
+49. **Stapel nachstellen mit `?seed=`.** Mit `?seed=123` in der Adresse kommt immer derselbe Stapel. So lässt sich ein
+    gemeldeter Fehler genau nachspielen. Anlass war ein Hänger nach der letzten richtigen Antwort einer Station:
+    Die Oberfläche wollte die nächste Frage zeichnen, die es nicht mehr gab. Jetzt merkt sie sich die gezeigte Frage.
 
 ## Noch offen
 

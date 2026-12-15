@@ -13,7 +13,9 @@ const zahlText = (x) => (Array.isArray(x) ? x.map(katalog.zahl).join(', ') : kat
 const MAX_ZIFFERN = 7;
 
 const wurzel = document.getElementById('spiel');
-let runde = null, werte = [], aktiv = 0, meldungText = null, gesperrt = false;
+// gezeigt: Nummer der Frage auf dem Bildschirm. Nach einer richtigen Antwort ist die Runde schon weiter,
+// die beantwortete Frage bleibt aber kurz mit „Richtig!“ stehen (nach der letzten gibt es keine aktuelle mehr).
+let runde = null, gezeigt = 0, werte = [], aktiv = 0, meldungText = null, gesperrt = false;
 
 // Kleiner Helfer für Elemente: el('div', { class: 'x', onclick }, kind1, kind2 …)
 function el(tag, attr = {}, ...kinder) {
@@ -97,13 +99,16 @@ function stufenwahl() {
 }
 
 function starte(stufe) {
-  const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+  // ?seed=123 in der Adresse ergibt immer denselben Stapel, zum Nachstellen von Fehlern.
+  const vorgabe = Number(new URLSearchParams(location.search).get('seed'));
+  const seed = Number.isInteger(vorgabe) && vorgabe > 0 ? vorgabe : crypto.getRandomValues(new Uint32Array(1))[0];
   runde = neueRunde(zahlenModul, stufe, seed, SPRACHE);
   neueFrage();
 }
 
 function neueFrage() {
   if (runde.fertig) return ergebnis();
+  gezeigt = runde.nr;
   const d = zahlenModul.darstellung(aktuelleFrage(runde));
   werte = d.eingabe.felder.map(() => '');
   aktiv = 0; meldungText = null; gesperrt = false;
@@ -118,19 +123,19 @@ function vorlesen(text) {
 }
 
 function frage() {
-  const a = aktuelleFrage(runde), d = zahlenModul.darstellung(a), anweisung = sage(d.anweisung, SPRACHE);
+  const a = runde.fragen.at(gezeigt), d = zahlenModul.darstellung(a), anweisung = sage(d.anweisung, SPRACHE);
   const fortschritt = el('div', { class: 'fortschritt' }, runde.fragen.map((_, i) =>
-    el('span', { class: `schritt ${runde.ergebnisse[i] ?? (i === runde.nr ? 'jetzt' : '')}` })));
+    el('span', { class: `schritt ${runde.ergebnisse[i] ?? (i === gezeigt ? 'jetzt' : '')}` })));
   const hilfen = runde.frage.texte;
   zeige(el('main', { class: 'frage' },
     el('header', {},
       el('button', { class: 'klein', onclick: stufenwahl }, '‹ ', t('app.zurueck')),
-      el('span', {}, t('app.frage_von', { nr: runde.nr + 1, von: runde.fragen.length }))),
+      el('span', {}, t('app.frage_von', { nr: gezeigt + 1, von: runde.fragen.length }))),
     fortschritt,
     el('section', { class: 'aufgabe' },
       el('p', { class: 'anweisung' }, anweisung),
       bild(d.bild, a),
-      hilfebildZeigen(runde) ? bild(d.bildAlsHilfe, a) : null,
+      !gesperrt && hilfebildZeigen(runde) ? bild(d.bildAlsHilfe, a) : null,
       zeile(d, werte, { aktivesFeld: aktiv, beimTippen: (k) => { aktiv = k; frage(); } }),
       meldungText ? el('p', { class: `meldung ${meldungText.art}` }, meldungText.text) : null,
       hilfen.length ? el('ol', { class: 'hilfen' }, hilfen.map((h) => el('li', {}, h.split('\n').map((z) => el('div', {}, z))))) : null),

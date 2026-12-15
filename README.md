@@ -9,6 +9,7 @@ JavaScript-Code ohne Abhängigkeiten, mit Tests.
 
 **Spielen:** <https://ahaluma.github.io/primary-math/>. Zum Ausprobieren gibt es den ersten Knoten, Zahlen
 darstellen und ordnen, mit allen fünf Stufen. Noch ohne Profil und ohne Speichern.
+Mit `?seed=123` hinter der Adresse kommt immer derselbe Stapel, etwa um einen Fehler nachzustellen.
 
 Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen steht in
 [docs/modell.md](docs/modell.md).
