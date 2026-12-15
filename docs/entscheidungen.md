@@ -54,8 +54,23 @@ Jede Entscheidung zum Modell steht hier mit Datum, sobald sie gefallen ist. Die 
 23. **Gespeichert werden nur Kinder und Ereignisse.** Der Lernstand wird daraus nachgerechnet.
 24. **Speicherstände werden beim Laden vollständig geprüft.**
 
+### App und Speicherort
+
+25. **Nur im Browser, alles lokal.** Kein Server, kein Konto. Alle Daten bleiben auf dem Gerät.
+26. **Installierbar und offline** auf Android und iOS, als Web-App zum Installieren auf dem Startbildschirm.
+27. **Elternseite** mit den Profilen der Kinder (Name, Klasse), die Profile sind bearbeitbar.
+28. **Bericht für Eltern** auf der Elternseite.
+
+Die Anforderungen im Einzelnen stehen in [anforderungen.md](anforderungen.md).
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
 - Prüfen lassen, welche der 149 Kanten zwingend und welche nur empfohlen sind.
-- Wo gespeichert wird: im Browser, als Datei oder auf einem Server.
+
+Vorschläge vom 15. Dezember 2026, noch nicht angenommen:
+
+- **Klasse 4:** Die jetzigen Stufen gelten und werden mit den KMK-Bildungsstandards Mathematik Primarbereich
+  abgeglichen. Eine Lehrkraft prüft später, als Verbesserung, nicht als Voraussetzung.
+- **Zwingend oder empfohlen:** feste Regel. Zwingend, wenn der Vorgänger beim Lösen selbst gebraucht wird,
+  empfohlen, wenn er nur hilft. Angewendet auf alle 149 Kanten, jede Änderung mit Begründung.
