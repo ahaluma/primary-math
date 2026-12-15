@@ -1,0 +1,14 @@
+{
+  "name": "primary-math",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mathe üben in der Grundschule, Klasse 1 bis 4, nach dem Hamburger Bildungsplan: der Aufgabenwald als Modell",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "wald": "node beispiele/wald-zeigen.mjs",
+    "kinder": "node beispiele/kinder.mjs",
+    "stationen": "node beispiele/stationen-zeigen.mjs"
+  }
+}

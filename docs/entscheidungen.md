@@ -1,0 +1,61 @@
+# Entscheidungen
+
+Jede Entscheidung zum Modell steht hier mit Datum, sobald sie gefallen ist. Die Details stehen in
+[modell.md](modell.md) und [datenmodell.md](datenmodell.md), der Code in `src/`.
+
+## 15. Dezember 2026
+
+### Graph
+
+1. **Mehrere Vorgänger erlaubt.** Gespeichert wird ein Graph ohne Kreise. Als Wald gezeichnet wird er über
+   den Hauptvorgänger jeder Art.
+2. **Nur UND.** Eine Stufe öffnet sich erst, wenn alle zwingenden Vorgänger gekonnt sind. Kein ODER.
+3. **Rückschritt Schritt für Schritt.** Erst die direkten Vorgänger prüfen, nur bei einer Lücke eine Ebene tiefer.
+4. **Zwingende und empfohlene Kanten.** Empfohlene Kanten sperren nichts, sie bestimmen nur die Reihenfolge.
+5. **So viele Stufen wie nötig.** Jede Art hat 2 bis 7 Stufen, je nach Inhalt.
+
+### Klasse und Lernstand
+
+6. **Die Klasse ist ein Wegweiser.** Innerhalb eines offenen Knotens entscheidet nur der Lernstand, welche
+   Stufe drankommt.
+7. **Neue Knoten höchstens eine Klasse voraus.** Ein Knoten öffnet, wenn seine Voraussetzungen sitzen und seine
+   Startklasse höchstens eine Klasse über der des Kindes liegt.
+
+### Wann eine Stufe gekonnt ist
+
+8. **Station mit 10 Fragen.** Gekonnt bei mindestens 8 richtig ohne Hilfe und 9 insgesamt.
+9. **Auswahlfragen strenger.** Bei 2 bis 3 Knöpfen: 10 von 10 richtig, mindestens 9 ohne Hilfe.
+10. **An zwei verschiedenen Tagen** bestehen, jedes Mal mit neuen Fragen.
+11. **Nach gezeigter Lösung zählt nichts.**
+12. **Nachprüfen nach 7, 30 und 90 Tagen**, danach alle 90 Tage. Misslingt es, wird gezielt zurückgestuft.
+
+### Scheitern und Prüfstation
+
+13. **Gescheitert** ist eine Station mit weniger als 5 von 10 richtig, auch mit Hilfe. Zweimal hintereinander
+    gescheitert führt zur Prüfstation.
+14. **Prüfstation: 5 Fragen je direktem Vorgänger**, auf genau der Stufe, die die gescheiterte Stufe voraussetzt.
+15. **Ein Vorgänger sitzt bei mindestens 4 von 5 richtig ohne Hilfe**, bei Auswahlfragen bei 5 von 5. Antworten
+    mit Hilfe zählen in der Prüfstation nicht.
+16. **Sitzen alle Vorgänger**, geht es nicht weiter zurück. Die Stufe bleibt in der Front und wird mit Beispiel
+    und Hilfen weiter geübt.
+
+### Stationen
+
+17. **Ein Modul je Aufgabenart**, die Stufen sind nur Einstellungen.
+18. **Lösung zuerst.** Der Erzeuger wählt die Lösung und baut die Aufgabe rückwärts.
+19. **Der Prüfer rechnet nach**, statt zu vergleichen. Mehrere richtige Lösungen sind möglich, „07“ gilt wie 7.
+20. **Beispiel = einfachste Aufgabe der Stufe**, die den Kniff noch zeigt, nie eine der 10 Fragen.
+21. **10 Fragen in einem Stapel**, verschieden, jede Variante dabei. Eine Wiederholung bekommt einen neuen Stapel.
+22. **Darstellung hochkant**, eine Frage je Bildschirm: Anweisung (Verb zuerst, höchstens 6 Wörter),
+    Rechenzeile, Bild wie im Übungsheft, Eingabe unten.
+
+### Datenmodell
+
+23. **Gespeichert werden nur Kinder und Ereignisse.** Der Lernstand wird daraus nachgerechnet.
+24. **Speicherstände werden beim Laden vollständig geprüft.**
+
+## Noch offen
+
+- Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
+- Prüfen lassen, welche der 149 Kanten zwingend und welche nur empfohlen sind.
+- Wo gespeichert wird: im Browser, als Datei oder auf einem Server.
