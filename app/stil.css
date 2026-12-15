@@ -68,6 +68,7 @@ header { display: flex; justify-content: space-between; align-items: center; }
 .plaettchen .punkt.voll { background: var(--rot); border-color: var(--rot); }
 .punkt.voll.dazu { background: var(--rot); border-color: var(--rot); }   /* zweiter Teil beim Zerlegen */
 /* weggenommen beim Minus: blasser Punkt, durchgestrichen */
+.punkt.eins { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--text); }   /* der eine Punkt, der anders ist als auf der Karte (Entscheidung 74) */
 .punkt.voll.weg { background: linear-gradient(135deg, transparent 44%, var(--rot) 44%, var(--rot) 56%, transparent 56%), #b9cdf0; border-color: #9fb6ce; }
 button.punkt { padding: 0; }   /* antippbare Plättchen */
 .plaettchen .punkt.voll.gezaehlt { background: #f6c4bd; box-shadow: inset 0 0 0 5px var(--rot); }
@@ -88,6 +89,7 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
 .strich line { stroke: var(--text); stroke-width: 2; }
 .strich line.markiert { stroke: var(--rot); stroke-width: 4; }
 .strich path.bogen { fill: none; stroke: var(--blau); stroke-width: 2; }
+.strich path.pfeil { fill: var(--blau); }   /* Pfeilspitze am Ende jedes Bogens (Entscheidung 74) */
 .strich text { font-size: 14px; font-weight: 700; fill: var(--rot); }
 
 /* Werkzeuge und Ziffernblock */

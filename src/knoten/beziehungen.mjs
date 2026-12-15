@@ -58,15 +58,17 @@ export const beziehungenModul = {
   art: 'beziehungen', stufen: BEZIEHUNGEN,
 
   // Lösung zuerst.
-  //   tausch   die Zahl, die rechts fehlt: bis 20 die kleine Zahl (2 + 9 = 9 + ☐), bis 100 Einer oder glatte Zehner
+  //   tausch   die Zahl, die rechts fehlt, immer die kleinere: bis 20 2 bis 7 (2 + 9 = 9 + ☐), bis 100 Einer oder
+  //            glatte Zehner 20 bis 40 (30 + 46 = 46 + ☐). Ab 50 gäbe es keine größere Zahl mit Einern mehr (Entscheidung 74).
   //   umkehr   bis 20 über die 10: Minus-Zeile mit Lösung 3 bis 9, Plus-Zeile mit Lösung 11 bis 17;
   //            bis 100 eine Zahl mit Einern, der Rechenweg ginge über den Zehner
-  //   nachbar  bis 20: 3 bis 18, bis 100: 12 bis 99
+  //   nachbar  bis 20: 3 bis 9 (Minus) oder 11 bis 18 (Plus), immer über die 10, nie genau 10 (Entscheidung 74);
+  //            bis 100: 12 bis 99
   loesungen(z, stufe, variante, n) {
     const ziehe = {
-      tausch: () => (stufe === 1 ? z.zahl(2, 7) : z.zahl(0, 1) ? z.zahl(2, 9) : z.zahl(2, 7) * 10),
+      tausch: () => (stufe === 1 ? z.zahl(2, 7) : z.zahl(0, 1) ? z.zahl(2, 9) : z.zahl(2, 4) * 10),
       umkehr: () => (stufe === 1 ? z.wahl([z.zahl(3, 9), z.zahl(11, 17)]) : z.zahl(2, 8) * 10 + z.zahl(1, 9)),
-      nachbar: () => (stufe === 1 ? z.zahl(3, 18) : z.zahl(12, 99)),
+      nachbar: () => (stufe === 1 ? z.wahl([z.zahl(3, 9), z.zahl(11, 18)]) : z.zahl(12, 99)),
     }[variante];
     if (!ziehe) throw new Error(`Unbekannte Variante ${variante}`);
     return verschiedene(z, n, ziehe);
@@ -82,8 +84,9 @@ export const beziehungenModul = {
           if (20 - c < c + 3) return null;
           return { ...basis, a: c, b: z.zahl(Math.max(6, c + 3), 20 - c), minus: false, loesung: c };
         }
-        // bis 100: 6 + 47 = 47 + ☐ oder 30 + 46 = 46 + ☐, die andere Zahl mit Einern
-        const b = versuche(() => { const y = z.zahl(21, 89); return rund(y) || y === c || c + y > 100 ? null : y; });
+        // bis 100: 6 + 47 = 47 + ☐ oder 30 + 46 = 46 + ☐, die andere Zahl mit Einern und größer, die kleine Zahl
+        // steht zuerst. 70 + 28 = 28 + ☐ lohnt das Tauschen nicht (Entscheidung 74).
+        const b = versuche(() => { const y = z.zahl(Math.max(21, c + 1), 89); return rund(y) || c + y > 100 ? null : y; });
         return b ? { ...basis, a: c, b, minus: false, loesung: c } : null;
       }
       case 'umkehr': {
@@ -193,7 +196,8 @@ export const beziehungenModul = {
 
   // Darstellung hochkant. Umkehr- und Nachbaraufgaben zeigen in der Frage die Rechenkarte mit der bekannten Aufgabe.
   // Hilfebilder (mit Hilfe 2): bis 20 das Zwanzigerfeld, bis 100 das Hunderterfeld, die erste Zahl in Blau, was
-  // dazukommt in Rot, was weggeht durchgestrichen. Die Nachbaraufgabe bis 100 zeigt den Rechenstrich mit zwei
+  // dazukommt in Rot, was weggeht durchgestrichen. Die Nachbaraufgabe bis 20 zeigt die Karte und kreist den einen
+  // Punkt ein, der anders ist (`eins`, Entscheidung 74). Die Nachbaraufgabe bis 100 zeigt den Rechenstrich mit zwei
   // Sprüngen: erst mit dem glatten Zehner der Karte, dann 1 zurück oder weiter (47 + 20 − 1).
   darstellung(x) {
     const { a, b, minus, loesung: c } = x, gross = x.stufe === 2;
@@ -204,6 +208,7 @@ export const beziehungenModul = {
     const typ = gross ? 'hunderterfeld' : 'zwanzigerfeld', groesse = gross ? 100 : 20;
     let bildAlsHilfe = minus ? { typ, da: c, weg: b } : { typ, da: a, dazu: b };
     if (!gross) bildAlsHilfe.leer = groesse - (minus ? a : a + b);
+    if (!gross && x.variante === 'nachbar') bildAlsHilfe = nachbarFeld(x);
     if (gross && x.variante === 'nachbar') {
       const d = x.karte.b, rest = b - d;
       bildAlsHilfe = { typ: 'sprungstrich', start: a, schritte: minus ? [-d, -rest] : [d, rest], beschriftet: [a] };
@@ -211,6 +216,19 @@ export const beziehungenModul = {
     return { anweisung: meldung(`beziehungen.anweisung.${x.variante}`), zeile, bild, bildAlsHilfe, eingabe: { art: 'ziffern', felder: ['zahl'] } };
   },
 };
+
+// Hilfebild der Nachbaraufgabe bis 20: das Zwanzigerfeld mit dem einen Punkt, der anders ist als auf der Karte,
+// eingekreist (`eins.i`). So sieht das Kind „6 + 6 und einer mehr“ statt nur 6 + 7 (Entscheidung 74).
+//   Plus, 1 mehr (6 + 7 aus 6 + 6):    6 blau, 7 rot, der letzte rote eingekreist
+//   Plus, 1 weniger (9 + 6 aus 10 + 6): die Karte, 10 blau und 6 rot, der zehnte blaue eingekreist und durchgestrichen
+//   Minus (15 − 9 aus 15 − 10):         6 blau, 9 durchgestrichen; der Punkt, der jetzt bleibt (letzter blauer) oder
+//                                       der jetzt mehr weggeht (erster durchgestrichener), eingekreist
+function nachbarFeld(x) {
+  const { a, b, minus, loesung: c, karte: k } = x, n = nachbarschaft(x);
+  if (minus) return { typ: 'zwanzigerfeld', da: c, weg: b, leer: 20 - a, eins: { i: n.wirkung > 0 ? c - 1 : c } };
+  if (n.wirkung > 0) return { typ: 'zwanzigerfeld', da: a, dazu: b, leer: 20 - c, eins: { i: n.geaendert === 'a' ? a - 1 : a + b - 1 } };
+  return { typ: 'zwanzigerfeld', da: k.a, dazu: k.b, leer: 20 - k.c, eins: { i: n.geaendert === 'a' ? k.a - 1 : k.c - 1, weg: true } };
+}
 
 // Nachbaraufgaben bis 20 um eine Kernaufgabe herum, die Kinder in Klasse 1 auswendig kennen: Verdoppeln (6 + 6),
 // mit 10 (10 + 6, 15 − 10) und Halbieren (12 − 6). Liefert [a, b, minus, karte] je Möglichkeit für die Lösung c.
@@ -236,7 +254,8 @@ function nachbarnBis20(c) {
     if (2 * (c - 1) + 1 <= 20) m(2 * (c - 1) + 1, c - 1, ka(2 * (c - 1), c - 1, true));
   }
   // 10 + 9 rechnet man ohne Karte: keine 10 in der Zeile. 9 + 9 ist selbst eine Verdopplung: keine gleichen Zahlen.
-  return raus.filter(([a, b]) => a !== 10 && b !== 10 && a !== b);
+  // Nur über die 10: 4 + 5, 19 − 9 und 18 − 8 rechnet man ohne Karte (Entscheidung 74).
+  return raus.filter(([a, b, minus]) => a !== 10 && b !== 10 && a !== b && (minus ? c < 10 : c > 10));
 }
 
 // Nachbaraufgaben bis 100 als Hilfsaufgabe: die zweite Zahl ist 1 neben einem glatten Zehner (19, 21, 39 …),

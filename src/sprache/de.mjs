@@ -226,8 +226,9 @@ export const de = {
 
     // Tausch-, Umkehr-, Nachbaraufgaben (Entscheidung 73). Die bekannte Aufgabe steht auf der Rechenkarte (karte).
     'beziehungen.anweisung.tausch': () => 'Ergänze die Tauschaufgabe.',
-    'beziehungen.anweisung.umkehr': () => 'Rechne mit der Umkehraufgabe.',
-    'beziehungen.anweisung.nachbar': () => 'Rechne mit der Nachbaraufgabe.',
+    // Die Zeile ist die Umkehr- oder Nachbaraufgabe, die Karte die bekannte Aufgabe (Entscheidung 74)
+    'beziehungen.anweisung.umkehr': () => 'Rechne mit der Karte.',
+    'beziehungen.anweisung.nachbar': () => 'Rechne mit der Karte.',
     'beziehungen.weg.tausch.1': () => 'Bei Plus darfst du die Zahlen tauschen. Das Ergebnis bleibt gleich.',
     'beziehungen.weg.tausch.2': ({ a, b, summe }) => `Beide Seiten sind ${summe}: ${a} + ${b} = ${b} + ?`,
     'beziehungen.weg.tausch.3': ({ a, b }) => `${a} + ${b} = ${b} + ${a}`,

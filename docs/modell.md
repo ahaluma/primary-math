@@ -1,6 +1,6 @@
 # Aufgabenwald: Modell der Abhängigkeiten
 
-Stand: 15. Dezember 2026, nach Entscheidung 73. Dies ist die eine vollständige Fassung des Modells (Entscheidung 60). Das Dokument [Aufgabenwald: Modell der Abhängigkeiten](https://claude.ai/artifact/NzvCYapVpbXuYUcZwCV6Fs) zeigt die Bilder und eine Kurzfassung und verweist für alles andere hierher.
+Stand: 15. Dezember 2026, nach Entscheidung 74. Dies ist die eine vollständige Fassung des Modells (Entscheidung 60). Das Dokument [Aufgabenwald: Modell der Abhängigkeiten](https://claude.ai/artifact/NzvCYapVpbXuYUcZwCV6Fs) zeigt die Bilder und eine Kurzfassung und verweist für alles andere hierher.
 
 ## Kurzfassung
 
@@ -330,15 +330,18 @@ Variante ist eine Beziehung. Der Prüfer rechnet nach: bei Tausch a + b = b + An
 | --- | --- | --- | --- | --- | --- |
 | S1 (K1) bis 20 | Tausch | 2 + 9 = 9 + ☐, die kleine Zahl zuerst, das Tauschen lohnt sich | keine | Zwanzigerfeld | 2 + 8 = 8 + ☐ |
 | | Umkehr | 13 − 5 = ☐ · 8 + 5 = ☐, immer über die 10 | 8 + 5 = 13 · 13 − 5 = 8 | Zwanzigerfeld | 11 − 3, Karte 8 + 3 = 11 |
-| | Nachbar | 6 + 7 aus 6 + 6 · 9 + 6 aus 10 + 6 · 15 − 9 aus 15 − 10 · 12 − 7 aus 12 − 6 | Verdoppeln ab 5 + 5, mit 10, Halbieren ab 10 | Zwanzigerfeld | 5 + 6, Karte 5 + 5 = 10 |
-| S2 (K2) bis 100 | Tausch | 6 + 47 = 47 + ☐ · 30 + 46 = 46 + ☐ | keine | Hunderterfeld | 4 + 31 = 31 + ☐ |
+| | Nachbar | 6 + 7 aus 6 + 6 · 9 + 6 aus 10 + 6 · 15 − 9 aus 15 − 10 · 12 − 7 aus 12 − 6, immer über die 10 | Verdoppeln ab 5 + 5, mit 10, Halbieren ab 10 | Zwanzigerfeld mit der Karte, der eine Punkt, der anders ist, eingekreist | 5 + 6, Karte 5 + 5 = 10 |
+| S2 (K2) bis 100 | Tausch | 6 + 47 = 47 + ☐ · 30 + 46 = 46 + ☐, immer die kleine Zahl zuerst, glatte Zehner nur 20 bis 40 | keine | Hunderterfeld | 4 + 31 = 31 + ☐ |
 | | Umkehr | 61 − 27 = ☐ · 34 + 27 = ☐, neu gerechnet mit Übergang | 34 + 27 = 61 · 61 − 27 = 34 | Hunderterfeld | 52 − 25, Karte 27 + 25 = 52 |
 | | Nachbar (Hilfsaufgabe) | 47 + 19 · 47 + 21 · 63 − 19 · 63 − 21, nicht + 11 | mit glattem Zehner: 47 + 20 = 67 | Rechenstrich mit zwei Sprüngen: + 20, dann − 1 | 30 + 19, Karte 30 + 20 = 50 |
 
 Nachbaraufgaben unterscheiden sich von der Karte immer um 1. Das ist hier der Kniff, keine Aufgabe, die ihn nicht
-zeigt. Was man ohne Karte rechnet, kommt nicht: 10 in der Zeile (10 + 9), Verdopplungen unter 5 + 5, Halbieren
+zeigt. Was man ohne Karte rechnet, kommt nicht: ohne Übergang (19 − 9, 4 + 5), 10 in der Zeile (10 + 9), Verdopplungen unter 5 + 5, Halbieren
 unter 10, zwei gleiche Zahlen (9 + 9), bis 100 die + 11. Eine Umkehraufgabe und ihre Karte bilden eine Zahlenfamilie:
 15 − 7 mit Karte 8 + 7 und 8 + 7 mit Karte 15 − 7 kommen nicht im selben Stapel (`text` ist die Familie).
+
+**Anweisung.** „Ergänze die Tauschaufgabe.“, bei Umkehr und Nachbar „Rechne mit der Karte.“: Die Zeile ist die
+Umkehr- oder Nachbaraufgabe, die Karte die bekannte Aufgabe (Entscheidung 74).
 
 **Helfer.** Tausch: „Bei Plus darfst du die Zahlen tauschen. Das Ergebnis bleibt gleich.“, „Beide Seiten sind 11:
 2 + 9 = 9 + ?“, „2 + 9 = 9 + 2“. Umkehr: „Schau auf die Karte: Minus macht das Plus rückgängig.“, „8 + 5 = 13. Nimm
