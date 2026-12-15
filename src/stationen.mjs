@@ -55,8 +55,9 @@ const fehlerVon = (modul, aufgabe) => modul.fehler?.(aufgabe) ?? [];
 // Angepasst an das Kind (Entscheidung 61, die Werte kommen aus anpassung() in src/datenmodell.mjs):
 //   gewichte  { variante: Zahl }: Jede Variante kommt einmal, die übrigen Plätze werden nach Gewicht verteilt.
 //             Ohne Gewichte kommen alle Varianten gleich oft.
-//   fallen    [Denkfehler]: Fehler, die beim Kind wiederkehren. Bis zur Hälfte der Fragen wird eine Aufgabe
-//             gewählt, die in einen dieser Fehler locken kann (modul.fallen), soweit der Vorrat sie hergibt.
+//   fallen    [Denkfehler]: Fehler, deren Ursache beim Kind erkannt ist. Bis zur Hälfte der Fragen wird eine
+//             Aufgabe gewählt, die in einen dieser Fehler locken kann (modul.fallen), soweit der Vorrat sie hergibt.
+//   auffrischen  [Denkfehler]: Fehler, deren Ursache überwunden ist. Eine Frage lockt noch hinein (Entscheidung 62).
 export function plan(varianten, anzahl, gewichte = {}) {
   const rest = anzahl - varianten.length;
   if (rest < 0) throw new Error('Weniger Fragen als Varianten');
@@ -72,23 +73,27 @@ export function plan(varianten, anzahl, gewichte = {}) {
   return liste;
 }
 
-export function station(modul, z, stufe, anzahl = 10, { gewichte, fallen = [] } = {}) {
+export function station(modul, z, stufe, anzahl = 10, { gewichte, fallen = [], auffrischen = [] } = {}) {
   const { varianten } = modul.stufen.at(stufe - 1);
   const reihe = z.mische(plan(varianten, anzahl, gewichte));
   const vorrat = new Map(varianten.map((v) => [v, modul.loesungen(z, stufe, v, anzahl * 3)]));
   const texte = new Set(varianten.map((v) => modul.text(modul.einfachste(stufe, v)))), fragen = [];
   const neu = (k) => k && !texte.has(modul.text(k));
-  let mitFalle = 0;
+  let mitFalle = 0, aufgefrischt = 0;
+  // Sucht im Vorrat eine neue Aufgabe, die in einen der Fehler locken kann, und nimmt sie heraus
+  const falle = (liste, v, fehler) => {
+    for (let i = 0; i < liste.length; i++) {
+      const k = modul.aufgabe(z, liste[i], stufe, v);
+      if (neu(k) && modul.fallen(k).some((f) => fehler.includes(f))) { liste.splice(i, 1); return k; }
+    }
+    return null;
+  };
   for (const v of reihe) {
     const liste = vorrat.get(v);
     let a = null;
-    // Zuerst eine Aufgabe mit Falle suchen, solange das Kind einen wiederkehrenden Fehler hat
-    if (fallen.length && modul.fallen && mitFalle < anzahl / 2) {
-      for (let i = 0; i < liste.length && !a; i++) {
-        const k = modul.aufgabe(z, liste[i], stufe, v);
-        if (neu(k) && modul.fallen(k).some((f) => fallen.includes(f))) { a = k; liste.splice(i, 1); mitFalle++; }
-      }
-    }
+    // Zuerst eine Aufgabe mit Falle suchen, solange das Kind einen erkannten Fehler hat, sonst zum Auffrischen
+    if (modul.fallen && fallen.length && mitFalle < anzahl / 2 && (a = falle(liste, v, fallen))) mitFalle++;
+    if (modul.fallen && !a && auffrischen.length && aufgefrischt < 1 && (a = falle(liste, v, auffrischen))) aufgefrischt++;
     while (!a && liste.length) {
       const k = modul.aufgabe(z, liste.shift(), stufe, v);
       if (neu(k)) a = k;

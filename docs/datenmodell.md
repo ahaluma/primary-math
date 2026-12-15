@@ -63,7 +63,9 @@ Dazu je Frage (Entscheidung 61):
 | --- | --- |
 | `variante` | die Aufgabenform, etwa `stellenwert` oder `ordnen` |
 | `fehler` | die erkannten Denkfehler der Fehlversuche, etwa `["nullen"]`. Fehlt, wenn keiner erkannt wurde |
-| `sekunden` | Zeit vom Erscheinen der Frage bis zur letzten Antwort. Noch nicht ausgewertet, aber was nicht gespeichert wird, lässt sich später nicht nachholen |
+| `sekunden` | Zeit vom Erscheinen der Frage bis zur letzten Antwort. Weniger als 2 Sekunden je Versuch gilt als geraten |
+| `falle` | die Denkfehler, in die die Aufgabe locken konnte (`fallen` im Modul), etwa `["nullen"]`. Fehlt, wenn keiner (Entscheidung 62) |
+| `antworten` | die falschen Eingaben der Fehlversuche als Text, mehrere Felder mit Komma, je höchstens 40 Zeichen. Fehlt ohne Fehlversuch (Entscheidung 62) |
 
 Die Aufgaben selbst werden nicht gespeichert. `seed` stellt den Stapel zusammen mit der Anpassung nach, zum Suchen
 von Fehlern.
@@ -94,23 +96,50 @@ Stufen darüber in derselben Art.
 
 ## Anpassung der Station
 
-`anpassung` liest die letzten 3 Stationen des Kindes auf der Stufe (`ANPASSUNG`) und liefert:
+`anpassung(kind, ereignisse, art, stufe)` liefert (Werte in `ANPASSUNG`):
 
-- `gewichte`: je Form 1 + 2 × Anteil der Fragen, die nicht ohne Hilfe gingen. 1 heißt sicher, 3 heißt, es hakt
-  immer. Eine Form ohne Daten hat 1.
-- `fallen`: Denkfehler, die in mindestens 2 Fragen erkannt wurden.
+- `gewichte`: aus den letzten 3 Stationen auf der Stufe je Form 1 + 2 × Anteil der Fragen, die nicht ohne Hilfe
+  gingen. 1 heißt sicher, 3 heißt, es hakt immer. Eine Form ohne Daten hat 1.
+- `fallen`: die Denkfehler dieser Art, deren Ursache erkannt ist.
+- `auffrischen`: die Denkfehler dieser Art, deren Ursache überwunden ist.
 
 `station()` in `src/stationen.mjs` baut daraus den Stapel: Jede Form kommt einmal, die übrigen Plätze werden nach
-Gewicht verteilt (`plan`). Bis zur Hälfte der Fragen locken in einen der wiederkehrenden Fehler, wo das Modul das
-mit `fallen(aufgabe)` kennt. Die Bewertung der Station ändert sich dadurch nicht.
+Gewicht verteilt (`plan`). Bis zur Hälfte der Fragen locken in einen Fehler aus `fallen`, eine weitere in einen aus
+`auffrischen`, wo das Modul das mit `fallen(aufgabe)` kennt. Die Bewertung der Station ändert sich dadurch nicht.
 
-Ein Beispiel: Ein Kind in Stufe 4 der Zahlen braucht beim Stellenwert oft Hilfe und schreibt zweimal 47 statt 407.
-Die nächste Station bringt mehr Stellenwert-Aufgaben, und bis zu fünf davon haben eine Null in der Zahl.
+### Ursachen von Denkfehlern (Entscheidung 62)
+
+`src/ursachen.mjs` ordnet jeden erkannten Denkfehler einer Ursache zu (`ursacheVon(art, variante, fehler)`).
+Ohne Eintrag ist die Ursache `art.fehler` und gilt nur in dieser Art. `fehlerZu(art, ursachen)` liefert umgekehrt
+die Denkfehler einer Art zu den Ursachen.
+
+| Ursache | Denkfehler bei Zahlen |
+| --- | --- |
+| `null_platzhalter` | `nullen`, `null_vergessen`, `zu_viele_nullen` |
+| `zahlendreher` | `vertauscht` bei Stellenwert, Zahlwort und Hunderterfeld |
+| `um_eins` | `um_eins` |
+
+`denkfehler(kind, ereignisse)` geht alle Stationen des Kindes der Reihe nach durch, über alle Arten und Stufen,
+und liefert je Ursache den Zustand:
+
+| Zustand | Wann | Station |
+| --- | --- | --- |
+| vermutet | einmal gezeigt | unverändert |
+| erkannt | mindestens 2 Mal gezeigt | bis zur Hälfte Fallen |
+| überwunden | danach 4 Fallen in Folge ohne Hilfe, an mindestens 2 Tagen | eine Falle zum Auffrischen |
+
+Eine Falle ist eine Frage, deren `falle` zur Ursache gehört. Mit Hilfe oder falsch gelöst unterbricht sie die
+Folge. Zeigt sich die Ursache nach dem Überwinden wieder, zählt es von vorn. Eine Frage mit weniger als 2 Sekunden
+je Versuch gilt als geraten (`geraten`): Ihre Fehler zählen nicht.
+
+Ein Beispiel: Ein Kind in Stufe 5 der Zahlen schreibt zweimal 47 statt 407. Die nächste Station bringt bis zu fünf
+Zahlen mit Null. Übt es danach Stufe 4, sind dort auch die Bündel-Aufgaben („12 Zehner“) Fallen, weil die vergessene
+Null beim Bündeln dieselbe Ursache hat.
 
 ## Speicherstand
 
 ```json
-{ "version": 1, "kinder": [ ... ], "ereignisse": [ ... ] }
+{ "version": 2, "kinder": [ ... ], "ereignisse": [ ... ] }
 ```
 
 `speichern(kinder, ereignisse)` erzeugt den JSON-Text, `laden(text)` liest ihn wieder ein. Beim Laden prüft
@@ -123,7 +152,8 @@ den alten Text unter `primary-math-kaputt` auf.
 
 ## Offen
 
-- Version 1 bleibt, obwohl sich die Felder geändert haben: Bis zu Entscheidung 61 hat das Spiel nichts gespeichert,
-  es gibt also keine alten Speicherstände. Ab jetzt braucht jede Änderung am Format eine neue Version.
+- Version 2 seit Entscheidung 62 (`falle` und `antworten` je Frage). Beide Felder sind freiwillig, deshalb ist ein
+  Stand der Version 1 ohne Änderung gültig: Er wird gelesen und als 2 gespeichert. Jede weitere Änderung am Format
+  braucht eine neue Version.
 - Bisher ein Kind je Gerät, ohne Namen. Profile mit Namen, Start und Klassenwechsel, eine Sicherung als Datei und
   die Anzeige von `heuteDran` kommen mit der Oberfläche für Eltern.

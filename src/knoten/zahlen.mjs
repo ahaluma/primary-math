@@ -252,10 +252,11 @@ export const zahlenModul = {
     }
   },
 
-  // Fallen (Entscheidung 61): In welchen Denkfehler kann diese Aufgabe locken? Bisher nur die vergessene Null:
-  // Eine Zahl mit Null wie 407 oder 30 040 lockt dazu, die Null wegzulassen. Kehrt der Fehler beim Kind wieder,
-  // nimmt der Stapel mehr solche Zahlen.
+  // Fallen (Entscheidungen 61 und 62): In welchen Denkfehler kann diese Aufgabe locken? Bisher nur die Null als
+  // Platzhalter: Eine Zahl mit Null wie 407 oder 30 040 lockt dazu, die Null wegzulassen, und jedes Bündeln
+  // (12 Zehner) dazu, nur 12 zu schreiben. Ist die Ursache beim Kind erkannt, nimmt der Stapel mehr solche Aufgaben.
   fallen(a) {
+    if (a.variante === 'buendeln') return ['null_vergessen'];
     return ['stellenwert', 'zahlwort'].includes(a.variante) && String(a.loesung).includes('0') ? ['nullen'] : [];
   },
 
