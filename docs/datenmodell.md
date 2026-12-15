@@ -21,7 +21,7 @@ Kinder. Eine Stufe wird im Speicherstand immer nur über ihre Art und Nummer gen
 | --- | --- | --- |
 | `id` | Text | eindeutige Kennung |
 | `name` | Text, höchstens 40 Zeichen | Vorname |
-| `klasse` | 1 bis 4 | Klasse beim Anlegen, bestimmt den Start der Einstufung |
+| `klasse` | 1 bis 4 | Klasse beim Anlegen. Zusammen mit `start` legt sie fest, wo das Kind beginnt |
 | `start` | `leicht`, `mittel` oder `stark`, Standard `mittel` | wo das Kind im Wald beginnt, siehe unten |
 | `vorgriff` | Zahl, Standard 1 | wie viele Klassen voraus neue Knoten öffnen dürfen (Regel 5) |
 | `angelegt` | Datum `JJJJ-MM-TT` | |

@@ -9,11 +9,11 @@ darstellen und ordnen, hochkant, ohne Profil, ohne Speichern und noch nicht inst
 - Die App läuft im Browser und lässt sich auf **Android und iOS** auf dem Startbildschirm installieren
   (installierbare Web-App mit Manifest und Service Worker).
 - Sie läuft nach der Installation **vollständig offline**. Alle Programmteile, Bilder und Schriften liegen auf dem Gerät.
-- Bedienung **hochkant**, mit dem Daumen, siehe „Darstellung einer Frage“ in [modell.md](modell.md).
+- Bedienung **hochkant**, mit dem Daumen, siehe Abschnitt 3 im [Leitfaden](leitfaden.md#3-darstellung-einer-frage).
 
 ## Sprache
 
-- Die App wird mehrsprachig gebaut, zuerst nur Deutsch. Das Design steht in [mehrsprachigkeit.md](mehrsprachigkeit.md).
+- Die App wird mehrsprachig gebaut: zuerst Deutsch, dann Englisch, danach Nepali. Das Design steht in [mehrsprachigkeit.md](mehrsprachigkeit.md).
 
 ## Speicherung
 

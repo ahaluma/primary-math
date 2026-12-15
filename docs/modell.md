@@ -1,33 +1,33 @@
 # Aufgabenwald: Modell der Abhängigkeiten
 
-Stand: 15. Dezember 2026. Abschrift des Dokuments [Aufgabenwald: Modell der Abhängigkeiten](https://claude.ai/artifact/NzvCYapVpbXuYUcZwCV6Fs); die Bilder und Diagramme gibt es nur dort.
+Stand: 15. Dezember 2026, abgeglichen mit dem Code nach Entscheidung 59. Gleicher Inhalt wie das Dokument [Aufgabenwald: Modell der Abhängigkeiten](https://claude.ai/artifact/NzvCYapVpbXuYUcZwCV6Fs); die Bilder und Diagramme gibt es nur dort.
 
 ## Kurzfassung
 
 - **Der Hamburger Wald** deckt Klasse 1 bis 4 ab: 41 Aufgabenarten mit 143 Stufen und 132 Kanten, gegliedert nach den fünf Leitideen des Bildungsplans.
 - **Ein Knoten ist eine Aufgabenart, die über die Klassen gleich bleibt und nur schwerer wird.** Ein Beispiel ist Plus und Minus im Kopf: sieben Stufen, von „bis 10“ in Klasse 1 bis zu „Tausender“ in Klasse 4. Jede Stufe nennt die Klasse, in die der Bildungsplan sie legt. Neue Knoten öffnen nach Lernstand, höchstens eine Klasse voraus. Innerhalb eines Knotens wählt nur der Lernstand die Stufe. Wer scheitert, geht zu den Vorgängern zurück. Wer schnell ist, darf in höhere Klassen vorgreifen.
 - **12 Arten starten sofort und parallel**, das sind die Wurzeln des Walds: Zahlen darstellen und ordnen, Uhr, Längen, Gewichte (ab Klasse 2), Muster, Zuordnungen, Lage und Wege, Ebene Figuren, Körper, Spiegeln, Alle Möglichkeiten finden, Zufall. Vier davon brauchen auch auf keiner höheren Stufe etwas anderes: Zahlen darstellen und ordnen, Lage und Wege, Ebene Figuren, Spiegeln und Symmetrie.
-- **Danach entscheidet die Front:** Sie enthält alles, dessen Voraussetzungen gerade erfüllt sind. Am ersten Schultag sind das 11 Arten. Wer alles Erreichbare parallel lernt, braucht mindestens 15 Lernrunden, so lang ist die längste Kette.
+- **Danach entscheidet die Front:** Sie enthält alles, dessen Voraussetzungen gerade erfüllt sind. Am ersten Schultag in Klasse 1 sind das 12 Arten, mit Gewichte aus Klasse 2, weil neue Knoten eine Klasse vorausgreifen dürfen. Wer alles Erreichbare parallel lernt, braucht mindestens 15 Lernrunden, so lang ist die längste Kette.
 - **Kanten zeigen auf Stufen, nicht auf ganze Arten**, und der Graph ist kein reiner Wald: Viele Arten haben mehrere Vorgänger. Gezeichnet wird der Wald über einen Hauptvorgänger je Art.
 
 ## Bausteine des Modells
 
 | Baustein | Was er ist | Beispiel |
 | --- | --- | --- |
-| **Aufgabenart** (Knoten) | Eine Art von Aufgabe mit eigenem Aufbau: Kennung, Name, Bereich (Zahlen, Rechnen, Raum und Form, Größen, Daten), Anzahl Stufen | `einmaleins`, „Einmaleins“, Bereich Rechnen, 3 Stufen |
-| **Stufe** | Die Schwierigkeit innerhalb einer Art. Die Stufen einer Art bilden eine Leiter: ★★ öffnet sich erst nach ★. Jede Stufe hat ihren eigenen Aufgabenerzeuger und eine Klasse (1 bis 4). | ★ Reihen 2, 5, 10 · ★★ alle Reihen · ★★★ Umkehraufgaben und Geteilt |
-| **Voraussetzung** (Kante) | Von *Art A auf Stufe r* zu *Art B auf Stufe s*: B auf Stufe s öffnet sich erst, wenn A auf Stufe r gekonnt ist. | Plus und Minus bis 20 ★★ → Einmaleins ★ |
-| **Stand** | Je Kind und je (Art, Stufe) einer von vier Zuständen: *gesperrt*, *offen*, *in Arbeit*, *gekonnt*. | Einmaleins ★ gekonnt, ★★ in Arbeit, ★★★ gesperrt |
+| **Aufgabenart** (Knoten) | Eine Art von Aufgabe mit eigenem Aufbau: Kennung, Name, Leitidee des Bildungsplans, Stufen | `einmaleins`, „Kleines Einmaleins“, Zahl und Operation, 4 Stufen |
+| **Stufe** | Die Schwierigkeit innerhalb einer Art. Die Stufen einer Art bilden eine Leiter: ★★ öffnet sich erst nach ★. Jede Stufe hat ihren eigenen Aufgabenerzeuger und eine Klasse (1 bis 4). | S1 Grundvorstellung · S2 Kernaufgaben mal 1, 2, 5, 10 · S3 abgeleitete Reihen · S4 alle Reihen gemischt, alle in Klasse 2 |
+| **Voraussetzung** (Kante) | Von *Art A auf Stufe r* zu *Art B auf Stufe s*: B auf Stufe s öffnet sich erst, wenn A auf Stufe r gekonnt ist. | Plus und Minus im Kopf S3 (bis 20 mit Zehnerübergang) → Kleines Einmaleins S1 |
+| **Stand** | Je Kind und je (Art, Stufe) einer von vier Zuständen: *gesperrt*, *offen*, *in Arbeit*, *gekonnt*. | Kleines Einmaleins S1 gekonnt, S2 in Arbeit, S3 gesperrt |
 
 Die Leiter innerhalb einer Art ist selbst eine Kette von Kanten (★ → ★★ → ★★★). Sie wird nicht hingeschrieben, sondern gilt immer.
 
 ## Wald oder Graph: warum Kanten auf Stufen zeigen
 
-**Ein Wald** heißt: Jeder Knoten hat höchstens einen Vorgänger. Das ist schön einfach, passt aber nicht überall zur Grundschulmathematik. Körper brauchen Flächenformen *und* Lage im Raum, Sachaufgaben brauchen Kopfrechnen *und* Einmaleins.
+**Ein Wald** heißt: Jeder Knoten hat höchstens einen Vorgänger. Das ist schön einfach, passt aber nicht überall zur Grundschulmathematik. Körper brauchen Ebene Figuren *und* Würfelbauwerke, Sachaufgaben brauchen Kopfrechnen *und* Einmaleins.
 
 **Vorschlag:** Gespeichert wird ein gerichteter Graph ohne Kreise (DAG). Jede Art hat einen **Hauptvorgänger**, die Kante zu ihrer ersten Stufe, die zuerst eingetragen ist. Folgt man nur den Hauptvorgängern, entsteht genau der Wald, den du dir vorstellst: Er dient zum Zeichnen und Erklären. Die übrigen Kanten sind **Querkanten**; sie werden gestrichelt gezeichnet, zählen aber beim Freischalten voll mit.
 
-**Warum Kanten auf Stufen zeigen:** Zeigten sie auf ganze Arten, müsste das Einmaleins warten, bis Plus und Minus bis 20 auch auf ★★★ sitzt. Das ist unnötig. Mit Stufen beginnt Einmaleins ★ schon, wenn Plus und Minus ★★ gekonnt ist, und Zahlenmauern ★ starten sehr früh, während Zahlenmauern ★★★ erst Kopfrechnen bis 100 braucht. Eine Art kann so gleichzeitig früh beginnen und spät enden.
+**Warum Kanten auf Stufen zeigen:** Zeigten sie auf ganze Arten, müsste das Einmaleins warten, bis Plus und Minus auf allen sieben Stufen sitzt, also bis in Klasse 4. Das ist unnötig. Mit Stufen beginnt das Kleine Einmaleins S1, sobald Plus und Minus S3 (bis 20 mit Übergang) gekonnt ist, und Zahlenmauern S1 starten mit Plus und Minus bis 20, während Zahlenmauern S4 erst Plus und Minus bis 1000 braucht. Eine Art kann so gleichzeitig früh beginnen und spät enden.
 
 **Eine feste Regel:** Es gibt keine Kreise. Das wird beim Laden geprüft (siehe Algorithmen).
 
@@ -118,7 +118,7 @@ Grundlage sind die Inhalte je Klasse und die Anforderungen am Ende von Klasse 4 
 1. **Offen:** Eine Stufe ist offen, wenn alles gekonnt ist, worauf sie aufbaut: die eigene Stufe darunter, jede Kante, die auf sie zeigt, und deren Vorgänger, über alle Ebenen.
 2. **Gekonnt:** Zu jeder Stufe gibt es Stationen mit je 10 Fragen. Die Stufe ist gekonnt, wenn das Kind in einer Station mindestens 8 Fragen ohne Hilfe richtig beantwortet und mindestens 9 Fragen mit oder ohne Hilfe. 8 ohne und 1 mit Hilfe reicht also, 7 ohne und 3 mit Hilfe nicht. Bei Auswahlfragen mit 2 bis 3 Knöpfen ist Raten leicht. Dort gilt deshalb: alle 10 richtig und mindestens 9 davon ohne Hilfe. Die Station muss an zwei verschiedenen Tagen bestanden werden, jedes Mal mit neuen Fragen. Eine Antwort, die erst nach gezeigter Lösung kommt, zählt nie als richtig.
 3. **Front:** Für jede Art zählt nur ihre niedrigste nicht gekonnte Stufe. Ist sie offen, gehört sie zur Front. Jede Art steht also höchstens einmal in der Front.
-4. **Parallel üben:** Alle Stufen der Front stehen gleichzeitig als Stationen zur Wahl. Sie bevorzugt Arten, die lange nicht dran waren oder gerade wackeln. Etwa jede fünfte Aufgabe wiederholt eine schon gekonnte Stufe.
+4. **Parallel üben:** Alle Stufen der Front stehen gleichzeitig als Stationen zur Wahl. Geplant, noch nicht im Code: Die Auswahl bevorzugt Arten, die lange nicht dran waren oder gerade wackeln, und etwa jede fünfte Station wiederholt eine schon gekonnte Stufe. Bis dahin liefert `heuteDran` die Front ohne Reihenfolge.
 5. **Klasse und Lernstand öffnen Knoten, der Lernstand allein wählt die Stufe.** Ein neuer Knoten öffnet sich, wenn seine Voraussetzungen sitzen und seine Startklasse (die Klasse seiner ersten Stufe) höchstens eine Klasse über der des Kindes liegt. Ein schnelles Kind in Klasse 2 kann so „Schriftlich subtrahieren“ aus Klasse 3 beginnen, „Schriftlich multiplizieren“ aus Klasse 4 aber noch nicht. Innerhalb eines offenen Knotens zählt nur der Lernstand: Plus und Minus wächst weiter, so weit das Kind kommt, auch über seine Klasse hinaus, und fällt bei Lücken zurück. Außerdem dient die Klasse als Startpunkt und für Eltern als Richtklasse je Leitidee, etwa „Zahl und Operation: auf Höhe Klasse 3“.
 6. **Rückschritt beim Scheitern:** Beantwortet ein Kind in zwei Stationen einer Stufe hintereinander weniger als 5 von 10 Fragen richtig, auch mit Hilfe, kommen ihre direkten Vorgänger wieder dran, jeder als **normale Station** auf genau der Stufe, die vorausgesetzt wird, mit der normalen Bewertung aus Regel 2. Eine eigene Prüfstation gibt es nicht (Entscheidung 59). Ist ein Vorgänger dort gekonnt, bleibt er gekonnt. Sonst wird er zurückgestuft und muss neu verdient werden, und die schwere Stufe wartet mit allem, was darauf aufbaut, bis er wieder sitzt. Sitzen alle Vorgänger, liegt es an der Stufe selbst: Es geht nicht weiter zurück, die Stufe bleibt in der Front und wird mit Beispiel und Hilfen weiter geübt. Hat eine Stufe keine Vorgänger, gilt das sofort. Scheitert das Kind auch an der zurückgestuften Stufe, geht es nach derselben Regel eine Ebene tiefer.
 7. **Start:** Wo das Kind beginnt, legt der Start im Profil fest (leicht, mittel oder stark, siehe [datenmodell.md](datenmodell.md)). Liegt er zu hoch, korrigiert ihn Regel 6. Liegt er zu tief, stellen die Eltern ihn höher. Eine Sprungprüfung gibt es nicht (Entscheidung 59).
@@ -207,32 +207,36 @@ Beispiel ist lösbar und immer gleich. `npm run zahlen` zeigt je Stufe die Beisp
 
 ## Datenformat und Algorithmen
 
-Der ganze Wald sind zwei Listen. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.
+Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.
 
 ```js
-const arten = {
-  zahlen20:   { name: 'Zahlen bis 20',         stufen: 3 },
-  plus20:     { name: 'Plus und Minus bis 20', stufen: 3 },
-  einmaleins: { name: 'Einmaleins',            stufen: 3 },
+const s = (klasse, text) => ({ klasse, text });
+export const arten = {
+  zahlen: { name: 'Zahlen darstellen und ordnen', leitidee: 'zahl', stufen: [
+    s(1, 'bis 10: zählen, Mengen, Zahlbilder'),
+    s(1, 'bis 20: Zehner und Einer, Vorgänger, Nachfolger, vergleichen'),
+    // …
+  ] },
   // …
 };
-// [von, vonStufe, nach, nachStufe]
-// die erste Kante auf Stufe 1 einer Art ist ihr Hauptvorgänger
-const kanten = [
-  ['zahlen20', 2, 'plus20', 1],
-  ['reihen', 2, 'einmaleins', 1],
-  ['plus20', 2, 'einmaleins', 1],   // Querkante
-  ['kopf100', 2, 'mauern', 3],      // nur die höchste Stufe wartet
+// [von, vonStufe, nach, nachStufe]: „nach“ auf Stufe nachStufe öffnet sich erst, wenn „von“ auf vonStufe gekonnt ist.
+// Die erste Kante auf Stufe 1 einer Art ist ihr Hauptvorgänger. Jede Kante sperrt.
+export const kanten = [
+  ['zahlen', 1, 'zerlegen', 1],
+  ['zerlegen', 1, 'plusminus', 1],
+  ['plusminus', 3, 'einmaleins', 1], ['zahlen', 3, 'einmaleins', 1],   // zwei Vorgänger, beide nötig
+  ['platzhalter', 2, 'mauern', 3],                                     // nur eine höhere Stufe wartet
   // …
 ];
 ```
 
-Vier kleine Funktionen reichen:
+Die wichtigsten Funktionen:
 
-- **wurzeln()**: Arten, auf die keine Kante zeigt. Das ist die Antwort auf „welche Aufgaben sind unabhängig“.
-- **pruefen()**: Baut aus jeder (Art, Stufe) einen Knoten, fügt die Leiterkanten hinzu und sortiert topologisch (Kahn). Bleibt ein Knoten übrig, gibt es einen Kreis; zeigt eine Kante auf eine Stufe, die es nicht gibt, ist das ein Fehler. Läuft als Test.
-- **wellen()**: Aus derselben Sortierung die längste Kette bis zu jeder Stufe ★. Welle 0 sind die Wurzeln, Welle 1 kann frühestens danach beginnen und so weiter. Das ist die Ordnung fürs Zeichnen, nicht für den Unterricht.
-- **front(gekonnt)**: Für jede Art die niedrigste nicht gekonnte Stufe; sie gehört zur Front, wenn alle ihre Vorgänger gekonnt sind. Laufzeit linear in der Zahl der Kanten, also bei 20 bis 40 Arten vernachlässigbar.
+- **vorgaenger()**: je Stufe ihre direkten Vorgänger, die Stufe darunter und jede Kante, die auf sie zeigt.
+- **pruefen()**: sortiert alle Stufen topologisch (Kahn). Bleibt eine übrig, gibt es einen Kreis. Dazu: keine Kante auf eine Stufe, die es nicht gibt, und keine Voraussetzung aus einer späteren Klasse. Läuft als Test.
+- **wurzeln()** und **sofort()**: Arten, auf die keine Kante zeigt, und Arten, deren erste Stufe nichts braucht. **hauptvorgaenger()** liefert den Wald zum Zeichnen.
+- **front(stand, klasse, vorgriff)**: für jede Art die niedrigste nicht gekonnte Stufe, wenn alles gekonnt ist, worauf sie aufbaut, und neue Knoten höchstens `vorgriff` Klassen voraus. Laufzeit linear in der Zahl der Kanten.
+- **bewerteStation(antworten, antwortart)** und **stufeGekonnt(stationen)**: Regel 2.
 
 Der ganze Hamburger Wald mit allen 41 Arten, Kanten und diesen Funktionen liegt in `src/hamburg.mjs`; `test/wald.test.mjs` prüft ihn, und `beispiele/wald-zeigen.mjs` zeigt Wurzeln, Wald und Front. Für Rückschritt, Start und Wegweiser gibt es dort `pruefziele`, `zurueckstufen`, `hochstufen` und `richtklasse`. Was eine Station im Lernstand bewirkt, auch beim Rückschritt und bei der Nachprüfung, rechnet `lernstand` in `src/datenmodell.mjs` aus. `beispiele/kinder.mjs` spielt Beispielkinder durch, eines geht zurück und eines greift vor.
 

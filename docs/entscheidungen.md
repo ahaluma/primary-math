@@ -169,6 +169,13 @@ eulentour-gs übernehmen.
     - **Eine Stelle zum Lesen.** Die Regeln für Knoten und Stationen stehen nur noch im Leitfaden, hier steht je
       Entscheidung eine Zeile mit Verweis.
 
+### Abgleich mit dem Code (15. Dezember 2026)
+
+Keine neue Entscheidung. Nach 59 wurden alle Dokumente gegen den Code geprüft und nachgezogen, dazu das Dokument
+[Aufgabenwald: Modell der Abhängigkeiten](https://claude.ai/artifact/NzvCYapVpbXuYUcZwCV6Fs). Festgehalten, was
+noch nicht gebaut ist: Die Auswahl in der Front (lange nicht dran, wackelt, jede fünfte Station eine Wiederholung)
+ist geplant, `heuteDran` liefert die Front bisher ohne Reihenfolge. Mehrzahl schreibt der deutsche Katalog von Hand.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
