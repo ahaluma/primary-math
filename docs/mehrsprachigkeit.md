@@ -1,7 +1,8 @@
 # Mehrsprachigkeit
 
 Stand: 15. Dezember 2026. Ein Entwurf für das Design, damit alles Neue gleich mehrsprachig gebaut wird.
-Übersetzungen gibt es noch keine, die erste Sprache ist Deutsch. Welche Sprachen dazukommen, ist offen.
+Übersetzungen gibt es noch keine, die erste Sprache ist Deutsch. Danach kommen **Englisch (`en`)** und
+**Nepali (`ne`)**.
 Die Grundlage in `src/sprache/` entsteht zusammen mit dem ersten vollständigen Knoten.
 
 ## Grundsätze
@@ -27,6 +28,22 @@ Die Grundlage in `src/sprache/` entsteht zusammen mit dem ersten vollständigen 
   nutzt dieselbe Sprache.
 - **Elternseite und Bericht:** die Sprache des Geräts, umstellbar auf der Elternseite. Eltern und Kind können so
   verschiedene Sprachen haben.
+
+## Nepali: Besonderheiten
+
+Geprüft mit `Intl` in Node.js 22:
+
+- **Ziffern:** `Intl.NumberFormat('ne')` schreibt Devanagari-Ziffern, aus 1234567 wird `१२,३४,५६७`. Der Prüfer muss
+  deshalb Antworten in Devanagari-Ziffern (०–९) genauso annehmen wie 0–9. Ob das Kind Devanagari- oder lateinische
+  Ziffern sieht und tippt, wird eine Einstellung der Sprache. Mit `numberingSystem: 'latn'` gibt es lateinische Ziffern.
+- **Gruppierung:** Nepali gruppiert nach Lakh und Crore (`12,34,567`), nicht in Dreiergruppen. Das betrifft vor
+  allem den Zahlenraum bis 1 000 000 in Klasse 4 und die Stellenwerttafel. Die Tafel bleibt in Einern, Zehnern,
+  Hundertern usw., nur die Schreibweise der ganzen Zahl folgt der Sprache.
+- **Mehrzahl:** `Intl.PluralRules('ne')` kennt `one` und `other`, wie Deutsch und Englisch.
+- **Schrift:** Für Devanagari braucht die App eine eigene Schrift, die offline mitgeliefert wird.
+- **Vorlesen:** Stimmen für Nepali fehlen auf vielen Geräten. Für Klasse 1 braucht es dann aufgenommene
+  Sprachdateien oder einen Hinweis, dass nicht vorgelesen werden kann.
+- **Zahlwörter:** Nepali-Zahlwörter bis 100 sind unregelmäßig und müssen im Katalog als Liste stehen.
 
 ## Was Deutsch bleibt
 
