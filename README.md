@@ -35,10 +35,12 @@ Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 149 Kanten (132 zwingend
 | Pfad | Inhalt |
 | --- | --- |
 | `src/hamburg.mjs` | Der Aufgabenwald: Arten, Stufen, Kanten und die Regeln (Front, Rückschritt, Klassenstand, Bewertung, Nachprüfen) |
+| `src/datenmodell.mjs` | Datenmodell: Kind, Ereignisse, daraus nachgerechneter Lernstand, Speicherstand mit Prüfung beim Laden |
 | `src/stationen.mjs` | Stationen: Erzeuger, Prüfer, Helfer, Beispiel und Darstellung, umgesetzt für Plus und Minus sowie Zerlegen |
 | `test/` | Tests mit `node:test` |
 | `beispiele/` | Kleine Skripte, die den Wald, Beispielkinder und Stationen zeigen |
 | `docs/modell.md` | Das Modell ausführlich |
+| `docs/datenmodell.md` | Das Datenmodell: was gespeichert wird und was abgeleitet |
 
 ## Loslegen
 
