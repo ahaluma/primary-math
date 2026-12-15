@@ -449,8 +449,8 @@ export function frontSortiert(stand, klasse, vorgriff = 1) {
 
 // ---------- Station: wann eine Stufe gekonnt oder gescheitert ist ----------
 // Eine Station ist ein Durchgang durch eine Stufe mit 10 Fragen, jedes Mal neu erzeugt. Jede Frage endet
-// 'ohne' (richtig ohne Hilfe), 'mit' (richtig mit Hilfe), 'loesung' (erst nach gezeigter Lösung) oder 'falsch'.
-// 'loesung' zählt nie als richtig: Abtippen der gezeigten Lösung ist kein Können.
+// 'ohne' (richtig ohne Hilfe), 'mit' (richtig nach Hilfe 1 oder 2) oder 'falsch' (dreimal falsch, dann steht die
+// Lösung und die Frage ist zu Ende, Entscheidung 55).
 // Bei Auswahlfragen mit 2 bis 3 Knöpfen ist Raten leicht, darum gilt dort eine strengere Grenze.
 export const STATION = {
   fragen: 10, gescheitertUnter: 5,

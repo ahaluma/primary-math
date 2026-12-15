@@ -2,9 +2,8 @@
 // Was richtig ist und welche Hilfe kommt, entscheidet app/ablauf.mjs; hier wird nur gezeichnet.
 // Alle Texte kommen aus dem Sprachkatalog (src/sprache/), Zahlen schreibt der Katalog.
 import { zahlenModul, ZAHLEN } from '../src/knoten/zahlen.mjs';
-import { arten } from '../src/hamburg.mjs';
 import { sage, kataloge, meldung } from '../src/sprache/index.mjs';
-import { neueRunde, aktuelleFrage, antworte, hilfeHolen, hilfebildZeigen, beispiel, vollstaendig, zaehle } from './ablauf.mjs';
+import { neueRunde, aktuelleFrage, antworte, hilfebildZeigen, beispiel, vollstaendig, zaehle } from './ablauf.mjs';
 
 const SPRACHE = 'de';
 const katalog = kataloge[SPRACHE];
@@ -105,11 +104,11 @@ function stufenwahl() {
   runde = null;
   zeige(el('main', { class: 'start' },
     el('h1', {}, t('app.titel')),
-    el('h2', {}, arten.zahlen.name),
+    el('h2', {}, t('wald.art', { art: 'zahlen' })),
     el('p', {}, t('app.waehle_stufe')),
     el('div', { class: 'stufen' }, ZAHLEN.map((e, i) => el('button', { class: 'stufe', onclick: () => starte(i + 1) },
       el('strong', {}, t('app.stufe', { n: i + 1 })), el('span', {}, t('app.klasse', { k: e.klasse })),
-      el('small', {}, arten.zahlen.stufen[i].text))))));
+      el('small', {}, t('wald.stufe', { art: 'zahlen', stufe: i + 1 })))))));
 }
 
 function starte(stufe) {
@@ -127,14 +126,23 @@ function neueFrage() {
   werte = d.eingabe.felder.map(() => '');
   aktiv = 0; meldungText = null; gesperrt = false;
   // Neue Variante in dieser Sitzung: erst das Beispiel, dann die Frage
-  if (!gesehen.has(`${runde.stufe}:${aktuelleFrage(runde).variante}`)) return zeigeBeispiel(frage);
-  frage();
+  if (!gesehen.has(`${runde.stufe}:${aktuelleFrage(runde).variante}`)) return zeigeBeispiel(ersteAnsicht);
+  ersteAnsicht();
 }
 
+// Die Frage zum ersten Mal zeigen. In Klasse 1 wird die Anweisung dabei von selbst vorgelesen.
+function ersteAnsicht() {
+  frage();
+  if (klasse1()) vorlesen(sage(zahlenModul.darstellung(runde.fragen.at(gezeigt)).anweisung, SPRACHE));
+}
+
+const klasse1 = () => ZAHLEN.at(runde.stufe - 1).klasse === 1;
+
+// Vorlesen mit der Sprachausgabe des Browsers, in der Sprache des Katalogs.
 function vorlesen(text) {
   if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; u.rate = 0.9;
+  const u = new SpeechSynthesisUtterance(text); u.lang = katalog.sprachcode; u.rate = 0.9;
   speechSynthesis.speak(u);
 }
 
@@ -156,7 +164,6 @@ function frage() {
       meldungText ? el('p', { class: `meldung ${meldungText.art}` }, meldungText.text) : null,
       hilfen.length ? hilfenListe(hilfen) : null),
     el('div', { class: 'werkzeuge' },
-      el('button', { onclick: () => { hilfeHolen(runde); meldungText = null; frage(); }, disabled: runde.frage.hilfen >= 3 || gesperrt }, '💡 ', t('app.hilfe')),
       el('button', { onclick: () => zeigeBeispiel(frage), disabled: gesperrt }, '👀 ', t('app.beispiel')),
       el('button', { onclick: () => vorlesen(anweisung), 'aria-label': t('app.vorlesen') }, '🔊')),
     ziffernblock()));
@@ -164,7 +171,8 @@ function frage() {
   if (hilfen.length) { const f = wurzel.querySelector('.aufgabe'); f.scrollTop = f.scrollHeight; }
 }
 
-// Hilfen untereinander: der gezielte Satz hervorgehoben, dann „Hilfe 1“, „Hilfe 2“, „Lösung“.
+// Hilfen untereinander: der gezielte Satz hervorgehoben, dann „Hilfe 1“, „Hilfe 2“, nach dem dritten Fehlversuch
+// „Lösung“. Vor dem ersten Fehlversuch ist keine Hilfe zu sehen (Entscheidung 55).
 function hilfenListe(eintraege) {
   let n = 0;
   return el('div', { class: 'hilfen' }, eintraege.map((h) => {
@@ -244,7 +252,7 @@ function zeigeBeispiel(weiter = frage) {
       bild(d.bildAlsHilfe, b.aufgabe)),
     el('button', { class: 'gross zweit', onclick: () => vorlesen(vorlesenText) }, '🔊 ', t('app.vorlesen')),
     el('button', { class: 'gross', onclick: () => weiter() }, t('app.jetzt_ich'))));
-  if (ZAHLEN.at(runde.stufe - 1).klasse === 1) vorlesen(vorlesenText);
+  if (klasse1()) vorlesen(vorlesenText);
 }
 
 function ergebnis() {

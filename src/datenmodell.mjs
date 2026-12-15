@@ -18,8 +18,9 @@ export const VERSION = 1;
  * @typedef {{ id: string, name: string, klasse: 1|2|3|4, start?: 'leicht'|'mittel'|'stark', vorgriff?: number, angelegt: string }} Kind
  *   klasse: Klasse beim Anlegen. start: wo das Kind im Wald beginnt (Standard 'mittel'), siehe startStand.
  *   vorgriff: wie viele Klassen voraus neue Knoten öffnen dürfen (Standard 1).
- * @typedef {'ohne'|'mit'|'loesung'|'falsch'} Ergebnis
- *   ohne = richtig ohne Hilfe, mit = richtig mit Hilfe 1 oder 2, loesung = erst nach gezeigter Lösung, falsch.
+ * @typedef {'ohne'|'mit'|'falsch'} Ergebnis
+ *   ohne = richtig ohne Hilfe, mit = richtig mit Hilfe 1 oder 2, falsch = dreimal falsch, dann steht die Lösung.
+ *   hilfen: 3 heißt, die Lösung wurde gezeigt (nur bei falsch).
  * @typedef {{ ergebnis: Ergebnis, hilfen: 0|1|2|3, antwort?: unknown }} Frage
  * @typedef {{ id: string, kind: string, tag: string, typ: 'station', art: string, stufe: number,
  *   antwortart: 'eingabe'|'auswahl', seed: number, fragen: Frage[] }} StationEreignis
@@ -54,7 +55,7 @@ export function startStand(klasse, start = 'mittel') {
   return stand;
 }
 
-export const ERGEBNISSE = ['ohne', 'mit', 'loesung', 'falsch'];
+export const ERGEBNISSE = ['ohne', 'mit', 'falsch'];   // Entscheidung 55: kein 'loesung' mehr
 export const EREIGNISTYPEN = ['station', 'pruefung', 'nachpruefung', 'sprung', 'klasse'];
 
 // ---------- Anlegen ----------

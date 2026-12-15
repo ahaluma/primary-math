@@ -1,5 +1,6 @@
 // Deutscher Katalog: id → Text. Jede Meldung, die ein Modul liefert, muss hier stehen (der Test prüft das).
 // Die Funktionen bekommen die Werte der Meldung und den Katalog selbst (für Zahlen und Zahlwörter).
+import { arten } from '../hamburg.mjs';
 
 // 340500 → '340 500': Intl.NumberFormat gruppiert erst ab 5 Stellen ('min2'), statt des Punkts steht wie im
 // Schulbuch eine Lücke.
@@ -33,10 +34,22 @@ const WERT = { E: 1, Z: 10, H: 100, T: 1000, ZT: 10000, HT: 100000 };
 const werteDerStellen = (st) => st.map((s) => zahl(s.z * WERT[s.k]));
 
 export const de = {
-  sprache: 'de', zahl, zahlwort,
+  sprache: 'de', sprachcode: 'de-DE', zahl, zahlwort,
   texte: {
     // Allgemein
     'stelle.kurz': ({ k }) => k,
+    // Rechenzeichen: Die Module liefern nur die Kennung, das Zeichen schreibt der Katalog.
+    'zeichen.gleich': () => '=',
+    'zeichen.kleiner': () => '<',
+    'zeichen.komma': () => ',',
+    'zeichen.pfeil': () => '→',
+    'zeichen.plus': () => '+',
+    'zeichen.minus': () => '−',
+    'zeichen.mal': () => '·',
+    'zeichen.geteilt': () => ':',
+    // Namen der Aufgabenarten und Stufen aus dem Hamburger Wald (src/hamburg.mjs ist deutsch geschrieben)
+    'wald.art': ({ art }) => arten[art].name,
+    'wald.stufe': ({ art, stufe }) => arten[art].stufen.at(stufe - 1).text,
     'stelle.name': ({ k }) => NAME[k],
     'zahlwort': ({ n }) => zahlwort(n),
 
@@ -57,10 +70,14 @@ export const de = {
     'zahlen.weg.menge.1': () => 'Tippe jedes Plättchen einmal an und zähle laut mit.',
     'zahlen.weg.menge.2': ({ reihen }) => (reihen.length > 1 ? `Zähle Reihe für Reihe: ${reihen.join(' + ')} = ?` : 'Zähle die Reihe: 1, 2, … = ?'),
     'zahlen.weg.menge.3': ({ reihen, l }) => (reihen.length > 1 ? `${reihen.join(' + ')} = ${l}` : `Gezählt: ${l}`),
+    // Kraft der Fünf: über 5 von der vollen Reihe aus weiter, unter 5 von der vollen Reihe zurück.
     'zahlen.weg.zahlbild.1': ({ l }) => (l > 5 ? 'Eine volle Reihe hat 5 Punkte. Zähle von 5 aus weiter.'
-      : 'Schau nur auf die obere Reihe. Eine volle Reihe hat 5.'),
-    'zahlen.weg.zahlbild.2': ({ l }) => (l > 5 ? 'Oben sind 5. Unten zählst du weiter: 5 + ?' : 'Oben fehlen Punkte bis 5. Zähle: 1, 2, … = ?'),
-    'zahlen.weg.zahlbild.3': ({ l }) => (l > 5 ? `5 + ${l - 5} = ${l}` : `Gezählt: ${l}`),
+      : l === 5 ? 'Ist die obere Reihe voll? Unten ist kein Punkt.'
+        : 'Nur oben sind Punkte. Schau, wie viele bis zur vollen Reihe fehlen.'),
+    'zahlen.weg.zahlbild.2': ({ l }) => (l > 5 ? `Oben sind 5, unten ${l - 5}: 5 + ${l - 5} = ?`
+      : l === 5 ? 'Oben ist die Reihe voll, unten 0: 5 + 0 = ?'
+        : `Oben ${5 - l === 1 ? 'fehlt 1 Punkt' : `fehlen ${5 - l} Punkte`} bis 5: 5 − ${5 - l} = ?`),
+    'zahlen.weg.zahlbild.3': ({ l }) => (l >= 5 ? `5 + ${l - 5} = ${l}` : `5 − ${5 - l} = ${l}`),
     'zahlen.weg.zahlenreihe.1': ({ vor }) => `Zähle ${vor ? 'vorwärts' : 'rückwärts'}: Jede Zahl ist um 1 ${vor ? 'größer' : 'kleiner'} als die davor.`,
     'zahlen.weg.zahlenreihe.2': ({ von, plus }) => `Neben der Lücke steht ${von}. ${von} ${plus ? '+' : '−'} 1 = ?`,
     'zahlen.weg.zahlenreihe.3': ({ von, plus, l }) => `${von} ${plus ? '+' : '−'} 1 = ${l}`,
@@ -116,7 +133,6 @@ export const de = {
     'app.stufe': ({ n }) => `Stufe ${n}`,
     'app.klasse': ({ k }) => `Klasse ${k}`,
     'app.frage_von': ({ nr, von }) => `Frage ${nr} von ${von}`,
-    'app.hilfe': () => 'Hilfe',
     'app.hilfe_nr': ({ n }) => `Hilfe ${n}`,
     'app.loesung': () => 'Lösung',
     'app.so_geht_das': () => 'So geht das',

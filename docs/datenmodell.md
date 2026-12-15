@@ -54,8 +54,9 @@ Jedes Ereignis hat `id`, `kind` (die id des Kindes), `tag` (`JJJJ-MM-TT`) und `t
 | `sprung` | `art`, `stufe` | Sprungprüfung oder Einstufung: Stufe und alles darunter gekonnt (Regel 7). |
 | `klasse` | `klasse` | Das Kind kommt in eine andere Klasse. |
 
-`ergebnis` einer Frage ist `ohne` (richtig ohne Hilfe), `mit` (richtig mit Hilfe 1 oder 2), `loesung`
-(erst nach gezeigter Lösung, zählt nie) oder `falsch`. `hilfen` ist die höchste genutzte Hilfe, 0 bis 3.
+`ergebnis` einer Frage ist `ohne` (richtig ohne Hilfe), `mit` (richtig mit Hilfe 1 oder 2) oder `falsch` (dreimal
+falsch, danach steht die Lösung). `hilfen` ist die höchste gezeigte Hilfe, 0 bis 3, wobei 3 die Lösung ist und nur
+bei `falsch` vorkommt. Hilfen kommen nur durch Fehlversuche (Entscheidung 55).
 Die Aufgaben selbst werden nicht gespeichert: Aus `art`, `stufe` und `seed` entsteht derselbe Stapel wieder.
 
 ## Lernstand

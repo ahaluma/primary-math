@@ -77,7 +77,6 @@ test('Station bewerten: 8 ohne Hilfe und 9 insgesamt, Auswahl 10 und 9 ohne Hilf
   assert.equal(bewerteStation(st(9, 1), 'auswahl'), 'gekonnt');
   assert.equal(bewerteStation(st(8, 2), 'auswahl'), 'weiter');
   assert.equal(bewerteStation(st(9, 0), 'auswahl'), 'weiter');
-  assert.equal(bewerteStation([...Array(8).fill('ohne'), 'loesung', 'falsch']), 'weiter', 'nach gezeigter Lösung zählt nichts');
 });
 
 test('gekonnt erst nach zwei verschiedenen Tagen; Nachprüfung nach 7, 30, 90 Tagen', () => {

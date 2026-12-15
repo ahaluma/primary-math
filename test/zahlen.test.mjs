@@ -43,6 +43,33 @@ test('Zahlen: 200 Stapel je Stufe, alles aus einem Rechenweg', () => {
   }
 });
 
+test('Zahlen: Beispiele im Zahlenraum ihrer Stufe', () => {
+  for (let st = 1; st <= ZAHLEN.length; st++) for (const v of ZAHLEN[st - 1].varianten) {
+    const a = m.einfachste(st, v), { min, max } = ZAHLEN[st - 1];
+    if (['stelle', 'buendeln', 'menge', 'zahlbild', 'zahlenreihe'].includes(v)) continue;   // Ziffer, Anzahl, Stufe 1 ab 0
+    const nachbarn = v.startsWith('nachbar');   // der kleinere Nachbar darf unter der Stufe liegen (20 < 25)
+    for (const x of [nachbarn ? null : a.loesung, a.n, a.gegeben].flat().filter((y) => typeof y === 'number'))
+      assert.ok(x >= min && x <= max, `Beispiel Stufe ${st} ${v}: ${x} nicht zwischen ${min} und ${max}`);
+  }
+});
+
+test('Zahlen: Zahlbild mit genau 5 verrät in Hilfe 1 nichts und passt zum Bild', () => {
+  const a = { art: 'zahlen', stufe: 1, variante: 'zahlbild', loesung: 5, n: 5 };
+  assert.deepEqual(pruefeHilfen(m, a), []);
+  const [weg, erster] = m.rechenweg(a).map((x) => sage(x));
+  assert.doesNotMatch(weg, /5/);
+  assert.doesNotMatch(erster, /fehlen/, 'oben ist die Reihe voll');
+});
+
+test('Zahlen: Hilfebild bei Stelle ablesen und Nachbarhundertern ist eine leere Tafel', () => {
+  for (const a of [{ art: 'zahlen', stufe: 4, variante: 'stelle', loesung: 8, n: 483, frage: 'Z' },
+    { art: 'zahlen', stufe: 4, variante: 'nachbarhunderter', loesung: [400, 500], n: 483, w: 100 }]) {
+    const hb = m.darstellung(a).bildAlsHilfe;
+    assert.equal(hb.typ, 'stellenwerttafel');
+    assert.ok(hb.ziffern.every((z) => z === null), `${a.variante}: Tafel leer`);
+  }
+});
+
 test('Zahlen: Zahlenbereich je Stufe', () => {
   for (let seed = 1; seed <= 50; seed++) for (let st = 1; st <= ZAHLEN.length; st++) {
     const { min, max } = ZAHLEN[st - 1];
@@ -50,7 +77,7 @@ test('Zahlen: Zahlenbereich je Stufe', () => {
       const zahlenDerFrage = [a.loesung, a.n, a.gegeben].flat().filter((x) => typeof x === 'number');
       if (['stelle', 'buendeln'].includes(a.variante)) continue;   // Ziffer bzw. Anzahl Zehner
       for (const x of zahlenDerFrage) assert(x >= 0 && x <= max, `Stufe ${st}: ${x} > ${max}`);
-      if (st >= 3 && ['stellenwert', 'ordnen', 'zahlwort'].includes(a.variante))
+      if (st >= 3 && ['stellenwert', 'ordnen', 'zahlwort', 'hunderterfeld'].includes(a.variante))
         assert(Math.max(...zahlenDerFrage) >= min, `Stufe ${st}: ${m.text(a)} ist Stoff einer früheren Stufe`);
     }
   }

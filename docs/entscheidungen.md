@@ -165,6 +165,36 @@ nichts aus eulentour-gs übernehmen.
       ohne dass ein neuer Knoten eigene Tests dafür braucht.
     - Die Entwürfe Plus und Minus und Zerlegen sind älter und werden nach dem Leitfaden neu gebaut.
 
+### Hilfen nur nach Fehlversuchen (15. Dezember 2026)
+
+55. **Hilfen kommen nur durch Fehlversuche.** Vor dem ersten Fehlversuch ist keine Hilfe zu sehen. Nach dem
+    ersten kommt Hilfe 1, nach dem zweiten Hilfe 2 mit dem Hilfebild, nach dem dritten die Lösung, und die Frage
+    zählt als `falsch`. Ändert Entscheidung 52:
+    - Der Knopf „Hilfe“ fällt weg. Er erlaubte, alle Hilfen und die Lösung ohne einen Fehlversuch zu holen, und
+      verschob die Zählung (einmal getippt, dann falsch: schon Hilfe 2).
+    - Das Ergebnis `loesung` fällt weg, auch im Datenmodell. Nach der Lösung wird nicht mehr abgegeben. Eine Frage
+      endet mit `ohne`, `mit` oder `falsch`.
+    - Der Knopf „Beispiel“ bleibt. Er zeigt die einfachste Aufgabe der Variante, nicht die aktuelle Frage.
+
+### Prüfung gegen den Leitfaden (15. Dezember 2026)
+
+56. **Was eine Prüfung des Codes gegen den Leitfaden ergab, ist behoben:**
+    - **Hilfebilder verraten nichts:** Bei „Stelle ablesen“ und bei den Nachbarhundertern ist die Stellenwerttafel
+      als Hilfebild jetzt leer (ergänzt Entscheidung 40). `pruefeDarstellung` meldet eine Tafel mit Ziffern als
+      Hilfebild.
+    - **Zahlbild mit genau 5:** Hilfe 1 nennt die 5 nicht mehr, Hilfe 2 passt zum Bild (oben voll, unten 0). Unter 5
+      rechnet Hilfe 2 mit der Kraft der Fünf von der vollen Reihe zurück: 5 − 1 = ?.
+    - **Klasse 1:** Die Anweisung wird von selbst vorgelesen, wenn die Frage zum ersten Mal erscheint.
+    - **Mehrsprachig:** Die Stufenwahl zeigt Art und Stufen als Meldungen (`wald.art`, `wald.stufe`), das Vorlesen
+      nimmt die Sprache aus dem Katalog.
+    - **Rechenzeichen aus dem Katalog:** `zeichen.gleich`, `zeichen.kleiner`, `zeichen.komma`, `zeichen.pfeil` und
+      die vier Rechenzeichen. Der Code folgt damit dem Leitfaden.
+    - **Zahlenraum:** Das Hunderterfeld in Stufe 3 zieht 21 bis 100 statt 11 bis 99. Die Beispiele zum Ordnen liegen
+      im Zahlenraum: Stufe 2 12 < 13 < 14, Stufe 3 23 < 32 < 33.
+    - **`pruefeHilfen` ist strenger:** auch einzelne Ziffern zählen (nur die Stufenzahlen 1, 10, 100, 1000 nicht),
+      bei mehreren Lösungszahlen jede einzeln, Hilfe 2 muss mit „?“ enden, geprüft wird in jeder Sprache.
+    - `DARSTELLUNG.bilder` führt nur Bilder, die das Spiel zeichnen kann; `uhr` und `muenzen` sind geplant.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
