@@ -33,8 +33,20 @@ const stellen = (st) => st.map((s) => stelle(s.z, s.k)).join(' ');
 const WERT = { E: 1, Z: 10, H: 100, T: 1000, ZT: 10000, HT: 100000 };
 const werteDerStellen = (st) => st.map((s) => zahl(s.z * WERT[s.k]));
 
+// Vorlese-Fassung eines Textes für die Sprachausgabe (Klasse 1): Zeichen und Stellenkürzel als Wörter,
+// „5 + 1 = ?“ → „5 plus 1 gleich wie viel?“, „1Z 2E“ → „1 Zehner 2 Einer“.
+function vorlesen(text) {
+  return String(text)
+    .replace(/(\d)(HT|ZT|T|H|Z|E)(?![A-Za-zÄÖÜäöüß])/g, (_, d, k) => `${d} ${NAME[k]}`)
+    .replace(/=\s*\?/g, 'gleich wie viel?')
+    .replace(/\s\?$/, ' wie viel?')
+    .replace(/ \+ /g, ' plus ').replace(/ [−-] /g, ' minus ').replace(/ · /g, ' mal ').replace(/ : /g, ' geteilt durch ')
+    .replace(/ = /g, ' gleich ').replace(/ < /g, ' kleiner als ').replace(/ → /g, ', ')
+    .replace(/ \| /g, ', ').replace(/ … /g, ' ');
+}
+
 export const de = {
-  sprache: 'de', sprachcode: 'de-DE', zahl, zahlwort,
+  sprache: 'de', sprachcode: 'de-DE', zahl, zahlwort, vorlesen,
   texte: {
     // Allgemein
     'stelle.kurz': ({ k }) => k,
@@ -68,8 +80,9 @@ export const de = {
     // Rechenweg in drei Hilfen: 1 der Weg ohne Ergebnis, 2 der erste Schritt mit den echten Zahlen und „?“ am Ende,
     // 3 die Lösung in einer Zeile, am Ende das Ergebnis. Knapp, ohne Lob, nur Mathematik.
     'zahlen.weg.menge.1': () => 'Tippe jedes Plättchen einmal an und zähle laut mit.',
-    'zahlen.weg.menge.2': ({ reihen }) => (reihen.length > 1 ? `Zähle Reihe für Reihe: ${reihen.join(' + ')} = ?` : 'Zähle die Reihe: 1, 2, … = ?'),
-    'zahlen.weg.menge.3': ({ reihen, l }) => (reihen.length > 1 ? `${reihen.join(' + ')} = ${l}` : `Gezählt: ${l}`),
+    // Die Plättchen liegen immer in mindestens zwei Reihen, Hilfe 2 hat also immer echte Zahlen.
+    'zahlen.weg.menge.2': ({ reihen }) => `Zähle Reihe für Reihe: ${reihen.join(' + ')} = ?`,
+    'zahlen.weg.menge.3': ({ reihen, l }) => `${reihen.join(' + ')} = ${l}`,
     // Kraft der Fünf: über 5 von der vollen Reihe aus weiter, unter 5 von der vollen Reihe zurück.
     'zahlen.weg.zahlbild.1': ({ l }) => (l > 5 ? 'Eine volle Reihe hat 5 Punkte. Zähle von 5 aus weiter.'
       : l === 5 ? 'Ist die obere Reihe voll? Unten ist kein Punkt.'
@@ -82,8 +95,14 @@ export const de = {
     'zahlen.weg.zahlenreihe.2': ({ von, plus }) => `Neben der Lücke steht ${von}. ${von} ${plus ? '+' : '−'} 1 = ?`,
     'zahlen.weg.zahlenreihe.3': ({ von, plus, l }) => `${von} ${plus ? '+' : '−'} 1 = ${l}`,
     'zahlen.weg.stellenwert.1': () => 'Schreibe die Ziffern von links nach rechts ab. Eine leere Stelle bekommt eine 0.',
-    'zahlen.weg.stellenwert.2': ({ st }) => `${st.map((s, i) => `${stelle(s.z, s.k)} = ${werteDerStellen(st)[i]}`).join(', ')}. Zusammen: ${werteDerStellen(st).join(' + ')} = ?`,
-    'zahlen.weg.stellenwert.3': ({ st, l }) => `${werteDerStellen(st).join(' + ')} = ${zahl(l)}`,
+    // Bis 3 Stellen jede Stelle einzeln (4H = 400, 0Z = 0, 7E = 7). Ab 4 Stellen wäre das zu lang: Dann wird die
+    // Zahl wie beim Zahlwort bei den Tausendern geteilt (644 Tausender und 550).
+    'zahlen.weg.stellenwert.2': ({ st, l }) => (st.length <= 3
+      ? `${st.map((s, i) => `${stelle(s.z, s.k)} = ${werteDerStellen(st)[i]}`).join(', ')}. Zusammen: ${werteDerStellen(st).join(' + ')} = ?`
+      : `${zahl(Math.floor(l / 1000))} Tausender und ${zahl(l % 1000)}. Zusammen: ${zahl(Math.floor(l / 1000) * 1000)} + ${zahl(l % 1000)} = ?`),
+    'zahlen.weg.stellenwert.3': ({ st, l }) => (st.length <= 3
+      ? `${werteDerStellen(st).join(' + ')} = ${zahl(l)}`
+      : `${zahl(Math.floor(l / 1000) * 1000)} + ${zahl(l % 1000)} = ${zahl(l)}`),
     'zahlen.weg.vorgaenger_nachfolger.1': () => 'Der Vorgänger ist um 1 kleiner, der Nachfolger um 1 größer.',
     'zahlen.weg.vorgaenger_nachfolger.2': ({ n }) => `${n} − 1 = ? und ${n} + 1 = ?`,
     'zahlen.weg.vorgaenger_nachfolger.3': ({ n, l }) => `${n} − 1 = ${l.at(0)} und ${n} + 1 = ${l.at(1)}`,
@@ -99,12 +118,13 @@ export const de = {
     'zahlen.weg.buendeln.1': ({ k }) => (k === 'Z' ? '1 Zehner sind 10. 10 Zehner sind 1 Hunderter.' : '1 Hunderter sind 100. 10 Hunderter sind 1 Tausender.'),
     'zahlen.weg.buendeln.2': ({ k, anzahl }) => `${stelle(anzahl, k)} = ${anzahl} · ${k === 'Z' ? 10 : 100} = ?`,
     'zahlen.weg.buendeln.3': ({ k, anzahl, l }) => `${stelle(anzahl, k)} = ${anzahl} · ${k === 'Z' ? 10 : 100} = ${zahl(l)}`,
-    'zahlen.weg.stelle.1': ({ n }) => `Schreibe ${zahl(n)} in die Stellenwerttafel und zähle von rechts: E, Z, H, T, ZT, HT.`,
-    'zahlen.weg.stelle.2': ({ st, k }) => `${stellen(st)} → bei ${k} steht ?`,
+    'zahlen.weg.stelle.1': ({ n, st }) => `Schreibe ${zahl(n)} in die Stellenwerttafel und zähle von rechts: ${st.map((s) => s.k).reverse().join(', ')}.`,
+    // Hilfe 2 zeigt den Weg zur Stelle, nicht die fertige Zerlegung: Sonst stünde die Ziffer schon da (Entscheidung 57).
+    'zahlen.weg.stelle.2': ({ n, k, nr }) => `In ${zahl(n)} ist ${k} die ${nr}. Ziffer von rechts. Dort steht ?`,
     'zahlen.weg.stelle.3': ({ st, k, l }) => `${stellen(st)} → bei ${k} steht ${l}`,
     'zahlen.weg.zahlwort.1': ({ l }) => {
       const t = Math.floor(l / 1000), r = l % 1000;
-      return `Teile das Wort bei „tausend“: ${t ? vorTausend(t) : ''} | tausend | ${r ? unter1000(r) : '(nichts)'}`;
+      return `Teile bei „tausend“: ${t ? vorTausend(t) : ''} | tausend | ${r ? unter1000(r) : '(nichts)'}`;
     },
     'zahlen.weg.zahlwort.2': ({ l }) => `${zahl(Math.floor(l / 1000))} Tausender = ${zahl(Math.floor(l / 1000) * 1000)}. Zusammen: ${zahl(Math.floor(l / 1000) * 1000)} + ${zahl(l % 1000)} = ?`,
     'zahlen.weg.zahlwort.3': ({ l }) => `${zahl(Math.floor(l / 1000) * 1000)} + ${zahl(l % 1000)} = ${zahl(l)}`,
@@ -126,6 +146,9 @@ export const de = {
     'zahlen.fehler.null_vergessen': ({ k }) => `Ein ${NAME[k]} ist ${k === 'Z' ? 10 : 100}, nicht 1.`,
     'zahlen.fehler.zu_viele_nullen': () => 'Eine Null zu viel. Prüfe die Stellen.',
     'zahlen.fehler.andere_stelle': () => 'Das ist eine andere Stelle. Zähle von rechts: Einer, Zehner, Hunderter …',
+
+    // Hilfe 1, wenn ein Modul keinen Weg hat (ältere Entwürfe mit zwei Schritten und ohne erkannten Denkfehler)
+    'hilfe.allgemein': () => 'Zerlege die Aufgabe in kleinere Schritte.',
 
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',

@@ -2,7 +2,7 @@
 //
 // Texte für das Kind sind Meldungen { id, werte } (src/sprache/). Hilfe und Beispiel machen daraus Text in der
 // gewünschten Sprache. Plus und Minus und Zerlegen liefern noch deutsche Strings; die bleiben, wie sie sind.
-import { sage } from './sprache/index.mjs';
+import { sage, meldung } from './sprache/index.mjs';
 //
 // Anforderungen:
 // - Jede Aufgabe hat eine Lösung, manche mehrere. Der Prüfer prüft genau die eine Antwort, die das Kind
@@ -241,14 +241,23 @@ export function pruefe(modul, aufgabe, antwort) {
 // Denkfehler; 2 der erste Schritt mit den echten Zahlen, am Ende „?“; 3 die Lösung, nach dem dritten Fehlversuch.
 // Module mit drei Schritten im Rechenweg liefern genau das. Ältere Entwürfe mit zwei Schritten: 1 nur der
 // Hinweis zum Fehler, 2 ihr erster Schritt, 3 ihr zweiter.
-export function hilfe(modul, aufgabe, n, fehlerart, sprache) {
+//
+// hilfeTeile ist die einzige Stelle, die Hilfen zusammenstellt; das Spiel (app/ablauf.mjs) liest sie auch.
+// Der Denkfehler wird an der Antwort erkannt (antwort) oder über seine Art benannt (fehlerart).
+// Liefert { gezielt, text }: den gezielten Satz (oder null) und den Text der Hilfe n (oder null).
+export function hilfeTeile(modul, aufgabe, n, { antwort, fehlerart, sprache } = {}) {
   const schritte = modul.rechenweg(aufgabe).map((x) => sage(x, sprache));
   const [weg, erster, loesung] = schritte.length >= 3 ? schritte : [null, ...schritte];
-  if (n === 1) {
-    const gezielt = sage(modul.fehler(aufgabe).find((f) => f.art === fehlerart)?.hinweis, sprache);
-    return [gezielt, weg].filter(Boolean).join('\n') || 'Zerlege die Aufgabe in kleinere Schritte.';
-  }
-  return n === 2 ? erster : loesung;
+  const f = antwort !== undefined ? modul.fehler(aufgabe).find((x) => x.trifft(antwort))
+    : fehlerart ? modul.fehler(aufgabe).find((x) => x.art === fehlerart) : undefined;
+  return { gezielt: f ? sage(f.hinweis, sprache) : null, text: [weg, erster, loesung].at(n - 1) ?? null };
+}
+
+// Eine Hilfe als ein Text: Hilfe 1 mit dem gezielten Satz davor.
+export function hilfe(modul, aufgabe, n, fehlerart, sprache) {
+  const { gezielt, text } = hilfeTeile(modul, aufgabe, n, { fehlerart, sprache });
+  if (n !== 1) return text;
+  return [gezielt, text].filter(Boolean).join('\n') || sage(meldung('hilfe.allgemein'), sprache);
 }
 
 // Beispiel: die einfachste Aufgabe der Stufe und Variante, vollständig vorgerechnet. Zählt nie.
@@ -267,17 +276,36 @@ export function knoepfe(modul, aufgabe, z, wieviele = 3) {
 // Hochkant, eine Frage pro Bildschirm. Wenig Text, aber alles da und eindeutig.
 export const DARSTELLUNG = {
   maxWoerter: 6,          // Anweisung: Verb zuerst, höchstens 6 Wörter
+  // Erlaubte Verben am Anfang der Anweisung (deutscher Text). Ein neues Verb kommt bewusst hierher.
+  verben: ['Zähle', 'Schreibe', 'Ergänze', 'Ordne', 'Rechne', 'Zerlege'],
   maxZeilenTeile: 7,      // Rechenzeile passt hochkant in eine Zeile
+  maxHilfe: 90,           // Zeichen je Hilfe und je gezieltem Satz: ein bis zwei kurze Sätze
   bilder: { zehnerfeld: 10, zwanzigerfeld: 20, hunderterfeld: 100, rechenstrich: 100, stellenwerttafel: 1000000, stellenmaterial: 999, zahlkarten: 1000000, plaettchen: 20 },
   // Geplant (Leitfaden Abschnitt 5): zahlenstrahl, punktefeld, uhr, muenzen. Ein neuer Typ braucht seine Grenze
-  // hier und seine Zeichnung in app/spiel.mjs.
+  // hier, seine größte Zahl in groessteZahl und seine Zeichnung in app/spiel.mjs.
 };
+
+// Die größte Zahl, die ein Bild zeigt oder fassen kann. An ihr wird die Grenze des Bildtyps geprüft.
+export function groessteZahl(b) {
+  switch (b.typ) {
+    case 'plaettchen': case 'hunderterfeld': case 'stellenmaterial': return b.da ?? 0;
+    case 'zehnerfeld': case 'zwanzigerfeld': return (b.da ?? 0) + (b.dazu ?? 0) + (b.leer ?? 0);
+    case 'rechenstrich': {   // von start aus alle Schritte gehen, die größte erreichte Zahl zählt
+      let n = b.start, max = n;
+      for (const x of b.schritte) { n += x; max = Math.max(max, n); }
+      return max;
+    }
+    case 'stellenwerttafel': return Math.max(10 ** b.stellen.length - 1, ...(b.zahlen ?? []));   // so viel passt hinein
+    case 'zahlkarten': return Math.max(...b.zahlen);
+    default: return undefined;
+  }
+}
 export function pruefeDarstellung(modul, aufgabe) {
   const d = modul.darstellung(aufgabe), probleme = [];
   const anweisung = sage(d.anweisung, 'de');   // geprüft wird am deutschen Text
   const woerter = anweisung.trim().split(/\s+/);
   if (woerter.length > DARSTELLUNG.maxWoerter) probleme.push(`Anweisung zu lang (${woerter.length} Wörter)`);
-  if (!/^[A-ZÄÖÜ]/.test(anweisung)) probleme.push('Anweisung beginnt nicht mit dem Verb');
+  if (!DARSTELLUNG.verben.includes(woerter.at(0).replace(/[.,:!]$/, ''))) probleme.push(`Anweisung beginnt nicht mit einem Verb der Liste: ${anweisung}`);
   if (d.zeile.length > DARSTELLUNG.maxZeilenTeile) probleme.push('Rechenzeile zu lang für hochkant');
   const felder = d.zeile.filter((t) => t.feld).map((t) => t.feld);
   if (felder.length === 0) probleme.push('Kein Antwortfeld');
@@ -285,10 +313,13 @@ export function pruefeDarstellung(modul, aufgabe) {
   const antwortteile = Array.isArray(aufgabe.loesung) ? aufgabe.loesung.length : 1;
   if (felder.length !== antwortteile) probleme.push('Anzahl Felder passt nicht zur Antwort');
   for (const b of [d.bild, d.bildAlsHilfe].filter(Boolean)) {
-    const grenze = DARSTELLUNG.bilder[b.typ];
-    if (grenze === undefined) probleme.push(`Unbekanntes Bild ${b.typ}`);
-    else if ((b.da ?? 0) + (b.dazu ?? 0) + (b.leer ?? 0) > grenze) probleme.push(`Bild ${b.typ} zu groß`);
+    const grenze = DARSTELLUNG.bilder[b.typ], groesste = groessteZahl(b);
+    if (grenze === undefined || groesste === undefined) probleme.push(`Unbekanntes Bild ${b.typ}`);
+    else if (groesste > grenze) probleme.push(`Bild ${b.typ} zu groß (${groesste} > ${grenze})`);
   }
+  // Ein Rechenstrich als Hilfebild beschriftet nur Zahlen der Aufgabe, keine Zahl der Lösung.
+  if (d.bildAlsHilfe?.typ === 'rechenstrich')
+    for (const n of d.bildAlsHilfe.beschriftet ?? []) if ([aufgabe.loesung].flat().includes(n)) probleme.push(`Rechenstrich beschriftet ${n} aus der Lösung`);
   // Ein Hilfebild zeigt den Weg, rechnet aber nichts fertig aus: Eine Stellenwerttafel als Hilfe bleibt leer.
   if (d.bildAlsHilfe?.typ === 'stellenwerttafel' && (d.bildAlsHilfe.ziffern ?? []).some((z) => z !== null && z !== undefined))
     probleme.push('Stellenwerttafel als Hilfebild ist nicht leer');
@@ -307,6 +338,7 @@ export function pruefeDarstellung(modul, aufgabe) {
 //     Eine Ziffer innerhalb einer größeren Zahl zählt nicht (die 8 in 483).
 //   - die Lösung nennt jede Zahl der Lösung und endet mit der letzten
 //   - Stellen wie im Schulbuch: 4Z 1E, nie 4 Z 1 E
+//   - jede Hilfe und jeder gezielte Satz höchstens DARSTELLUNG.maxHilfe Zeichen (ein bis zwei kurze Sätze)
 //   - jeder Denkfehler hat einen gezielten Satz
 // Geprüft wird in jeder Sprache, für die es einen Katalog gibt.
 const ohneLuecken = (t) => String(t).replace(/(\d) (?=\d{3}(\D|$))/g, '$1');
@@ -323,6 +355,11 @@ export function pruefeHilfen(modul, aufgabe, sprache = 'de') {
   const letzte = String(teile.at(-1));
   if (!ohneLuecken(loesung).replace(/[.!]$/, '').endsWith(letzte)) probleme.push(`Lösung endet nicht mit ${letzte}: ${loesung}`);
   for (const t of schritte) if (STELLE_GETRENNT.test(t)) probleme.push(`Stelle getrennt geschrieben: ${t}`);
-  for (const f of modul.fehler(aufgabe)) if (!f.hinweis || !String(sage(f.hinweis, sprache)).trim()) probleme.push(`Denkfehler ${f.art} ohne Satz`);
+  for (const t of schritte) if (t.length > DARSTELLUNG.maxHilfe) probleme.push(`Hilfe länger als ${DARSTELLUNG.maxHilfe} Zeichen: ${t}`);
+  for (const f of modul.fehler(aufgabe)) {
+    const satz = f.hinweis ? String(sage(f.hinweis, sprache)).trim() : '';
+    if (!satz) probleme.push(`Denkfehler ${f.art} ohne Satz`);
+    else if (satz.length > DARSTELLUNG.maxHilfe) probleme.push(`Satz zu ${f.art} länger als ${DARSTELLUNG.maxHilfe} Zeichen: ${satz}`);
+  }
   return probleme;
 }

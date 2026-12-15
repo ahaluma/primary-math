@@ -15,6 +15,8 @@ const wurzel = document.getElementById('spiel');
 // gezeigt: Nummer der Frage auf dem Bildschirm. Nach einer richtigen Antwort ist die Runde schon weiter,
 // die beantwortete Frage bleibt aber kurz mit „Richtig!“ stehen (nach der letzten gibt es keine aktuelle mehr).
 let runde = null, gezeigt = 0, werte = [], aktiv = 0, meldungText = null, gesperrt = false;
+// angetippt: Plättchen, die das Kind beim Zählen schon angetippt hat (Orte im Raster), je Frage neu.
+let angetippt = new Set();
 
 // Kleiner Helfer für Elemente: el('div', { class: 'x', onclick }, kind1, kind2 …)
 function el(tag, attr = {}, ...kinder) {
@@ -33,12 +35,18 @@ const punkt = (voll) => el('span', { class: voll ? 'punkt voll' : 'punkt' });
 function raster(spalten, zellen, klasse = '') {
   return el('div', { class: `raster ${klasse}`, style: `grid-template-columns: repeat(${spalten}, 1fr)` }, zellen);
 }
-function bild(b, a) {
+// antippen: Plättchen lassen sich beim Zählen antippen und sind dann als gezählt markiert (Hilfe 1 bei der Menge:
+// „Tippe jedes Plättchen einmal an“). Nochmal Tippen nimmt die Markierung zurück. Nur in der Frage, nicht im Beispiel.
+function bild(b, a, { antippen = false } = {}) {
   if (!b) return null;
   switch (b.typ) {
     case 'plaettchen': {
       const [sp, ze] = b.raster;
-      return raster(sp, Array.from({ length: sp * ze }, (_, i) => (b.orte.includes(i) ? punkt(true) : el('span', { class: 'leer' }))), 'plaettchen');
+      const plaettchen = (i) => (!antippen ? punkt(true) : el('button', {
+        class: `punkt voll${angetippt.has(i) ? ' gezaehlt' : ''}`, 'aria-pressed': angetippt.has(i) ? 'true' : 'false',
+        onclick: () => { if (angetippt.has(i)) angetippt.delete(i); else angetippt.add(i); frage(); },
+      }));
+      return raster(sp, Array.from({ length: sp * ze }, (_, i) => (b.orte.includes(i) ? plaettchen(i) : el('span', { class: 'leer' }))), 'plaettchen');
     }
     case 'zehnerfeld': return raster(5, Array.from({ length: 10 }, (_, i) => punkt(i < b.da)), 'zehnerfeld');
     case 'zwanzigerfeld': return raster(10, Array.from({ length: 20 }, (_, i) => punkt(i < b.da)), 'zwanzigerfeld');
@@ -54,18 +62,18 @@ function bild(b, a) {
     }
     case 'zahlkarten': return el('div', { class: 'karten' }, b.zahlen.map((z) => el('span', { class: 'karte' }, katalog.zahl(z))));
     case 'rechenstrich': {
-      // Strich mit Einerstrichen von start bis start + Schritte. Beschriftet ist nur die Zahl der Aufgabe,
-      // damit das Hilfebild die Lösung nicht verrät.
+      // Strich mit Einerstrichen von start bis start + Schritte. Beschriftet sind nur die Zahlen in b.beschriftet,
+      // die Zahlen der Aufgabe; pruefeDarstellung meldet eine Zahl der Lösung dort.
       const laenge = b.schritte.reduce((s, x) => s + x, 0), breite = 300, x = (n) => 10 + ((n - b.start) / laenge) * (breite - 20);
       const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
       svg.setAttribute('viewBox', `0 0 ${breite} 60`); svg.setAttribute('class', 'strich');
       const linie = (x1, y1, x2, y2, k = '') => { const l = document.createElementNS(ns, 'line'); Object.entries({ x1, y1, x2, y2, class: k }).forEach(([p, v]) => l.setAttribute(p, v)); svg.append(l); };
       linie(x(b.start), 30, x(b.start + laenge), 30);
       for (let n = b.start; n <= b.start + laenge; n++) linie(x(n), (n - b.start) % 10 ? 24 : 16, x(n), (n - b.start) % 10 ? 36 : 44);
-      if (a?.n !== undefined) {
-        linie(x(a.n), 18, x(a.n), 42, 'markiert');
+      for (const n of b.beschriftet ?? []) {
+        linie(x(n), 18, x(n), 42, 'markiert');
         const tx = document.createElementNS(ns, 'text');
-        tx.setAttribute('x', x(a.n)); tx.setAttribute('y', 58); tx.setAttribute('text-anchor', 'middle'); tx.textContent = katalog.zahl(a.n);
+        tx.setAttribute('x', x(n)); tx.setAttribute('y', 58); tx.setAttribute('text-anchor', 'middle'); tx.textContent = katalog.zahl(n);
         svg.append(tx);
       }
       return svg;
@@ -124,7 +132,7 @@ function neueFrage() {
   gezeigt = runde.nr;
   const d = zahlenModul.darstellung(aktuelleFrage(runde));
   werte = d.eingabe.felder.map(() => '');
-  aktiv = 0; meldungText = null; gesperrt = false;
+  aktiv = 0; meldungText = null; gesperrt = false; angetippt = new Set();
   // Neue Variante in dieser Sitzung: erst das Beispiel, dann die Frage
   if (!gesehen.has(`${runde.stufe}:${aktuelleFrage(runde).variante}`)) return zeigeBeispiel(ersteAnsicht);
   ersteAnsicht();
@@ -138,11 +146,12 @@ function ersteAnsicht() {
 
 const klasse1 = () => ZAHLEN.at(runde.stufe - 1).klasse === 1;
 
-// Vorlesen mit der Sprachausgabe des Browsers, in der Sprache des Katalogs.
+// Vorlesen mit der Sprachausgabe des Browsers, in der Sprache des Katalogs. Die Vorlese-Fassung des Katalogs
+// spricht Zeichen als Wörter: „5 + 1 = ?“ → „5 plus 1 gleich wie viel?“.
 function vorlesen(text) {
-  if (!('speechSynthesis' in window)) return;
+  if (!('speechSynthesis' in window) || !text) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text); u.lang = katalog.sprachcode; u.rate = 0.9;
+  const u = new SpeechSynthesisUtterance(katalog.vorlesen ? katalog.vorlesen(text) : text); u.lang = katalog.sprachcode; u.rate = 0.9;
   speechSynthesis.speak(u);
 }
 
@@ -151,34 +160,46 @@ function frage() {
   const fortschritt = el('div', { class: 'fortschritt' }, runde.fragen.map((_, i) =>
     el('span', { class: `schritt ${runde.ergebnisse[i] ?? (i === gezeigt ? 'jetzt' : '')}` })));
   const hilfen = runde.frage.texte;
+  // Fest stehen oben die Anweisung, unten Rechenzeile, Knöpfe und Ziffernblock. Dazwischen scrollt nur, was wächst:
+  // Bild, Meldung und Hilfen. Das Hilfebild steht direkt unter Hilfe 2, damit es mit ihr zu sehen ist.
+  const hilfebild = !gesperrt && hilfebildZeigen(runde) ? bild(d.bildAlsHilfe, a) : null;
   zeige(el('main', { class: 'frage' },
     el('header', {},
       el('button', { class: 'klein', onclick: stufenwahl }, '‹ ', t('app.zurueck')),
       el('span', {}, t('app.frage_von', { nr: gezeigt + 1, von: runde.fragen.length }))),
     fortschritt,
+    el('p', { class: 'anweisung' }, anweisung),
     el('section', { class: 'aufgabe' },
-      el('p', { class: 'anweisung' }, anweisung),
-      bild(d.bild, a),
-      !gesperrt && hilfebildZeigen(runde) ? bild(d.bildAlsHilfe, a) : null,
-      zeile(d, werte, { aktivesFeld: aktiv, beimTippen: (k) => { aktiv = k; frage(); } }),
+      bild(d.bild, a, { antippen: !gesperrt }),
       meldungText ? el('p', { class: `meldung ${meldungText.art}` }, meldungText.text) : null,
-      hilfen.length ? hilfenListe(hilfen) : null),
+      hilfen.length ? hilfenListe(hilfen, hilfebild) : null),
+    zeile(d, werte, { aktivesFeld: aktiv, beimTippen: (k) => { aktiv = k; frage(); } }),
     el('div', { class: 'werkzeuge' },
       el('button', { onclick: () => zeigeBeispiel(frage), disabled: gesperrt }, '👀 ', t('app.beispiel')),
       el('button', { onclick: () => vorlesen(anweisung), 'aria-label': t('app.vorlesen') }, '🔊')),
     ziffernblock()));
-  // Neue Hilfen stehen unten: dorthin scrollen, damit das Kind sie sieht
-  if (hilfen.length) { const f = wurzel.querySelector('.aufgabe'); f.scrollTop = f.scrollHeight; }
+  // Neue Hilfen stehen unten: nach unten scrollen, damit die neueste Hilfe samt Hilfebild zu sehen ist, aber nie
+  // weiter, als dass sie oben beginnt. So bleibt vom Bild der Aufgabe so viel wie möglich stehen.
+  if (hilfen.length) {
+    const f = wurzel.querySelector('.aufgabe'), neu = f.querySelector('.hilfen > .neueste');
+    const bisNeu = neu ? f.scrollTop + neu.getBoundingClientRect().top - f.getBoundingClientRect().top - 8 : Infinity;
+    f.scrollTop = Math.min(f.scrollHeight - f.clientHeight, bisNeu);
+  }
 }
 
 // Hilfen untereinander: der gezielte Satz hervorgehoben, dann „Hilfe 1“, „Hilfe 2“, nach dem dritten Fehlversuch
 // „Lösung“. Vor dem ersten Fehlversuch ist keine Hilfe zu sehen (Entscheidung 55).
-function hilfenListe(eintraege) {
+// hilfebild steht direkt unter Hilfe 2. Die neueste Hilfe (mit ihrem gezielten Satz davor) ist markiert, damit
+// das Spiel dorthin scrollen kann.
+function hilfenListe(eintraege, hilfebild = null) {
   let n = 0;
-  return el('div', { class: 'hilfen' }, eintraege.map((h) => {
-    if (h.art === 'gezielt') return el('p', { class: 'gezielt' }, h.text);
+  const letzte = eintraege.length - 1, ersteNeue = eintraege.at(letzte - 1)?.art === 'gezielt' ? letzte - 1 : letzte;
+  return el('div', { class: 'hilfen' }, eintraege.flatMap((h, i) => {
+    const neu = i === ersteNeue ? ' neueste' : '';
+    if (h.art === 'gezielt') return [el('p', { class: `gezielt${neu}` }, h.text)];
     const titel = h.art === 'loesung' ? t('app.loesung') : t('app.hilfe_nr', { n: ++n });
-    return el('p', { class: h.art }, el('strong', {}, titel, ': '), h.text);
+    return [el('p', { class: `${h.art}${neu}` }, el('strong', {}, titel, ': '), h.text),
+      h.art === 'hilfe' && n === 2 && hilfebild ? el('div', { class: 'hilfebild' }, hilfebild) : null];
   }));
 }
 
@@ -213,6 +234,7 @@ function abgeben() {
     setTimeout(neueFrage, 900);
   } else if (r.ergebnis === 'falsch') {
     gesperrt = true;
+    if (klasse1()) vorlesen([r.gezielt, r.loesungText].filter(Boolean).join(' '));
     zeige(el('main', { class: 'frage' }, el('section', { class: 'aufgabe' },
       el('p', { class: 'meldung schlecht' }, t('app.loesung_war', { l: zahlText(a.loesung) })),
       bild(zahlenModul.darstellung(a).bild, a),
@@ -224,6 +246,8 @@ function abgeben() {
     meldungText = { art: 'schlecht', text: t('app.nicht_ganz') };
     werte = werte.map(() => ''); aktiv = 0;
     frage();
+    // In Klasse 1 liest das Spiel die neue Hilfe von selbst vor, samt gezieltem Satz
+    if (klasse1()) vorlesen(r.hilfen.map((h) => h.text).join(' '));
   }
 }
 
@@ -236,7 +260,7 @@ function zeigeBeispiel(weiter = frage) {
   gesehen.add(`${runde.stufe}:${b.aufgabe.variante}`);
   const [, erster, loesung] = b.schritte.length >= 3 ? b.schritte : [null, ...b.schritte];
   const anweisung = sage(d.anweisung, SPRACHE);
-  const vorlesenText = [anweisung, loesung].join(' ');
+  const vorlesenText = [anweisung, erster ? `${t('app.so_rechnest_du')} ${erster}` : null, loesung].filter(Boolean).join(' ');
   zeige(el('main', { class: 'frage beispielseite' },
     el('header', {},
       el('button', { class: 'klein', onclick: stufenwahl }, '‹ ', t('app.zurueck')),

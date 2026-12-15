@@ -195,6 +195,37 @@ nichts aus eulentour-gs übernehmen.
       bei mehreren Lösungszahlen jede einzeln, Hilfe 2 muss mit „?“ enden, geprüft wird in jeder Sprache.
     - `DARSTELLUNG.bilder` führt nur Bilder, die das Spiel zeichnen kann; `uhr` und `muenzen` sind geplant.
 
+### Zweite Prüfung gegen den Leitfaden (15. Dezember 2026)
+
+57. **Was eine zweite Prüfung des Codes gegen Leitfaden und Konzept ergab, ist behoben:**
+    - **Keine Lösung doppelt im Stapel:** Der Erzeuger nimmt zuerst alle verschiedenen Lösungen. Wiederholungen
+      kommen nur dahinter, wenn die Stufe zu wenige hergibt. Vorher kam etwa bei „Menge“ in jedem zweiten Stapel
+      dieselbe Anzahl zweimal.
+    - **Bündeln im Zahlenraum der Stufe:** In Stufe 4 liegen die Lösungen zwischen 100 und 1000 (12Z = 120 bis
+      100Z = 1000), nicht mehr ab 20.
+    - **Stelle ablesen, Hilfe 2:** Sie zeigt den Weg zur Stelle („In 483 ist H die 3. Ziffer von rechts. Dort
+      steht ?“), nicht die fertige Zerlegung, in der die Ziffer schon stand. Hilfe 1 zählt nur die Stellen der Zahl auf.
+    - **Stellenwert ab 4 Stellen:** Hilfe 2 teilt die Zahl wie beim Zahlwort bei den Tausendern („644 Tausender und
+      550. Zusammen: 644 000 + 550 = ?“), die Lösung ebenso. Bis 3 Stellen bleibt es Stelle für Stelle.
+    - **Menge:** 2 bis 10 Plättchen, immer in mindestens zwei Reihen. So hat Hilfe 2 immer echte Zahlen
+      („Zähle Reihe für Reihe: 2 + 3 = ?“). Die Menge 1 fällt weg.
+    - **Plättchen antippen:** Im Spiel lassen sich die Plättchen beim Zählen antippen und sind dann als gezählt
+      markiert, nochmal Tippen nimmt das zurück. Das passt zu Hilfe 1 („Tippe jedes Plättchen einmal an“).
+    - **Nullen im Innern:** Die eingefügte Null steht nie an der ersten oder letzten Stelle (407, nicht 470). So hat
+      etwa ein Drittel der Zahlen ab 100 eine Null im Innern.
+    - **Bildschirm:** Anweisung oben und Rechenzeile unten stehen fest, dazwischen scrollen Bild und Hilfen. Das
+      Hilfebild steht direkt unter Hilfe 2 und etwas kleiner, damit es mit ihr zu sehen ist, auch bei 360 × 740.
+    - **Klasse 1:** Neue Hilfen und die Lösung werden von selbst vorgelesen, beim Beispiel auch „So rechnest du“. Der
+      Katalog hat dafür eine Vorlese-Fassung (`vorlesen`): „5 + 1 = ?“ wird „5 plus 1 gleich wie viel?“, „1Z 2E“ wird
+      „1 Zehner 2 Einer“.
+    - **Eine Quelle für Hilfen:** `hilfeTeile` in `src/stationen.mjs` stellt jede Hilfe zusammen, das Spiel
+      (`app/ablauf.mjs`) und `hilfe()` lesen sie. Der gezielte Satz wird an der Antwort erkannt, weil zwei Denkfehler
+      dieselbe Art haben können (eins zu viel, eins zu wenig). Der Ersatzsatz ist eine Meldung (`hilfe.allgemein`).
+    - **Strengere Prüfung:** Die Anweisung muss mit einem Verb aus `DARSTELLUNG.verben` beginnen. Der Zahlenraum gilt
+      für jedes Bild (`groessteZahl`), auch Rechenstrich, Tafel und Zahlkarten. Jede Hilfe und jeder gezielte Satz hat
+      höchstens 90 Zeichen. Ein Rechenstrich als Hilfebild nennt in `beschriftet` die Zahlen, die er beschriftet, und
+      darf keine Zahl der Lösung beschriften.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

@@ -2,7 +2,7 @@
 
 Stand: 15. Dezember 2026. Diese Regeln gelten für **jeden Knoten und jede Station**, nicht nur für den ersten
 Knoten. Sie fassen zusammen, was am Knoten „Zahlen darstellen und ordnen“ und im Spiel festgelegt wurde
-(Entscheidungen 35 bis 56 in [entscheidungen.md](entscheidungen.md)). Das Modell dahinter steht in
+(Entscheidungen 35 bis 57 in [entscheidungen.md](entscheidungen.md)). Das Modell dahinter steht in
 [modell.md](modell.md), die Mehrsprachigkeit in [mehrsprachigkeit.md](mehrsprachigkeit.md).
 
 Was sich prüfen lässt, prüft der Code: `pruefeDarstellung` und `pruefeHilfen` in `src/stationen.mjs`. Der Test
@@ -34,22 +34,28 @@ Ablauf aus `app/`. Ein Knoten zeichnet nichts selbst.
 
 - **Lösung zuerst.** Erst die Lösung wählen, dann die Frage rückwärts darum bauen.
 - **Varianten je Stufe.** Eine Variante ist eine Aufgabenform mit eigenem Rechenweg. Jede Variante der Stufe kommt
-  in jedem Stapel vor, keine Frage doppelt, das Beispiel nie.
+  in jedem Stapel vor, keine Frage doppelt, das Beispiel nie. Auch keine Lösung doppelt, solange die Stufe genug
+  verschiedene hergibt: `loesungen` liefert zuerst alle verschiedenen, Wiederholungen nur dahinter.
+- **Im Zahlenraum der Stufe.** Jede Lösung, die eine Zahl ist, liegt im Zahlenraum der Stufe, auch beim Bündeln
+  (Stufe 4: 100 bis 1000). Ausgenommen ist nur eine einzelne Ziffer als Lösung (Stelle ablesen).
 - **Typische Fehler hervorlocken.** Die Zahlen so wählen, dass die bekannten Fehler vorkommen können: Nullen im
-  Innern (407, 30 050), Zahlendreher, Nachbarn an einer Stelle, Übergänge.
+  Innern (407, 30 050, nie nur am Ende), Zahlendreher, Nachbarn an einer Stelle, Übergänge.
 - **Mehrere Lösungen erlaubt.** Der Prüfer nimmt jede Antwort an, die die Bedingung erfüllt. Gleichwertige
   Schreibweisen zählen gleich: „07“, „1 000“, Devanagari-Ziffern.
 
 ## 3. Darstellung einer Frage
 
-Hochkant, eine Frage je Bildschirm, wenig Text. `pruefeDarstellung` prüft:
+Hochkant, eine Frage je Bildschirm, wenig Text. Oben steht fest die Anweisung, unten fest Rechenzeile und Eingabe.
+Dazwischen scrollen Bild und Hilfen. `pruefeDarstellung` prüft:
 
-- **Anweisung:** Verb zuerst, höchstens 6 Wörter, eindeutig. In Klasse 1 liest das Spiel sie von selbst vor, wenn die
+- **Anweisung:** Verb zuerst, höchstens 6 Wörter, eindeutig. Das erste Wort steht in `DARSTELLUNG.verben`
+  (Zähle, Schreibe, Ergänze, Ordne, Rechne, Zerlege); ein neues Verb kommt bewusst dorthin. In Klasse 1 liest das Spiel sie von selbst vor, wenn die
   Frage zum ersten Mal erscheint, sonst auf Knopfdruck.
 - **Rechenzeile:** Zahlen, Zeichen und Antwortfelder, höchstens 7 Teile. Jedes Zeichen ist eine Meldung (Abschnitt 4). So viele Felder, wie die Antwort Teile hat.
   Setzt man die Lösung in die Felder, muss der Prüfer sie annehmen.
 - **Bild** (`bild`): immer da, wenn die Aufgabe ohne es nicht lösbar wäre (Plättchen zählen, Zahl aus der Tafel).
-- **Hilfebild** (`bildAlsHilfe`): kommt erst mit Hilfe 2, siehe Abschnitt 5.
+- **Hilfebild** (`bildAlsHilfe`): kommt erst mit Hilfe 2 und steht im Spiel direkt unter ihr, siehe Abschnitt 5.
+- **Zahlenraum der Bilder:** Die größte Zahl eines Bildes (`groessteZahl`) liegt unter der Grenze seines Typs.
 - **Eingabe:** unten, mit dem Daumen erreichbar: Ziffernblock oder 2 bis 3 große Knöpfe.
 
 ## 4. Schreibweise wie im Schulbuch
@@ -67,16 +73,17 @@ Hochkant, eine Frage je Bildschirm, wenig Text. `pruefeDarstellung` prüft:
 ## 5. Bilder: Material wie im Schulbuch
 
 Bilder zeigen das Material, mit dem die Kinder im Unterricht arbeiten. Jeder Bildtyp steht mit seiner Grenze in
-`DARSTELLUNG.bilder` (`src/stationen.mjs`) und wird in `app/spiel.mjs` gezeichnet. Ein neuer Typ braucht beides.
+`DARSTELLUNG.bilder` (`src/stationen.mjs`), hat seine größte Zahl in `groessteZahl` und wird in `app/spiel.mjs`
+gezeichnet. Ein neuer Typ braucht alle drei.
 
 | Bild | Wofür | Aussehen im Spiel |
 | --- | --- | --- |
-| `plaettchen` | Mengen zählen | rote Plättchen ungeordnet im Raster |
+| `plaettchen` | Mengen zählen | rote Plättchen ungeordnet im Raster, in mindestens zwei Reihen. In der Frage antippbar: angetippt heißt gezählt |
 | `zehnerfeld`, `zwanzigerfeld` | bis 10 und bis 20, Kraft der Fünf | 2 × 5 Punkte, zweimal nebeneinander |
 | `hunderterfeld` | bis 100 | 10 × 10 Punkte, volle Zehnerstreifen |
 | `stellenmaterial` | Stellenwerte bis 999 | Hunderterplatten, Zehnerstangen, Einerpunkte. Bei 1Z 8E eine Stange und 8 Punkte |
 | `stellenwerttafel` | Stellenwerte, Bündeln, Stelle ablesen | Tafel mit Kürzeln. In der Frage mit Ziffern, als Hilfebild immer leer zum Eintragen |
-| `rechenstrich` | Nachbarzehner, später Plus und Minus | Strich mit Einerstrichen, nur die Zahl der Aufgabe beschriftet |
+| `rechenstrich` | Nachbarzehner, später Plus und Minus | Strich mit Einerstrichen, beschriftet nur die Zahlen in `beschriftet`, die Zahlen der Aufgabe |
 | `zahlkarten` | Ordnen | Karten mit den Zahlen |
 | geplant: `zahlenstrahl`, `punktefeld`, `uhr`, `muenzen` | Zahlenstrahl, Mal und Geteilt, Zeit, Geld | wie im Übungsheft |
 
@@ -86,7 +93,7 @@ Regeln:
 - **Ein Hilfebild darf den Weg zeigen, aber nichts fertig ausrechnen.** Material wie 1 Stange und 8 Punkte ist
   erlaubt. Eine Stellenwerttafel als Hilfebild bleibt immer leer, sonst stünde die gesuchte Ziffer schon darin
   (Stelle ablesen, Nachbarhunderter). `pruefeDarstellung` prüft das. Ein Rechenstrich beschriftet nur die Zahl der
-  Aufgabe.
+  Aufgabe; `pruefeDarstellung` meldet eine Zahl der Lösung in `beschriftet`.
 - **Passend zum Zahlenraum:** Zwanzigerfeld bis 20, Hunderterfeld bis 100, Material bis 999, darüber nur die Tafel.
 
 ## 6. Hilfen: drei Stufen
@@ -101,18 +108,25 @@ durch Fehlversuche:** Vor dem ersten Fehlversuch ist keine Hilfe zu sehen, und e
 | 3. falscher Antwort | **Lösung** | der kurze Rechenweg in einer Zeile, am Ende das Ergebnis. Die Frage ist zu Ende und zählt als falsch. | „10 + 8 = 18“ |
 
 - **Im Modul:** `rechenweg(aufgabe)` liefert genau diese drei Schritte als Meldungen, mit den ids
-  `<art>.weg.<variante>.1` bis `.3`. `hilfe(modul, aufgabe, n)` in `src/stationen.mjs` und der Ablauf in
-  `app/ablauf.mjs` lesen sie.
+  `<art>.weg.<variante>.1` bis `.3`. `hilfeTeile(modul, aufgabe, n, { antwort })` in `src/stationen.mjs` stellt jede
+  Hilfe daraus zusammen, mit dem gezielten Satz zur Antwort. Das Spiel (`app/ablauf.mjs`) und `hilfe()` lesen nur sie.
+- **Hilfe 2 verrät nicht mehr als das Hilfebild.** Wo eine leere Tafel die Ziffer nicht verraten darf, nennt auch
+  Hilfe 2 sie nicht: bei „Stelle ablesen“ der Weg zur Stelle („In 483 ist H die 3. Ziffer von rechts. Dort steht ?“).
 - **Gezielte Sätze:** Jeder Eintrag in `fehler(aufgabe)` hat einen Satz (`<art>.fehler.<id>`), der genau diesen
   Denkfehler anspricht: „Prüfe die Nullen: Jede Stelle braucht eine Ziffer“, „Der Vorgänger kommt vorher, er ist
   kleiner.“ Nur Fehler aufnehmen, die sich an der Antwort sicher erkennen lassen. Ein Satz kommt je Frage nur einmal.
-- **Knapp, ohne Lob, nur Mathematik.** Ein bis zwei kurze Sätze je Hilfe. Die Zahlen der Aufgabe, keine Platzhalter.
+- **Knapp, ohne Lob, nur Mathematik.** Ein bis zwei kurze Sätze je Hilfe, höchstens 90 Zeichen
+  (`DARSTELLUNG.maxHilfe`), auch für gezielte Sätze. Die Zahlen der Aufgabe, keine Platzhalter. Große Zahlen
+  werden bei den Tausendern geteilt statt Stelle für Stelle („644 Tausender und 550“).
+- **In Klasse 1** liest das Spiel jede neue Hilfe und die Lösung von selbst vor, in der Vorlese-Fassung des Katalogs
+  (`vorlesen`): „5 + 1 = ?“ wird „5 plus 1 gleich wie viel?“.
 - **Ergebnis einer Frage:** richtig ohne Fehlversuch zählt `ohne`, richtig nach Hilfe 1 oder 2 zählt `mit`, dreimal
   falsch zählt `falsch`. Ein Ergebnis `loesung` gibt es nicht mehr, weil nach der Lösung nicht mehr abgegeben wird.
 - `pruefeHilfen` prüft bei jeder erzeugten Frage und in jeder Sprache mit Katalog: drei Schritte; Hilfe 1 nennt keine
   Zahl der Lösung, auch keine einzelne Ziffer und bei mehreren Lösungszahlen keine davon (ausgenommen nur die
   Stufenzahlen 1, 10, 100, 1000; die 8 in 483 zählt nicht); Hilfe 2 endet mit „?“; die Lösung nennt jede Zahl der
-  Lösung und endet mit der letzten; keine getrennt geschriebene Stelle; jeder Denkfehler hat einen Satz.
+  Lösung und endet mit der letzten; keine getrennt geschriebene Stelle; jeder Denkfehler hat einen Satz; jede Hilfe
+  und jeder Satz höchstens 90 Zeichen.
 
 ## 7. Beispiel: „So geht das“
 
@@ -122,13 +136,14 @@ durch Fehlversuche:** Vor dem ersten Fehlversuch ist keine Hilfe zu sehen, und e
   eingetragener Lösung, darunter „So rechnest du:“ (Hilfe 2) und die Lösung, dann das Hilfebild. Kein Antwortfeld,
   es zählt nie. „Jetzt ich“ führt zur Frage.
 - Es kommt **von selbst**, wenn eine Variante zum ersten Mal drankommt, und jederzeit über den Knopf „Beispiel“.
-- **In Klasse 1** wird es vorgelesen, sonst auf Knopfdruck.
+- **In Klasse 1** wird es vorgelesen, mit „So rechnest du“ und der Lösung, sonst auf Knopfdruck.
 
 ## 8. Mehrsprachig
 
 Alles, was das Kind liest, ist eine Meldung `{ id, werte }`: Anweisung, Hilfen, gezielte Sätze, Stellenkürzel,
 Rechenzeichen, Zahlwörter, Knöpfe des Spiels und die Namen der Arten und Stufen in der Stufenwahl (`wald.art`,
-`wald.stufe`). Das Vorlesen nimmt die Sprache aus dem Katalog (`sprachcode`). Jede id steht im deutschen Katalog `src/sprache/de.mjs`. Zahlen bleiben Zahlen in den
+`wald.stufe`). Das Vorlesen nimmt die Sprache aus dem Katalog (`sprachcode`) und spricht dessen Vorlese-Fassung
+(`vorlesen`), wenn er eine hat. Jede id steht im deutschen Katalog `src/sprache/de.mjs`. Zahlen bleiben Zahlen in den
 Werten, der Katalog schreibt sie. Gespeichert werden nie Texte. Einzelheiten in [mehrsprachigkeit.md](mehrsprachigkeit.md).
 
 ## 9. Ein Knoten ist fertig, wenn

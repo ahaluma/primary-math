@@ -120,3 +120,13 @@ test('GitHub Pages: index.html, .nojekyll und alle Importe sind da', async () =>
   }
   for (const v of verweise) await access(new URL(v, wurzel));
 });
+
+test('Spiel: Hilfebild unter Hilfe 2, Plättchen antippbar, Vorlesen in Klasse 1 (Entscheidung 57)', async () => {
+  // Das Spiel zeichnet im Browser; hier wird nur geprüft, dass die Teile da sind. Im Browser geprüft bei 360 × 740.
+  const quelle = await readFile(new URL('../app/spiel.mjs', import.meta.url), 'utf8');
+  assert.match(quelle, /hilfenListe\(hilfen, hilfebild\)/, 'das Hilfebild steht in der Liste der Hilfen');
+  assert.match(quelle, /el\('p', \{ class: 'anweisung' \}, anweisung\),\n\s+el\('section', \{ class: 'aufgabe' \}/, 'die Anweisung steht fest über dem scrollenden Teil');
+  assert.match(quelle, /antippen: !gesperrt/, 'Plättchen lassen sich in der Frage antippen');
+  assert.match(quelle, /if \(klasse1\(\)\) vorlesen\(r\.hilfen/, 'in Klasse 1 werden neue Hilfen vorgelesen');
+  assert.doesNotMatch(quelle, /a\?\.n !== undefined/, 'der Rechenstrich beschriftet nur b.beschriftet');
+});

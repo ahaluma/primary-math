@@ -5,7 +5,7 @@
 // darstellung (siehe src/stationen.mjs). Die Stufen sind nur Einstellungen: Zahlenraum und Varianten.
 //
 // Varianten (welche Aufgabenform), je Stufe ein Teil davon:
-//   menge                 Plättchen ungeordnet zählen                 → eine Zahl
+//   menge                 2 bis 10 Plättchen ungeordnet, in mindestens zwei Reihen, zählen → eine Zahl
 //   zahlbild              Zahl im Zehnerfeld auf einen Blick           → eine Zahl
 //   zahlenreihe           Lücke in der Zählreihe, vor- oder rückwärts  → eine Zahl
 //   stellenwert           Stellen (2Z 0E) oder Stellenwerttafel (4H 0Z 7E) als Zahl schreiben → eine Zahl
@@ -48,20 +48,22 @@ const kurz = (k) => meldung('stelle.kurz', { k });
 const zeichen = (kennung) => ({ zeichen: meldung(`zeichen.${kennung}`) });
 const GLEICH = zeichen('gleich'), KLEINER = zeichen('kleiner'), KOMMA = zeichen('komma'), PFEIL = zeichen('pfeil');
 
-// n verschiedene Lösungen; gibt die Stufe weniger her, wiederholen sich welche (die Fragen bleiben verschieden).
+// n Lösungen: zuerst alle verschiedenen, gemischt. Gibt die Stufe weniger her, kommen Wiederholungen erst
+// dahinter, damit der Stapel sie nur nimmt, wenn es wirklich nicht anders geht (Entscheidung 57).
 function verschiedene(z, n, ziehe) {
   const menge = new Map();
   for (let i = 0; menge.size < n && i < n * 50; i++) { const l = ziehe(); menge.set(JSON.stringify(l), l); }
-  const liste = [...menge.values()];
-  while (liste.length < n) liste.push(z.wahl([...menge.values()]));
-  return z.mische(liste);
+  const liste = z.mische([...menge.values()]), wiederholt = [];
+  while (liste.length + wiederholt.length < n) wiederholt.push(z.wahl([...menge.values()]));
+  return [...liste, ...wiederholt];
 }
 
-// Eine Zahl mit Nullen dazwischen kommt öfter vor (407, 30 050): Dort passieren die meisten Fehler.
+// Eine Zahl mit Nullen im Innern kommt öfter vor (407, 30 050): Dort passieren die meisten Fehler.
+// Die Null kommt nie an die erste und nie an die letzte Stelle, sonst wäre sie nicht im Innern.
 function mitNullen(z, min, max) {
   const n = z.zahl(min, max);
   if (n < 100 || z.zahl(1, 3) > 1) return n;
-  const st = stellenVon(n), i = z.zahl(1, st.length - 1);
+  const st = stellenVon(n), i = z.zahl(1, st.length - 2);
   return Math.max(min, Math.min(max, ausStellen(st.map((s, j) => (j === i ? { ...s, z: 0 } : s)))));
 }
 
@@ -82,7 +84,7 @@ export const zahlenModul = {
   loesungen(z, stufe, variante, n) {
     const e = ZAHLEN.at(stufe - 1);
     const ziehe = {
-      menge: () => z.zahl(1, 10),
+      menge: () => z.zahl(2, 10),   // ab 2, damit die Plättchen in zwei Reihen liegen können
       zahlbild: () => z.zahl(1, 10),
       zahlenreihe: () => z.zahl(0, 10),
       stellenwert: () => mitNullen(z, e.min, e.max - (stufe === 5 ? 1 : 0)),
@@ -91,7 +93,7 @@ export const zahlenModul = {
       hunderterfeld: () => z.zahl(e.min, e.max),
       nachbarzehner: () => { const p = z.zahl(2, 9) * 10; return [p, p + 10]; },
       nachbarhunderter: () => { const p = z.zahl(1, 9) * 100; return [p, p + 100]; },
-      buendeln: () => z.zahl(2, 100) * 10,
+      buendeln: () => z.zahl(10, 100) * 10,   // 100 bis 1000, wie der Zahlenraum der Stufe
       stelle: () => z.zahl(0, 9),
       zahlwort: () => mitNullen(z, 1001, 999999),
     }[variante];
@@ -103,9 +105,12 @@ export const zahlenModul = {
   aufgabe(z, l, stufe, variante) {
     const e = ZAHLEN.at(stufe - 1), basis = { art: 'zahlen', stufe, variante, loesung: l };
     switch (variante) {
-      case 'menge': {   // Plättchen ungeordnet in einem 4-mal-4-Raster
-        const orte = z.mische(Array.from({ length: 16 }, (_, i) => i)).slice(0, l).sort((a, b) => a - b);
-        return { ...basis, orte };
+      case 'menge': {   // Plättchen ungeordnet in einem 4-mal-4-Raster, in mindestens zwei Reihen (Hilfe 2: 2 + 3 = ?)
+        for (let i = 0; i < 50; i++) {
+          const orte = z.mische(Array.from({ length: 16 }, (_, k) => k)).slice(0, l).sort((a, b) => a - b);
+          if (new Set(orte.map((o) => Math.floor(o / 4))).size >= 2) return { ...basis, orte };
+        }
+        return null;
       }
       case 'zahlbild': return { ...basis, n: l };
       case 'zahlenreihe': {
@@ -194,11 +199,11 @@ export const zahlenModul = {
         const von = a.reihe.at(links ? a.luecke - 1 : 1), plus = links === vor;
         return weg('zahlenreihe', { vor, reihe: a.reihe, von, plus, l });
       }
-      case 'stellenwert': return weg('stellenwert', { st: a.stellen, l });
+      case 'stellenwert': return weg('stellenwert', { st: a.stellen, l });   // ab 4 Stellen geteilt bei den Tausendern
       case 'vorgaenger_nachfolger': return weg('vorgaenger_nachfolger', { n: a.n, l });
       case 'nachbarzehner': case 'nachbarhunderter': return weg('nachbarn', { w: a.w, n: a.n, l });
       case 'buendeln': return weg('buendeln', { k: a.einheit, anzahl: a.anzahl, l });
-      case 'stelle': return weg('stelle', { n: a.n, st: stellenVon(a.n), k: a.frage, l });
+      case 'stelle': return weg('stelle', { n: a.n, st: stellenVon(a.n), k: a.frage, nr: KUERZEL.indexOf(a.frage) + 1, l });
       default: return [];
     }
   },
@@ -330,7 +335,7 @@ export const zahlenModul = {
       case 'nachbarzehner': case 'nachbarhunderter': return { anweisung: anw('nachbarn', { w: a.w }),
         zeile: [{ feld: 'kleiner' }, KLEINER, { zahl: a.n }, KLEINER, { feld: 'groesser' }],
         // Rechenstrich nur mit der Zahl der Aufgabe beschriftet; bei Hundertern die leere Tafel zum Eintragen
-        bildAlsHilfe: a.w === 10 ? { typ: 'rechenstrich', start: a.loesung.at(0), schritte: [10] } : leereTafel(['H', 'Z', 'E']),
+        bildAlsHilfe: a.w === 10 ? { typ: 'rechenstrich', start: a.loesung.at(0), schritte: [10], beschriftet: [a.n] } : leereTafel(['H', 'Z', 'E']),
         eingabe: ein(['kleiner', 'groesser']) };
       case 'buendeln': return { anweisung: anw('buendeln'),
         zeile: [{ zahl: a.anzahl }, { zeichen: kurz(a.einheit) }, GLEICH, { feld: 'zahl' }],

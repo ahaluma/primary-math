@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { zahlenModul as m, ZAHLEN } from '../src/knoten/zahlen.mjs';
-import { zufall, station, pruefe, hilfe, beispiel, knoepfe, pruefeDarstellung, pruefeHilfen } from '../src/stationen.mjs';
+import { zufall, station, pruefe, hilfe, hilfeTeile, beispiel, knoepfe, pruefeDarstellung, pruefeHilfen } from '../src/stationen.mjs';
 import { arten } from '../src/hamburg.mjs';
 import { sage, istMeldung } from '../src/sprache/index.mjs';
 import { de } from '../src/sprache/de.mjs';
@@ -21,6 +21,9 @@ test('Zahlen: 200 Stapel je Stufe, alles aus einem Rechenweg', () => {
     assert.equal(fr.length, 10, 'ein Stapel mit 10 Fragen');
     const texte = fr.map(m.text);
     assert.equal(new Set(texte).size, 10, 'keine Frage doppelt');
+    // Auch keine Lösung doppelt je Variante: Jede Variante gibt in jeder Stufe genug verschiedene her (Entscheidung 57)
+    const loesungen = fr.map((a) => `${a.variante} ${JSON.stringify(a.loesung)}`);
+    assert.equal(new Set(loesungen).size, 10, `Stufe ${st}: eine Lösung doppelt: ${loesungen}`);
     for (const v of ZAHLEN[st - 1].varianten) {
       assert(fr.some((a) => a.variante === v), `Stufe ${st}: Variante ${v} fehlt`);
       assert(!texte.includes(m.text(m.einfachste(st, v))), 'Beispiel ist keine der 10 Fragen');
@@ -46,7 +49,7 @@ test('Zahlen: 200 Stapel je Stufe, alles aus einem Rechenweg', () => {
 test('Zahlen: Beispiele im Zahlenraum ihrer Stufe', () => {
   for (let st = 1; st <= ZAHLEN.length; st++) for (const v of ZAHLEN[st - 1].varianten) {
     const a = m.einfachste(st, v), { min, max } = ZAHLEN[st - 1];
-    if (['stelle', 'buendeln', 'menge', 'zahlbild', 'zahlenreihe'].includes(v)) continue;   // Ziffer, Anzahl, Stufe 1 ab 0
+    if (['stelle', 'menge', 'zahlbild', 'zahlenreihe'].includes(v)) continue;   // Ziffer, Anzahl, Stufe 1 ab 0
     const nachbarn = v.startsWith('nachbar');   // der kleinere Nachbar darf unter der Stufe liegen (20 < 25)
     for (const x of [nachbarn ? null : a.loesung, a.n, a.gegeben].flat().filter((y) => typeof y === 'number'))
       assert.ok(x >= min && x <= max, `Beispiel Stufe ${st} ${v}: ${x} nicht zwischen ${min} und ${max}`);
@@ -75,12 +78,51 @@ test('Zahlen: Zahlenbereich je Stufe', () => {
     const { min, max } = ZAHLEN[st - 1];
     for (const a of station(m, zufall(seed), st)) {
       const zahlenDerFrage = [a.loesung, a.n, a.gegeben].flat().filter((x) => typeof x === 'number');
-      if (['stelle', 'buendeln'].includes(a.variante)) continue;   // Ziffer bzw. Anzahl Zehner
+      if (a.variante === 'stelle') continue;   // die Lösung ist eine Ziffer
       for (const x of zahlenDerFrage) assert(x >= 0 && x <= max, `Stufe ${st}: ${x} > ${max}`);
-      if (st >= 3 && ['stellenwert', 'ordnen', 'zahlwort', 'hunderterfeld'].includes(a.variante))
+      if (st >= 3 && ['stellenwert', 'ordnen', 'zahlwort', 'hunderterfeld', 'buendeln'].includes(a.variante))
         assert(Math.max(...zahlenDerFrage) >= min, `Stufe ${st}: ${m.text(a)} ist Stoff einer früheren Stufe`);
     }
   }
+});
+
+test('Zahlen: Erzeuger nach Entscheidung 57', () => {
+  let mitNull = 0, stellenwert = 0;
+  for (let seed = 1; seed <= 300; seed++) for (const a of station(m, zufall(seed), 1).concat(station(m, zufall(seed), 4))) {
+    if (a.variante === 'menge') {   // 2 bis 10 Plättchen in mindestens zwei Reihen, Hilfe 2 mit echten Zahlen
+      assert.ok(a.loesung >= 2 && a.loesung <= 10, `Menge ${a.loesung}`);
+      assert.ok(new Set(a.orte.map((o) => Math.floor(o / 4))).size >= 2, `Plättchen in einer Reihe: ${m.text(a)}`);
+      assert.match(sage(m.rechenweg(a)[1]), /^Zähle Reihe für Reihe: \d+( \+ \d+)+ = \?$/);
+    }
+    if (a.variante === 'buendeln') assert.ok(a.loesung >= 100 && a.loesung <= 1000, `Bündeln ${m.text(a)}`);
+    if (a.variante === 'stellenwert' && a.stufe === 4) { stellenwert += 1; if (/^\d0\d$/.test(String(a.loesung))) mitNull += 1; }
+  }
+  // Etwa ein Drittel der Zahlen ab 100 hat eine Null im Innern (eingefügt oder zufällig)
+  assert.ok(mitNull / stellenwert > 0.28 && mitNull / stellenwert < 0.5, `Null im Innern: ${mitNull} von ${stellenwert}`);
+});
+
+test('Zahlen: Hilfe 2 bei Stelle ablesen zeigt den Weg, nicht die Zerlegung', () => {
+  const a = { art: 'zahlen', stufe: 4, variante: 'stelle', n: 483, frage: 'H', loesung: 4 };
+  const [weg, erster, loesung] = m.rechenweg(a).map((x) => sage(x));
+  assert.equal(weg, 'Schreibe 483 in die Stellenwerttafel und zähle von rechts: E, Z, H.');
+  assert.equal(erster, 'In 483 ist H die 3. Ziffer von rechts. Dort steht ?');
+  assert.doesNotMatch(erster, /\d(HT|ZT|T|H|Z|E)\b/, 'keine Stelle mit Ziffer');
+  assert.equal(loesung, '4H 8Z 3E → bei H steht 4');
+});
+
+test('Zahlen: Stellenwert ab 4 Stellen, Hilfe 2 bei den Tausendern geteilt', () => {
+  const a = m.aufgabe(zufall(1), 644550, 5, 'stellenwert');
+  assert.deepEqual(m.rechenweg(a).slice(1).map((x) => sage(x)),
+    ['644 Tausender und 550. Zusammen: 644 000 + 550 = ?', '644 000 + 550 = 644 550']);
+  assert.deepEqual(pruefeHilfen(m, a), []);
+});
+
+test('Zahlen: gezielter Satz nach der Antwort, nicht nur nach der Art', () => {
+  // Zwei Denkfehler heißen um_eins: Wer zu wenig zählt, bekommt den Satz zum Zuwenig
+  const a = { art: 'zahlen', stufe: 1, variante: 'zahlbild', n: 7, loesung: 7 };
+  assert.equal(hilfeTeile(m, a, 1, { antwort: 6 }).gezielt, de.texte['zahlen.fehler.weniger_gezaehlt']());
+  assert.equal(hilfeTeile(m, a, 1, { antwort: 8 }).gezielt, de.texte['zahlen.fehler.mehr_gezaehlt']());
+  assert.equal(hilfeTeile(m, a, 1, { antwort: 3 }).gezielt, null);
 });
 
 test('Zahlen: Prüfer rechnet nach, Schreibweisen, Denkfehler', () => {
@@ -153,4 +195,9 @@ test('Sprache: deutscher Katalog, Zahlen und Zahlwörter', () => {
   assert.equal(sage({ id: 'zahlen.anweisung.ordnen', werte: {} }, 'xx'), 'Ordne. Kleinste Zahl zuerst.', 'unbekannte Sprache fällt auf Deutsch zurück');
   assert.equal(sage('schon Text'), 'schon Text');
   assert.throws(() => sage({ id: 'gibt.es.nicht', werte: {} }), /Kein Text/);
+  // Vorlese-Fassung für Klasse 1: Zeichen und Stellen als Wörter
+  assert.equal(de.vorlesen('5 + 1 = ?'), '5 plus 1 gleich wie viel?');
+  assert.equal(de.vorlesen('1Z 2E = 12'), '1 Zehner 2 Einer gleich 12');
+  assert.equal(de.vorlesen('12 − 1 = 11 und 12 + 1 = 13'), '12 minus 1 gleich 11 und 12 plus 1 gleich 13');
+  assert.equal(de.vorlesen('11 < 12 < 13'), '11 kleiner als 12 kleiner als 13');
 });
