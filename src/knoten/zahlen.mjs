@@ -174,14 +174,22 @@ export const zahlenModul = {
     }
   },
 
-  // Helfer: Schritte zur Lösung, als Meldungen. Der erste Schritt verrät die Lösung nie.
+  // Helfer: drei Schritte als Meldungen, wie die Hilfen im Spiel.
+  //   1  der Weg, ohne Ergebnis und ohne die Zahlen der Lösung
+  //   2  der erste Schritt mit den echten Zahlen der Aufgabe, der letzte bleibt offen („?“)
+  //   3  die Lösung: der kurze Rechenweg in einer Zeile, am Ende das Ergebnis
   rechenweg(a) {
-    const l = a.loesung, weg = (v, werte) => [meldung(`zahlen.weg.${v}.1`, werte), meldung(`zahlen.weg.${v}.2`, werte)];
+    const l = a.loesung, weg = (v, werte) => [1, 2, 3].map((i) => meldung(`zahlen.weg.${v}.${i}`, werte));
     switch (a.variante) {
-      case 'menge': case 'zahlbild': case 'hunderterfeld': case 'ordnen': case 'zahlwort': return weg(a.variante, { l });
-      case 'zahlenreihe': {
-        const vor = a.reihe.at(1) > a.reihe.at(0);
-        return weg('zahlenreihe', { vor, reihe: a.reihe, l });
+      case 'menge': {   // Reihe für Reihe zählen, leere Reihen fallen weg
+        const reihen = [0, 1, 2, 3].map((r) => a.orte.filter((o) => Math.floor(o / 4) === r).length).filter((x) => x > 0);
+        return weg('menge', { reihen, l });
+      }
+      case 'zahlbild': case 'hunderterfeld': case 'ordnen': case 'zahlwort': return weg(a.variante, { l });
+      case 'zahlenreihe': {   // von der Nachbarzahl der Lücke aus einen Schritt weiter
+        const vor = a.reihe.at(1) > a.reihe.at(0), links = a.luecke > 0;
+        const von = a.reihe.at(links ? a.luecke - 1 : 1), plus = links === vor;
+        return weg('zahlenreihe', { vor, reihe: a.reihe, von, plus, l });
       }
       case 'stellenwert': return weg('stellenwert', { st: a.stellen, l });
       case 'vorgaenger_nachfolger': return weg('vorgaenger_nachfolger', { n: a.n, l });
@@ -287,6 +295,8 @@ export const zahlenModul = {
     const anw = (id, werte) => meldung(`zahlen.anweisung.${id}`, werte), ein = (felder) => ({ art: 'ziffern', felder });
     const tafel = (n) => ({ typ: 'stellenwerttafel', stellen: stellenVon(n).map((s) => s.k), ziffern: stellenVon(n).map((s) => s.z) });
     const leereTafel = (stellen) => ({ typ: 'stellenwerttafel', stellen, ziffern: stellen.map(() => null) });
+    // Material wie im Schulbuch: Hunderterplatten, Zehnerstangen und Einerpunkte (4Z 7E → 4 Stangen, 7 Punkte).
+    const material = (st) => ({ typ: 'stellenmaterial', da: ausStellen(st), stellen: st.map(({ k, z }) => ({ k, z })) });
     switch (a.variante) {
       case 'menge': return { anweisung: anw('plaettchen'), zeile: [{ feld: 'anzahl' }],
         bild: { typ: 'plaettchen', da: a.orte.length, orte: a.orte, raster: [4, 4] }, eingabe: ein(['anzahl']) };
@@ -302,9 +312,10 @@ export const zahlenModul = {
         if (a.stellen.length <= 2) return { anweisung: anw('zahl'),
           zeile: [...a.stellen.flatMap((s) => [{ zahl: s.z }, { zeichen: kurz(s.k) }]), { zeichen: '=' }, { feld: 'zahl' }],
           bild: a.stufe === 3 ? tafel(l) : null,
-          bildAlsHilfe: a.stufe === 2 ? { typ: 'zwanzigerfeld', da: l, dazu: 0, weg: 0 } : null, eingabe: ein(['zahl']) };
+          bildAlsHilfe: material(a.stellen), eingabe: ein(['zahl']) };
         return { anweisung: anw('tafel'), zeile: [{ feld: 'zahl' }],
-          bild: { typ: 'stellenwerttafel', stellen: a.stellen.map((s) => s.k), ziffern: a.stellen.map((s) => s.z) }, eingabe: ein(['zahl']) };
+          bild: { typ: 'stellenwerttafel', stellen: a.stellen.map((s) => s.k), ziffern: a.stellen.map((s) => s.z) },
+          bildAlsHilfe: a.stellen.length <= 3 ? material(a.stellen) : null, eingabe: ein(['zahl']) };
       }
       case 'vorgaenger_nachfolger': return { anweisung: anw('vorgaenger_nachfolger'),
         zeile: [{ feld: 'vorgaenger' }, { zeichen: ',' }, { zahl: a.n }, { zeichen: ',' }, { feld: 'nachfolger' }],

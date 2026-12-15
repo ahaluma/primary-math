@@ -2,20 +2,27 @@
 // Die Oberfläche (app/spiel.mjs) zeigt nur, was hier entschieden wird. So lässt sich der Ablauf mit
 // `npm test` prüfen.
 //
+// Hilfen (Entscheidung 52): Jede Antwort wird sofort geprüft, das Kind gibt höchstens dreimal ab.
+//   1. falsche Antwort → Hilfe 1: der Weg, ohne Ergebnis. Erkennt das Spiel einen typischen Fehler, steht davor
+//      ein gezielter Satz.
+//   2. falsche Antwort → Hilfe 2: der erste Schritt mit den echten Zahlen, der letzte bleibt offen. Dazu das
+//      Hilfebild, wo es eins gibt.
+//   3. falsche Antwort → die Lösung: der kurze Rechenweg mit dem Ergebnis. Die Frage zählt als 'falsch'.
+// Der Knopf „Hilfe“ holt die nächste Stufe auch ohne Antwort, bis zur Lösung.
+//
 // Eine Frage endet so (siehe STATION in src/hamburg.mjs):
-//   richtig beim ersten Versuch ohne Hilfe          → 'ohne'
-//   richtig nach Hilfe 1 oder 2                      → 'mit'
-//   richtig erst nach Hilfe 3 (ganzer Weg gezeigt)   → 'loesung'
-//   falsch, nachdem der ganze Weg schon da war       → 'falsch'
-// Jede falsche Antwort bringt die nächste Hilfe. Hilfe 1 ist der Hinweis zum erkannten Denkfehler; wird keiner
-// erkannt, kommt gleich Hilfe 2, der erste Schritt. Ab Hilfe 1 ist auch das Hilfebild da.
+//   richtig ohne Hilfe        → 'ohne'
+//   richtig nach Hilfe 1 oder 2 → 'mit'
+//   richtig nach der Lösung   → 'loesung'
+//   dreimal falsch            → 'falsch'
 import { zufall, station, beispiel as beispielVon } from '../src/stationen.mjs';
 import { bewerteStation } from '../src/hamburg.mjs';
 import { sage } from '../src/sprache/index.mjs';
 
-export const LETZTE_HILFE = 3;
+export const VERSUCHE = 3;
+export const LOESUNG = 3;   // Hilfe 3 ist die Lösung
 
-const neueFrage = () => ({ hilfen: 0, texte: [] });
+const neueFrage = () => ({ hilfen: 0, fehlversuche: 0, texte: [] });
 
 export function neueRunde(modul, stufe, seed, sprache = 'de') {
   return { modul, stufe, sprache, fragen: station(modul, zufall(seed), stufe), nr: 0, ergebnisse: [], frage: neueFrage(), fertig: false, bewertung: null };
@@ -29,21 +36,31 @@ export const vollstaendig = (werte) => werte.length > 0 && werte.every((w) => St
 // Die Antwort so, wie der Prüfer sie erwartet: ein Feld → Wert, mehrere Felder → Liste.
 export const alsAntwort = (werte) => (werte.length === 1 ? werte.at(0) : [...werte]);
 
-// Nächste Hilfe für die aktuelle Frage. `antwort` ist die falsche Antwort, falls es eine gab.
+// Die drei Schritte des Rechenwegs als Text. Ältere Module mit zwei Schritten haben keinen Weg ohne Ergebnis.
+function schritte(r, a) {
+  const s = r.modul.rechenweg(a).map((x) => sage(x, r.sprache));
+  return s.length >= 3 ? s : [null, ...s];
+}
+
+// Der gezielte Satz zum Denkfehler in dieser Antwort, falls einer erkannt wird und noch nicht dasteht.
+function gezielt(r, a, antwort) {
+  if (antwort === undefined) return null;
+  const f = r.modul.fehler(a).find((x) => x.trifft(antwort));
+  const text = f ? sage(f.hinweis, r.sprache) : null;
+  return text && !r.frage.texte.some((t) => t.text === text) ? text : null;
+}
+
+// Nächste Hilfe für die aktuelle Frage. Liefert die neuen Einträge [{ art, text }], art: gezielt, hilfe, loesung.
 function naechsteHilfe(r, antwort) {
-  const { modul, sprache, frage } = r, a = aktuelleFrage(r);
-  if (frage.hilfen >= LETZTE_HILFE) return null;
-  let stufe = frage.hilfen + 1;
-  if (stufe === 1) {
-    const f = antwort === undefined ? null : modul.fehler(a).find((x) => x.trifft(antwort));
-    if (f) { frage.hilfen = 1; frage.texte.push(sage(f.hinweis, sprache)); return frage.texte.at(-1); }
-    stufe = 2;   // kein Denkfehler erkannt: gleich der erste Schritt
-  }
-  const schritte = modul.rechenweg(a).map((x) => sage(x, sprache));
-  frage.hilfen = stufe;
-  // Hilfe 3 ergänzt Hilfe 2 um die restlichen Schritte; zusammen stehen alle Schritte bis zur Lösung da.
-  frage.texte.push(stufe === 2 ? schritte.at(0) : schritte.slice(1).join('\n'));
-  return frage.texte.at(-1);
+  const { frage } = r, a = aktuelleFrage(r);
+  if (frage.hilfen >= LOESUNG) return [];
+  const neu = [], satz = gezielt(r, a, antwort), [weg, erster, loesung] = schritte(r, a);
+  if (satz) neu.push({ art: 'gezielt', text: satz });
+  frage.hilfen += 1;
+  const text = [weg, erster, loesung].at(frage.hilfen - 1);
+  if (text) neu.push({ art: frage.hilfen === LOESUNG ? 'loesung' : 'hilfe', text });
+  frage.texte.push(...neu);
+  return neu;
 }
 
 function abschliessen(r, ergebnis) {
@@ -57,23 +74,28 @@ function abschliessen(r, ergebnis) {
   return ergebnis;
 }
 
-// Das Kind gibt eine Antwort ab. Liefert { richtig, ergebnis } oder { richtig: false, hilfe } (Frage bleibt).
+// Das Kind gibt eine Antwort ab. Liefert { richtig, ergebnis }, { richtig: false, hilfen } (Frage bleibt)
+// oder nach dem letzten Versuch { richtig: false, ergebnis: 'falsch', loesung, loesungText }.
 export function antworte(r, werte) {
   if (r.fertig) throw new Error('Die Station ist schon zu Ende');
   if (!vollstaendig(werte)) return { richtig: false, unvollstaendig: true };
   const a = aktuelleFrage(r), antwort = alsAntwort(werte), h = r.frage.hilfen;
   if (r.modul.istRichtig(a, antwort)) {
-    return { richtig: true, ergebnis: abschliessen(r, h === 0 ? 'ohne' : h >= LETZTE_HILFE ? 'loesung' : 'mit') };
+    return { richtig: true, ergebnis: abschliessen(r, h === 0 ? 'ohne' : h >= LOESUNG ? 'loesung' : 'mit') };
   }
-  if (h >= LETZTE_HILFE) return { richtig: false, ergebnis: abschliessen(r, 'falsch'), loesung: a.loesung };
-  return { richtig: false, hilfe: naechsteHilfe(r, antwort) };
+  r.frage.fehlversuche += 1;
+  if (r.frage.fehlversuche >= VERSUCHE || h >= LOESUNG) {
+    const satz = gezielt(r, a, antwort), loesungText = schritte(r, a).at(2);
+    return { richtig: false, ergebnis: abschliessen(r, 'falsch'), loesung: a.loesung, loesungText, gezielt: satz };
+  }
+  return { richtig: false, hilfen: naechsteHilfe(r, antwort) };
 }
 
 // Das Kind tippt auf „Hilfe“, ohne zu antworten.
-export const hilfeHolen = (r) => (r.fertig ? null : naechsteHilfe(r));
+export const hilfeHolen = (r) => (r.fertig ? [] : naechsteHilfe(r));
 
-// Das Hilfebild zeigt sich ab der ersten Hilfe.
-export const hilfebildZeigen = (r) => r.frage.hilfen >= 1;
+// Das Hilfebild kommt mit Hilfe 2: Dort reichen Zahlen allein oft nicht.
+export const hilfebildZeigen = (r) => r.frage.hilfen >= 2;
 
 // Beispiel zur Variante der aktuellen Frage: die einfachste Aufgabe, vorgerechnet. Zählt nie.
 export function beispiel(r) {

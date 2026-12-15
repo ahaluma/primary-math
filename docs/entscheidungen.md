@@ -128,6 +128,30 @@ Einzelheiten in [mehrsprachigkeit.md](mehrsprachigkeit.md).
 50. **Stellenschreibweise wie im Schulbuch: 4Z 1E.** Ziffer und Stellenkürzel stehen ohne Lücke zusammen, eine
     Lücke steht nur zwischen den Stellen. Das gilt in der Rechenzeile (auch vor einem Feld: ☐Z) und in den Texten
     der Hilfen. Die Schreibweise macht der Katalog der Sprache, die Module liefern weiter Ziffer und Kürzel getrennt.
+51. **Hilfebild beim Stellenwert: Material wie im Schulbuch.** Bei „1Z 8E = ☐“ zeigt die Hilfe eine Zehnerstange
+    und 8 Einerpunkte, ab Stufe 4 auch Hunderterplatten (bis drei Stellen). Neues Bild `stellenmaterial`. Es löst
+    in Stufe 2 das Zwanzigerfeld ab, Stufe 5 bekommt kein Material, weil es dort zu groß würde.
+
+### Hilfen und Beispiele nach dem Konzept von eulentour-gs
+
+Auf Wunsch übernommen wird das **Konzept** der Hilfen und Beispiele aus eulentour-gs, kein Code. Sonst gilt weiter:
+nichts aus eulentour-gs übernehmen.
+
+52. **Drei Hilfen, dreimal abgeben.** Ersetzt den Ablauf aus Entscheidung 46. Jede Antwort wird sofort geprüft.
+    - Nach der 1. falschen Antwort **Hilfe 1**: der Weg, ohne Ergebnis. Erkennt das Spiel einen typischen Fehler,
+      steht davor ein gezielter Satz.
+    - Nach der 2. **Hilfe 2**: der erste Schritt mit den echten Zahlen der Aufgabe, der letzte bleibt offen („?“).
+      Dazu das Hilfebild.
+    - Nach der 3. steht die **Lösung**: der kurze Rechenweg in einer Zeile, am Ende das Ergebnis. Die Frage zählt als
+      falsch.
+    - Der Knopf „Hilfe“ holt die nächste Stufe auch ohne Antwort. Wer erst nach der Lösung richtig tippt, bekommt
+      `loesung`, nicht `mit`.
+    - Knapp, ohne Lob, nur Mathematik. Jedes Modul liefert dafür drei Schritte in `rechenweg`. Geprüft wird: Hilfe 1
+      nennt nie das Ergebnis, Hilfe 2 endet offen, die Lösung endet mit dem Ergebnis.
+53. **Beispiel als „So geht das“.** Die einfachste Aufgabe der Variante mit eingetragener Lösung, darunter „So
+    rechnest du:“ (Hilfe 2) und die Lösung, mit Bild. Kein Antwortfeld, zählt nie, „Jetzt ich“ führt zur Frage. Es
+    kommt von selbst, wenn eine Variante in der Sitzung zum ersten Mal drankommt, und jederzeit über den Knopf
+    „Beispiel“. In Klasse 1 wird es vorgelesen, sonst auf Knopfdruck.
 
 ## Noch offen
 

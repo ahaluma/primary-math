@@ -42,7 +42,12 @@ header { display: flex; justify-content: space-between; align-items: center; }
 .meldung { margin: 0; padding: 8px 14px; border-radius: 12px; font-weight: 700; font-size: 1.15rem; text-align: center; }
 .meldung.gut { background: #d9f0e2; color: var(--gruen); }
 .meldung.schlecht { background: #fbe1dd; color: #8c2a20; }
-.hilfen { margin: 0; padding: 10px 14px 10px 34px; background: #fff7dc; border-radius: 12px; width: 100%; font-size: 1.05rem; line-height: 1.4; }
+.hilfen { padding: 10px 14px; background: #fff7dc; border-radius: 12px; width: 100%; font-size: 1.05rem; line-height: 1.4; }
+.hilfen p { margin: 0 0 6px; }
+.hilfen p:last-child { margin-bottom: 0; }
+.hilfen strong { color: #8a6a00; }
+.hilfen .gezielt { color: #8c2a20; font-weight: 600; }
+.hilfen .loesung strong { color: var(--gruen); }
 
 /* Bilder */
 .raster { display: grid; gap: 4px; padding: 8px; background: #fff; border: 2px solid var(--rand); border-radius: 12px; }
@@ -78,15 +83,25 @@ header { display: flex; justify-content: space-between; align-items: center; }
 .taste.fertig { background: var(--gruen); color: #fff; box-shadow: 0 3px 0 #1d4633; }
 .taste.loeschen { background: #ece7da; }
 
-/* Ende und Beispiel */
+/* Ende */
 .ende { align-items: center; justify-content: center; text-align: center; }
 .ende h1 { color: var(--gruen); }
 .gross { width: 100%; max-width: 360px; padding: 16px; border: none; border-radius: 14px; background: var(--gruen); color: #fff; font-size: 1.25rem; font-weight: 700; }
 .gross.zweit { background: #fff; color: var(--gruen); border: 2px solid var(--gruen); }
-dialog.beispiel { width: min(440px, 92vw); border: none; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-dialog.beispiel::backdrop { background: #0007; }
-dialog.beispiel h2 { margin: 0; color: var(--gruen); }
-dialog:not([open]) { display: none; }
 .start, .ende { overflow-y: auto; }
 .werkzeuge, .block, header, .fortschritt { flex: none; }
 .aufgabe > * { flex: none; }
+.material { display: flex; gap: 18px; align-items: flex-end; justify-content: center; flex-wrap: wrap; padding: 10px 12px;
+  background: #fff; border: 2px solid var(--rand); border-radius: 12px; }
+.material .gruppe { display: flex; gap: 5px; align-items: flex-end; flex-wrap: wrap; max-width: 220px; }
+.material .gruppe.E { display: grid; grid-template-columns: repeat(5, 18px); gap: 5px; }
+.material .stange { width: 12px; height: 112px; border: 2px solid #1d4fa3; border-radius: 3px; background:
+  repeating-linear-gradient(to bottom, var(--blau) 0 9.4px, #1d4fa3 9.4px 11.2px); }
+.material .platte { width: 56px; height: 56px; border: 2px solid #1d4fa3; background:
+  repeating-linear-gradient(to right, transparent 0 5px, #1d4fa3 5px 5.6px),
+  repeating-linear-gradient(to bottom, var(--blau) 0 5px, #1d4fa3 5px 5.6px); }
+.material .einer { width: 18px; height: 18px; border-radius: 50%; background: var(--rot); }
+.beispielseite .kopf { margin: 4px 0 0; padding: 4px 14px; border-radius: 999px; background: #e8efe9; color: var(--gruen); font-weight: 700; }
+.beispielseite .feld { border-color: var(--gruen); color: var(--gruen); cursor: default; }
+.beispielseite > .gross { align-self: center; flex: none; }
+.beispielseite > .gross.zweit { padding: 10px; font-size: 1.05rem; }
