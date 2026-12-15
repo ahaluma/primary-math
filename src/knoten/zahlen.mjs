@@ -8,7 +8,7 @@
 //   menge                 Plättchen ungeordnet zählen                 → eine Zahl
 //   zahlbild              Zahl im Zehnerfeld auf einen Blick           → eine Zahl
 //   zahlenreihe           Lücke in der Zählreihe, vor- oder rückwärts  → eine Zahl
-//   stellenwert           Stellenwerttafel (2 Z 0 E, 4 H 0 Z 7 E) als Zahl schreiben → eine Zahl
+//   stellenwert           Stellen (2Z 0E) oder Stellenwerttafel (4H 0Z 7E) als Zahl schreiben → eine Zahl
 //   vorgaenger_nachfolger Vorgänger und Nachfolger                     → zwei Zahlen
 //   ordnen                drei Zahlen der Größe nach                   → drei Zahlen
 //   hunderterfeld         Zahl im Hunderterfeld (Zehnerstreifen und Einer) → eine Zahl
@@ -44,6 +44,9 @@ const umgedreht = (n) => Number([...String(n)].reverse().join(''));
 const gleicheListe = (xs, ys) => xs.length === ys.length && xs.every((x, i) => x === ys.at(i));
 const zahlen = (antwort, n) => (Array.isArray(antwort) && antwort.length === n ? antwort.map(zahl) : null);
 const kurz = (k) => meldung('stelle.kurz', { k });
+// Rechenzeichen als Kennung, das Zeichen schreibt der Katalog (zeichen.gleich → „=“).
+const zeichen = (kennung) => ({ zeichen: meldung(`zeichen.${kennung}`) });
+const GLEICH = zeichen('gleich'), KLEINER = zeichen('kleiner'), KOMMA = zeichen('komma'), PFEIL = zeichen('pfeil');
 
 // n verschiedene Lösungen; gibt die Stufe weniger her, wiederholen sich welche (die Fragen bleiben verschieden).
 function verschiedene(z, n, ziehe) {
@@ -85,7 +88,7 @@ export const zahlenModul = {
       stellenwert: () => mitNullen(z, e.min, e.max - (stufe === 5 ? 1 : 0)),
       vorgaenger_nachfolger: () => { const m = z.zahl(11, 19); return [m - 1, m + 1]; },
       ordnen: () => dreiAehnliche(z, e.min, stufe === 5 ? 999999 : e.max),
-      hunderterfeld: () => z.zahl(11, 99),
+      hunderterfeld: () => z.zahl(e.min, e.max),
       nachbarzehner: () => { const p = z.zahl(2, 9) * 10; return [p, p + 10]; },
       nachbarhunderter: () => { const p = z.zahl(1, 9) * 100; return [p, p + 100]; },
       buendeln: () => z.zahl(2, 100) * 10,
@@ -257,7 +260,8 @@ export const zahlenModul = {
       }
       case 'vorgaenger_nachfolger': return { ...basis, loesung: [11, 13], n: 12 };
       case 'ordnen': {
-        const l = [null, [12, 13, 21], [12, 21, 22], [123, 132, 213], [12000, 12100, 21000]].at(stufe - 1);
+        // im Zahlenraum der Stufe; ab Stufe 3 mit Zahlendreher (23 und 32)
+        const l = [null, [12, 13, 14], [23, 32, 33], [123, 132, 213], [12000, 12100, 21000]].at(stufe - 1);
         return { ...basis, loesung: l, gegeben: [l.at(1), l.at(2), l.at(0)] };
       }
       case 'hunderterfeld': return { ...basis, loesung: 23, n: 23 };
@@ -305,12 +309,12 @@ export const zahlenModul = {
       case 'hunderterfeld': return { anweisung: anw('bild'), zeile: [{ feld: 'anzahl' }],
         bild: { typ: 'hunderterfeld', da: a.n, streifen: Math.floor(a.n / 10), einzeln: a.n % 10 }, eingabe: ein(['anzahl']) };
       case 'zahlenreihe': return { anweisung: anw('reihe'),
-        zeile: a.reihe.flatMap((x, i) => [...(i ? [{ zeichen: ',' }] : []), i === a.luecke ? { feld: 'zahl' } : { zahl: x }]),
+        zeile: a.reihe.flatMap((x, i) => [...(i ? [KOMMA] : []), i === a.luecke ? { feld: 'zahl' } : { zahl: x }]),
         eingabe: ein(['zahl']) };
       case 'stellenwert': {
         const l = ausStellen(a.stellen);
         if (a.stellen.length <= 2) return { anweisung: anw('zahl'),
-          zeile: [...a.stellen.flatMap((s) => [{ zahl: s.z }, { zeichen: kurz(s.k) }]), { zeichen: '=' }, { feld: 'zahl' }],
+          zeile: [...a.stellen.flatMap((s) => [{ zahl: s.z }, { zeichen: kurz(s.k) }]), GLEICH, { feld: 'zahl' }],
           bild: a.stufe === 3 ? tafel(l) : null,
           bildAlsHilfe: material(a.stellen), eingabe: ein(['zahl']) };
         return { anweisung: anw('tafel'), zeile: [{ feld: 'zahl' }],
@@ -318,24 +322,26 @@ export const zahlenModul = {
           bildAlsHilfe: a.stellen.length <= 3 ? material(a.stellen) : null, eingabe: ein(['zahl']) };
       }
       case 'vorgaenger_nachfolger': return { anweisung: anw('vorgaenger_nachfolger'),
-        zeile: [{ feld: 'vorgaenger' }, { zeichen: ',' }, { zahl: a.n }, { zeichen: ',' }, { feld: 'nachfolger' }],
+        zeile: [{ feld: 'vorgaenger' }, KOMMA, { zahl: a.n }, KOMMA, { feld: 'nachfolger' }],
         bildAlsHilfe: { typ: 'zwanzigerfeld', da: a.n, dazu: 0, weg: 0 }, eingabe: ein(['vorgaenger', 'nachfolger']) };
       case 'ordnen': return { anweisung: anw('ordnen'),
-        zeile: [{ feld: 'erste' }, { zeichen: '<' }, { feld: 'zweite' }, { zeichen: '<' }, { feld: 'dritte' }],
+        zeile: [{ feld: 'erste' }, KLEINER, { feld: 'zweite' }, KLEINER, { feld: 'dritte' }],
         bild: { typ: 'zahlkarten', zahlen: a.gegeben }, eingabe: ein(['erste', 'zweite', 'dritte']) };
       case 'nachbarzehner': case 'nachbarhunderter': return { anweisung: anw('nachbarn', { w: a.w }),
-        zeile: [{ feld: 'kleiner' }, { zeichen: '<' }, { zahl: a.n }, { zeichen: '<' }, { feld: 'groesser' }],
-        bildAlsHilfe: a.w === 10 ? { typ: 'rechenstrich', start: a.loesung.at(0), schritte: [10] } : tafel(a.n),
+        zeile: [{ feld: 'kleiner' }, KLEINER, { zahl: a.n }, KLEINER, { feld: 'groesser' }],
+        // Rechenstrich nur mit der Zahl der Aufgabe beschriftet; bei Hundertern die leere Tafel zum Eintragen
+        bildAlsHilfe: a.w === 10 ? { typ: 'rechenstrich', start: a.loesung.at(0), schritte: [10] } : leereTafel(['H', 'Z', 'E']),
         eingabe: ein(['kleiner', 'groesser']) };
       case 'buendeln': return { anweisung: anw('buendeln'),
-        zeile: [{ zahl: a.anzahl }, { zeichen: kurz(a.einheit) }, { zeichen: '=' }, { feld: 'zahl' }],
+        zeile: [{ zahl: a.anzahl }, { zeichen: kurz(a.einheit) }, GLEICH, { feld: 'zahl' }],
         bildAlsHilfe: leereTafel(['T', 'H', 'Z', 'E']),   // leer: Die Tafel zum Eintragen verrät nichts
         eingabe: ein(['zahl']) };
       case 'stelle': return { anweisung: anw('stelle', { k: a.frage }),
-        zeile: [{ zahl: a.n }, { zeichen: '→' }, { feld: 'ziffer' }, { zeichen: kurz(a.frage) }],
-        bildAlsHilfe: tafel(a.n), eingabe: ein(['ziffer']) };
+        zeile: [{ zahl: a.n }, PFEIL, { feld: 'ziffer' }, { zeichen: kurz(a.frage) }],
+        bildAlsHilfe: leereTafel(stellenVon(a.n).map((s) => s.k)),   // leer: Die Zahl trägt das Kind selbst ein
+        eingabe: ein(['ziffer']) };
       case 'zahlwort': return { anweisung: anw('zahl'),
-        zeile: [{ wort: meldung('zahlwort', { n: a.loesung }) }, { zeichen: '=' }, { feld: 'zahl' }],
+        zeile: [{ wort: meldung('zahlwort', { n: a.loesung }) }, GLEICH, { feld: 'zahl' }],
         bildAlsHilfe: leereTafel(['HT', 'ZT', 'T', 'H', 'Z', 'E']), eingabe: ein(['zahl']) };
       default: return null;
     }

@@ -29,7 +29,6 @@ console.log('Auswahl 9 ohne + 1 mit:', bewerteStation(st(9, 1), 'auswahl'), '| A
 import { stufeGekonnt, faelligeNachpruefungen } from '../src/hamburg.mjs';
 const gut = st(9, 1);
 console.log('zweimal am selben Tag:', stufeGekonnt([{ tag: '2026-12-15', antworten: gut }, { tag: '2026-12-15', antworten: gut }]), '| an zwei Tagen:', stufeGekonnt([{ tag: '2026-12-15', antworten: gut }, { tag: '2026-12-16', antworten: gut }]));
-console.log('8 ohne + 1 nach Lösung:', bewerteStation([...Array(8).fill('ohne'), 'loesung', 'falsch']));
 console.log('fällig am 2027-01-20:', faelligeNachpruefungen(new Map([['einmaleins:2', { zuletzt: '2026-12-16', bestanden: 0 }], ['zahlen:3', { zuletzt: '2027-01-01', bestanden: 1 }]]), '2027-01-20'));
 // Kind D: Klasse 2, alles bis Klasse 2 gekonnt, dazu Zehner-Einmaleins und halbschriftlich Mal
 let dd = new Map();

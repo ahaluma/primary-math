@@ -5,7 +5,9 @@ import { readFile, access } from 'node:fs/promises';
 import { zahlenModul, ZAHLEN } from '../src/knoten/zahlen.mjs';
 import { de } from '../src/sprache/de.mjs';
 import { sage } from '../src/sprache/index.mjs';
-import { neueRunde, aktuelleFrage, antworte, hilfeHolen, hilfebildZeigen, beispiel, vollstaendig, alsAntwort, zaehle } from '../app/ablauf.mjs';
+import { ERGEBNISSE } from '../src/datenmodell.mjs';
+import * as ablauf from '../app/ablauf.mjs';
+import { neueRunde, aktuelleFrage, antworte, hilfebildZeigen, beispiel, vollstaendig, alsAntwort, zaehle } from '../app/ablauf.mjs';
 
 const loesungAls = (a) => [a.loesung].flat().map(String);
 const falsch = (a) => [a.loesung].flat().map((x) => String(x + 1234567));
@@ -50,18 +52,25 @@ test('Erkannter Denkfehler: gezielter Satz vor Hilfe 1', () => {
   assert.equal(antworte(r, loesungAls(a)).ergebnis, 'mit');
 });
 
-test('Knopf Hilfe: bis zur Lösung, danach zählt richtig als loesung', () => {
-  const r = neueRunde(zahlenModul, 2, 9);
-  hilfeHolen(r); hilfeHolen(r);
-  assert.deepEqual(hilfeHolen(r).map((h) => h.art), ['loesung']);
-  assert.equal(r.frage.hilfen, 3);
-  assert.deepEqual(hilfeHolen(r), [], 'mehr als drei Hilfen gibt es nicht');
-  assert.equal(antworte(r, loesungAls(aktuelleFrage(r))).ergebnis, 'loesung');
-  hilfeHolen(r);
-  assert.equal(antworte(r, loesungAls(aktuelleFrage(r))).ergebnis, 'mit');
-  // Nach der Lösung beendet eine falsche Antwort die Frage
-  hilfeHolen(r); hilfeHolen(r); hilfeHolen(r);
-  assert.equal(antworte(r, falsch(aktuelleFrage(r))).ergebnis, 'falsch');
+test('Hilfen nur nach Fehlversuchen: keine vorher, kein Knopf Hilfe (Entscheidung 55)', async () => {
+  const r = neueRunde(zahlenModul, 2, 9), a = aktuelleFrage(r);
+  assert.equal(r.frage.hilfen, 0);
+  assert.deepEqual(r.frage.texte, [], 'vor dem ersten Fehlversuch ist keine Hilfe zu sehen');
+  assert.equal(ablauf.hilfeHolen, undefined, 'Hilfen lassen sich nicht ohne Antwort holen');
+  const quelle = await readFile(new URL('../app/spiel.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(quelle, /t\('app\.hilfe'\)/, 'kein Knopf Hilfe im Spiel');
+  // Je Fehlversuch genau eine Hilfe mehr, die Lösung erst nach dem dritten
+  antworte(r, falsch(a));
+  assert.deepEqual(r.frage.texte.filter((h) => h.art !== 'gezielt').length, 1);
+  antworte(r, falsch(a));
+  assert.deepEqual(r.frage.texte.filter((h) => h.art !== 'gezielt').length, 2);
+  assert.ok(r.frage.texte.every((h) => h.art !== 'loesung'), 'vor dem dritten Fehlversuch keine Lösung');
+  // Richtig nach Hilfe 2 zählt als mit
+  assert.equal(antworte(r, loesungAls(a)).ergebnis, 'mit');
+});
+
+test('Ergebnisse einer Frage: ohne, mit oder falsch', () => {
+  assert.deepEqual(ERGEBNISSE, ['ohne', 'mit', 'falsch']);
 });
 
 test('Unvollständige Antwort zählt nicht als Versuch', () => {
@@ -83,7 +92,7 @@ test('Wenig richtig: Station gescheitert', () => {
 
 test('Jeder Text der Oberfläche steht im deutschen Katalog', async () => {
   const quelle = await readFile(new URL('../app/spiel.mjs', import.meta.url), 'utf8');
-  const ids = [...quelle.matchAll(/t\(\s*['`](app\.[a-z_.]+)(\$\{[^}]+\})?/g)].map((m) => m[1]);
+  const ids = [...quelle.matchAll(/t\(\s*['`]((?:app|wald)\.[a-z_.]+)(\$\{[^}]+\})?/g)].map((m) => m[1]);
   assert.ok(ids.length > 10);
   for (const id of ids) {
     if (id.endsWith('.')) for (const b of ['gekonnt', 'weiter', 'gescheitert']) assert.ok(de.texte[id + b], `Text für ${id + b} fehlt`);
