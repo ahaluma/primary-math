@@ -64,6 +64,25 @@ test('Zahlen: Zahlbild mit genau 5 verrät in Hilfe 1 nichts und passt zum Bild'
   assert.doesNotMatch(erster, /fehlen/, 'oben ist die Reihe voll');
 });
 
+test('Zahlen: Zählaufgaben zählen auch in der Hilfe, ohne Plus und Minus (Entscheidung 79)', () => {
+  const weg = (a) => m.rechenweg(a).map((x) => (x ? sage(x) : null));
+  const bild = (n) => ({ art: 'zahlen', stufe: 1, variante: 'zahlbild', loesung: n, n });
+  assert.deepEqual(weg(bild(6)), ['Eine volle Reihe hat 5 Punkte. Zähle von 5 aus weiter.',
+    'Oben ist die Reihe voll, das sind 5. Zähle unten weiter: 5, ?', 'Oben 5, unten weiter: 6']);
+  assert.deepEqual(weg(bild(3)).slice(1), ['Zähle oben von links: 1, 2, ?', 'Oben gezählt: 1, 2, 3']);
+  assert.equal(weg(bild(1)).at(1), null, 'bei 1 wäre Hilfe 2 schon die Lösung');
+  assert.deepEqual(weg({ art: 'zahlen', stufe: 1, variante: 'menge', loesung: 3, orte: [0, 5, 10] }).slice(1),
+    ['Zähle Reihe für Reihe: 1, 2, ?', 'Reihe für Reihe: 1, 2, 3']);
+  assert.deepEqual(weg({ art: 'zahlen', stufe: 1, variante: 'zahlenreihe', reihe: [9, 8, 7, 6], luecke: 0, loesung: 9 }).slice(1),
+    ['Neben der Lücke steht 8. Um 1 größer ist ?', 'Um 1 größer als 8 ist 9'], 'rückwärts, Lücke vorn: um 1 größer');
+  // In keiner Zählaufgabe der Stufe 1 steht ein Rechenzeichen, auch nicht im Beispiel
+  for (let n = 1; n <= 10; n++) for (const x of weg(bild(n))) assert.doesNotMatch(x ?? '', / [+−=] /, `Zahlbild ${n}: ${x}`);
+  for (let seed = 1; seed <= 50; seed++) for (const a of station(m, zufall(seed), 1)) {
+    for (const x of weg(a)) assert.doesNotMatch(x ?? '', / [+−=] /, `${m.text(a)}: ${x}`);
+    assert.deepEqual(pruefeHilfen(m, a), [], m.text(a));
+  }
+});
+
 test('Zahlen: Hilfebild bei Stelle ablesen und Nachbarhundertern ist eine leere Tafel', () => {
   for (const a of [{ art: 'zahlen', stufe: 4, variante: 'stelle', loesung: 8, n: 483, frage: 'Z' },
     { art: 'zahlen', stufe: 4, variante: 'nachbarhunderter', loesung: [400, 500], n: 483, w: 100 }]) {
@@ -92,7 +111,7 @@ test('Zahlen: Erzeuger nach Entscheidung 57', () => {
     if (a.variante === 'menge') {   // 2 bis 10 Plättchen in mindestens zwei Reihen, Hilfe 2 mit echten Zahlen
       assert.ok(a.loesung >= 2 && a.loesung <= 10, `Menge ${a.loesung}`);
       assert.ok(new Set(a.orte.map((o) => Math.floor(o / 4))).size >= 2, `Plättchen in einer Reihe: ${m.text(a)}`);
-      assert.match(sage(m.rechenweg(a)[1]), /^Zähle Reihe für Reihe: \d+( \+ \d+)+ = \?$/);
+      assert.match(sage(m.rechenweg(a)[1]), /^Zähle Reihe für Reihe: 1(, \d+)*, \?$/, 'zählen, nicht rechnen');
     }
     if (a.variante === 'buendeln') assert.ok(a.loesung >= 100 && a.loesung <= 1000, `Bündeln ${m.text(a)}`);
     if (a.variante === 'stellenwert' && a.stufe === 4) { stellenwert += 1; if (/^\d0\d$/.test(String(a.loesung))) mitNull += 1; }
