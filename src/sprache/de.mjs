@@ -33,6 +33,8 @@ const stellen = (st) => st.map((s) => stelle(s.z, s.k)).join(' ');
 // Stufenzahl → Kürzel, für Sätze wie „bis zum nächsten Hunderter“ (Zerlegen und Ergänzen)
 const KUERZEL = { 1: 'E', 10: 'Z', 100: 'H', 1000: 'T', 10000: 'ZT', 100000: 'HT' };
 const WERT = { E: 1, Z: 10, H: 100, T: 1000, ZT: 10000, HT: 100000 };
+// Zählen von a bis b: bis(5, 8) → „5, 6, 7, 8“
+const bis = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i).join(', ');
 const punkte = (n) => (n === 1 ? '1 Punkt' : `${n} Punkte`);
 // Eine Aufgabe der Rechenkarte als Text: { a, b, minus, c } → „8 + 5 = 13“
 const rechnung = ({ a, b, minus, c }) => `${zahl(a)} ${minus ? '−' : '+'} ${zahl(b)} = ${zahl(c)}`;
@@ -85,20 +87,26 @@ export const de = {
     // Rechenweg in drei Hilfen: 1 der Weg ohne Ergebnis, 2 der erste Schritt mit den echten Zahlen und „?“ am Ende,
     // 3 die Lösung in einer Zeile, am Ende das Ergebnis. Knapp, ohne Lob, nur Mathematik.
     'zahlen.weg.menge.1': () => 'Tippe jedes Plättchen einmal an und zähle laut mit.',
-    // Die Plättchen liegen immer in mindestens zwei Reihen, Hilfe 2 hat also immer echte Zahlen.
-    'zahlen.weg.menge.2': ({ reihen }) => `Zähle Reihe für Reihe: ${reihen.join(' + ')} = ?`,
-    'zahlen.weg.menge.3': ({ reihen, l }) => `${reihen.join(' + ')} = ${l}`,
-    // Kraft der Fünf: über 5 von der vollen Reihe aus weiter, unter 5 von der vollen Reihe zurück.
+    // Zählaufgaben (Menge, Zahlbild) zählen auch in der Hilfe, statt zu rechnen: Ein Kind, das Punkte zählt, kennt
+    // das Plus vielleicht noch nicht (Entscheidung 79). Hilfe 2 zählt bis kurz vor das Ergebnis, die Lösung bis dahin.
+    // Die Plättchen sind mindestens 2, Hilfe 2 hat also immer eine echte Zahl.
+    'zahlen.weg.menge.2': ({ l }) => `Zähle Reihe für Reihe: ${bis(1, l - 1)}, ?`,
+    'zahlen.weg.menge.3': ({ l }) => `Reihe für Reihe: ${bis(1, l)}`,
+    // Kraft der Fünf: Die volle Reihe sind 5, von dort zählt das Kind unten weiter. Bis 4 zählt es oben einzeln,
+    // bei 1 gibt es keine Hilfe 2, weil der erste Schritt schon die Lösung wäre.
     'zahlen.weg.zahlbild.1': ({ l }) => (l > 5 ? 'Eine volle Reihe hat 5 Punkte. Zähle von 5 aus weiter.'
       : l === 5 ? 'Ist die obere Reihe voll? Unten ist kein Punkt.'
-        : 'Nur oben sind Punkte. Schau, wie viele bis zur vollen Reihe fehlen.'),
-    'zahlen.weg.zahlbild.2': ({ l }) => (l > 5 ? `Oben sind 5, unten ${l - 5}: 5 + ${l - 5} = ?`
-      : l === 5 ? 'Oben ist die Reihe voll, unten 0: 5 + 0 = ?'
-        : `Oben ${5 - l === 1 ? 'fehlt 1 Punkt' : `fehlen ${5 - l} Punkte`} bis 5: 5 − ${5 - l} = ?`),
-    'zahlen.weg.zahlbild.3': ({ l }) => (l >= 5 ? `5 + ${l - 5} = ${l}` : `5 − ${5 - l} = ${l}`),
+        : 'Nur oben sind Punkte. Zähle sie von links.'),
+    'zahlen.weg.zahlbild.2': ({ l }) => (l > 5 ? `Oben ist die Reihe voll, das sind 5. Zähle unten weiter: ${bis(5, l - 1)}, ?`
+      : l === 5 ? 'Oben ist die Reihe voll. Unten ist kein Punkt. Eine volle Reihe hat ?'
+        : `Zähle oben von links: ${bis(1, l - 1)}, ?`),
+    'zahlen.weg.zahlbild.3': ({ l }) => (l > 5 ? `Oben 5, unten weiter: ${bis(6, l)}`
+      : l === 5 ? 'Oben ist die Reihe voll: 5' : `Oben gezählt: ${bis(1, l)}`),
     'zahlen.weg.zahlenreihe.1': ({ vor }) => `Zähle ${vor ? 'vorwärts' : 'rückwärts'}: Jede Zahl ist um 1 ${vor ? 'größer' : 'kleiner'} als die davor.`,
-    'zahlen.weg.zahlenreihe.2': ({ von, plus }) => `Neben der Lücke steht ${von}. ${von} ${plus ? '+' : '−'} 1 = ?`,
-    'zahlen.weg.zahlenreihe.3': ({ von, plus, l }) => `${von} ${plus ? '+' : '−'} 1 = ${l}`,
+    // Auch die Zahlenreihe sagt „um 1 größer“ wie Hilfe 1, statt + 1 oder − 1 zu rechnen (Entscheidung 79).
+    // Nicht „vorwärts“: Bei ☐, 8, 7, 6 zählt die Reihe rückwärts, die Lücke ist aber um 1 größer als 8.
+    'zahlen.weg.zahlenreihe.2': ({ von, plus }) => `Neben der Lücke steht ${von}. Um 1 ${plus ? 'größer' : 'kleiner'} ist ?`,
+    'zahlen.weg.zahlenreihe.3': ({ von, plus, l }) => `Um 1 ${plus ? 'größer' : 'kleiner'} als ${von} ist ${l}`,
     'zahlen.weg.stellenwert.1': () => 'Schreibe die Ziffern von links nach rechts ab. Eine leere Stelle bekommt eine 0.',
     // Bis 3 Stellen jede Stelle einzeln (4H = 400, 0Z = 0, 7E = 7). Ab 4 Stellen wäre das zu lang: Dann wird die
     // Zahl wie beim Zahlwort bei den Tausendern geteilt (644 Tausender und 550).
@@ -345,6 +353,7 @@ export const de = {
     'app.loesung': () => 'Lösung',
     'app.so_geht_das': () => 'So geht das',
     'app.so_rechnest_du': () => 'So rechnest du:',
+    'app.so_gehts': () => 'So geht\'s:',   // statt „So rechnest du“, wenn Hilfe 2 nicht rechnet (Entscheidung 79)
     'app.jetzt_ich': () => 'Jetzt ich',
     'app.beispiel': () => 'Beispiel',
     'app.vorlesen': () => 'Vorlesen',
