@@ -130,7 +130,7 @@ eulentour-gs übernehmen.
 52. **Drei Hilfen, dreimal abgeben:** Hilfe 1 der Weg, Hilfe 2 der erste Schritt mit Bild, dann die Lösung, und die
     Frage zählt als falsch. Knapp, ohne Lob, nur Mathematik. → § 6
 53. **Beispiel als „So geht das“**, von selbst bei der ersten Frage einer Variante und über den Knopf „Beispiel“.
-    → § 7
+    → § 7 (Seit Entscheidung 78 nur noch über den Knopf.)
 
 ### Regeln für alle Knoten
 
@@ -522,6 +522,17 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
     - Im Browser geprüft (Chromium, 390 × 844): alle drei Stufen, beide Beispiele je Stufe und Hilfe 2 mit Hilfebild
       bei beiden Varianten.
     → [modell.md](modell.md#sechster-knoten-verdoppeln-und-halbieren), [datenmodell.md](datenmodell.md#ursachen-von-denkfehlern-entscheidung-62)
+
+### Beispiel nur auf Knopfdruck (16. Dezember 2026)
+
+78. **Das Beispiel „So geht das“ kommt nicht mehr von selbst, nur über den Knopf „Beispiel“.** Bisher erschien es
+    vor der ersten Frage jeder neuen Variante und wurde in Klasse 1 vorgelesen. Das bremste Kinder, die die Aufgabe
+    schon können. Jetzt steht die Frage sofort da; wer das Beispiel braucht, drückt „👀 Beispiel“ unter der
+    Rechenzeile. Die Seite selbst bleibt wie in Entscheidung 53 und wird in Klasse 1 beim Öffnen vorgelesen.
+    - Der Knopf heißt weiter „Beispiel“, nicht „Hilfe“: Hilfe 1 und Hilfe 2 kommen nach Fehlversuchen
+      (Entscheidung 55), ein Knopf „Hilfe“ würde damit verwechselt.
+    - In Klasse 1 wird beim ersten Erscheinen einer Frage weiter die Anweisung vorgelesen.
+    → [leitfaden.md](leitfaden.md#7-beispiel-so-geht-das)
 
 ### Zählaufgaben zählen auch in der Hilfe (16. Dezember 2026)
 

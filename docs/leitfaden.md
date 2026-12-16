@@ -170,8 +170,9 @@ durch Fehlversuche:** Vor dem ersten Fehlversuch ist keine Hilfe zu sehen, und e
   eingetragener Lösung, darunter „So rechnest du:“ (Hilfe 2) und die Lösung, dann das Hilfebild. Hat Hilfe 2 kein Rechenzeichen, etwa
   beim Zählen, steht dort „So geht's:“ (Entscheidung 79). Kein Antwortfeld,
   es zählt nie. „Jetzt ich“ führt zur Frage.
-- Es kommt **von selbst**, wenn eine Variante zum ersten Mal drankommt, und jederzeit über den Knopf „Beispiel“.
-- **In Klasse 1** wird es vorgelesen, mit „So rechnest du“ und der Lösung, sonst auf Knopfdruck.
+- Es kommt **nur auf Knopfdruck** über den Knopf „Beispiel“, nie von selbst (Entscheidung 78). Wer den Kniff
+  schon kann, wird nicht gebremst.
+- **In Klasse 1** wird es beim Öffnen vorgelesen, mit „So rechnest du“ und der Lösung, sonst auf Knopfdruck.
 
 ## 8. Mehrsprachig
 
