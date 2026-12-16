@@ -1,6 +1,6 @@
 # Leitfaden: einen Knoten bauen
 
-Stand: 15. Dezember 2026. Diese Regeln gelten für **jeden Knoten und jede Station**, nicht nur für den ersten
+Stand: 16. Dezember 2026. Diese Regeln gelten für **jeden Knoten und jede Station**, nicht nur für den ersten
 Knoten. Sie stehen **nur hier**: [entscheidungen.md](entscheidungen.md) nennt zu jeder Entscheidung nur, was und
 wann entschieden wurde, und verweist für die Regel auf den Abschnitt hier. Wer einen Knoten baut, liest also nur
 diese Seite. Das Modell dahinter (Wald, Front, Rückschritt) steht in [modell.md](modell.md), die Mehrsprachigkeit in
@@ -89,7 +89,7 @@ gezeichnet. Ein neuer Typ braucht alle drei.
 | Bild | Wofür | Aussehen im Spiel |
 | --- | --- | --- |
 | `plaettchen` | Mengen zählen | rote Plättchen ungeordnet im Raster, in mindestens zwei Reihen. In der Frage antippbar: angetippt heißt gezählt |
-| `zehnerfeld`, `zwanzigerfeld` | bis 10 und bis 20, Kraft der Fünf | 2 × 5 Punkte, zweimal nebeneinander. Erste Zahl blau (`da`), was dazukommt rot (`dazu`), was weggeht blass und durchgestrichen (`weg`, Entscheidung 71). `eins` kreist einen Punkt ein, der anders ist als auf der Karte, mit `weg: true` auch durchgestrichen (Nachbaraufgaben, Entscheidung 74) |
+| `zehnerfeld`, `zwanzigerfeld` | bis 10 und bis 20, Kraft der Fünf | 2 × 5 Punkte, zweimal nebeneinander. Erste Zahl blau (`da`), was dazukommt rot (`dazu`), was weggeht blass und durchgestrichen (`weg`, Entscheidung 71). `eins` kreist einen Punkt ein, der anders ist als auf der Karte, mit `weg: true` auch durchgestrichen (Nachbaraufgaben, Entscheidung 74). `ziel` kreist rot den Punkt ein, bis zu dem ergänzt wird (Entscheidung 76) |
 | `hunderterfeld` | bis 100 | 10 × 10 Punkte, volle Zehnerstreifen, mit `dazu` und `weg` wie das Zehnerfeld |
 | `stellenmaterial` | Stellenwerte bis 999, Analogie bei Plus und Minus | Hunderterplatten, Zehnerstangen, Einerpunkte. Bei 1Z 8E eine Stange und 8 Punkte. Eine Gruppe mit `teil: 'dazu'` ist rot, mit `teil: 'weg'` durchgestrichen; bei 80 + 50 acht und fünf Stangen, ungebündelt (Entscheidung 72) |
 | `stellenwerttafel` | Stellenwerte, Bündeln, Stelle ablesen | Tafel mit Kürzeln. In der Frage mit Ziffern, als Hilfebild immer leer zum Eintragen |
@@ -97,7 +97,8 @@ gezeichnet. Ein neuer Typ braucht alle drei.
 | `sprungstrich` | Ergänzen und Rechnen in Schritten ab 100 | Rechenstrich ohne Einteilung, ein Bogen je Schritt, nicht maßstabsgetreu. Beschriftet nur die Zahlen der Aufgabe, die Bögen tragen keine Zahl (Entscheidung 70). Schritte unter 0 (Minus) gehen von rechts nach links (Entscheidung 71). Jeder Schritt springt in seine eigene Richtung: 47 + 20 − 1 erst nach rechts, dann 1 zurück (Entscheidung 73). Jeder Bogen hat eine Pfeilspitze, ein Schritt zurück springt unter dem Strich, ein Schritt von 1 ist schmal und flach (Entscheidung 74) |
 | `zahlkarten` | Ordnen | Karten mit den Zahlen |
 | `rechenkarte` | Tausch-, Umkehr-, Nachbaraufgaben: die bekannte Aufgabe | eine Karte wie in der Einspluseins-Tafel, mit Ergebnis: 8 + 5 = 13. Steht in der Frage über der Rechenzeile (Entscheidung 73) |
-| geplant: `zahlenstrahl`, `punktefeld`, `uhr`, `muenzen` | Zahlenstrahl, Mal und Geteilt (auch als Hilfebild für Gleichungen mit Platzhaltern, Stufen 3 und 4), Zeit, Geld | wie im Übungsheft |
+| `punktefeld` | Mal und Geteilt, zuerst als Hilfebild für Gleichungen mit Platzhaltern (Stufen 3 und 4) | `reihen` Reihen zu je `spalten` Punkten, nach 5 Spalten und 5 Reihen eine Lücke (Kraft der Fünf), bis 100. Zeigt die Mal-Aufgabe, mit der man rechnet (Entscheidung 76) |
+| geplant: `zahlenstrahl`, `uhr`, `muenzen` | Zahlenstrahl, Zeit, Geld | wie im Übungsheft |
 
 Regeln:
 
@@ -192,7 +193,7 @@ Werten, der Katalog schreibt sie. Gespeichert werden nie Texte. Einzelheiten in 
 ## Offen
 
 - **Zerlegen und Ergänzen** (Entscheidung 69), **Plus und Minus im Kopf** (Entscheidungen 71 und 72), **Tausch-,
-  Umkehr-, Nachbaraufgaben** (Entscheidung 73) und **Gleichungen mit Platzhaltern** (Entscheidung 75) sind nach
+  Umkehr-, Nachbaraufgaben** (Entscheidung 73) und **Gleichungen mit Platzhaltern** (Entscheidungen 75 und 76) sind nach
   diesem Leitfaden neu gebaut, Plus und Minus nach dem
   Entfernen des frühen Entwurfs (Entscheidung 59).
 - Im Spiel wählbar sind die Knoten in `src/module.mjs`: Zahlen darstellen und ordnen, Zerlegen und Ergänzen, Plus

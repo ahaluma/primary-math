@@ -467,10 +467,36 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
       Rest wirkt nur in dieser Art.
     → [modell.md](modell.md#fünfter-knoten-gleichungen-mit-platzhaltern), [datenmodell.md](datenmodell.md#ursachen-von-denkfehlern-entscheidung-62)
 
+### Gleichungen mit Platzhaltern nach Prüfung nachgebessert (16. Dezember 2026)
+
+76. **Gleichungen mit Platzhaltern nach der Prüfung gegen Leitfaden, Modell und die Übersicht typischer Fehler
+    nachgebessert.** Ändert Entscheidung 75 in sechs Punkten:
+    - **Rechnen auf beiden Seiten.** Neue Variante `gleich` in Stufe 1 und 2: 8 + 4 = ☐ + 5, auch ☐ + 5 = 8 + 4. Erst
+      war die Lücke immer links und rechts stand nur eine Zahl, so konnte der typische Fehler „Ergebnis der linken
+      Seite in die Lücke“ (→ 12) aus der Übersicht nie vorkommen. Er ist jetzt erkennbar, mit Falle und „Fehler
+      finden“, Ursache `gleichheitszeichen`, ebenso „mit allen Zahlen gerechnet“ (→ 17). Rechts steht nie eine Zahl
+      von links (sonst wäre es eine Tauschaufgabe), bis 100 ist sie ein Zehner (26 + 15 = ☐ + 30). Hilfebild: die
+      Seite ohne Lücke im Zehner-, Zwanziger- oder Hunderterfeld.
+    - **Beispiel nie gespiegelt im Stapel.** ☐ · 2 = 6 kam neben dem Beispiel 2 · ☐ = 6 vor. `text` zählt jetzt
+      ☐ + 3 = 8 und 3 + ☐ = 8 als dieselbe Frage, so auch beim Mal.
+    - **Stufen 3 und 4 bleiben im Einmaleins.** Stufe 3 brauchte Zahlen bis 1000, ging aber nie über 72, Stufe 4 hatte
+      die Grenze 1000 und ging bis 128, mit mal 10 bis mal 12. Jetzt haben beide die Grenze 100, Stufe 4 nimmt nur
+      Faktoren 2 bis 9, und die Kante Zahlen S4 → Platzhalter S3 ist gestrichen (131 Kanten statt 132).
+    - **Punktefeld als Hilfebild für Mal und Geteilt** (Stufen 3 und 4), früher als geplant: die Mal-Aufgabe, mit der
+      man rückwärts rechnet, als Reihen zu je gleich vielen Punkten (6 · ☐ = 42: 6 Reihen zu 7), mit der Lücke der
+      Kraft der Fünf. Neuer Bildtyp `punktefeld` bis 100.
+    - **Stufe 1 bleibt beim Ergänzen.** Hilfe 2 ohne Zehnerübergang hieß „8 − 3 = ?“, obwohl Hilfe 1 „Ergänze“ sagt.
+      Jetzt: „Zähle von 3 weiter bis 8. Wie viele Schritte sind das?“, Lösung „Von 3 bis 8 sind es 5.“. Im Feld ist der
+      Punkt eingekreist, bis zu dem ergänzt wird (`ziel`).
+    - **Wortlaut.** Bei 42 : ☐ = 7 → 35 heißt der Satz „Hier rechnest du mit Geteilt, nicht mit Minus.“ (nicht
+      „Rückwärts …“), die Lösung beim Ergänzen über den Zehner „Von 47 bis 63: 3 + 13 = 16“.
+    - Im Browser geprüft (Chromium, 390 × 844): alle vier Stufen bis Hilfe 2 mit Hilfebild.
+    → [modell.md](modell.md#fünfter-knoten-gleichungen-mit-platzhaltern), [leitfaden.md](leitfaden.md#5-bilder-material-wie-im-schulbuch)
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
-- Prüfen lassen, ob jede der 132 Kanten wirklich gebraucht wird.
+- Prüfen lassen, ob jede der 131 Kanten wirklich gebraucht wird.
 - Wechsel zu IndexedDB, wenn der Speicherstand groß wird (66).
 
 Vorschlag vom 15. Dezember 2026, noch nicht angenommen:

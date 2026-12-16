@@ -11,10 +11,10 @@ test('der Wald hat keine Kreise und keine Kanten auf fehlende Stufen', () => {
   assert.deepEqual(pruefen().fehler, []);
 });
 
-test('Größe des Hamburger Walds: 41 Arten, 143 Stufen, 132 Kanten, jede sperrt', () => {
+test('Größe des Hamburger Walds: 41 Arten, 143 Stufen, 131 Kanten, jede sperrt', () => {
   assert.equal(Object.keys(arten).length, 41);
   assert.equal(Object.values(arten).reduce((n, a) => n + a.stufen.length, 0), 143);
-  assert.equal(kanten.length, 132);
+  assert.equal(kanten.length, 131);
   assert(kanten.every((k) => k.length === 4), 'keine empfohlenen Kanten mehr (Entscheidung 59)');
 });
 
