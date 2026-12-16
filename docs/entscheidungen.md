@@ -111,7 +111,8 @@ Wie der Knoten gebaut ist, steht in [modell.md](modell.md#erster-knoten-zahlen-d
     `.nojekyll`. Kein Bauschritt. Die Browser-Module laden `src/` direkt, darum nur relative Importe ohne `node:`.
 45. **Erst nur der Knoten Zahlen darstellen und ordnen, Stufe frei wählbar.** Kein Profil, kein Wald und noch
     nichts gespeichert. Eine Runde ist eine Station mit 10 Fragen und endet mit der Bewertung aus `bewerteStation`.
-    (Geändert durch 61 und 66: Es wird gespeichert, und es gibt Profile.)
+    (Geändert durch 61 und 66: Es wird gespeichert, und es gibt Profile. Ersetzt durch 80: Die Stufe ist nicht mehr frei
+    wählbar, die Abhängigkeiten aus dem Wald gelten auch in der Stufenwahl.)
 46. ~~Hilfen im Spiel nach jeder falschen Antwort und über den Knopf „Hilfe“.~~ (Ersetzt durch 52 und 55.)
 47. **Auch die Knöpfe der Oberfläche sind Meldungen** (`app.*` im deutschen Katalog). Die Anweisung lässt sich
     vorlesen. → § 8
@@ -550,6 +551,27 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
     - Nicht geändert: Stufe 2 und höher (Vorgänger mit „12 − 1“, Hunderterfeld mit „20 + 3“), dort ist das Rechnen
       schon bekannt.
     → [leitfaden.md](leitfaden.md#6-hilfen-drei-stufen), [modell.md](modell.md)
+
+### Abhängigkeiten auch in der Stufenwahl (16. Dezember 2026)
+
+80. **Die Stufenwahl hält sich an den Wald. Ersetzt die freie Wahl aus 45.** Beobachtet: Ein Kind in Klasse 1 konnte
+    über die Reiter jede Stufe jeder spielbaren Art wählen, auch Stufen für Klasse 4. Das Modell sperrte sie (Front,
+    Karte), die Stufenwahl fragte aber nicht nach. Schlimmer: Bestand das Kind eine solche Stufe an zwei Tagen, galt
+    sie mit allen Vorgängern als gekonnt, auch in anderen Knoten (Plus und Minus 7 öffnete Zahlen 1 bis 5 und
+    Zerlegen 1 bis 4). Das war eine Sprungprüfung durch die Hintertür, die 59 abgeschafft hat.
+    - **Wählbar** sind nur gekonnte Stufen (zum Wiederholen) und die Stufen der Front: `waehlbar(stand, klasse, art,
+      stufe)` in `src/datenmodell.mjs`. Damit gilt auch die Klassensperre für neue Knoten (60).
+    - **Reiter** gibt es nur für spielbare Arten, deren Knoten offen ist (eine Stufe gekonnt oder Stufe 1 in der
+      Front), wie auf der Karte. Ist die gewählte Art zu, zeigt die Stufenwahl die erste offene.
+    - **Gesperrte Stufen** stehen grau mit Schloss da und lassen sich nicht starten. Bei der nächsten Stufe steht, was
+      noch fehlt („Erst muss das sitzen: Zahlen darstellen und ordnen, Stufe 2“) oder ab welcher Klasse der Knoten
+      aufgeht, bei den Stufen darüber „Noch zu“. Die Sätze sind dieselben wie auf der Karte.
+    - **Lernstand:** Eine Station auf einer Stufe, die beim Spielen weder gekonnt war noch in der Front stand, zählt
+      für den Lernstand. So stufen ältere Speicherstände aus der Zeit der freien Wahl nichts am Wald vorbei hoch.
+      Die Antworten bleiben gespeichert.
+    - Die Stufenwahl rechnet `stufenwahl(speicher, kind, spielbar, art)` in `app/speicher.mjs`, getestet ohne Browser.
+      Im Browser geprüft (Chromium, 390 × 1100): Kind in Klasse 1, Zahlen 1 und Zerlegen 1 gekonnt.
+    → [modell.md](modell.md#regeln-freischalten-front-parallele-auswahl), [datenmodell.md](datenmodell.md#lernstand)
 
 ## Noch offen
 
