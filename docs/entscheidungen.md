@@ -573,6 +573,21 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
       Im Browser geprüft (Chromium, 390 × 1100): Kind in Klasse 1, Zahlen 1 und Zerlegen 1 gekonnt.
     → [modell.md](modell.md#regeln-freischalten-front-parallele-auswahl), [datenmodell.md](datenmodell.md#lernstand)
 
+### Karte schöner und kompakter (16. Dezember 2026)
+
+81. **Die Karte steht auf weißem Grund, mit grünen, blauen und schwarzen Punkten, und passt fast ganz auf einen
+    Bildschirm.** Ändert das Aussehen aus 68; was die Karte zeigt, bleibt gleich.
+    - Farben: **gekonnt** grün mit Haken, **offen** blau, **noch zu** schwarz (vorher grau und hohl). Alle Punkte
+      voll gefüllt mit einem weißen Rand, damit sie sich von den Linien abheben. Die ganze Seite ist weiß, ohne
+      Rahmen um die Karte.
+    - Linien sind feine Bögen, die senkrecht aus einem Punkt kommen und senkrecht in den nächsten gehen. Begangene
+      Linien hellgrün, die anderen hellgrau, die Linien am gewählten Punkt schwarz.
+    - Kompakter: bis zu 7 statt 6 Punkte in einer Reihe, Reihen 42 statt 52 Einheiten hoch, schmalere Überschriften
+      der Klassen. Die Karte ist 600 statt 760 Einheiten hoch. Punkte stehen weiter mindestens 40 Einheiten
+      auseinander, damit man sie gut antippen kann.
+    - Im Browser geprüft (Chromium, 390 × 844): Karte mit allen drei Farben und mit offenem Fenster.
+    → [modell.md](modell.md#karte)
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

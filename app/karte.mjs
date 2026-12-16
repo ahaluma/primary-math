@@ -1,5 +1,6 @@
 // Karte (Entscheidung 68): alle Aufgabenarten als Punkte, Linien für das, was wohin führt, nach Klassen geordnet.
-// Drei Aussehen: gekonnt (grün gefüllt), offen (blau mit Ring), zu (grau, hohl). Ein Tipp auf einen Punkt öffnet
+// Drei Aussehen auf weißem Grund (Entscheidung 81): gekonnt (grün mit Haken), offen (blau), zu (schwarz). Linien
+// sind sanfte Bögen von oben nach unten. Ein Tipp auf einen Punkt öffnet
 // ein kleines Fenster mit Name, gekonnten Stufen, was als Nächstes kommt oder noch fehlt, und dem Knopf Spielen.
 // Was die Karte zeigt, rechnet src/karte.mjs aus; hier wird nur gezeichnet.
 // u: { el, zeige, t, speicher, kind, zumSpiel, spielbar, spielen(art) } aus app/spiel.mjs.
@@ -18,7 +19,7 @@ function svg(tag, attr = {}, ...kinder) {
 }
 
 // Radius der Punkte und der unsichtbaren Fläche zum Antippen (mindestens 44 px auf dem Handy).
-const R = 10, TIPP = 22;
+const R = 9, TIPP = 22;
 
 export function zeigeKarte(u, gewaehlt = null) {
   const { el, zeige, t } = u, k = karte(u.kind, u.speicher.ereignisse, { spielbar: u.spielbar });
@@ -28,11 +29,12 @@ export function zeigeKarte(u, gewaehlt = null) {
 
   const zeichnung = svg('svg', { viewBox: `0 0 ${k.breite} ${k.hoehe}`, class: 'kartenbild', role: 'img', 'aria-label': t('karte.titel') },
     k.baender.map((b) => svg('g', { class: 'band' },
-      b.y ? svg('line', { x1: 8, y1: b.y + 6, x2: k.breite - 8, y2: b.y + 6 }) : null,
-      svg('text', { x: 10, y: b.y + 24 }, t('app.klasse', { k: b.klasse })))),
+      b.y ? svg('line', { x1: 8, y1: b.y + 4, x2: k.breite - 8, y2: b.y + 4 }) : null,
+      svg('text', { x: 8, y: b.y + 17 }, t('app.klasse', { k: b.klasse })))),
     k.linien.map((l) => {
-      const a = knoten.get(l.von), b = knoten.get(l.nach);
-      return svg('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: `linie${l.frei ? ' frei' : ''}${nah(l) ? ' nah' : ''}` });
+      // Ein Bogen: senkrecht aus dem oberen Punkt heraus und senkrecht in den unteren hinein.
+      const a = knoten.get(l.von), b = knoten.get(l.nach), m = (a.y + b.y) / 2;
+      return svg('path', { d: `M${a.x} ${a.y} C${a.x} ${m} ${b.x} ${m} ${b.x} ${b.y}`, class: `linie${l.frei ? ' frei' : ''}${nah(l) ? ' nah' : ''}` });
     }),
     k.knoten.map((x) => svg('g', {
       class: `punkt-knoten ${x.zustand}${x.art === gewaehlt ? ' gewaehlt' : ''}`, tabindex: 0, role: 'button', 'aria-label': x.name,
@@ -41,7 +43,7 @@ export function zeigeKarte(u, gewaehlt = null) {
     svg('circle', { cx: x.x, cy: x.y, r: TIPP, class: 'tippflaeche' }),
     x.art === gewaehlt ? svg('circle', { cx: x.x, cy: x.y, r: R + 6, class: 'auswahl' }) : null,
     svg('circle', { cx: x.x, cy: x.y, r: R, class: 'kreis' }),
-    x.zustand === 'gekonnt' ? svg('path', { d: `M${x.x - 4.5} ${x.y} l3 3.5 l6 -7`, class: 'haken' }) : null)));
+    x.zustand === 'gekonnt' ? svg('path', { d: `M${x.x - 4} ${x.y} l2.7 3 l5.3 -6.2`, class: 'haken' }) : null)));
 
   const legende = el('div', { class: 'legende' }, ['gekonnt', 'offen', 'zu'].map((z) =>
     el('span', {}, el('i', { class: `zeichen-${z}` }), t(`karte.${z}`, { n: k.zaehler[z] }))));

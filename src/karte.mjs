@@ -7,8 +7,9 @@ import { arten, kanten, LEITIDEEN, vorgaenger, front, knotenOffen, startklasse }
 import { lernstand } from './datenmodell.mjs';
 
 // Maße der Karte in Einheiten der Zeichnung (viewBox). BAND: Höhe für die Überschrift „Klasse k“, ZEILE: Abstand
-// der Reihen, PRO_ZEILE: höchstens so viele Punkte nebeneinander, damit sie auf einem Handy groß genug bleiben.
-export const KARTE = { breite: 360, rand: 30, band: 34, zeile: 52, proZeile: 6 };
+// der Reihen, PRO_ZEILE: höchstens so viele Punkte nebeneinander. Kompakt (Entscheidung 81): Zeilen und Punkte
+// stehen so dicht, wie es zum Antippen gerade geht (mindestens 40 Einheiten von Mitte zu Mitte).
+export const KARTE = { breite: 360, rand: 22, band: 24, zeile: 42, proZeile: 7 };
 
 const key = (a, s) => `${a}:${s}`;
 const teile = (n) => { const [a, s] = n.split(':'); return { art: a, stufe: +s }; };
