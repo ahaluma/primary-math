@@ -49,7 +49,8 @@ const punkt = (voll) => el('span', { class: voll ? 'punkt voll' : 'punkt' });
 // (weg, beim Minus), der Rest leer. eins.i kreist einen Punkt ein, der anders ist als auf der Karte, eins.weg
 // streicht ihn dazu durch (Nachbaraufgaben, Entscheidung 74).
 const feldpunkt = (b, i) => {
-  const dazu = b.dazu ?? 0, weg = b.weg ?? 0, e = b.eins?.i === i ? ` eins${b.eins.weg ? ' weg' : ''}` : '';
+  // ziel: der Punkt, bis zu dem ergänzt wird, eingekreist (Gleichungen mit Platzhaltern, Entscheidung 76)
+  const dazu = b.dazu ?? 0, weg = b.weg ?? 0, e = (b.eins?.i === i ? ` eins${b.eins.weg ? ' weg' : ''}` : '') + (b.ziel === i ? ' ziel' : '');
   if (i >= b.da && i < b.da + dazu) return el('span', { class: `punkt voll dazu${e}` });
   if (i >= b.da + dazu && i < b.da + dazu + weg) return el('span', { class: `punkt voll weg${e}` });
   return el('span', { class: `punkt${i < b.da ? ' voll' : ''}${e}` });
@@ -74,6 +75,9 @@ function bild(b, a, { antippen = false } = {}) {
     case 'zehnerfeld': return raster(5, Array.from({ length: 10 }, (_, i) => feldpunkt(b, i)), 'zehnerfeld');
     case 'zwanzigerfeld': return raster(10, Array.from({ length: 20 }, (_, i) => feldpunkt(b, i)), 'zwanzigerfeld');
     case 'hunderterfeld': return raster(10, Array.from({ length: 100 }, (_, i) => feldpunkt(b, i)), 'hunderterfeld');
+    // Punktefeld: Reihen zu je gleich vielen Punkten, nach 5 Spalten und 5 Reihen eine Lücke (Kraft der Fünf)
+    case 'punktefeld': return raster(b.spalten, Array.from({ length: b.reihen * b.spalten }, (_, i) => el('span', {
+      class: `punkt voll${i % b.spalten === 4 && b.spalten > 5 ? ' fuenf-rechts' : ''}${Math.floor(i / b.spalten) === 4 && b.reihen > 5 ? ' fuenf-unten' : ''}` })), 'punktefeld');
     case 'stellenwerttafel': return el('table', { class: 'tafel' },
       el('tr', {}, b.stellen.map((k) => el('th', {}, t('stelle.kurz', { k })))),
       el('tr', {}, b.ziffern.map((z) => el('td', {}, z ?? ''))));

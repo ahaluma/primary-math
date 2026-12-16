@@ -264,7 +264,7 @@ export const kanten = [
   ['zerlegen', 1, 'plusminus', 1], ['zerlegen', 2, 'plusminus', 3], ['zahlen', 3, 'plusminus', 4], ['zerlegen', 3, 'plusminus', 5],
   ['zahlen', 4, 'plusminus', 6], ['zerlegen', 4, 'plusminus', 6], ['zahlen', 5, 'plusminus', 7],
   ['plusminus', 2, 'beziehungen', 1], ['plusminus', 4, 'beziehungen', 2],
-  ['beziehungen', 1, 'platzhalter', 1], ['plusminus', 5, 'platzhalter', 2], ['beziehungen', 2, 'platzhalter', 2], ['teilen', 1, 'platzhalter', 3], ['einmaleins', 4, 'platzhalter', 3], ['zahlen', 4, 'platzhalter', 3],
+  ['beziehungen', 1, 'platzhalter', 1], ['plusminus', 5, 'platzhalter', 2], ['beziehungen', 2, 'platzhalter', 2], ['teilen', 1, 'platzhalter', 3], ['einmaleins', 4, 'platzhalter', 3],
   ['plusminus', 3, 'einmaleins', 1], ['zahlen', 3, 'einmaleins', 1],
   ['einmaleins', 2, 'teilen', 1], ['einmaleins', 4, 'teilen', 2], ['grosseseins', 3, 'teilen', 3],
   ['einmaleins', 4, 'grosseseins', 1], ['zahlen', 4, 'grosseseins', 1], ['halbschriftlich', 3, 'grosseseins', 2], ['zahlen', 5, 'grosseseins', 3],

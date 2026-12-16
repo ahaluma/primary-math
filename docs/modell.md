@@ -1,10 +1,10 @@
 # Aufgabenwald: Modell der Abhängigkeiten
 
-Stand: 15. Dezember 2026, nach Entscheidung 74. Dies ist die eine vollständige Fassung des Modells (Entscheidung 60). Das Dokument [Aufgabenwald: Modell der Abhängigkeiten](https://claude.ai/artifact/NzvCYapVpbXuYUcZwCV6Fs) zeigt die Bilder und eine Kurzfassung und verweist für alles andere hierher.
+Stand: 16. Dezember 2026, nach Entscheidung 76. Dies ist die eine vollständige Fassung des Modells (Entscheidung 60). Das Dokument [Aufgabenwald: Modell der Abhängigkeiten](https://claude.ai/artifact/NzvCYapVpbXuYUcZwCV6Fs) zeigt die Bilder und eine Kurzfassung und verweist für alles andere hierher.
 
 ## Kurzfassung
 
-- **Der Hamburger Wald** deckt Klasse 1 bis 4 ab: 41 Aufgabenarten mit 143 Stufen und 132 Kanten, gegliedert nach den fünf Leitideen des Bildungsplans.
+- **Der Hamburger Wald** deckt Klasse 1 bis 4 ab: 41 Aufgabenarten mit 143 Stufen und 131 Kanten, gegliedert nach den fünf Leitideen des Bildungsplans.
 - **Ein Knoten ist eine Aufgabenart, die über die Klassen gleich bleibt und nur schwerer wird.** Ein Beispiel ist Plus und Minus im Kopf: sieben Stufen, von „bis 10“ in Klasse 1 bis zu „Tausender“ in Klasse 4. Jede Stufe nennt die Klasse, in die der Bildungsplan sie legt. Neue Knoten öffnen nach Lernstand, höchstens eine Klasse voraus. Innerhalb eines Knotens wählt nur der Lernstand die Stufe. Wer scheitert, geht zu den Vorgängern zurück. Wer schnell ist, darf in höhere Klassen vorgreifen.
 - **12 Arten starten sofort und parallel**, das sind die Wurzeln des Walds: Zahlen darstellen und ordnen, Uhr, Längen, Gewichte (ab Klasse 2), Muster, Zuordnungen, Lage und Wege, Ebene Figuren, Körper, Spiegeln, Alle Möglichkeiten finden, Zufall. Vier davon brauchen auch auf keiner höheren Stufe etwas anderes: Zahlen darstellen und ordnen, Lage und Wege, Ebene Figuren, Spiegeln und Symmetrie.
 - **Danach entscheidet die Front:** Sie enthält alles, dessen Voraussetzungen gerade erfüllt sind. Am ersten Schultag in Klasse 1 sind das 12 Arten, mit Gewichte aus Klasse 2, weil neue Knoten eine Klasse vorausgreifen dürfen. Wer alles Erreichbare parallel lernt, braucht mindestens 15 Lernrunden, so lang ist die längste Kette.
@@ -61,7 +61,7 @@ Grundlage sind die Inhalte je Klasse und die Anforderungen am Ende von Klasse 4 
 | **Gerade, ungerade, Teiler** | S1 K1: gerade und ungerade bis 20 · S2 K2: gerade und ungerade bis 100, Quadratzahlen · S3 K3: Teiler, Vielfache, Quersumme | S1: Verdoppeln und Halbieren S1 · S2: Zahlen darstellen und ordnen S3 · S3: Kleines Einmaleins S4, Zahlen darstellen und ordnen S4 |
 | **Plus und Minus im Kopf** | S1 K1: bis 10 · S2 K1: bis 20 ohne Zehnerübergang · S3 K1: bis 20 mit Zehnerübergang · S4 K2: bis 100 ohne Übergang, Analogieaufgaben · S5 K2: bis 100 mit Übergang · S6 K3: bis 1000 mit Stufenzahlen und Analogien · S7 K4: große Zahlen: Tausender plus und minus | S1: Zerlegen und Ergänzen S1 · S3: Zerlegen und Ergänzen S2 · S4: Zahlen darstellen und ordnen S3 · S5: Zerlegen und Ergänzen S3 · S6: Zahlen darstellen und ordnen S4, Zerlegen und Ergänzen S4 · S7: Zahlen darstellen und ordnen S5 |
 | **Tausch-, Umkehr-, Nachbaraufgaben** | S1 K1: bis 20 · S2 K2: bis 100 | S1: Plus und Minus im Kopf S2 · S2: Plus und Minus im Kopf S4 |
-| **Gleichungen mit Platzhaltern** | S1 K1: 3 + ? = 8 bis 20 · S2 K2: ? − 7 = 25 bis 100 · S3 K3: mit Mal und Geteilt · S4 K4: zwei Rechenschritte: 3 · ? + 5 = 26 | S1: Tausch-, Umkehr-, Nachbaraufgaben S1 · S2: Plus und Minus im Kopf S5, Tausch-, Umkehr-, Nachbaraufgaben S2 · S3: Geteilt und Rest S1, Kleines Einmaleins S4, Zahlen darstellen und ordnen S4 |
+| **Gleichungen mit Platzhaltern** | S1 K1: 3 + ? = 8 bis 20 · S2 K2: ? − 7 = 25 bis 100 · S3 K3: mit Mal und Geteilt · S4 K4: zwei Rechenschritte: 3 · ? + 5 = 26 | S1: Tausch-, Umkehr-, Nachbaraufgaben S1 · S2: Plus und Minus im Kopf S5, Tausch-, Umkehr-, Nachbaraufgaben S2 · S3: Geteilt und Rest S1, Kleines Einmaleins S4 |
 | **Kleines Einmaleins** | S1 K2: Grundvorstellung: Punktefelder, gleiche Summanden · S2 K2: Kernaufgaben: mal 1, 2, 5, 10 · S3 K2: abgeleitete Reihen: 3, 4, 6 bis 9 · S4 K2: alle Reihen gemischt, auswendig | S1: Plus und Minus im Kopf S3, Zahlen darstellen und ordnen S3 |
 | **Geteilt und Rest** | S1 K2: Aufteilen und Verteilen, Umkehraufgabe · S2 K3: Division mit Rest · S3 K4: große Zahlen durch einstellige Zahlen im Kopf | S1: Kleines Einmaleins S2 · S2: Kleines Einmaleins S4 · S3: Zehner- und großes Einmaleins S3 |
 | **Zehner- und großes Einmaleins** | S1 K3: mal und durch 10 und 100, Zehner-Einmaleins (3 · 40) · S2 K3: großes Einmaleins herleiten (13 · 7) · S3 K4: mit Nullen bis zur Million (40 · 300, 24 000 : 6) | S1: Kleines Einmaleins S4, Zahlen darstellen und ordnen S4 · S2: Halbschriftlich rechnen S3 · S3: Zahlen darstellen und ordnen S5 |
@@ -369,33 +369,40 @@ Stufe Beispiele, einen Stapel und die Hilfen.
 
 Der fünfte Knoten ist **Gleichungen mit Platzhaltern** (`platzhalter`), in `src/knoten/platzhalter.mjs`
 (Entscheidung 75). Sein Hauptvorgänger sind die Tausch-, Umkehr-, Nachbaraufgaben (S1 für S1), dazu Plus und Minus
-im Kopf S5 für S2 und Einmaleins, Geteilt und Zahlen bis 1000 für S3. In der Rechenzeile fehlt eine Zahl, nicht das
-Ergebnis: Die Lücke steht immer links vom Gleichheitszeichen. Eine Variante ist die Stelle der Lücke, weil sie den
-Rechenweg vorgibt. Der Prüfer setzt die Antwort in die Lücke und rechnet nach.
+im Kopf S5 für S2 und Einmaleins und Geteilt für S3 (Zahlen bis 1000 braucht S3 nicht mehr, Entscheidung 76). In
+der Rechenzeile fehlt eine Zahl, nicht das Ergebnis. Eine Variante ist die Stelle der Lücke, weil sie den Rechenweg
+vorgibt. In Stufe 1 und 2 wird auch auf beiden Seiten gerechnet (8 + 4 = ☐ + 5). Stufen 3 und 4 bleiben im
+Einmaleins, bis 100. Der Prüfer setzt die Antwort in die Lücke und rechnet nach.
 
 | Stufe (Klasse) | Variante | Aufgaben | Rechenweg | Hilfebild | Beispiel |
 | --- | --- | --- | --- | --- | --- |
-| S1 (K1) bis 20 | Plus | 3 + ☐ = 8 · ☐ + 6 = 15 | ergänzen, über die 10 in zwei Schritten | Zehner- oder Zwanzigerfeld, die Zahl, von der aus ergänzt wird, blau | 3 + ☐ = 8 |
+| S1 (K1) bis 20 | Plus | 3 + ☐ = 8 · ☐ + 6 = 15 | ergänzen durch Weiterzählen, über die 10 in zwei Schritten | Zehner- oder Zwanzigerfeld, die Zahl, von der aus ergänzt wird, blau, der Zielpunkt eingekreist | 3 + ☐ = 8 |
 | | Minus, Lücke hinten | 12 − ☐ = 5 | ergänzen von 5 bis 12 | ebenso | 8 − ☐ = 5 |
 | | Minus, Lücke vorn | ☐ − 4 = 9 | rückwärts: 9 + 4 | Feld, 9 blau, 4 rot dazu | ☐ − 3 = 5 |
+| | Beide Seiten | 8 + 4 = ☐ + 5 · ☐ + 5 = 8 + 4 | 8 + 4 = 12, 12 − 5 | Feld, 8 blau, 4 rot dazu | 4 + 3 = ☐ + 5 |
 | S2 (K2) bis 100 | Plus | 47 + ☐ = 63, immer über den Zehner | 47 → 50 → 63 | Rechenstrich mit Sprüngen, beschriftet 47 und 63 | 47 + ☐ = 52 |
 | | Minus, Lücke hinten | 63 − ☐ = 47 | 47 → 50 → 63 | ebenso | 52 − ☐ = 47 |
 | | Minus, Lücke vorn | ☐ − 7 = 25, einstellig über den Zehner | 25 + 5 + 2 | Rechenstrich mit Sprüngen ab 25 | ☐ − 7 = 25 |
-| S3 (K3) Mal und Geteilt | Mal | 6 · ☐ = 42 · ☐ · 6 = 42 | Umkehraufgabe 42 : 6 | keins (Punktefeld kommt mit dem Einmaleins) | 2 · ☐ = 6 |
-| | Geteilt, Lücke vorn | ☐ : 6 = 7 | Umkehraufgabe 7 · 6 | keins | ☐ : 2 = 3 |
-| | Geteilt, Lücke hinten | 42 : ☐ = 7 | 42 : 7 | keins | 6 : ☐ = 2 |
-| S4 (K4) zwei Schritte | Mal und Plus | 3 · ☐ + 5 = 26 | rückwärts: 26 − 5 = 21, 21 : 3 | keins | 2 · ☐ + 3 = 11 |
-| | Mal und Minus | 3 · ☐ − 4 = 17 | 17 + 4 = 21, 21 : 3 | keins | 2 · ☐ − 3 = 7 |
-| | Geteilt und Plus | ☐ : 3 + 5 = 12 | 12 − 5 = 7, 7 · 3 | keins | ☐ : 2 + 3 = 7 |
+| | Beide Seiten | 26 + 15 = ☐ + 30, rechts ein Zehner | 26 + 15 = 41, 41 − 30 | Hunderterfeld, 26 blau, 15 rot dazu | 26 + 15 = ☐ + 30 |
+| S3 (K3) Mal und Geteilt | Mal | 6 · ☐ = 42 · ☐ · 6 = 42 | Umkehraufgabe 42 : 6 | Punktefeld 6 Reihen zu 7 | 2 · ☐ = 6 |
+| | Geteilt, Lücke vorn | ☐ : 6 = 7 | Umkehraufgabe 7 · 6 | Punktefeld 7 Reihen zu 6 | ☐ : 2 = 3 |
+| | Geteilt, Lücke hinten | 42 : ☐ = 7 | 42 : 7 | Punktefeld 7 Reihen zu 6 | 6 : ☐ = 2 |
+| S4 (K4) zwei Schritte | Mal und Plus | 3 · ☐ + 5 = 26, Faktoren 2 bis 9 | rückwärts: 26 − 5 = 21, 21 : 3 | Punktefeld 3 Reihen zu 7 | 2 · ☐ + 3 = 11 |
+| | Mal und Minus | 3 · ☐ − 4 = 17 | 17 + 4 = 21, 21 : 3 | Punktefeld 3 Reihen zu 7 | 2 · ☐ − 3 = 7 |
+| | Geteilt und Plus | ☐ : 3 + 5 = 12 | 12 − 5 = 7, 7 · 3 | Punktefeld 7 Reihen zu 3 | ☐ : 2 + 3 = 7 |
 
 Was den Kniff nicht zeigt, kommt nicht: bis 20 keine 10 in der Zeile und nicht + 1, nirgends zwei gleiche Zahlen,
 bis 100 nur Ergänzen über den Zehner, bei dem Stelle für Stelle abziehen schiefginge (47 + ☐ = 63, nicht
-43 + ☐ = 68), beim Mal kein mal 1, kein mal 10 und keine Quadratzahl.
+43 + ☐ = 68), beim Mal kein mal 1, kein mal 10 und keine Quadratzahl. Auf beiden Seiten steht rechts nie eine Zahl
+von links (8 + 4 = ☐ + 4 wäre nur eine Tauschaufgabe). Das Beispiel kommt auch gespiegelt nicht in den Stapel
+(☐ · 2 = 6 neben 2 · ☐ = 6), weil die Kennung die Seite der Lücke nicht unterscheidet.
 
 **Anweisung.** „Ergänze die fehlende Zahl.“ für alle Varianten, ohne Bild in der Frage.
 
 **Helfer.** Plus: „Wie viel fehlt von 47 bis 63? Ergänze.“, „Von 47 bis 50 sind 3. Von 50 bis 63 sind 13.
-3 + 13 = ?“, „Von 47 bis 63 sind 3 + 13 = 16“; ohne Zehner „Von 3 bis 8: 8 − 3 = ?“, „8 − 3 = 5“. Lücke vor dem Minus:
+3 + 13 = ?“, „Von 47 bis 63: 3 + 13 = 16“; ohne Zehner „Zähle von 3 weiter bis 8. Wie viele Schritte sind das?“, „Von 3 bis 8
+sind es 5.“. Beide Seiten: „Rechne erst die Seite ohne Lücke aus. Beide Seiten sind gleich viel.“, „8 + 4 = 12. Dann
+12 − 5 = ?“, „8 + 4 = 12, 12 − 5 = 7“. Lücke vor dem Minus:
 „Rechne rückwärts: Was weggenommen wurde, kommt wieder dazu.“, „Leg die 7 in Schritten dazu: 25 + 5 = 30. Dann
 30 + 2 = ?“, „25 + 5 + 2 = 32“. Mal: „Welche Zahl mal 6 ergibt 42? Rechne mit Geteilt.“, „Die Umkehraufgabe:
 42 : 6 = ?“, „42 : 6 = 7“. Zwei Schritte: „Rechne rückwärts: erst das Plus rückgängig, dann das Mal.“, „26 − 5 = 21.
@@ -405,7 +412,7 @@ Dann 21 : 3 = ?“, „26 − 5 = 21, 21 : 3 = 7“.
 
 | Denkfehler | Beispiel | Falle | Ursache |
 | --- | --- | --- | --- |
-| Gleichheitszeichen als „rechne aus“ | 3 + ☐ = 8 → 11 | ja, wenn die falsche Zahl im Zahlenraum liegt | `gleichheitszeichen` |
+| Gleichheitszeichen als „rechne aus“ | 3 + ☐ = 8 → 11 · 8 + 4 = ☐ + 5 → 12 (Ergebnis links) oder → 17 (alle Zahlen) | ja, wenn die falsche Zahl im Zahlenraum liegt | `gleichheitszeichen` |
 | klein von groß beim Ergänzen | 47 + ☐ = 63 → 24 | ja (bis 100) | `kleiner_von_groesser` |
 | Übertrag vergessen | ☐ − 7 = 25 → 22 | ja (bis 100) | `uebertrag` |
 | mit dem Zeichen der Zeile statt rückwärts | ☐ − 4 = 9 → 5 · ☐ : 2 = 8 → 4 | ja | nur hier |
