@@ -50,7 +50,7 @@ sie normale Stationen sind. Was eine Station bewirkt, rechnet der Lernstand aus.
 
 | Typ | Weitere Felder | Wirkung im Lernstand |
 | --- | --- | --- |
-| `station` | `art`, `stufe`, `seed`, `fragen`: 10 × `{ ergebnis, hilfen, variante, fehler?, sekunden? }` | Bewertung nach Regel 2 in [modell.md](modell.md). Noch nicht gekonnte Stufe: an zwei verschiedenen Tagen bestanden heißt gekonnt; zweimal hintereinander gescheitert heißt, die direkten Vorgänger kommen wieder dran (Regel 6). Gekonnte Stufe: zählt nur, wenn sie fällig ist (als Vorgänger in einem Rückschritt oder 30 Tage nach dem Gekonnt). Dann bleibt sie bei `gekonnt` gekonnt, sonst wird sie gezielt zurückgestuft. Gesperrte Stufe (weder gekonnt noch in der Front, als die Station gespielt wurde): zählt gar nicht (Entscheidung 78). |
+| `station` | `art`, `stufe`, `seed`, `fragen`: 10 × `{ ergebnis, hilfen, variante, fehler?, sekunden? }` | Bewertung nach Regel 2 in [modell.md](modell.md). Noch nicht gekonnte Stufe: an zwei verschiedenen Tagen bestanden heißt gekonnt; zweimal hintereinander gescheitert heißt, die direkten Vorgänger kommen wieder dran (Regel 6). Gekonnte Stufe: zählt nur, wenn sie fällig ist (als Vorgänger in einem Rückschritt oder 30 Tage nach dem Gekonnt). Dann bleibt sie bei `gekonnt` gekonnt, sonst wird sie gezielt zurückgestuft. Gesperrte Stufe (weder gekonnt noch in der Front, als die Station gespielt wurde): zählt gar nicht (Entscheidung 80). |
 | `klasse` | `klasse` | Das Kind kommt in eine andere Klasse. |
 
 `ergebnis` einer Frage ist `ohne` (richtig ohne Hilfe), `mit` (richtig mit Hilfe 1 oder 2) oder `falsch` (dreimal
@@ -88,7 +88,7 @@ Dazu gibt es:
 
 - `zustand(lernstand, art, stufe)`: `gesperrt`, `offen`, `in Arbeit` oder `gekonnt`
 - `waehlbar(stand, klasse, art, stufe)`: ob das Kind die Stufe spielen darf, also gekonnt oder in der Front
-  (Entscheidung 78). Die Stufenwahl im Spiel (`stufenwahl` in `app/speicher.mjs`) und der Lernstand fragen beide hier.
+  (Entscheidung 80). Die Stufenwahl im Spiel (`stufenwahl` in `app/speicher.mjs`) und der Lernstand fragen beide hier.
 - `heuteDran(kind, ereignisse, tag)`: `wiederholen`, die gekonnten Stufen, die heute als Station dran sind, mit
   `grund` `rueckschritt`, `ursache` (die Wurzel einer hartnäckigen Ursache von Denkfehlern, Entscheidung 63),
   `nachpruefen` oder `auffrischen` (nach 4 Stationen ohne Wiederholung die gekonnte Stufe der Art, die am längsten

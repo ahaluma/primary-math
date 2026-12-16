@@ -31,7 +31,7 @@ test('gekonnt erst nach bestandener Station an zwei verschiedenen Tagen', () => 
   assert.equal(zustand(ls, 'zerlegen', 1), 'offen', 'der Nachfolger öffnet sich');
 });
 
-test('Stationen auf gesperrten Stufen zählen nicht: kein Sprung am Wald vorbei (Entscheidung 78)', () => {
+test('Stationen auf gesperrten Stufen zählen nicht: kein Sprung am Wald vorbei (Entscheidung 80)', () => {
   // Mia (Klasse 1) spielt Plus und Minus Stufe 7 (Klasse 4) an zwei Tagen fehlerfrei, etwa aus einem alten Speicherstand.
   const e = [station('plusminus', 7, 10, 0, '2026-12-01'), station('plusminus', 7, 10, 0, '2026-12-02')];
   const ls = lernstand(kind, e);

@@ -8,7 +8,7 @@ gerade üben kann, was parallel laufen darf und wohin es beim Scheitern zurückg
 JavaScript-Code ohne Abhängigkeiten, mit Tests.
 
 **Spielen:** <https://ahaluma.github.io/primary-math/>. Zum Ausprobieren gibt es sechs Knoten:
-Zahlen darstellen und ordnen sowie Zerlegen und Ergänzen mit je fünf Stufen (Entscheidung 69), Plus und Minus im Kopf mit sieben Stufen (Entscheidung 71), Tausch-, Umkehr-, Nachbaraufgaben mit zwei Stufen (Entscheidung 73), Gleichungen mit Platzhaltern mit vier Stufen (Entscheidung 75) sowie Verdoppeln und Halbieren mit drei Stufen (Entscheidung 77), wählbar oben in der Stufenwahl, sobald ihr Knoten offen ist. Spielen lassen sich nur gekonnte Stufen und die, die gerade dran sind; die anderen sind gesperrt (Entscheidung 78). Das Spiel merkt sich jede Antwort auf dem Gerät, zeigt, welche
+Zahlen darstellen und ordnen sowie Zerlegen und Ergänzen mit je fünf Stufen (Entscheidung 69), Plus und Minus im Kopf mit sieben Stufen (Entscheidung 71), Tausch-, Umkehr-, Nachbaraufgaben mit zwei Stufen (Entscheidung 73), Gleichungen mit Platzhaltern mit vier Stufen (Entscheidung 75) sowie Verdoppeln und Halbieren mit drei Stufen (Entscheidung 77), wählbar oben in der Stufenwahl, sobald ihr Knoten offen ist. Spielen lassen sich nur gekonnte Stufen und die, die gerade dran sind; die anderen sind gesperrt (Entscheidung 80). Das Spiel merkt sich jede Antwort auf dem Gerät, zeigt, welche
 Stufen gekonnt sind, und bringt in der nächsten Station mehr von dem, was beim Kind hakt (Entscheidungen 61 bis 63).
 Es lässt sich auf dem Startbildschirm installieren und läuft offline. Unter „Für Eltern“ gibt es Profile für
 mehrere Kinder, eine Sicherung als Datei und einen Bericht je Kind (Entscheidungen 64 bis 66).

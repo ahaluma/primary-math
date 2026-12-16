@@ -216,7 +216,7 @@ function werSpielt() {
 
 // Oben führt ein Knopf zur Karte mit allen Aufgabenarten (Entscheidung 68). Darunter die spielbaren Arten als
 // Reiter (Entscheidung 69), dann die Stufen der gewählten Art.
-// Die Abhängigkeiten aus dem Wald gelten (Entscheidung 78): Reiter gibt es nur für Arten, deren Knoten offen ist.
+// Die Abhängigkeiten aus dem Wald gelten (Entscheidung 80): Reiter gibt es nur für Arten, deren Knoten offen ist.
 // Wählen darf das Kind gekonnte Stufen (zum Wiederholen) und die Stufen, die dran sind; die anderen sind gesperrt.
 // Bei der nächsten Stufe steht, was noch fehlt. Gekonnte Stufen sind markiert, die nächste ist hervorgehoben.
 // Beim ersten Start wird das erste Kind angelegt (Name, Klasse, Start), ohne Sperre: Es gibt noch nichts zu schützen.

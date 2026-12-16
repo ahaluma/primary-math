@@ -198,7 +198,7 @@ const tageZwischen = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 8640
  * als Nachprüfung 30 Tage nach dem Gekonnt. Dann gilt die normale Bewertung: gekonnt heißt, die Stufe sitzt,
  * alles andere stuft sie gezielt zurück. Eine Wiederholung, die nicht fällig ist, ändert nichts.
  *
- * Eine Station auf einer Stufe, die weder gekonnt ist noch in der Front stand, zählt nicht (Entscheidung 78). Das
+ * Eine Station auf einer Stufe, die weder gekonnt ist noch in der Front stand, zählt nicht (Entscheidung 80). Das
  * Spiel lässt solche Stufen nicht wählen; ältere Speicherstände aus der Zeit, als jede Stufe wählbar war, stufen so
  * nichts am Wald vorbei hoch.
  */
@@ -271,7 +271,7 @@ export function lernstand(kind, ereignisse) {
   return { klasse, stand, stufen, rueckschritte, zuletzt, letzteBewertung, seitWiederholung };
 }
 
-// Darf das Kind diese Stufe spielen? Gekonnte Stufen zum Wiederholen und die Stufen der Front (Entscheidung 78).
+// Darf das Kind diese Stufe spielen? Gekonnte Stufen zum Wiederholen und die Stufen der Front (Entscheidung 80).
 // Alles andere ist gesperrt: Die Vorgänger sitzen noch nicht, oder die Klasse des Kindes öffnet den Knoten noch nicht.
 export function waehlbar(stand, klasse, art, stufe) {
   return (stand.get(art) ?? 0) >= stufe || front(stand, klasse).some(([a, s]) => a === art && s === stufe);

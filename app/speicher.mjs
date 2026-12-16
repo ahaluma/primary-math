@@ -105,7 +105,7 @@ export function merkeStation(ablage, s, kind, daten) {
 export const gekonnteStufe = (s, kind, art) => lernstand(kind, s.ereignisse).stand.get(art) ?? 0;
 export const anpassungFuer = (s, kind, art, stufe) => anpassung(kind, s.ereignisse, art, stufe);
 
-// Was die Stufenwahl zeigt (Entscheidung 78). Die Abhängigkeiten aus dem Wald gelten auch hier: Spielen darf das
+// Was die Stufenwahl zeigt (Entscheidung 80). Die Abhängigkeiten aus dem Wald gelten auch hier: Spielen darf das
 // Kind nur gekonnte Stufen (zum Wiederholen) und die Stufen der Front. spielbar: Arten mit Modul (src/module.mjs).
 // Liefert { arten, art, stufen }:
 //   arten   die spielbaren Arten, deren Knoten offen ist (eine Stufe gekonnt oder Stufe 1 in der Front)

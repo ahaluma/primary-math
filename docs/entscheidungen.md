@@ -111,7 +111,7 @@ Wie der Knoten gebaut ist, steht in [modell.md](modell.md#erster-knoten-zahlen-d
     `.nojekyll`. Kein Bauschritt. Die Browser-Module laden `src/` direkt, darum nur relative Importe ohne `node:`.
 45. **Erst nur der Knoten Zahlen darstellen und ordnen, Stufe frei wählbar.** Kein Profil, kein Wald und noch
     nichts gespeichert. Eine Runde ist eine Station mit 10 Fragen und endet mit der Bewertung aus `bewerteStation`.
-    (Geändert durch 61 und 66: Es wird gespeichert, und es gibt Profile. Ersetzt durch 78: Die Stufe ist nicht mehr frei
+    (Geändert durch 61 und 66: Es wird gespeichert, und es gibt Profile. Ersetzt durch 80: Die Stufe ist nicht mehr frei
     wählbar, die Abhängigkeiten aus dem Wald gelten auch in der Stufenwahl.)
 46. ~~Hilfen im Spiel nach jeder falschen Antwort und über den Knopf „Hilfe“.~~ (Ersetzt durch 52 und 55.)
 47. **Auch die Knöpfe der Oberfläche sind Meldungen** (`app.*` im deutschen Katalog). Die Anweisung lässt sich
@@ -526,7 +526,7 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
 
 ### Abhängigkeiten auch in der Stufenwahl (16. Dezember 2026)
 
-78. **Die Stufenwahl hält sich an den Wald. Ersetzt die freie Wahl aus 45.** Beobachtet: Ein Kind in Klasse 1 konnte
+80. **Die Stufenwahl hält sich an den Wald. Ersetzt die freie Wahl aus 45.** Beobachtet: Ein Kind in Klasse 1 konnte
     über die Reiter jede Stufe jeder spielbaren Art wählen, auch Stufen für Klasse 4. Das Modell sperrte sie (Front,
     Karte), die Stufenwahl fragte aber nicht nach. Schlimmer: Bestand das Kind eine solche Stufe an zwei Tagen, galt
     sie mit allen Vorgängern als gekonnt, auch in anderen Knoten (Plus und Minus 7 öffnete Zahlen 1 bis 5 und

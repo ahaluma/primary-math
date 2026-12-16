@@ -275,7 +275,7 @@ test('Langsame Antworten ohne Hilfe machen eine Form etwas schwerer', () => {
   assert.equal(anpassung(kind, [{ ...evs[0], fragen: fragen.map((x, i) => (i < 3 ? x : { ...x, sekunden: undefined })) }], 'zahlen', 1).gewichte.menge, 1);
 });
 
-test('Stufenwahl: nur offene Knoten als Reiter, nur gekonnte und fällige Stufen wählbar (Entscheidung 78)', () => {
+test('Stufenwahl: nur offene Knoten als Reiter, nur gekonnte und fällige Stufen wählbar (Entscheidung 80)', () => {
   const m = new Map(), ablage = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
   const s = oeffne(ablage), spielbar = ['zahlen', 'zerlegen', 'plusminus'];
   const kind = legeKindAn(ablage, s, { name: 'Mia', klasse: 1, start: 'leicht' });
