@@ -12,8 +12,8 @@ Zahlen darstellen und ordnen sowie Zerlegen und Ergänzen mit je fünf Stufen (E
 Stufen gekonnt sind, und bringt in der nächsten Station mehr von dem, was beim Kind hakt (Entscheidungen 61 bis 63).
 Es lässt sich auf dem Startbildschirm installieren und läuft offline. Unter „Für Eltern“ gibt es Profile für
 mehrere Kinder, eine Sicherung als Datei und einen Bericht je Kind (Entscheidungen 64 bis 66).
-„Meine Karte“ zeigt alle 41 Aufgabenarten als Punkte: gekonnt, offen
-oder noch zu, mit Linien für das, was wohin führt. Ein Tipp auf einen Punkt zeigt, was darin steckt (Entscheidung 68).
+„Meine Karte“ zeigt alle 41 Aufgabenarten als Punkte: gekonnt (grün), offen (blau)
+oder noch zu (schwarz), mit Linien für das, was wohin führt. Ein Tipp auf einen Punkt zeigt, was darin steckt (Entscheidung 68).
 Mit `?seed=123` hinter der Adresse kommt immer derselbe Stapel, etwa um einen Fehler nachzustellen.
 
 Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen steht in
