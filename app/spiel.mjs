@@ -391,7 +391,7 @@ function zeigeBeispiel(weiter = frage) {
   const b = beispiel(runde), d = runde.modul.darstellung(b.aufgabe);
   gesehen.add(`${runde.modul.art}:${runde.stufe}:${b.aufgabe.variante}`);
   const [, erster, loesung] = b.schritte.length >= 3 ? b.schritte : [null, ...b.schritte];
-  // „So rechnest du“ nur, wenn Hilfe 2 wirklich rechnet; bei Zählaufgaben „So geht's“ (Entscheidung 78)
+  // „So rechnest du“ nur, wenn Hilfe 2 wirklich rechnet; bei Zählaufgaben „So geht's“ (Entscheidung 79)
   const ueber = t(erster && / [+−·:=<] /.test(erster) ? 'app.so_rechnest_du' : 'app.so_gehts');
   const anweisung = sage(d.anweisung, SPRACHE);
   const vorlesenText = [anweisung, erster ? `${ueber} ${erster}` : null, loesung].filter(Boolean).join(' ');

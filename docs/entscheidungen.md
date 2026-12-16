@@ -525,7 +525,7 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
 
 ### Zählaufgaben zählen auch in der Hilfe (16. Dezember 2026)
 
-78. **Eine Hilfe benutzt nur, was das Kind auf dieser Stufe schon kann. Bei Zählaufgaben heißt das: weiterzählen,
+79. **Eine Hilfe benutzt nur, was das Kind auf dieser Stufe schon kann. Bei Zählaufgaben heißt das: weiterzählen,
     nicht rechnen.** Anlass: Beim Zahlbild mit 6 Punkten stand in der Hilfe und im Beispiel „5 + 1 = 6“. Wer gerade
     zählen lernt, kennt das Plus vielleicht noch nicht, und die Hilfe war schwerer als die Aufgabe. Ursache war nicht
     die Pflicht zur Hilfe (Hilfe 1 und 2 dürfen schon leer sein, Entscheidung 58), sondern die Form „Rechenweg“ mit

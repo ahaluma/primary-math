@@ -64,7 +64,7 @@ test('Zahlen: Zahlbild mit genau 5 verrät in Hilfe 1 nichts und passt zum Bild'
   assert.doesNotMatch(erster, /fehlen/, 'oben ist die Reihe voll');
 });
 
-test('Zahlen: Zählaufgaben zählen auch in der Hilfe, ohne Plus und Minus (Entscheidung 78)', () => {
+test('Zahlen: Zählaufgaben zählen auch in der Hilfe, ohne Plus und Minus (Entscheidung 79)', () => {
   const weg = (a) => m.rechenweg(a).map((x) => (x ? sage(x) : null));
   const bild = (n) => ({ art: 'zahlen', stufe: 1, variante: 'zahlbild', loesung: n, n });
   assert.deepEqual(weg(bild(6)), ['Eine volle Reihe hat 5 Punkte. Zähle von 5 aus weiter.',

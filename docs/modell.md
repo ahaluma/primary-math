@@ -181,7 +181,7 @@ Innern (407, 30 040; die eingefügte Null steht nie an der ersten oder letzten S
 die drei Zahlen: Zahlendreher und Nachbarn an einer Stelle. In einem Stapel kommt keine Lösung zweimal vor,
 solange die Stufe genug verschiedene hergibt (Entscheidung 57).
 
-**Hilfen in Stufe 1 zählen** (Entscheidung 78). Menge, Zahlbild und Zahlenreihe sind Zählaufgaben, also zählen auch
+**Hilfen in Stufe 1 zählen** (Entscheidung 79). Menge, Zahlbild und Zahlenreihe sind Zählaufgaben, also zählen auch
 ihre Hilfen, statt zu rechnen: beim Zahlbild von der vollen Reihe aus weiter (6: „5, ?“, Lösung „Oben 5, unten
 weiter: 6“), bei den Plättchen Reihe für Reihe („1, 2, ?“), bei der Zahlenreihe „um 1 größer“ oder „um 1
 kleiner“ statt + 1 und − 1. Ab Stufe 2 rechnen die Hilfen.

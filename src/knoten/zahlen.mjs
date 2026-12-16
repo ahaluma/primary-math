@@ -191,9 +191,9 @@ export const zahlenModul = {
     switch (a.variante) {
       case 'menge': {   // Reihe für Reihe zählen, leere Reihen fallen weg
         const reihen = [0, 1, 2, 3].map((r) => a.orte.filter((o) => Math.floor(o / 4) === r).length).filter((x) => x > 0);
-        return weg('menge', { reihen, l });   // Hilfe 2 zählt Reihe für Reihe, ohne Plus (Entscheidung 78)
+        return weg('menge', { reihen, l });   // Hilfe 2 zählt Reihe für Reihe, ohne Plus (Entscheidung 79)
       }
-      // Zahlbild 1: Hilfe 2 wäre schon die Lösung („Zähle oben: 1“), sie bleibt leer (Entscheidung 78)
+      // Zahlbild 1: Hilfe 2 wäre schon die Lösung („Zähle oben: 1“), sie bleibt leer (Entscheidung 79)
       case 'zahlbild': return l === 1 ? weg('zahlbild', { l }).with(1, null) : weg('zahlbild', { l });
       case 'hunderterfeld': case 'ordnen': case 'zahlwort': return weg(a.variante, { l });
       case 'zahlenreihe': {   // von der Nachbarzahl der Lücke aus einen Schritt weiter

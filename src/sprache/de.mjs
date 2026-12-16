@@ -88,7 +88,7 @@ export const de = {
     // 3 die Lösung in einer Zeile, am Ende das Ergebnis. Knapp, ohne Lob, nur Mathematik.
     'zahlen.weg.menge.1': () => 'Tippe jedes Plättchen einmal an und zähle laut mit.',
     // Zählaufgaben (Menge, Zahlbild) zählen auch in der Hilfe, statt zu rechnen: Ein Kind, das Punkte zählt, kennt
-    // das Plus vielleicht noch nicht (Entscheidung 78). Hilfe 2 zählt bis kurz vor das Ergebnis, die Lösung bis dahin.
+    // das Plus vielleicht noch nicht (Entscheidung 79). Hilfe 2 zählt bis kurz vor das Ergebnis, die Lösung bis dahin.
     // Die Plättchen sind mindestens 2, Hilfe 2 hat also immer eine echte Zahl.
     'zahlen.weg.menge.2': ({ l }) => `Zähle Reihe für Reihe: ${bis(1, l - 1)}, ?`,
     'zahlen.weg.menge.3': ({ l }) => `Reihe für Reihe: ${bis(1, l)}`,
@@ -103,7 +103,7 @@ export const de = {
     'zahlen.weg.zahlbild.3': ({ l }) => (l > 5 ? `Oben 5, unten weiter: ${bis(6, l)}`
       : l === 5 ? 'Oben ist die Reihe voll: 5' : `Oben gezählt: ${bis(1, l)}`),
     'zahlen.weg.zahlenreihe.1': ({ vor }) => `Zähle ${vor ? 'vorwärts' : 'rückwärts'}: Jede Zahl ist um 1 ${vor ? 'größer' : 'kleiner'} als die davor.`,
-    // Auch die Zahlenreihe sagt „um 1 größer“ wie Hilfe 1, statt + 1 oder − 1 zu rechnen (Entscheidung 78).
+    // Auch die Zahlenreihe sagt „um 1 größer“ wie Hilfe 1, statt + 1 oder − 1 zu rechnen (Entscheidung 79).
     // Nicht „vorwärts“: Bei ☐, 8, 7, 6 zählt die Reihe rückwärts, die Lücke ist aber um 1 größer als 8.
     'zahlen.weg.zahlenreihe.2': ({ von, plus }) => `Neben der Lücke steht ${von}. Um 1 ${plus ? 'größer' : 'kleiner'} ist ?`,
     'zahlen.weg.zahlenreihe.3': ({ von, plus, l }) => `Um 1 ${plus ? 'größer' : 'kleiner'} als ${von} ist ${l}`,
@@ -353,7 +353,7 @@ export const de = {
     'app.loesung': () => 'Lösung',
     'app.so_geht_das': () => 'So geht das',
     'app.so_rechnest_du': () => 'So rechnest du:',
-    'app.so_gehts': () => 'So geht\'s:',   // statt „So rechnest du“, wenn Hilfe 2 nicht rechnet (Entscheidung 78)
+    'app.so_gehts': () => 'So geht\'s:',   // statt „So rechnest du“, wenn Hilfe 2 nicht rechnet (Entscheidung 79)
     'app.jetzt_ich': () => 'Jetzt ich',
     'app.beispiel': () => 'Beispiel',
     'app.vorlesen': () => 'Vorlesen',

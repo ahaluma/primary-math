@@ -143,7 +143,7 @@ durch Fehlversuche:** Vor dem ersten Fehlversuch ist keine Hilfe zu sehen, und e
   `fehler` sieht das Kind nach dem Fehlversuch nur die Hilfe. Jeder Eintrag in `fehler(aufgabe)` hat einen Satz
   (`<art>.fehler.<id>`), der genau diesen Denkfehler anspricht: „Prüfe die Nullen: Jede Stelle braucht eine
   Ziffer“, „Der Vorgänger kommt vorher, er ist kleiner.“ Ein Satz kommt je Frage nur einmal.
-- **Nur, was das Kind schon kann** (Entscheidung 78). Eine Hilfe benutzt nur Wege und Zeichen, die das Kind auf
+- **Nur, was das Kind schon kann** (Entscheidung 79). Eine Hilfe benutzt nur Wege und Zeichen, die das Kind auf
   dieser Stufe schon kennt, und ist nie schwerer als die Aufgabe. Bei Zählaufgaben heißt das weiterzählen, nicht
   rechnen: „Oben ist die Reihe voll, das sind 5. Zähle unten weiter: 5, ?“ statt „5 + 1 = ?“, als Lösung „Oben 5,
   unten weiter: 6“. Auch so endet Hilfe 2 mit „?“ und die Lösung mit dem Ergebnis; „Rechenweg“ heißt hier der Weg
@@ -168,7 +168,7 @@ durch Fehlversuche:** Vor dem ersten Fehlversuch ist keine Hilfe zu sehen, und e
   10 Fragen. Sie zeigt den Kniff der Stufe noch: bei „bis 20 mit Übergang“ 9 + 2, nicht 9 + 1.
 - Gezeigt wird es als eigene Seite **„So geht das“** (Entscheidung 53): die Anweisung, das Bild, die Rechenzeile mit
   eingetragener Lösung, darunter „So rechnest du:“ (Hilfe 2) und die Lösung, dann das Hilfebild. Hat Hilfe 2 kein Rechenzeichen, etwa
-  beim Zählen, steht dort „So geht's:“ (Entscheidung 78). Kein Antwortfeld,
+  beim Zählen, steht dort „So geht's:“ (Entscheidung 79). Kein Antwortfeld,
   es zählt nie. „Jetzt ich“ führt zur Frage.
 - Es kommt **von selbst**, wenn eine Variante zum ersten Mal drankommt, und jederzeit über den Knopf „Beispiel“.
 - **In Klasse 1** wird es vorgelesen, mit „So rechnest du“ und der Lösung, sonst auf Knopfdruck.
