@@ -190,7 +190,7 @@ export function beispiel(modul, stufe, variante, sprache) {
 export const DARSTELLUNG = {
   maxWoerter: 6,          // Anweisung: Verb zuerst, höchstens 6 Wörter
   // Erlaubte Verben am Anfang der Anweisung (deutscher Text). Ein neues Verb kommt bewusst hierher.
-  verben: ['Zähle', 'Schreibe', 'Ergänze', 'Ordne', 'Rechne', 'Zerlege'],
+  verben: ['Zähle', 'Schreibe', 'Ergänze', 'Ordne', 'Rechne', 'Zerlege', 'Verdopple', 'Halbiere'],
   maxZeilenTeile: 7,      // Rechenzeile passt hochkant in eine Zeile
   maxHilfe: 90,           // Zeichen je Hilfe und je gezieltem Satz: ein bis zwei kurze Sätze
   bilder: { zehnerfeld: 10, zwanzigerfeld: 20, hunderterfeld: 100, rechenstrich: 100, sprungstrich: 100000, stellenwerttafel: 1000000, stellenmaterial: 999, zahlkarten: 1000000, plaettchen: 20, rechenkarte: 1000000, punktefeld: 100 },

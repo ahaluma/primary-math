@@ -79,7 +79,6 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
 .punkt.ziel { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--rot); }   /* bis hierher ergänzen (Entscheidung 76) */
 .punktefeld { justify-content: center; }
 .punktefeld .punkt { width: 22px; height: 22px; }
-.punktefeld .punkt.fuenf-rechts { margin-right: 6px; }
 .punktefeld .punkt.fuenf-unten { margin-bottom: 6px; }
 .hunderterfeld .punkt { width: 20px; height: 20px; border-width: 1px; }
 .hunderterfeld .punkt:nth-child(10n+5) { margin-right: 4px; }
@@ -117,6 +116,7 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
 .aufgabe > * { flex: none; }
 .material { display: flex; gap: 18px; align-items: flex-end; justify-content: center; flex-wrap: wrap; padding: 10px 12px;
   background: #fff; border: 2px solid var(--rand); border-radius: 12px; }
+.material .stelle { display: flex; gap: 18px; align-items: flex-end; }
 .material .gruppe { display: flex; gap: 5px; align-items: flex-end; flex-wrap: wrap; max-width: 220px; }
 .material .gruppe.E { display: grid; grid-template-columns: repeat(5, 18px); gap: 5px; }
 .material .stange { width: 12px; height: 112px; border: 2px solid #1d4fa3; border-radius: 3px; background:

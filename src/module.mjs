@@ -6,6 +6,7 @@ import { zerlegenModul } from './knoten/zerlegen.mjs';
 import { plusminusModul } from './knoten/plusminus.mjs';
 import { beziehungenModul } from './knoten/beziehungen.mjs';
 import { platzhalterModul } from './knoten/platzhalter.mjs';
+import { verdoppelnModul } from './knoten/verdoppeln.mjs';
 
-export const MODULE = { zahlen: zahlenModul, zerlegen: zerlegenModul, plusminus: plusminusModul, beziehungen: beziehungenModul, platzhalter: platzhalterModul };
+export const MODULE = { zahlen: zahlenModul, zerlegen: zerlegenModul, plusminus: plusminusModul, beziehungen: beziehungenModul, platzhalter: platzhalterModul, verdoppeln: verdoppelnModul };
 export const SPIELBAR = Object.keys(MODULE);

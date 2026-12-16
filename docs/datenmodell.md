@@ -139,6 +139,10 @@ Gleichungen mit Platzhaltern (Entscheidungen 75 und 76) bringen keine neue Ursac
 gehören zu den Ursachen oben. `umkehr_falsch`, `rechenzeichen`, `zwischenergebnis` und `nicht_umgedreht` wirken nur
 in dieser Art.
 
+Verdoppeln und Halbieren (Entscheidung 77) bringt ebenfalls keine neue Ursache: `ohne_uebertrag` (36 → 62) gehört zu
+`uebertrag`, `um_eins` (bis 20) zu `um_eins`. `eine_stelle`, `nebeneinander`, `ziffern_einzeln` und `verwechselt`
+wirken nur in dieser Art.
+
 `denkfehler(kind, ereignisse)` geht alle Stationen des Kindes der Reihe nach durch, über alle Arten und Stufen,
 und liefert je Ursache den Zustand:
 

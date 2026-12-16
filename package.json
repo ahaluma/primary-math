@@ -15,6 +15,7 @@
     "zerlegen": "node beispiele/zerlegen-zeigen.mjs",
     "plusminus": "node beispiele/plusminus-zeigen.mjs",
     "beziehungen": "node beispiele/beziehungen-zeigen.mjs",
-    "platzhalter": "node beispiele/platzhalter-zeigen.mjs"
+    "platzhalter": "node beispiele/platzhalter-zeigen.mjs",
+    "verdoppeln": "node beispiele/verdoppeln-zeigen.mjs"
   }
 }

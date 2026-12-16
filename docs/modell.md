@@ -424,6 +424,50 @@ Dann 21 : 3 = ?“, „26 − 5 = 21, 21 : 3 = 7“.
 `test/platzhalter.test.mjs` prüft die Einzelfälle, `npm run platzhalter` zeigt je Stufe Beispiele, einen Stapel
 und die Hilfen.
 
+### Sechster Knoten: Verdoppeln und Halbieren
+
+Der sechste Knoten ist **Verdoppeln und Halbieren** (`verdoppeln`), in `src/knoten/verdoppeln.mjs` (Entscheidung 77).
+Sein Hauptvorgänger ist Zahlen darstellen und ordnen (S2 für S1, S3 für S2, S4 für S3), sein Nachfolger Gerade,
+ungerade, Teiler. Zwei Varianten mit eigenem Rechenweg, die Zeile in der Pfeilschreibweise 7 → ☐, ohne Bild in der
+Frage. Der Prüfer rechnet nach: Das Doppelte ist die Zahl zweimal, die Hälfte zweimal ist die Zahl.
+
+| Stufe (Klasse) | Variante | Aufgaben | Rechenweg | Hilfebild | Beispiel |
+| --- | --- | --- | --- | --- | --- |
+| S1 (K1) bis 20 | Verdoppeln | 2 bis 9 | bis 5: 4 + 4; darüber mit der Fünf: 5 + 5 = 10, 2 + 2 = 4, 10 + 4 | Punktefeld 2 Reihen zu 7, Lücke nach 5 | 6 → 12 |
+| | Halbieren | 4 bis 18 | bis 10: in zwei gleich lange Reihen; darüber 14 = 10 + 4, 5 + 2 | Punktefeld 2 Reihen zu 7 | 12 → 6 |
+| S2 (K2) bis 100 | Verdoppeln | 16 bis 49, Einer 5 bis 9 | 36 = 30 + 6, 60 + 12 | Stellenmaterial, jede Stelle blau und noch einmal rot | 15 → 30 |
+| | Halbieren | ungerade Zehner, 32 bis 98 | 74 = 60 + 14, 30 + 7 | Stellenmaterial entbündelt: 6 Stangen, 14 Punkte | 30 → 15 |
+| S3 (K3) bis 1000 | Verdoppeln | 101 bis 499 mit Übertrag | 236 = 200 + 30 + 6, 400 + 60 + 12 | Stellenmaterial wie S2 | 150 → 300 |
+| | Halbieren | ungerade Hunderter, gerade Zehner, 320 bis 980 | 540 = 400 + 140, 200 + 70 | Stellenmaterial entbündelt: 4 Platten, 14 Stangen | 300 → 150 |
+
+Was den Kniff nicht zeigt, kommt nicht: 1 + 1 und 10 + 10, ab 100 eine Verdopplung ohne Übertrag (23) und eine
+Halbierung, die Stelle für Stelle aufgeht (48, 640). Ab Stufe 2 kommen eine Aufgabe und ihre Umkehrung nicht in
+denselben Stapel (36 → ☐ und 72 → ☐), weil die Kennung die Zahlenfamilie ist. Bis 20 gibt es dafür zu wenige
+Verdopplungen; dort stehen sie wie im Schulbuch zusammen.
+
+**Anweisung.** „Verdopple die Zahl.“ und „Halbiere die Zahl.“.
+
+**Helfer.** Verdoppeln bis 20: „Verdopple die 5 und den Rest einzeln. Rechne dann zusammen.“, „5 + 5 = 10 und 2 + 2 = 4.
+10 + 4 = ?“, „7 + 7: 10 + 4 = 14“; bis 5 „Verdoppeln heißt: Die Zahl kommt noch einmal dazu.“, „4 + 4 = ?“, „4 + 4 = 8“.
+Ab 100: „Verdopple Zehner und Einer einzeln. Rechne dann zusammen.“, „36 = 30 + 6. Das Doppelte: 60 + 12 = ?“,
+„60 + 12 = 72“. Halbieren: „Zerlege in gerade Zehner und den Rest. Halbiere beide Teile.“, „74 = 60 + 14. Die Hälfte:
+30 + 7 = ?“, „Die Hälfte von 74: 30 + 7 = 37“; bis 10 „Halbieren heißt: in zwei gleich große Teile teilen.“, „Lege 8
+in zwei gleich lange Reihen. Wie viele sind in einer Reihe?“, „4 + 4 = 8. Die Hälfte von 8 ist 4.“.
+
+**Denkfehler** (Hilfe 1 sagt den passenden Hinweis):
+
+| Denkfehler | Beispiel | Falle | Ursache |
+| --- | --- | --- | --- |
+| Ziffern einzeln verdoppelt, Übertrag vergessen | 36 → 62 · 270 → 440 | ja, jede Verdopplung ab Stufe 2 | `uebertrag` |
+| nur eine Stelle verdoppelt | 36 → 66 oder 42 | ja, ab Stufe 2 | nur hier |
+| nebeneinander geschrieben | 36 → 612 | nein, liegt über dem Zahlenraum | nur hier |
+| ungerade Zehner oder Hunderter einzeln halbiert | 70 → 30 oder 40 · 74 → 32 · 540 → 220 | ja, jede Halbierung ab Stufe 2 | nur hier |
+| verwechselt | 14 halbiert → 28 · 36 verdoppelt → 18 | nein | nur hier |
+| eins daneben (bis 20) | 7 → 13 | nein | `um_eins` |
+
+`test/verdoppeln.test.mjs` prüft die Einzelfälle, `npm run verdoppeln` zeigt je Stufe Beispiele, einen Stapel und
+die Hilfen.
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.

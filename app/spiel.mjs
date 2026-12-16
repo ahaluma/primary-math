@@ -76,8 +76,18 @@ function bild(b, a, { antippen = false } = {}) {
     case 'zwanzigerfeld': return raster(10, Array.from({ length: 20 }, (_, i) => feldpunkt(b, i)), 'zwanzigerfeld');
     case 'hunderterfeld': return raster(10, Array.from({ length: 100 }, (_, i) => feldpunkt(b, i)), 'hunderterfeld');
     // Punktefeld: Reihen zu je gleich vielen Punkten, nach 5 Spalten und 5 Reihen eine Lücke (Kraft der Fünf)
-    case 'punktefeld': return raster(b.spalten, Array.from({ length: b.reihen * b.spalten }, (_, i) => el('span', {
-      class: `punkt voll${i % b.spalten === 4 && b.spalten > 5 ? ' fuenf-rechts' : ''}${Math.floor(i / b.spalten) === 4 && b.reihen > 5 ? ' fuenf-unten' : ''}` })), 'punktefeld');
+    // Die Lücke nach 5 Spalten ist eine eigene schmale Spalte; ein Rand am Punkt wirkte in der Rasterspalte nicht
+    // (Entscheidung 77). Nach 5 Reihen trägt der Rand unten.
+    case 'punktefeld': {
+      const luecke = b.spalten > 5, zellen = [];
+      for (let r = 0; r < b.reihen; r++) for (let s = 0; s < b.spalten; s++) {
+        if (luecke && s === 5) zellen.push(el('span', { class: 'luecke' }));
+        zellen.push(el('span', { class: `punkt voll${r === 4 && b.reihen > 5 ? ' fuenf-unten' : ''}` }));
+      }
+      const feld = raster(b.spalten + (luecke ? 1 : 0), zellen, 'punktefeld');
+      if (luecke) feld.style.gridTemplateColumns = `repeat(5, auto) 4px repeat(${b.spalten - 5}, auto)`;
+      return feld;
+    }
     case 'stellenwerttafel': return el('table', { class: 'tafel' },
       el('tr', {}, b.stellen.map((k) => el('th', {}, t('stelle.kurz', { k })))),
       el('tr', {}, b.ziffern.map((z) => el('td', {}, z ?? ''))));
@@ -85,8 +95,13 @@ function bild(b, a, { antippen = false } = {}) {
       // Hunderterplatte (10 × 10), Zehnerstange (10 Würfel), Einerpunkt. Leere Stellen zeigen nichts.
       // Eine Gruppe mit teil 'dazu' ist rot, mit teil 'weg' blass und durchgestrichen (Plus und Minus, Entscheidung 72).
       const stueck = { H: () => el('span', { class: 'platte' }), Z: () => el('span', { class: 'stange' }), E: () => el('span', { class: 'einer' }) };
-      return el('div', { class: 'material' }, b.stellen.filter((s) => s.z > 0 && stueck[s.k]).map((s) =>
-        el('div', { class: `gruppe ${s.k} ${s.teil ?? ''}`.trim() }, Array.from({ length: s.z }, stueck[s.k]))));
+      // Gruppen derselben Stelle stehen zusammen und brechen nicht auseinander (2H und noch 2H, Entscheidung 77).
+      const paare = [];
+      for (const s of b.stellen.filter((x) => x.z > 0 && stueck[x.k])) {
+        const g = el('div', { class: `gruppe ${s.k} ${s.teil ?? ''}`.trim() }, Array.from({ length: s.z }, stueck[s.k]));
+        if (paare.at(-1)?.k === s.k) paare.at(-1).gruppen.push(g); else paare.push({ k: s.k, gruppen: [g] });
+      }
+      return el('div', { class: 'material' }, paare.map((p) => el('div', { class: 'stelle' }, p.gruppen)));
     }
     case 'zahlkarten': return el('div', { class: 'karten' }, b.zahlen.map((z) => el('span', { class: 'karte' }, katalog.zahl(z))));
     // Rechenkarte: die bekannte Aufgabe mit Ergebnis, wie eine Karte der Einspluseins-Tafel (Entscheidung 73)
@@ -305,14 +320,17 @@ function frage() {
 // hilfebild steht direkt unter Hilfe 2, bei leerer Hilfe 2 am Ende (Entscheidung 58). Die Nummer einer Hilfe
 // kommt aus dem Ablauf (h.n), damit „Hilfe 2“ auch so heißt, wenn Hilfe 1 leer war. Die neueste Hilfe (mit ihrem
 // gezielten Satz davor) ist markiert, damit das Spiel dorthin scrollen kann.
+// Eine Rechnung bricht nicht mitten in der Zeile um: Um Rechenzeichen und vor „?“ stehen geschützte Leerzeichen.
+// So steht „40 + 7 = ?“ zusammen und nie ein „?“ allein in der nächsten Zeile (Entscheidung 77).
+const zusammen = (text) => String(text).replace(/ ([+−·:=<→]) /g, '\u00a0$1\u00a0').replace(/ \?/g, '\u00a0?');
 function hilfenListe(eintraege, hilfebild = null) {
   const letzte = eintraege.length - 1, ersteNeue = eintraege.at(letzte - 1)?.art === 'gezielt' ? letzte - 1 : letzte;
   const unterHilfe2 = eintraege.some((h) => h.art === 'hilfe' && h.n === 2);
   return el('div', { class: 'hilfen' }, eintraege.flatMap((h, i) => {
     const neu = i === ersteNeue ? ' neueste' : '';
-    if (h.art === 'gezielt') return [el('p', { class: `gezielt${neu}` }, h.text)];
+    if (h.art === 'gezielt') return [el('p', { class: `gezielt${neu}` }, zusammen(h.text))];
     const titel = h.art === 'loesung' ? t('app.loesung') : t('app.hilfe_nr', { n: h.n });
-    return [el('p', { class: `${h.art}${neu}` }, el('strong', {}, titel, ': '), h.text),
+    return [el('p', { class: `${h.art}${neu}` }, el('strong', {}, titel, ': '), zusammen(h.text)),
       h.art === 'hilfe' && h.n === 2 && hilfebild ? el('div', { class: 'hilfebild' }, hilfebild) : null];
   }), !unterHilfe2 && hilfebild ? el('div', { class: `hilfebild${eintraege.length ? '' : ' neueste'}` }, hilfebild) : null);
 }
@@ -385,8 +403,8 @@ function zeigeBeispiel(weiter = frage) {
       bild(d.bild, b.aufgabe),
       zeile(d, [b.loesung].flat().map(String)),
       el('div', { class: 'hilfen' },
-        erster ? el('p', { class: 'hilfe' }, el('strong', {}, t('app.so_rechnest_du'), ' '), erster) : null,
-        el('p', { class: 'loesung' }, el('strong', {}, t('app.loesung'), ': '), loesung)),
+        erster ? el('p', { class: 'hilfe' }, el('strong', {}, t('app.so_rechnest_du'), ' '), zusammen(erster)) : null,
+        el('p', { class: 'loesung' }, el('strong', {}, t('app.loesung'), ': '), zusammen(loesung))),
       bild(d.bildAlsHilfe, b.aufgabe)),
     el('button', { class: 'gross zweit', onclick: () => vorlesen(vorlesenText) }, '🔊 ', t('app.vorlesen')),
     el('button', { class: 'gross', onclick: () => weiter() }, t('app.jetzt_ich'))));

@@ -493,6 +493,36 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
     - Im Browser geprüft (Chromium, 390 × 844): alle vier Stufen bis Hilfe 2 mit Hilfebild.
     → [modell.md](modell.md#fünfter-knoten-gleichungen-mit-platzhaltern), [leitfaden.md](leitfaden.md#5-bilder-material-wie-im-schulbuch)
 
+### Sechster Knoten: Verdoppeln und Halbieren (16. Dezember 2026)
+
+77. **Verdoppeln und Halbieren ist der sechste Knoten, gebaut nach dem Leitfaden und im Spiel wählbar.** Gewählt,
+    weil er in Klasse 1 beginnt, seine Stufe 1 nur Zahlen bis 20 braucht (schon gebaut), er vor „Gerade, ungerade,
+    Teiler“ steht und das README ihn als ersten der nächsten nannte.
+    - Drei Stufen wie im Wald (bis 20, bis 100, bis 1000), je zwei Varianten: `verdoppeln` und `halbieren`. Zeile in
+      der Pfeilschreibweise des Schulbuchs, 7 → ☐; die Anweisung „Verdopple die Zahl.“ oder „Halbiere die Zahl.“ sagt,
+      was der Pfeil tut. Die Verben „Verdopple“ und „Halbiere“ kommen dafür in `DARSTELLUNG.verben`.
+    - Nur Aufgaben, die den Kniff zeigen: bis 20 keine 1 + 1 und keine 10 + 10; bis 100 verdoppeln nur mit 5 bis 9
+      Einern (immer ein Übertrag, 36 statt 23), halbieren nur mit ungeraden Zehnern (74, 70 statt 48, wie der Wald
+      „auch ungerade Zehner“ verlangt); bis 1000 verdoppeln 101 bis 499 mit Übertrag, halbieren mit ungeraden
+      Hundertern (540, 700). Ab Stufe 2 kommen eine Aufgabe und ihre Umkehrung nicht in denselben Stapel (36 und 72),
+      bis 20 schon: Dort gibt es nur acht Verdopplungen, und das Schulbuch stellt sie zusammen.
+    - Rechenwege: bis 20 die Kraft der Fünf (7 + 7: 5 + 5 = 10 und 2 + 2 = 4) und über die 10 halbiert (14 = 10 + 4:
+      5 + 2); ab 100 Stelle für Stelle verdoppelt (36 = 30 + 6: 60 + 12) und in gerade Zehner oder Hunderter und
+      den Rest zerlegt halbiert (74 = 60 + 14: 30 + 7). Hilfe 2 rechnet mit dem Weg aus Hilfe 1 und fragt nach der Zahl.
+    - Hilfebilder mit Hilfe 2: bis 20 die Doppelreihe als Punktefeld (2 Reihen zu 7, die Lücke nach 5), ab 100
+      Stellenmaterial: beim Verdoppeln jede Stelle in Blau und daneben noch einmal in Rot, beim Halbieren die Zahl
+      entbündelt (74 als 6 Stangen und 14 Punkte). Kein neuer Bildtyp.
+    - Denkfehler aus der Übersicht: Ziffern einzeln verdoppelt ohne Übertrag (36 → 62, Ursache `uebertrag`), nur eine
+      Stelle verdoppelt (36 → 66 oder 42), nebeneinander geschrieben (36 → 612, nur erkannt, liegt über dem
+      Zahlenraum), ungerade Zehner einzeln halbiert (70 → 30 oder 40, 74 → 32). Dazu verwechselt (14 halbiert → 28)
+      und eins daneben bis 20 (`um_eins`). Ab Stufe 2 lockt jede Aufgabe in einen dieser Fehler.
+    - Im Spiel zwei Kleinigkeiten für alle Knoten: Eine Rechnung in einer Hilfe bricht nicht mehr mitten im Ausdruck
+      um („40 + 7 =“ und darunter „?“), und das Punktefeld hat die Lücke nach 5 Spalten jetzt wirklich (der Rand am
+      Punkt wirkte in der Rasterspalte nicht). Stellenmaterial hält Gruppen derselben Stelle zusammen.
+    - Im Browser geprüft (Chromium, 390 × 844): alle drei Stufen, beide Beispiele je Stufe und Hilfe 2 mit Hilfebild
+      bei beiden Varianten.
+    → [modell.md](modell.md#sechster-knoten-verdoppeln-und-halbieren), [datenmodell.md](datenmodell.md#ursachen-von-denkfehlern-entscheidung-62)
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
