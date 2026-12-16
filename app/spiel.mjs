@@ -391,8 +391,10 @@ function zeigeBeispiel(weiter = frage) {
   const b = beispiel(runde), d = runde.modul.darstellung(b.aufgabe);
   gesehen.add(`${runde.modul.art}:${runde.stufe}:${b.aufgabe.variante}`);
   const [, erster, loesung] = b.schritte.length >= 3 ? b.schritte : [null, ...b.schritte];
+  // „So rechnest du“ nur, wenn Hilfe 2 wirklich rechnet; bei Zählaufgaben „So geht's“ (Entscheidung 78)
+  const ueber = t(erster && / [+−·:=<] /.test(erster) ? 'app.so_rechnest_du' : 'app.so_gehts');
   const anweisung = sage(d.anweisung, SPRACHE);
-  const vorlesenText = [anweisung, erster ? `${t('app.so_rechnest_du')} ${erster}` : null, loesung].filter(Boolean).join(' ');
+  const vorlesenText = [anweisung, erster ? `${ueber} ${erster}` : null, loesung].filter(Boolean).join(' ');
   zeige(el('main', { class: 'frage beispielseite' },
     el('header', {},
       el('button', { class: 'klein', onclick: stufenwahl }, '‹ ', t('app.zurueck')),
@@ -403,7 +405,7 @@ function zeigeBeispiel(weiter = frage) {
       bild(d.bild, b.aufgabe),
       zeile(d, [b.loesung].flat().map(String)),
       el('div', { class: 'hilfen' },
-        erster ? el('p', { class: 'hilfe' }, el('strong', {}, t('app.so_rechnest_du'), ' '), zusammen(erster)) : null,
+        erster ? el('p', { class: 'hilfe' }, el('strong', {}, ueber, ' '), zusammen(erster)) : null,
         el('p', { class: 'loesung' }, el('strong', {}, t('app.loesung'), ': '), zusammen(loesung))),
       bild(d.bildAlsHilfe, b.aufgabe)),
     el('button', { class: 'gross zweit', onclick: () => vorlesen(vorlesenText) }, '🔊 ', t('app.vorlesen')),

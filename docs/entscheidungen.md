@@ -523,6 +523,23 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
       bei beiden Varianten.
     → [modell.md](modell.md#sechster-knoten-verdoppeln-und-halbieren), [datenmodell.md](datenmodell.md#ursachen-von-denkfehlern-entscheidung-62)
 
+### Zählaufgaben zählen auch in der Hilfe (16. Dezember 2026)
+
+78. **Eine Hilfe benutzt nur, was das Kind auf dieser Stufe schon kann. Bei Zählaufgaben heißt das: weiterzählen,
+    nicht rechnen.** Anlass: Beim Zahlbild mit 6 Punkten stand in der Hilfe und im Beispiel „5 + 1 = 6“. Wer gerade
+    zählen lernt, kennt das Plus vielleicht noch nicht, und die Hilfe war schwerer als die Aufgabe. Ursache war nicht
+    die Pflicht zur Hilfe (Hilfe 1 und 2 dürfen schon leer sein, Entscheidung 58), sondern die Form „Rechenweg“ mit
+    „?“ am Ende, die jede Aufgabe in eine Rechnung drängte.
+    - Zahlen Stufe 1: Das Zahlbild zählt von der vollen Reihe aus weiter („Oben ist die Reihe voll, das sind 5.
+      Zähle unten weiter: 5, ?“, Lösung „Oben 5, unten weiter: 6“), bis 4 zählt es oben einzeln, bei 1 bleibt Hilfe 2
+      leer. Die Plättchen zählen Reihe für Reihe („1, 2, ?“), die Zahlenreihe sagt „Um 1 größer ist ?“ wie Hilfe 1
+      statt + 1 oder − 1. Die Prüfung von Hilfe 2 („endet mit ?“) und der Lösung („endet mit dem Ergebnis“)
+      bleibt, sie passt auch zum Zählen.
+    - Im Beispiel steht „So geht's:“ statt „So rechnest du:“, wenn Hilfe 2 kein Rechenzeichen hat.
+    - Nicht geändert: Stufe 2 und höher (Vorgänger mit „12 − 1“, Hunderterfeld mit „20 + 3“), dort ist das Rechnen
+      schon bekannt.
+    → [leitfaden.md](leitfaden.md#6-hilfen-drei-stufen), [modell.md](modell.md)
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
