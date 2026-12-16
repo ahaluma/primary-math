@@ -1,7 +1,9 @@
 // Speichern auf dem Gerät (Entscheidungen 61 und 66): die Kinder und ihre Ereignisse als Speicherstand im localStorage.
 // Nichts verlässt das Gerät. Das Format und die Prüfung beim Laden kommen aus src/datenmodell.mjs.
 // ablage ist im Browser window.localStorage, im Test ein einfaches Objekt mit getItem und setItem.
-import { speichern, laden, neuesKind, neuesEreignis, pruefeKind, lernstand, anpassung, heute } from '../src/datenmodell.mjs';
+import { speichern, laden, neuesKind, neuesEreignis, pruefeKind, lernstand, anpassung, heute, waehlbar } from '../src/datenmodell.mjs';
+import { karte } from '../src/karte.mjs';
+import { arten } from '../src/hamburg.mjs';
 
 export const SCHLUESSEL = 'primary-math';
 
@@ -102,3 +104,24 @@ export function merkeStation(ablage, s, kind, daten) {
 // Was das Spiel aus dem Gespeicherten liest: die höchste gekonnte Stufe der Art und die Anpassung je Stufe.
 export const gekonnteStufe = (s, kind, art) => lernstand(kind, s.ereignisse).stand.get(art) ?? 0;
 export const anpassungFuer = (s, kind, art, stufe) => anpassung(kind, s.ereignisse, art, stufe);
+
+// Was die Stufenwahl zeigt (Entscheidung 80). Die Abhängigkeiten aus dem Wald gelten auch hier: Spielen darf das
+// Kind nur gekonnte Stufen (zum Wiederholen) und die Stufen der Front. spielbar: Arten mit Modul (src/module.mjs).
+// Liefert { arten, art, stufen }:
+//   arten   die spielbaren Arten, deren Knoten offen ist (eine Stufe gekonnt oder Stufe 1 in der Front)
+//   art     die gewünschte Art, wenn sie offen ist, sonst die erste offene
+//   stufen  [{ stufe, klasse, gekonnt, waehlbar, naechste, fehlt, abKlasse }] für diese Art. naechste: die erste
+//           nicht gekonnte Stufe. fehlt und abKlasse nur bei ihr, wenn sie gesperrt ist (wie auf der Karte).
+export function stufenwahl(s, kind, spielbar, gewuenscht) {
+  const ls = lernstand(kind, s.ereignisse), k = karte(kind, s.ereignisse, { spielbar });
+  const offen = (a) => (ls.stand.get(a) ?? 0) > 0 || waehlbar(ls.stand, ls.klasse, a, 1);
+  const liste = spielbar.filter(offen);
+  const art = liste.includes(gewuenscht) ? gewuenscht : liste.at(0) ?? gewuenscht;
+  const gekonnt = Math.min(ls.stand.get(art) ?? 0, arten[art].stufen.length), x = k.knoten.find((n) => n.art === art);
+  const stufen = arten[art].stufen.map((e, i) => {
+    const stufe = i + 1, frei = waehlbar(ls.stand, ls.klasse, art, stufe), naechste = stufe === gekonnt + 1;
+    return { stufe, klasse: e.klasse, gekonnt: stufe <= gekonnt, waehlbar: frei, naechste,
+      fehlt: naechste && !frei ? x.fehlt : [], abKlasse: naechste && !frei ? x.abKlasse : null };
+  });
+  return { arten: liste, art, stufen };
+}
