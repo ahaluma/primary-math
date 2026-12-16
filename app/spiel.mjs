@@ -265,13 +265,7 @@ function neueFrage() {
   const d = runde.modul.darstellung(aktuelleFrage(runde));
   werte = d.eingabe.felder.map(() => '');
   aktiv = 0; meldungText = null; gesperrt = false; angetippt = new Set();
-  // Neue Variante in dieser Sitzung: erst das Beispiel, dann die Frage
-  if (!gesehen.has(`${runde.modul.art}:${runde.stufe}:${aktuelleFrage(runde).variante}`)) return zeigeBeispiel(ersteAnsicht);
-  ersteAnsicht();
-}
-
-// Die Frage zum ersten Mal zeigen. In Klasse 1 wird die Anweisung dabei von selbst vorgelesen.
-function ersteAnsicht() {
+  // Die Frage kommt sofort, auch bei einer neuen Variante. Das Beispiel gibt es nur über den Knopf (Entscheidung 78).
   frageGezeigt(runde);
   frage();
   if (klasse1()) vorlesen(sage(runde.modul.darstellung(runde.fragen.at(gezeigt)).anweisung, SPRACHE));
@@ -392,15 +386,15 @@ function abgeben() {
 }
 
 // „So geht das“ (Entscheidung 53): die einfachste Aufgabe der Variante mit eingetragener Lösung, darunter
-// „So rechnest du“ (Hilfe 2) und die Lösung mit Bild. Kein Antwortfeld, zählt nie. Es kommt von selbst, wenn eine
-// Variante zum ersten Mal drankommt, und jederzeit über den Knopf „Beispiel“. In Klasse 1 wird es vorgelesen.
-const gesehen = new Set();
+// „So rechnest du“ (Hilfe 2) und die Lösung mit Bild. Kein Antwortfeld, zählt nie. Es kommt nur, wenn das Kind
+// den Knopf „Beispiel“ drückt, nie von selbst (Entscheidung 78). In Klasse 1 wird es dann vorgelesen.
 function zeigeBeispiel(weiter = frage) {
   const b = beispiel(runde), d = runde.modul.darstellung(b.aufgabe);
-  gesehen.add(`${runde.modul.art}:${runde.stufe}:${b.aufgabe.variante}`);
   const [, erster, loesung] = b.schritte.length >= 3 ? b.schritte : [null, ...b.schritte];
+  // „So rechnest du“ nur, wenn Hilfe 2 wirklich rechnet; bei Zählaufgaben „So geht's“ (Entscheidung 79)
+  const ueber = t(erster && / [+−·:=<] /.test(erster) ? 'app.so_rechnest_du' : 'app.so_gehts');
   const anweisung = sage(d.anweisung, SPRACHE);
-  const vorlesenText = [anweisung, erster ? `${t('app.so_rechnest_du')} ${erster}` : null, loesung].filter(Boolean).join(' ');
+  const vorlesenText = [anweisung, erster ? `${ueber} ${erster}` : null, loesung].filter(Boolean).join(' ');
   zeige(el('main', { class: 'frage beispielseite' },
     el('header', {},
       el('button', { class: 'klein', onclick: stufenwahl }, '‹ ', t('app.zurueck')),
@@ -411,7 +405,7 @@ function zeigeBeispiel(weiter = frage) {
       bild(d.bild, b.aufgabe),
       zeile(d, [b.loesung].flat().map(String)),
       el('div', { class: 'hilfen' },
-        erster ? el('p', { class: 'hilfe' }, el('strong', {}, t('app.so_rechnest_du'), ' '), zusammen(erster)) : null,
+        erster ? el('p', { class: 'hilfe' }, el('strong', {}, ueber, ' '), zusammen(erster)) : null,
         el('p', { class: 'loesung' }, el('strong', {}, t('app.loesung'), ': '), zusammen(loesung))),
       bild(d.bildAlsHilfe, b.aufgabe)),
     el('button', { class: 'gross zweit', onclick: () => vorlesen(vorlesenText) }, '🔊 ', t('app.vorlesen')),
