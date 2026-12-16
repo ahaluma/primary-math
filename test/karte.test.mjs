@@ -38,7 +38,7 @@ test('Lage: in der Zeichnung, kein Punkt auf einem anderen, Klasse 1 oben, Linie
     assert.ok(punkte.get(von).y < punkte.get(nach).y, `${von} → ${nach} führt nach unten`);
   }
   assert.deepEqual(lage(), lage(), 'die Lage ist für alle Kinder gleich');
-  assert.ok(hoehe <= 600, `kompakt (Entscheidung 79): höchstens 600 hoch, ist ${hoehe}`);
+  assert.ok(hoehe <= 600, `kompakt (Entscheidung 81): höchstens 600 hoch, ist ${hoehe}`);
 });
 
 test('Neues Kind in Klasse 1: Zahlen offen und bereit, Zahlenstrahl zu mit dem, was fehlt, Klasse 4 gesperrt', () => {

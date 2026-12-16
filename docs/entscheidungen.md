@@ -525,7 +525,7 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
 
 ### Karte schöner und kompakter (16. Dezember 2026)
 
-79. **Die Karte steht auf weißem Grund, mit grünen, blauen und schwarzen Punkten, und passt fast ganz auf einen
+81. **Die Karte steht auf weißem Grund, mit grünen, blauen und schwarzen Punkten, und passt fast ganz auf einen
     Bildschirm.** Ändert das Aussehen aus 68; was die Karte zeigt, bleibt gleich.
     - Farben: **gekonnt** grün mit Haken, **offen** blau, **noch zu** schwarz (vorher grau und hohl). Alle Punkte
       voll gefüllt mit einem weißen Rand, damit sie sich von den Linien abheben. Die ganze Seite ist weiß, ohne

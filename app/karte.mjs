@@ -1,5 +1,5 @@
 // Karte (Entscheidung 68): alle Aufgabenarten als Punkte, Linien für das, was wohin führt, nach Klassen geordnet.
-// Drei Aussehen auf weißem Grund (Entscheidung 79): gekonnt (grün mit Haken), offen (blau), zu (schwarz). Linien
+// Drei Aussehen auf weißem Grund (Entscheidung 81): gekonnt (grün mit Haken), offen (blau), zu (schwarz). Linien
 // sind sanfte Bögen von oben nach unten. Ein Tipp auf einen Punkt öffnet
 // ein kleines Fenster mit Name, gekonnten Stufen, was als Nächstes kommt oder noch fehlt, und dem Knopf Spielen.
 // Was die Karte zeigt, rechnet src/karte.mjs aus; hier wird nur gezeichnet.
