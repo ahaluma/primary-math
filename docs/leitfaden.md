@@ -59,7 +59,7 @@ Hochkant, eine Frage je Bildschirm, wenig Text. Oben steht fest die Anweisung, u
 Dazwischen scrollen Bild und Hilfen. `pruefeDarstellung` prüft:
 
 - **Anweisung:** Verb zuerst, höchstens 6 Wörter, eindeutig. Das erste Wort steht in `DARSTELLUNG.verben`
-  (Zähle, Schreibe, Ergänze, Ordne, Rechne, Zerlege); ein neues Verb kommt bewusst dorthin. In Klasse 1 liest das Spiel sie von selbst vor, wenn die
+  (Zähle, Schreibe, Ergänze, Ordne, Rechne, Zerlege, Verdopple, Halbiere); ein neues Verb kommt bewusst dorthin. In Klasse 1 liest das Spiel sie von selbst vor, wenn die
   Frage zum ersten Mal erscheint, sonst auf Knopfdruck.
 - **Rechenzeile:** Zahlen, Zeichen und Antwortfelder, höchstens 7 Teile. Jedes Zeichen ist eine Meldung (Abschnitt 4). So viele Felder, wie die Antwort Teile hat.
   Setzt man die Lösung in die Felder, muss der Prüfer sie annehmen.
@@ -91,13 +91,13 @@ gezeichnet. Ein neuer Typ braucht alle drei.
 | `plaettchen` | Mengen zählen | rote Plättchen ungeordnet im Raster, in mindestens zwei Reihen. In der Frage antippbar: angetippt heißt gezählt |
 | `zehnerfeld`, `zwanzigerfeld` | bis 10 und bis 20, Kraft der Fünf | 2 × 5 Punkte, zweimal nebeneinander. Erste Zahl blau (`da`), was dazukommt rot (`dazu`), was weggeht blass und durchgestrichen (`weg`, Entscheidung 71). `eins` kreist einen Punkt ein, der anders ist als auf der Karte, mit `weg: true` auch durchgestrichen (Nachbaraufgaben, Entscheidung 74). `ziel` kreist rot den Punkt ein, bis zu dem ergänzt wird (Entscheidung 76) |
 | `hunderterfeld` | bis 100 | 10 × 10 Punkte, volle Zehnerstreifen, mit `dazu` und `weg` wie das Zehnerfeld |
-| `stellenmaterial` | Stellenwerte bis 999, Analogie bei Plus und Minus | Hunderterplatten, Zehnerstangen, Einerpunkte. Bei 1Z 8E eine Stange und 8 Punkte. Eine Gruppe mit `teil: 'dazu'` ist rot, mit `teil: 'weg'` durchgestrichen; bei 80 + 50 acht und fünf Stangen, ungebündelt (Entscheidung 72) |
+| `stellenmaterial` | Stellenwerte bis 999, Analogie bei Plus und Minus | Hunderterplatten, Zehnerstangen, Einerpunkte. Bei 1Z 8E eine Stange und 8 Punkte. Eine Gruppe mit `teil: 'dazu'` ist rot, mit `teil: 'weg'` durchgestrichen; bei 80 + 50 acht und fünf Stangen, ungebündelt (Entscheidung 72). Gruppen derselben Stelle stehen zusammen: beim Verdoppeln 3 Stangen und 3 rote, beim Halbieren entbündelt 6 Stangen und 14 Punkte (Entscheidung 77) |
 | `stellenwerttafel` | Stellenwerte, Bündeln, Stelle ablesen | Tafel mit Kürzeln. In der Frage mit Ziffern, als Hilfebild immer leer zum Eintragen |
 | `rechenstrich` | Nachbarzehner, später Plus und Minus | Strich mit Einerstrichen, beschriftet nur die Zahlen in `beschriftet`, die Zahlen der Aufgabe |
 | `sprungstrich` | Ergänzen und Rechnen in Schritten ab 100 | Rechenstrich ohne Einteilung, ein Bogen je Schritt, nicht maßstabsgetreu. Beschriftet nur die Zahlen der Aufgabe, die Bögen tragen keine Zahl (Entscheidung 70). Schritte unter 0 (Minus) gehen von rechts nach links (Entscheidung 71). Jeder Schritt springt in seine eigene Richtung: 47 + 20 − 1 erst nach rechts, dann 1 zurück (Entscheidung 73). Jeder Bogen hat eine Pfeilspitze, ein Schritt zurück springt unter dem Strich, ein Schritt von 1 ist schmal und flach (Entscheidung 74) |
 | `zahlkarten` | Ordnen | Karten mit den Zahlen |
 | `rechenkarte` | Tausch-, Umkehr-, Nachbaraufgaben: die bekannte Aufgabe | eine Karte wie in der Einspluseins-Tafel, mit Ergebnis: 8 + 5 = 13. Steht in der Frage über der Rechenzeile (Entscheidung 73) |
-| `punktefeld` | Mal und Geteilt, zuerst als Hilfebild für Gleichungen mit Platzhaltern (Stufen 3 und 4) | `reihen` Reihen zu je `spalten` Punkten, nach 5 Spalten und 5 Reihen eine Lücke (Kraft der Fünf), bis 100. Zeigt die Mal-Aufgabe, mit der man rechnet (Entscheidung 76) |
+| `punktefeld` | Mal und Geteilt, zuerst als Hilfebild für Gleichungen mit Platzhaltern (Stufen 3 und 4); die Doppelreihe beim Verdoppeln und Halbieren bis 20 (2 Reihen zu 7, Entscheidung 77) | `reihen` Reihen zu je `spalten` Punkten, nach 5 Spalten und 5 Reihen eine Lücke (Kraft der Fünf), bis 100. Zeigt die Mal-Aufgabe, mit der man rechnet (Entscheidung 76) |
 | geplant: `zahlenstrahl`, `uhr`, `muenzen` | Zahlenstrahl, Zeit, Geld | wie im Übungsheft |
 
 Regeln:
@@ -193,10 +193,11 @@ Werten, der Katalog schreibt sie. Gespeichert werden nie Texte. Einzelheiten in 
 ## Offen
 
 - **Zerlegen und Ergänzen** (Entscheidung 69), **Plus und Minus im Kopf** (Entscheidungen 71 und 72), **Tausch-,
-  Umkehr-, Nachbaraufgaben** (Entscheidung 73) und **Gleichungen mit Platzhaltern** (Entscheidungen 75 und 76) sind nach
+  Umkehr-, Nachbaraufgaben** (Entscheidung 73), **Gleichungen mit Platzhaltern** (Entscheidungen 75 und 76) und **Verdoppeln
+  und Halbieren** (Entscheidung 77) sind nach
   diesem Leitfaden neu gebaut, Plus und Minus nach dem
   Entfernen des frühen Entwurfs (Entscheidung 59).
 - Im Spiel wählbar sind die Knoten in `src/module.mjs`: Zahlen darstellen und ordnen, Zerlegen und Ergänzen, Plus
-  und Minus im Kopf, Tausch-, Umkehr-, Nachbaraufgaben sowie Gleichungen mit Platzhaltern.
+  und Minus im Kopf, Tausch-, Umkehr-, Nachbaraufgaben, Gleichungen mit Platzhaltern sowie Verdoppeln und Halbieren.
   Ein fertiger Knoten kommt dort hinein und seine Datei in die Liste in `sw.js`, dann steht er in der Stufenwahl
   und hat auf der Karte den Knopf „Spielen“.

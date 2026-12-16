@@ -299,6 +299,40 @@ export const de = {
     'platzhalter.fehler.nicht_umgedreht': () => 'Rückwärts dreht sich jedes Zeichen um: Aus Plus wird Minus, aus Mal wird Geteilt.',
     'platzhalter.fehler.um_eins': () => 'Zähle noch einmal. Die Startzahl zählt nicht mit.',
 
+    // Verdoppeln und Halbieren (Entscheidung 77). Rechenzeile 7 → ☐, die Anweisung sagt, was der Pfeil tut.
+    'verdoppeln.anweisung.verdoppeln': () => 'Verdopple die Zahl.',
+    'verdoppeln.anweisung.halbieren': () => 'Halbiere die Zahl.',
+    // Bis 20: bis 5 die Zahl noch einmal dazu, darüber mit der Kraft der Fünf (7 + 7: 5 + 5 und 2 + 2)
+    'verdoppeln.weg.doppelt.1': () => 'Verdoppeln heißt: Die Zahl kommt noch einmal dazu.',
+    'verdoppeln.weg.doppelt.2': ({ n }) => `${zahl(n)} + ${zahl(n)} = ?`,
+    'verdoppeln.weg.doppelt.3': ({ n, l }) => `${zahl(n)} + ${zahl(n)} = ${zahl(l)}`,
+    'verdoppeln.weg.fuenf.1': () => 'Verdopple die 5 und den Rest einzeln. Rechne dann zusammen.',
+    'verdoppeln.weg.fuenf.2': ({ rest }) => `5 + 5 = 10 und ${zahl(rest)} + ${zahl(rest)} = ${zahl(2 * rest)}. 10 + ${zahl(2 * rest)} = ?`,
+    'verdoppeln.weg.fuenf.3': ({ n, l, rest }) => `${zahl(n)} + ${zahl(n)}: 10 + ${zahl(2 * rest)} = ${zahl(l)}`,
+    // Ab 100 Stelle für Stelle: 36 = 30 + 6, das Doppelte 60 + 12
+    'verdoppeln.weg.stellen.1': ({ namen }) => {
+      const w = namen.map((k) => NAME[k]);
+      return `Verdopple ${w.length > 1 ? `${w.slice(0, -1).join(', ')} und ${w.at(-1)}` : w[0]} einzeln. Rechne dann zusammen.`;
+    },
+    'verdoppeln.weg.stellen.2': ({ n, teile, doppelt }) => `${zahl(n)} = ${teile.map(zahl).join(' + ')}. Das Doppelte: ${doppelt.map(zahl).join(' + ')} = ?`,
+    'verdoppeln.weg.stellen.3': ({ l, doppelt }) => `${doppelt.map(zahl).join(' + ')} = ${zahl(l)}`,
+    // Halbieren bis 10: in zwei gleich lange Reihen
+    'verdoppeln.weg.haelfte.1': () => 'Halbieren heißt: in zwei gleich große Teile teilen.',
+    'verdoppeln.weg.haelfte.2': ({ n }) => `Lege ${zahl(n)} in zwei gleich lange Reihen. Wie viele sind in einer Reihe?`,
+    'verdoppeln.weg.haelfte.3': ({ n, l }) => `${zahl(l)} + ${zahl(l)} = ${zahl(n)}. Die Hälfte von ${zahl(n)} ist ${zahl(l)}.`,
+    // Halbieren über 10: in 10, gerade Zehner oder gerade Hunderter und den Rest zerlegen (74 = 60 + 14)
+    'verdoppeln.weg.zerlegen.1': ({ stelle }) => `Zerlege in ${stelle === 'zehn' ? '10' : `gerade ${NAME[stelle]}`} und den Rest. Halbiere beide Teile.`,
+    'verdoppeln.weg.zerlegen.2': ({ n, gerade, rest, halb, halbRest }) => `${zahl(n)} = ${zahl(gerade)} + ${zahl(rest)}. Die Hälfte: ${zahl(halb)} + ${zahl(halbRest)} = ?`,
+    'verdoppeln.weg.zerlegen.3': ({ n, l, halb, halbRest }) => `Die Hälfte von ${zahl(n)}: ${zahl(halb)} + ${zahl(halbRest)} = ${zahl(l)}`,
+    'verdoppeln.fehler.ohne_uebertrag': ({ stelle }) => `Das Doppelte der ${NAME[stelle]} ist mehr als 9. Denk an den Übertrag.`,
+    'verdoppeln.fehler.eine_stelle': () => 'Verdopple jede Stelle, nicht nur eine.',
+    'verdoppeln.fehler.nebeneinander': () => 'Schreib die Teile nicht nebeneinander. Rechne sie zusammen.',
+    'verdoppeln.fehler.verwechselt': ({ verdoppeln }) => (verdoppeln ? 'Verdoppeln heißt: noch einmal so viel. Das Ergebnis wird größer.'
+      : 'Halbieren heißt: in zwei gleiche Teile. Das Ergebnis wird kleiner.'),
+    'verdoppeln.fehler.ziffern_einzeln': ({ stelle }) => `Die ${NAME[stelle]} sind ungerade. Zerlege in gerade ${NAME[stelle]} und den Rest.`,
+    'verdoppeln.fehler.um_eins': ({ verdoppeln }) => (verdoppeln ? 'Zähle noch einmal: Beide Reihen sind gleich lang.'
+      : 'Prüfe: Beide Teile zusammen geben die Zahl.'),
+
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',
     'app.waehle_stufe': () => 'Wähle eine Stufe.',

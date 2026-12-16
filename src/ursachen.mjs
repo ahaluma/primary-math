@@ -60,6 +60,11 @@ export const ZUORDNUNG = {
   platzhalter: {
     '*': { gleichheitszeichen: 'gleichheitszeichen', um_eins: 'um_eins', kleiner_von_groesser: 'kleiner_von_groesser', ohne_uebertrag: 'uebertrag' },
   },
+  // Verdoppeln und Halbieren (Entscheidung 77): Der vergessene Übertrag beim Verdoppeln (36 → 62) ist derselbe wie
+  // beim Plus. Die übrigen Fehler (eine Stelle, nebeneinander, Ziffern einzeln halbiert) wirken nur in dieser Art.
+  verdoppeln: {
+    '*': { um_eins: 'um_eins', ohne_uebertrag: 'uebertrag' },
+  },
 };
 
 // Die Ursache eines erkannten Denkfehlers. Ohne Eintrag ist es 'art.fehler', eine Ursache nur für diese Art.
