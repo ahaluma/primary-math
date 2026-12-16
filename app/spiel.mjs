@@ -8,7 +8,7 @@
 import { MODULE, SPIELBAR } from '../src/module.mjs';
 import { sage, kataloge, meldung } from '../src/sprache/index.mjs';
 import { neueRunde, aktuelleFrage, antworte, hilfebildZeigen, beispiel, vollstaendig, zaehle, frageGezeigt, alsStation } from './ablauf.mjs';
-import { oeffne, sicherungFaellig, kindVon, kinderVon, waehleKind, merkeStation, gekonnteStufe, anpassungFuer } from './speicher.mjs';
+import { oeffne, sicherungFaellig, kindVon, kinderVon, waehleKind, merkeStation, stufenwahl as wahlFuer, anpassungFuer } from './speicher.mjs';
 import { sperre, kindFormular } from './eltern.mjs';
 import { zeigeKarte } from './karte.mjs';
 
@@ -216,34 +216,42 @@ function werSpielt() {
 
 // Oben führt ein Knopf zur Karte mit allen Aufgabenarten (Entscheidung 68). Darunter die spielbaren Arten als
 // Reiter (Entscheidung 69), dann die Stufen der gewählten Art.
-// Gekonnte Stufen sind markiert, die erste nicht gekonnte ist hervorgehoben. Wählen darf das Kind jede Stufe.
+// Die Abhängigkeiten aus dem Wald gelten (Entscheidung 78): Reiter gibt es nur für Arten, deren Knoten offen ist.
+// Wählen darf das Kind gekonnte Stufen (zum Wiederholen) und die Stufen, die dran sind; die anderen sind gesperrt.
+// Bei der nächsten Stufe steht, was noch fehlt. Gekonnte Stufen sind markiert, die nächste ist hervorgehoben.
 // Beim ersten Start wird das erste Kind angelegt (Name, Klasse, Start), ohne Sperre: Es gibt noch nichts zu schützen.
 function stufenwahl() {
   runde = null;
   if (!kinderVon(speicher).length) return kindFormular(umgebung, null, stufenwahl);
   const kind = aktivesKind();
   if (!kind) return werSpielt();
-  const gekonnt = gekonnteStufe(speicher, kind, art);
+  const w = wahlFuer(speicher, kind, SPIELBAR, art);
+  art = w.art;
   zeige(el('main', { class: 'start' },
     el('header', {},
       el('strong', {}, kind.name),
       kinderVon(speicher).length > 1 ? el('button', { class: 'klein', onclick: () => { waehleKind(ablage, ''); werSpielt(); } }, t('app.wechseln')) : null),
     el('h1', {}, t('app.titel')),
     el('button', { class: 'gross zweit karte-link', onclick: zurKarte }, t('app.karte')),
-    SPIELBAR.length > 1 ? el('nav', { class: 'arten' }, SPIELBAR.map((a) => el('button', {
+    w.arten.length > 1 ? el('nav', { class: 'arten' }, w.arten.map((a) => el('button', {
       class: `art${a === art ? ' gewaehlt' : ''}`, 'aria-pressed': a === art ? 'true' : 'false', onclick: () => waehleArt(a) },
     t('wald.art', { art: a })))) : null,
     el('h2', {}, t('wald.art', { art })),
     el('p', {}, t('app.waehle_stufe')),
-    el('div', { class: 'stufen' }, MODULE[art].stufen.map((e, i) => el('button', {
-      class: `stufe${i + 1 <= gekonnt ? ' gekonnt' : ''}${i === gekonnt ? ' naechste' : ''}`, onclick: () => starte(i + 1) },
-    el('strong', {}, t('app.stufe', { n: i + 1 })), el('span', {}, t('app.klasse', { k: e.klasse })),
-    el('small', {}, t('wald.stufe', { art, stufe: i + 1 })),
-    i + 1 <= gekonnt ? el('em', {}, '✓ ', t('app.gekonnt')) : i === gekonnt ? el('em', {}, t('app.weiter_hier')) : null))),
+    el('div', { class: 'stufen' }, w.stufen.map((x) => el('button', {
+      class: `stufe${x.gekonnt ? ' gekonnt' : ''}${x.naechste && x.waehlbar ? ' naechste' : ''}${x.waehlbar ? '' : ' gesperrt'}`,
+      disabled: !x.waehlbar, onclick: () => starte(x.stufe) },
+    el('strong', {}, t('app.stufe', { n: x.stufe })), el('span', {}, t('app.klasse', { k: x.klasse })),
+    el('small', {}, t('wald.stufe', { art, stufe: x.stufe })),
+    x.gekonnt ? el('em', {}, '✓ ', t('app.gekonnt'))
+      : x.waehlbar ? (x.naechste ? el('em', {}, t('app.weiter_hier')) : null)
+        : el('em', {}, '🔒 ', x.fehlt.length ? [t('karte.fehlt'), ' ', x.fehlt.map((f) => t('karte.fehlt_stufe', f)).join(', ')]
+          : x.abKlasse ? t('karte.ab_klasse', { k: x.abKlasse }) : t('app.gesperrt'))))),
     elternLink()));
 }
 
 function starte(stufe) {
+  if (!wahlFuer(speicher, aktivesKind(), SPIELBAR, art).stufen.at(stufe - 1)?.waehlbar) return stufenwahl();
   // ?seed=123 in der Adresse ergibt immer denselben Stapel, zum Nachstellen von Fehlern.
   const vorgabe = Number(new URLSearchParams(location.search).get('seed'));
   const seed = Number.isInteger(vorgabe) && vorgabe > 0 ? vorgabe : crypto.getRandomValues(new Uint32Array(1))[0];

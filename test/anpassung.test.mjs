@@ -1,4 +1,5 @@
 // Tests für das Speichern der Antworten und die angepasste Station (Entscheidungen 61 und 62).
+import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { zufall, station, plan } from '../src/stationen.mjs';
@@ -6,7 +7,7 @@ import { zahlenModul } from '../src/knoten/zahlen.mjs';
 import { neuesKind, neuesEreignis, anpassung, denkfehler, geraten, heuteDran, pruefeEreignis, laden, speichern, VERSION } from '../src/datenmodell.mjs';
 import { ursacheVon, fehlerZu, URSACHEN, ZUORDNUNG } from '../src/ursachen.mjs';
 import { neueRunde, aktuelleFrage, antworte, frageGezeigt, alsStation } from '../app/ablauf.mjs';
-import { oeffne, kindVon, legeKindAn, merkeStation, gekonnteStufe, anpassungFuer, SCHLUESSEL } from '../app/speicher.mjs';
+import { oeffne, kindVon, legeKindAn, merkeStation, gekonnteStufe, anpassungFuer, stufenwahl, SCHLUESSEL } from '../app/speicher.mjs';
 
 const zaehle = (xs) => xs.reduce((m, x) => ({ ...m, [x]: (m[x] ?? 0) + 1 }), {});
 const loesungAls = (a) => [a.loesung].flat().map(String);
@@ -272,4 +273,35 @@ test('Langsame Antworten ohne Hilfe machen eine Form etwas schwerer', () => {
   assert.equal(gewichte.zahlenreihe, 1);
   // Unter 10 Antworten mit Zeit: kein Urteil
   assert.equal(anpassung(kind, [{ ...evs[0], fragen: fragen.map((x, i) => (i < 3 ? x : { ...x, sekunden: undefined })) }], 'zahlen', 1).gewichte.menge, 1);
+});
+
+test('Stufenwahl: nur offene Knoten als Reiter, nur gekonnte und fällige Stufen wählbar (Entscheidung 78)', () => {
+  const m = new Map(), ablage = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
+  const s = oeffne(ablage), spielbar = ['zahlen', 'zerlegen', 'plusminus'];
+  const kind = legeKindAn(ablage, s, { name: 'Mia', klasse: 1, start: 'leicht' });
+  let w = stufenwahl(s, kind, spielbar, 'plusminus');
+  assert.deepEqual(w.arten, ['zahlen'], 'Zerlegen und Plus und Minus warten auf Zahlen');
+  assert.equal(w.art, 'zahlen', 'eine gesperrte Art wird nicht gezeigt');
+  assert.deepEqual(w.stufen.map((x) => x.waehlbar), [true, false, false, false, false], 'Klasse 4 (Stufe 5) ist zu');
+  assert.ok(w.stufen.at(0).naechste);
+  // Zahlen 1 an zwei Tagen gekonnt: Zahlen 2 ist dran, Zahlen 1 bleibt zum Wiederholen, Zerlegen öffnet.
+  const st = (tag) => ({ id: `ev_${tag}`, kind: kind.id, tag, typ: 'station', art: 'zahlen', stufe: 1, seed: 1,
+    fragen: Array(10).fill({ ergebnis: 'ohne', hilfen: 0, variante: 'menge' }) });
+  s.ereignisse.push(st('2026-12-01'), st('2026-12-02'));
+  w = stufenwahl(s, kind, spielbar, 'zahlen');
+  assert.ok(w.arten.includes('zerlegen'));
+  assert.deepEqual(w.stufen.map((x) => x.waehlbar), [true, true, false, false, false]);
+  assert.deepEqual(w.stufen.map((x) => x.gekonnt), [true, false, false, false, false]);
+  // Zerlegen 1 gekonnt, Zahlen 2 noch nicht: Zerlegen 2 ist die nächste Stufe, gesperrt, und nennt, was fehlt.
+  s.ereignisse.push({ ...st('2026-12-03'), id: 'ev_z1', art: 'zerlegen' }, { ...st('2026-12-04'), id: 'ev_z2', art: 'zerlegen' });
+  w = stufenwahl(s, kind, spielbar, 'zerlegen');
+  assert.equal(w.art, 'zerlegen');
+  assert.deepEqual(w.stufen.at(1), { stufe: 2, klasse: 1, gekonnt: false, waehlbar: false, naechste: true,
+    fehlt: [{ art: 'zahlen', stufe: 2 }], abKlasse: null });
+});
+
+test('Die Stufenwahl im Spiel lässt gesperrte Stufen nicht starten', async () => {
+  const quelle = await readFile(new URL('../app/spiel.mjs', import.meta.url), 'utf8');
+  assert.match(quelle, /disabled: !x\.waehlbar/);
+  assert.match(quelle, /function starte\(stufe\) \{\n  if \(!wahlFuer/);
 });

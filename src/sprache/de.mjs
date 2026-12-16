@@ -338,6 +338,7 @@ export const de = {
     'app.waehle_stufe': () => 'Wähle eine Stufe.',
     'app.gekonnt': () => 'gekonnt',
     'app.weiter_hier': () => 'Hier geht es weiter',
+    'app.gesperrt': () => 'Noch zu',
     'app.stufe': ({ n }) => `Stufe ${n}`,
     'app.klasse': ({ k }) => `Klasse ${k}`,
     'app.frage_von': ({ nr, von }) => `Frage ${nr} von ${von}`,

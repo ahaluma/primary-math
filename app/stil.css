@@ -26,6 +26,8 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 1
 .stufe em { grid-column: 1 / -1; font-style: normal; font-weight: 600; color: var(--gruen); }
 .stufe.gekonnt { opacity: 0.75; }
 .stufe.naechste { border-color: var(--gruen); border-width: 3px; }
+.stufe.gesperrt { opacity: 0.55; cursor: not-allowed; background: #f1f2f0; }
+.stufe.gesperrt strong, .stufe.gesperrt em { color: #5b645f; }
 .klassen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 /* Frage */

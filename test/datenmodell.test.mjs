@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  neuesKind, neuesEreignis, pruefeEreignis, pruefeSpeicherstand, speichern, laden, lernstand, zustand, heuteDran, VERSION,
+  neuesKind, neuesEreignis, pruefeEreignis, pruefeSpeicherstand, speichern, laden, lernstand, zustand, heuteDran, waehlbar, VERSION,
 } from '../src/datenmodell.mjs';
 
 const kind = neuesKind('Mia', 1, { id: 'kind_mia', tag: '2026-12-01' });
@@ -29,6 +29,24 @@ test('gekonnt erst nach bestandener Station an zwei verschiedenen Tagen', () => 
   assert.equal(zustand(ls, 'zahlen', 1), 'gekonnt');
   assert.equal(ls.stufen.get('zahlen:1').gekonntSeit, '2026-12-02');
   assert.equal(zustand(ls, 'zerlegen', 1), 'offen', 'der Nachfolger öffnet sich');
+});
+
+test('Stationen auf gesperrten Stufen zählen nicht: kein Sprung am Wald vorbei (Entscheidung 78)', () => {
+  // Mia (Klasse 1) spielt Plus und Minus Stufe 7 (Klasse 4) an zwei Tagen fehlerfrei, etwa aus einem alten Speicherstand.
+  const e = [station('plusminus', 7, 10, 0, '2026-12-01'), station('plusminus', 7, 10, 0, '2026-12-02')];
+  const ls = lernstand(kind, e);
+  assert.equal(ls.stand.size, 0, 'nichts wird gekonnt, auch keine Vorgänger');
+  assert.equal(ls.stufen.has('plusminus:7'), false, 'die Station wird gar nicht gezählt');
+  assert.equal(zustand(ls, 'plusminus', 7), 'gesperrt');
+  assert.equal(waehlbar(ls.stand, ls.klasse, 'plusminus', 7), false);
+  assert.equal(waehlbar(ls.stand, ls.klasse, 'zahlen', 1), true, 'die Front ist wählbar');
+  // Eine Stufe, die später in die Front kommt, zählt ab dann: Zahlen 2 vor Zahlen 1 gespielt zählt nicht.
+  const spaeter = lernstand(kind, [station('zahlen', 2, 10, 0, '2026-12-01'), station('zahlen', 1, 10, 0, '2026-12-01'),
+    station('zahlen', 1, 10, 0, '2026-12-02'), station('zahlen', 2, 10, 0, '2026-12-03')]);
+  assert.equal(spaeter.stand.get('zahlen'), 1, 'Zahlen 2 hat erst eine zählende Station');
+  assert.equal(waehlbar(spaeter.stand, spaeter.klasse, 'zahlen', 1), true, 'gekonnte Stufen bleiben zum Wiederholen wählbar');
+  assert.equal(waehlbar(spaeter.stand, spaeter.klasse, 'zahlen', 2), true);
+  assert.equal(waehlbar(spaeter.stand, spaeter.klasse, 'zahlen', 3), false);
 });
 
 // Ben startet stark in Klasse 1: die erste Stufe jeder Art aus Klasse 1 und alles darunter gilt als gekonnt,
