@@ -582,6 +582,21 @@ das Zehner-Einmaleins S3. Die Zeile endet mit ≈ ☐, kein Bild.
 | | mal | 3 bis 9 mal dreistellig | 7 · 400 | 3 · 198 |
 | | geteilt | in der Nähe eines Vielfachen von d · 100 | 2800 : 7 | 610 : 3 |
 
+### Dreizehnter Knoten: Gerade, ungerade, Teiler
+
+Gebaut in `src/knoten/teilbarkeit.mjs` (Entscheidung 97). Braucht Verdoppeln S1, für S2 Zahlen S3, für S3 Kleines
+Einmaleins S4 und Zahlen S4. Die Zeile ist n → ☐, bei den Zweierschritten 4, 6, 8, ☐. Kein Bild.
+
+| Stufe (Klasse) | Variante | Aufgaben | Rechenweg | Beispiel |
+| --- | --- | --- | --- | --- |
+| S1 (K1) bis 20 | gerade, ungerade | nach 1 bis 18 | Endziffer 0, 2, 4, 6, 8 oder 1, 3, 5, 7, 9 | 3 → 4, 2 → 3 |
+| | zweier | ab 1 bis 12 | 6 + 2 | 2, 4, 6, 8 |
+| S2 (K2) bis 100 | gerade, ungerade | nach 21 bis 97 | wie S1 | 23 → 24, 30 → 31 |
+| | quadrat | nach 5 bis 99 | 5 · 5 = 25, 6 · 6 = 36 | 10 → 16 |
+| S3 (K3) Teiler, Vielfache | vielfaches | Vielfache von 3 bis 9 nach 20 bis 90 | 6 · 6 = 36, 7 · 6 = 42 | Vielfaches von 3 nach 10 |
+| | quersumme | dreistellig | 3 + 4 + 5 | 123 → 6 |
+| | teiler | 6 bis 60 mit mindestens 4 Teilern | 1 · 12, 2 · 6, 3 · 4 | 6 → 4 |
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.

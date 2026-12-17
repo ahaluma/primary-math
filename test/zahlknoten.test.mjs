@@ -101,3 +101,28 @@ test('Runden: Zehner, Hunderter, Tausender, Überschlag bei allen vier Rechenart
   for (let seed = 1; seed <= 30; seed++) for (const st of [2, 3]) for (const a of station(ru, zufall(seed), st))
     if (a.a !== undefined && a.op !== ':') assert.notEqual(a.loesung, a.op === '+' ? a.a + a.b : a.op === '−' ? a.a - a.b : a.a * a.b, ru.text(a));
 });
+
+// Gerade, ungerade, Teiler (Entscheidung 97)
+import { teilbarkeitModul as tb, teiler, aufgaben as tbAufgaben } from '../src/knoten/teilbarkeit.mjs';
+
+test('Teilbarkeit: gerade, ungerade, Zweierschritte, Quadratzahlen, Vielfache, Quersumme, Teiler', () => {
+  assert(SPIELBAR.includes('teilbarkeit'));
+  const l = (stufe, variante, x) => tb.einfachste(stufe, variante) && tbAufgaben(stufe, variante).find((y) => y.n === x.n && y.d === x.d)?.loesung;
+  assert.equal(l(1, 'gerade', { n: 7 }), 8);
+  assert.equal(l(1, 'gerade', { n: 8 }), 10);
+  assert.equal(l(1, 'ungerade', { n: 7 }), 9);
+  assert.equal(l(2, 'quadrat', { n: 30 }), 36);
+  assert.equal(l(2, 'quadrat', { n: 36 }), 49, 'nach einer Quadratzahl die nächste');
+  assert.equal(l(3, 'vielfaches', { n: 41, d: 6 }), 42);
+  assert.equal(l(3, 'quersumme', { n: 345 }), 12);
+  assert.deepEqual(teiler(12), [1, 2, 3, 4, 6, 12]);
+  assert.equal(l(3, 'teiler', { n: 12 }), 6);
+  const auf = (stufe, variante, x) => ({ art: 'teilbarkeit', stufe, variante, ...x, loesung: l(stufe, variante, x) });
+  const f = (x) => Object.fromEntries(tb.fehler(x).map((y) => [y.art, y.wert]));
+  assert.deepEqual(f(auf(1, 'ungerade', { n: 7 })), { nachfolger: 8, die_zahl_selbst: 7 });
+  assert.deepEqual(f(auf(2, 'quadrat', { n: 30 })), { verdoppelt: 12 });
+  assert.equal(sage(tb.rechenweg(auf(3, 'teiler', { n: 12 })).at(2)), 'Teiler: 1, 2, 3, 4, 6, 12. Das sind 6');
+  assert.equal(ursacheVon('teilbarkeit', 'zweier', 'um_eins'), 'um_eins');
+  // Klasse 1 bleibt bis 20
+  for (const v of ['gerade', 'ungerade', 'zweier']) assert(tbAufgaben(1, v).every((x) => x.loesung <= 20), v);
+});

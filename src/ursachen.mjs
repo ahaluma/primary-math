@@ -87,6 +87,10 @@ export const ZUORDNUNG = {
     '*': { falsche_richtung: 'ausgleich_richtung' },
   },
   // Runden und Überschlagen (Entscheidung 96): alle Denkfehler nur in dieser Art, darum kein Eintrag.
+  // Gerade, ungerade, Teiler (Entscheidung 97): in Einerschritten statt in Zweierschritten gezählt ist um eins daneben.
+  teilbarkeit: {
+    '*': { um_eins: 'um_eins' },
+  },
 };
 
 // Die Ursache eines erkannten Denkfehlers. Ohne Eintrag ist es 'art.fehler', eine Ursache nur für diese Art.

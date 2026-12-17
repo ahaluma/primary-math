@@ -806,6 +806,19 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
     - Denkfehler: in die falsche Richtung gerundet, auf die falsche Stelle gerundet, genau gerechnet statt
       überschlagen. Alle drei nur in dieser Art.
 
+97. **Gerade, ungerade, Teiler ist der dreizehnte Knoten** (17. Dezember 2026). Gefragt wird immer eine Zahl, weil es
+    nur den Ziffernblock gibt. „Ist 17 gerade?“ mit Ja und Nein kommt, wenn es eine Auswahl als Eingabe gibt.
+    → [modell.md](modell.md)
+    - S1 (K1): die nächste gerade oder ungerade Zahl nach 7 (8, 9) und Zweierschritte (4, 6, 8, ☐), alles bis 20.
+      Hilfe 1 sagt, was gerade heißt (in Paare aufteilen, ohne Rest), Hilfe 2 die Endziffern.
+    - S2 (K2): ebenso bis 100 und die nächste Quadratzahl nach 30 (36), bis 100.
+    - S3 (K3): das nächste Vielfache von 6 nach 41 (42), die Quersumme von 345 (12) und die Zahl der Teiler von 12
+      (6). Die Quersumme ist im Wald eine Erweiterung über den Bildungsplan hinaus (Entscheidung 89).
+    - Beispiel bei jeder Variante: Jede ist eine neue Aufgabenform, die man einmal gesehen haben muss.
+    - Denkfehler: einfach die Zahl danach (7 → 8 bei „ungerade“), die Zahl selbst, in Einerschritten gezählt (Ursache
+      `um_eins`), beim Quadrat verdoppelt (6 → 12), eine Ziffer der Quersumme vergessen, 1 oder die Zahl selbst
+      nicht als Teiler gezählt.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

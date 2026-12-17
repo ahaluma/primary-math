@@ -7,8 +7,8 @@ Das Projekt startet neu mit dem **Aufgabenwald**: einem Modell, das festlegt, we
 gerade üben kann, was parallel laufen darf und wohin es beim Scheitern zurückgeht. Das Modell ist reiner
 JavaScript-Code ohne Abhängigkeiten, mit Tests.
 
-**Spielen:** <https://ahaluma.github.io/primary-math/>. Zum Ausprobieren gibt es zwölf Knoten:
-Zahlen darstellen und ordnen mit sechs Stufen (Entscheidungen 69 und 91), Zerlegen und Ergänzen mit fünf Stufen (Entscheidung 69), Plus und Minus im Kopf mit sieben Stufen (Entscheidung 71), Tausch-, Umkehr-, Nachbaraufgaben mit zwei Stufen (Entscheidung 73), Gleichungen mit Platzhaltern mit vier Stufen (Entscheidung 75) Verdoppeln und Halbieren mit drei Stufen (Entscheidung 77) Kleines Einmaleins und Geteilt und Rest mit je vier Stufen (Entscheidung 90), Zehner- und großes Einmaleins mit drei Stufen (Entscheidung 92), Halbschriftlich rechnen mit vier Stufen (Entscheidung 93) Rechengesetze und geschickt rechnen mit drei Stufen (Entscheidung 95) sowie Runden und Überschlagen mit drei Stufen (Entscheidung 96), wählbar oben in der Stufenwahl, sobald ihr Knoten offen ist. Spielen lassen sich nur gekonnte Stufen und die, die gerade dran sind; die anderen sind gesperrt (Entscheidung 80). Das Spiel merkt sich jede Antwort auf dem Gerät, zeigt, welche
+**Spielen:** <https://ahaluma.github.io/primary-math/>. Zum Ausprobieren gibt es dreizehn Knoten:
+Zahlen darstellen und ordnen mit sechs Stufen (Entscheidungen 69 und 91), Zerlegen und Ergänzen mit fünf Stufen (Entscheidung 69), Plus und Minus im Kopf mit sieben Stufen (Entscheidung 71), Tausch-, Umkehr-, Nachbaraufgaben mit zwei Stufen (Entscheidung 73), Gleichungen mit Platzhaltern mit vier Stufen (Entscheidung 75) Verdoppeln und Halbieren mit drei Stufen (Entscheidung 77) Kleines Einmaleins und Geteilt und Rest mit je vier Stufen (Entscheidung 90), Zehner- und großes Einmaleins mit drei Stufen (Entscheidung 92), Halbschriftlich rechnen mit vier Stufen (Entscheidung 93) Rechengesetze und geschickt rechnen mit drei Stufen (Entscheidung 95) Runden und Überschlagen mit drei Stufen (Entscheidung 96) sowie Gerade, ungerade, Teiler mit drei Stufen (Entscheidung 97), wählbar oben in der Stufenwahl, sobald ihr Knoten offen ist. Spielen lassen sich nur gekonnte Stufen und die, die gerade dran sind; die anderen sind gesperrt (Entscheidung 80). Das Spiel merkt sich jede Antwort auf dem Gerät, zeigt, welche
 Stufen gekonnt sind, und bringt in der nächsten Station mehr von dem, was beim Kind hakt (Entscheidungen 61 bis 63).
 Es lässt sich auf dem Startbildschirm installieren und läuft offline. Unter „Für Eltern“ gibt es Profile für
 mehrere Kinder, eine Sicherung als Datei und einen Bericht je Kind (Entscheidungen 64 bis 66).
@@ -58,7 +58,7 @@ Der Hamburger Wald hat 41 Aufgabenarten, 147 Stufen und 134 Kanten.
 | `src/karte.mjs` | Karte: Lage der Punkte und Linien, je Art gekonnt, offen oder zu, nächste Stufe und was fehlt |
 | `src/bericht.mjs` | Bericht für Eltern: Klassenstand, Richtklasse, was dran ist, wo es hängt, Denkfehler |
 | `src/stationen.mjs` | Stationen: Stapel, Prüfer, Helfer, Beispiel und Darstellung, gleich für alle Arten |
-| `src/knoten/` | Ein Modul je Aufgabenart. Vollständig: `zahlen.mjs`, Zahlen darstellen und ordnen, und `zerlegen.mjs`, Zerlegen und Ergänzen, je alle 5 Stufen, sowie `plusminus.mjs`, Plus und Minus im Kopf, alle 7 Stufen, `beziehungen.mjs`, Tausch-, Umkehr-, Nachbaraufgaben, beide Stufen, `platzhalter.mjs`, Gleichungen mit Platzhaltern, alle 4 Stufen, `verdoppeln.mjs`, Verdoppeln und Halbieren, alle 3 Stufen, `einmaleins.mjs`, Kleines Einmaleins, und `teilen.mjs`, Geteilt und Rest, je alle 4 Stufen, `grosseseins.mjs`, Zehner- und großes Einmaleins, alle 3 Stufen, `halbschriftlich.mjs`, Halbschriftlich rechnen, alle 4 Stufen, `rechengesetze.mjs`, Rechengesetze, und `runden.mjs`, Runden und Überschlagen, je alle 3 Stufen |
+| `src/knoten/` | Ein Modul je Aufgabenart. Vollständig: `zahlen.mjs`, Zahlen darstellen und ordnen, und `zerlegen.mjs`, Zerlegen und Ergänzen, je alle 5 Stufen, sowie `plusminus.mjs`, Plus und Minus im Kopf, alle 7 Stufen, `beziehungen.mjs`, Tausch-, Umkehr-, Nachbaraufgaben, beide Stufen, `platzhalter.mjs`, Gleichungen mit Platzhaltern, alle 4 Stufen, `verdoppeln.mjs`, Verdoppeln und Halbieren, alle 3 Stufen, `einmaleins.mjs`, Kleines Einmaleins, und `teilen.mjs`, Geteilt und Rest, je alle 4 Stufen, `grosseseins.mjs`, Zehner- und großes Einmaleins, alle 3 Stufen, `halbschriftlich.mjs`, Halbschriftlich rechnen, alle 4 Stufen, `rechengesetze.mjs`, Rechengesetze, `runden.mjs`, Runden und Überschlagen, und `teilbarkeit.mjs`, Gerade, ungerade, Teiler, je alle 3 Stufen |
 | `src/module.mjs` | Die Arten, die sich im Spiel spielen lassen |
 | `src/sprache/` | Mehrsprachigkeit: Meldungen, `sage` und der deutsche Katalog `de.mjs` |
 | `index.html`, `app/` | Das Spiel im Browser: `app/spiel.mjs` zeichnet, `app/ablauf.mjs` steuert eine Station, `app/speicher.mjs` speichert auf dem Gerät mit Profilen und Sicherung, `app/eltern.mjs` die Elternseite, `app/karte.mjs` die Karte, `app/stil.css`. Dazu `manifest.webmanifest` und `sw.js` für Installation und offline |
@@ -93,6 +93,7 @@ npm run grosseseins # neunter Knoten, Zehner- und großes Einmaleins, ebenso
 npm run halbschriftlich # zehnter Knoten, Halbschriftlich rechnen, ebenso
 npm run rechengesetze # elfter Knoten, Rechengesetze und geschickt rechnen, ebenso
 npm run runden      # zwölfter Knoten, Runden und Überschlagen, ebenso
+npm run teilbarkeit # dreizehnter Knoten, Gerade, ungerade, Teiler, ebenso
 npm run tabellen    # Tabellen der Arten in docs/modell.md aus dem Code neu schreiben
 ```
 
@@ -105,8 +106,8 @@ Siehe auch [docs/entscheidungen.md](docs/entscheidungen.md).
   einer Lehrkraft oder einem Hamburger Schulbuch abgeglichen werden.
 - Ob jede Kante wirklich gebraucht wird, sollte eine Lehrkraft prüfen.
 - Die Anforderungen an die App stehen in [docs/anforderungen.md](docs/anforderungen.md).
-- Vollständig umgesetzt sind zwölf Knoten (siehe oben). Die nächsten werden nach dem [Leitfaden](docs/leitfaden.md)
-  gebaut, etwa Gerade, ungerade, Teiler und das schriftliche Rechnen.
+- Vollständig umgesetzt sind dreizehn Knoten (siehe oben). Die nächsten werden nach dem [Leitfaden](docs/leitfaden.md)
+  gebaut, etwa das schriftliche Rechnen.
 - Sprachen: Deutsch, dann Englisch. Was nur Nepali braucht (Devanagari-Ziffern, Lakh, Schrift), kommt danach.
 
 ## Online stellen (GitHub Pages)
