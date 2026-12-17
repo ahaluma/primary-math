@@ -18,6 +18,8 @@
     "platzhalter": "node beispiele/platzhalter-zeigen.mjs",
     "verdoppeln": "node beispiele/verdoppeln-zeigen.mjs",
     "einmaleins": "node beispiele/einmaleins-zeigen.mjs",
-    "teilen": "node beispiele/teilen-zeigen.mjs"
+    "teilen": "node beispiele/teilen-zeigen.mjs",
+    "grosseseins": "node beispiele/grosseseins-zeigen.mjs",
+    "halbschriftlich": "node beispiele/halbschriftlich-zeigen.mjs"
   }
 }

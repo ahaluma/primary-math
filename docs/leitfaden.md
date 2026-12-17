@@ -25,7 +25,7 @@ Einstellungen (Zahlenraum, Varianten), keine eigenen Programme. Das Modul liefer
 | `fallen(aufgabe)` | **freiwillig:** die Denkfehler, in die diese Aufgabe locken kann, etwa `nullen` bei 407. Jeder muss auch in `fehler` stehen. Ist die Ursache beim Kind erkannt, nimmt der Stapel mehr solche Aufgaben (Entscheidungen 61 und 62). Hat ein Denkfehler dieselbe Ursache wie einer in einer anderen Art, gehört er in `ZUORDNUNG` in `src/ursachen.mjs`, sonst wirkt er nur in seiner Art |
 | `vormachen(aufgabe, fehler)` | **freiwillig:** die falsche Antwort, die ein Denkfehler aus `fallen` bei dieser Aufgabe ergibt, etwa 47 bei 407. Damit zeigt das Spiel „Fehler finden“, wenn sich eine Ursache hält (Entscheidung 63) |
 | `rechenweg(aufgabe)` | drei Schritte für die höchstens drei Hilfen, Hilfe 1 und 2 dürfen `null` sein, siehe Abschnitt 6 |
-| `einfachste(stufe, variante)` | die einfachste Aufgabe, die den Kniff der Stufe noch zeigt, für das Beispiel |
+| `einfachste(stufe, variante)` | die einfachste Aufgabe, die den Kniff der Stufe noch zeigt, für das Beispiel, oder `null`: kein Beispiel (Abschnitt 7) |
 | `text(aufgabe)` | sprachneutrale Kennung, an der der Stapel doppelte Fragen erkennt |
 | `darstellung(aufgabe)` | Anweisung, Rechenzeile, Bild, Hilfebild und Eingabe als Daten, siehe Abschnitt 3 |
 
@@ -129,6 +129,9 @@ durch Fehlversuche:** Vor dem ersten Fehlversuch ist keine Hilfe zu sehen, und e
 - **Höchstens drei Stufen, nicht immer drei eigene** (Entscheidung 58). Hilfe 1 und Hilfe 2 dürfen leer sein, wenn
   es für die Aufgabenform keine sinnvolle gibt, etwa wenn bei einer einschrittigen Aufgabe schon der erste Schritt
   die Lösung wäre. Lieber leer als eine Hilfe, die das Ergebnis verrät. Die Lösung ist nie leer.
+- **Jede Hilfe muss etwas Neues bringen** (Entscheidung 94). Sagt Hilfe 2 nur die Aufgabe noch einmal (Tauschaufgabe:
+  „Beide Seiten sind 11: 2 + 9 = 9 + ?“) oder Hilfe 1 dasselbe wie Hilfe 2 mit anderen Worten, bleibt sie leer. Fall
+  für Fall entscheiden, nicht überall drei Hilfen schreiben.
 - **Bei einer leeren Hilfe** gibt das Kind trotzdem dreimal ab. Nach dem Fehlversuch steht nur „Noch nicht. Versuch
   es noch einmal.“, davor der gezielte Satz, wenn ein Denkfehler erkannt wird. Das Hilfebild kommt mit dem zweiten
   Fehlversuch auch ohne Text zu Hilfe 2. Eine Hilfe behält ihre Nummer: Ist Hilfe 1 leer, heißt die nächste „Hilfe 2“.
@@ -176,6 +179,10 @@ durch Fehlversuche:** Vor dem ersten Fehlversuch ist keine Hilfe zu sehen, und e
 - Es kommt **nur auf Knopfdruck** über den Knopf „Beispiel“, nie von selbst (Entscheidung 78). Wer den Kniff
   schon kann, wird nicht gebremst.
 - **In Klasse 1** wird es beim Öffnen vorgelesen, mit „So rechnest du“ und der Lösung, sonst auf Knopfdruck.
+- **Ein Beispiel nur, wo Vormachen etwas zeigt** (Entscheidung 94): ein Rechenweg oder eine neue Form der Aufgabe.
+  Kein Beispiel bei Stufen „auswendig“ (Einmaleins S4, Geteilt S2) und wo der Kniff aus einer früheren Klasse bekannt
+  ist (Tauschaufgabe S2). Dann gibt `einfachste` für diese Stufe und Variante `null` zurück, und der Knopf „Beispiel“
+  fehlt.
 
 ## 8. Mehrsprachig
 
@@ -204,10 +211,12 @@ Werten, der Katalog schreibt sie. Gespeichert werden nie Texte. Einzelheiten in 
 
 - **Zerlegen und Ergänzen** (Entscheidung 69), **Plus und Minus im Kopf** (Entscheidungen 71 und 72), **Tausch-,
   Umkehr-, Nachbaraufgaben** (Entscheidung 73), **Gleichungen mit Platzhaltern** (Entscheidungen 75 und 76), **Verdoppeln
-  und Halbieren** (Entscheidung 77), **Kleines Einmaleins** und **Geteilt und Rest** (Entscheidung 90) sind nach
+  und Halbieren** (Entscheidung 77), **Kleines Einmaleins** und **Geteilt und Rest** (Entscheidung 90), **Zehner- und großes
+  Einmaleins** (Entscheidung 92) und **Halbschriftlich rechnen** (Entscheidung 93) sind nach
   diesem Leitfaden neu gebaut, Plus und Minus nach dem
   Entfernen des frühen Entwurfs (Entscheidung 59).
 - Im Spiel wählbar sind die Knoten in `src/module.mjs`: Zahlen darstellen und ordnen, Zerlegen und Ergänzen, Plus
-  und Minus im Kopf, Tausch-, Umkehr-, Nachbaraufgaben, Gleichungen mit Platzhaltern, Verdoppeln und Halbieren, Kleines Einmaleins sowie Geteilt und Rest.
+  und Minus im Kopf, Tausch-, Umkehr-, Nachbaraufgaben, Gleichungen mit Platzhaltern, Verdoppeln und Halbieren, Kleines Einmaleins, Geteilt und Rest, Zehner- und großes
+  Einmaleins sowie Halbschriftlich rechnen.
   Ein fertiger Knoten kommt dort hinein und seine Datei in die Liste in `sw.js`, dann steht er in der Stufenwahl
   und hat auf der Karte den Knopf „Spielen“.

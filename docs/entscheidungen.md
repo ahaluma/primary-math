@@ -747,6 +747,39 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
       diesem Knoten.
     - Jetzt 41 Arten, 147 Stufen, 134 Kanten.
 
+92. **Das Zehner- und große Einmaleins ist der neunte Knoten** (17. Dezember 2026). Er schaltet am meisten frei: Geld,
+    Längen, Gewichte, Halbschriftlich und Rechengesetze bauen auf ihm auf. → [modell.md](modell.md)
+    - S1 (K3): mal und durch 10 und 100 (34 · 10, 340 : 10) und Zehnerzahlen (3 · 40). Die leere Stellenwerttafel
+      T H Z E ist das Hilfebild beim Rücken der Stellen.
+    - S2 (K3): 13 · 7 über 10 · 7 + 3 · 7, auch mit der Tauschaufgabe 7 · 13.
+    - S3 (K4): 40 · 300 und 2400 : 40 über das Rechnen ohne Nullen; bei 50 · 400 kommt die Null aus 5 · 4 = 20 dazu.
+    - Denkfehler: eine Null zu viel oder zu wenig (Ursache `null_platzhalter`), bei S2 Einer oder Zehner vergessen.
+
+93. **Halbschriftlich rechnen ist der zehnte Knoten** (17. Dezember 2026). → [modell.md](modell.md)
+    - S1 (K2): ZE ± ZE mit Übergang in Schritten (47 + 38 = 47 + 30 + 8) und mit Hilfsaufgabe (47 + 29 = 47 + 30 − 1).
+      Ohne Übergang zeigt die Aufgabe den Weg nicht, darum hat jede Plus- und Minusaufgabe einen.
+    - S2 (K3): HZE ± HZE in drei Schritten (347 + 285 = 347 + 200 + 80 + 5), Hilfsaufgabe mit 99, 199 …
+    - S3 (K3): 7 · 34 = 7 · 30 + 7 · 4 und 96 : 4 = 80 : 4 + 16 : 4.
+    - S4 (K4): große Zahlen in zwei Schritten, erst die Tausender (3450 + 2780 = 3450 + 2000 + 780), Mal ebenso. „Fehler
+      finden“ aus dem Text der Stufe kommt über die Fallen (gezeigte falsche Antwort, Entscheidung 85), keine eigene
+      Variante.
+    - Halbschriftlich S1 braucht jetzt Plus und Minus S5 statt S4: Erst ZE ± E mit Übergang (47 + 8), dann ZE ± ZE.
+    - Bis S2 zeigt der Sprungstrich die Schritte als Hilfebild.
+    - Denkfehler: Übertrag vergessen (47 + 38 = 75), kleinere von größerer Ziffer (83 − 47 = 44), in die falsche
+      Richtung ausgeglichen (47 + 29 = 78), beim Mal die Einer nicht mal genommen (7 · 34 = 214), beim Geteilt einen
+      Teil vergessen (96 : 4 = 20). Die ersten drei haben dieselbe Ursache wie im Kopf.
+
+94. **Beispiel und Hilfen nur, wo sie helfen** (17. Dezember 2026). Anlass: Wunsch, Fall für Fall zu entscheiden statt
+    überall Hilfen und Beispiele zu schreiben. → [leitfaden.md](leitfaden.md)
+    - Ein Knoten darf für eine Stufe und Variante kein Beispiel haben: `einfachste` gibt `null` zurück, der Knopf
+      „Beispiel“ fehlt dann.
+    - Kein Beispiel mehr bei Einmaleins S4 und Geteilt S2 (beide „auswendig“: Vormachen zeigt nichts Neues) und bei
+      der Tauschaufgabe S2 (in Klasse 1 schon gelernt).
+    - Hilfen: Bei der Tauschaufgabe bleibt Hilfe 2 leer (sie wiederholte die Aufgabe), bei Geteilt S2 Hilfe 1 (sie sagte
+      dasselbe wie Hilfe 2). Die Hilfen beim Einmaleins S4 bleiben: Wer eine Aufgabe vergessen hat, leitet sie ab.
+    - Geprüft und behalten: Zahlen, Zerlegen, Plus und Minus, Platzhalter, Verdoppeln, Zehner-Einmaleins und
+      Halbschriftlich. Dort zeigt jede Hilfe einen Schritt und jedes Beispiel einen Weg oder eine neue Aufgabenform.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

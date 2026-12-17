@@ -273,7 +273,7 @@ export const kanten = [
   ['einmaleins', 2, 'teilen', 1], ['einmaleins', 4, 'teilen', 2], ['grosseseins', 3, 'teilen', 4],
   ['einmaleins', 4, 'grosseseins', 1], ['zahlen', 4, 'grosseseins', 1], ['halbschriftlich', 3, 'grosseseins', 2], ['zahlen', 6, 'grosseseins', 3], ['teilen', 1, 'grosseseins', 1],
   ['einmaleins', 4, 'rechengesetze', 1], ['plusminus', 5, 'rechengesetze', 1], ['grosseseins', 1, 'rechengesetze', 2], ['grosseseins', 3, 'rechengesetze', 3],
-  ['plusminus', 4, 'halbschriftlich', 1], ['plusminus', 6, 'halbschriftlich', 2], ['einmaleins', 4, 'halbschriftlich', 3], ['grosseseins', 1, 'halbschriftlich', 3], ['zahlen', 6, 'halbschriftlich', 4],
+  ['plusminus', 5, 'halbschriftlich', 1], ['plusminus', 6, 'halbschriftlich', 2], ['einmaleins', 4, 'halbschriftlich', 3], ['grosseseins', 1, 'halbschriftlich', 3], ['zahlen', 6, 'halbschriftlich', 4],
   ['zahlen', 4, 'runden', 1], ['plusminus', 6, 'runden', 2], ['zahlen', 6, 'runden', 3], ['grosseseins', 3, 'runden', 3],
   ['halbschriftlich', 2, 'schriftlichPlus', 1], ['zahlen', 4, 'schriftlichPlus', 1], ['zahlen', 6, 'schriftlichPlus', 3],
   ['schriftlichPlus', 1, 'schriftlichMinus', 1], ['schriftlichPlus', 2, 'schriftlichMinus', 2], ['zahlen', 6, 'schriftlichMinus', 3],

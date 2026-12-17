@@ -49,7 +49,7 @@ export function aufgaben(stufe, variante) {
 }
 const BEISPIELE = {
   1: { aufteilen: [10, 5], umkehr: [6, 2] },
-  2: { kern: [15, 5], abgeleitet: [12, 3] },
+  // Stufe 2 ist „auswendig“: kein Beispiel (Entscheidung 94).
   3: { rest: [7, 3] },
   4: { nullen: [1200, 3], zerlegen: [2400, 2] },
 };
@@ -108,7 +108,9 @@ export const teilenModul = {
     const { n, d, stufe, variante } = x, l = [x.loesung].flat();
     const weg = (form, werte = {}) => [1, 2, 3].map((i) => meldung(`teilen.weg.${form}.${i}`, { n, d, q: l[0], ...werte }));
     if (variante === 'aufteilen') return weg('aufteilen');
-    if (stufe <= 2) return weg('umkehr', { auswendig: stufe === 2 });
+    // Auswendig (Stufe 2): Hilfe 1 sagte nur mit anderen Worten, was Hilfe 2 fragt. Sie bleibt leer (Entscheidung 94).
+    if (stufe === 2) return [null, ...weg('umkehr').slice(1)];
+    if (stufe === 1) return weg('umkehr');
     if (stufe === 3) return weg('rest', { r: l[1], qd: l[0] * d, naechste: (l[0] + 1) * d });
     if (variante === 'nullen') return weg('nullen', ohneNullen({ n, d, q: l[0] }));
     return weg('zerlegen', teileVon({ n, d, q: l[0] }));

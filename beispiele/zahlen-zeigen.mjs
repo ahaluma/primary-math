@@ -19,6 +19,7 @@ for (let st = 1; st <= ZAHLEN.length; st++) {
   console.log(`\n=== Stufe ${st} (Klasse ${ZAHLEN[st - 1].klasse}): ${arten.zahlen.stufen[st - 1].text}`);
   for (const v of ZAHLEN[st - 1].varianten) {
     const b = beispiel(m, st, v);
+    if (!b) { console.log(`  Stufe ${st} ${v}: kein Beispiel`); continue; }
     console.log(`  Beispiel ${v}: ${sage(m.darstellung(b.aufgabe).anweisung)}  ${zeile(b.aufgabe)}  → ${b.schritte.join(' / ')}`);
   }
   const fr = station(m, zufall(seed * 10 + st), st);

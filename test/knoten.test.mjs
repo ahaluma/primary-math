@@ -29,6 +29,7 @@ for (const { datei, m } of module) {
       assert.equal(m.stufen[st - 1].klasse, arten[m.art].stufen[st - 1].klasse, `Klasse von Stufe ${st}`);
       for (const v of m.stufen[st - 1].varianten) {
         const b = beispiel(m, st, v);
+        if (!b) continue;   // kein Beispiel ist erlaubt (Entscheidung 94)
         assert.ok(pruefe(m, b.aufgabe, b.loesung).richtig, `Beispiel ${st} ${v} ist lösbar`);
         assert.deepEqual([...pruefeDarstellung(m, b.aufgabe), ...pruefeHilfen(m, b.aufgabe)], [], `Beispiel ${st} ${v}`);
       }

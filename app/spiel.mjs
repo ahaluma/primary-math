@@ -311,7 +311,7 @@ function frage() {
       hilfen.length || hilfebild ? hilfenListe(hilfen, hilfebild) : null),
     zeile(d, werte, { aktivesFeld: aktiv, beimTippen: (k) => { aktiv = k; frage(); } }),
     el('div', { class: 'werkzeuge' },
-      el('button', { onclick: () => zeigeBeispiel(frage), disabled: gesperrt }, '👀 ', t('app.beispiel')),
+      beispiel(runde) ? el('button', { onclick: () => zeigeBeispiel(frage), disabled: gesperrt }, '👀 ', t('app.beispiel')) : null,
       el('button', { onclick: () => vorlesen([anweisung, vorgemacht].filter(Boolean).join(' ')), 'aria-label': t('app.vorlesen') }, '🔊')),
     ziffernblock()));
   // Neue Hilfen stehen unten: nach unten scrollen, damit die neueste Hilfe samt Hilfebild zu sehen ist, aber nie

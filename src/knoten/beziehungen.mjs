@@ -132,7 +132,8 @@ export const beziehungenModul = {
   rechenweg(x) {
     const { a, b, minus, loesung: c, karte } = x;
     const weg = (v, werte) => [1, 2, 3].map((i) => meldung(`beziehungen.weg.${v}.${i}`, { a, b, c, minus, ...werte }));
-    if (x.variante === 'tausch') return weg('tausch', { summe: a + b });
+    // Hilfe 2 wiederholte nur die Aufgabe. Nach der Regel in Hilfe 1 bleibt nur noch die Lösung (Entscheidung 94).
+    if (x.variante === 'tausch') return [weg('tausch').at(0), null, weg('tausch').at(2)];
     if (x.variante === 'umkehr') return weg('umkehr', { karte });
     return weg('nachbar', { karte, ...nachbarschaft(x) });
   },
@@ -177,7 +178,8 @@ export const beziehungenModul = {
   einfachste(stufe, variante) {
     const basis = { art: 'beziehungen', stufe, variante };
     const tabelle = {
-      tausch: { 1: { ...basis, a: 2, b: 8, minus: false, loesung: 2 }, 2: { ...basis, a: 4, b: 31, minus: false, loesung: 4 } },
+      // Tauschen ist in Klasse 2 bekannt: Beispiel nur in Stufe 1 (Entscheidung 94)
+      tausch: { 1: { ...basis, a: 2, b: 8, minus: false, loesung: 2 } },
       // 8 − 3 rechnet man auch ohne Karte; 11 − 3 geht über die 10, die Karte 8 + 3 = 11 hilft
       umkehr: { 1: mitKarte(basis, 11, 3, true, { a: 8, b: 3, minus: false }), 2: mitKarte(basis, 52, 25, true, { a: 27, b: 25, minus: false }) },
       // 5 + 6 aus 5 + 5, die erste Verdopplungsaufgabe über die 10; 30 + 19 aus 30 + 20

@@ -59,7 +59,7 @@ const BEISPIELE = {
   1: { punktefeld: [2, 3], plus: [3, 2] },
   2: { kern: [2, 3], tausch: [3, 2] },
   3: { nachbar: [3, 3], zwei: [4, 3] },
-  4: { mal: [3, 4], quadrat: [3, 3] },
+  // Stufe 4 ist „auswendig“: Vormachen zeigt nichts Neues, darum kein Beispiel (Entscheidung 94).
 };
 
 // Wie man a · b aus den Kernaufgaben ableitet (Stufen 3 und 4). Liefert die Form des Rechenwegs und seine Zahlen.
