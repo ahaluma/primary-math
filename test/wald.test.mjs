@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   arten, kanten, pruefen, wurzeln, sofort, front, hochstufen, zurueckstufen,
-  pruefziele, klassenstand, bewerteStation, stufeGekonnt, VORGRIFF, vorgaenger,
+  pruefziele, klassenstand, bewerteStation, stufeGekonnt, VORGRIFF, vorgaenger, sterne,
 } from '../src/hamburg.mjs';
 import { readFileSync } from 'node:fs';
 import { DATEI, mitTabellen } from '../werkzeug/tabellen.mjs';
@@ -98,4 +98,10 @@ test('Geteilt-Aufgaben erst nach Geteilt und Rest, Zahlenmauern ab Klasse 1, All
     assert.ok(vorfahren(n).has('teilen:1'), n);
   assert.equal(arten.mauern.stufen[0].klasse, 1);
   assert.equal(arten.brueche.stufen[0].klasse, 3);
+});
+
+test('Sterne: eine Klasse über der des Kindes ein Stern, höchstens drei (Entscheidung 105)', () => {
+  assert.deepEqual([1, 2, 3, 4].map((k) => sterne(k, 1)), [0, 1, 2, 3]);
+  assert.deepEqual([1, 2, 3, 4].map((k) => sterne(k, 3)), [0, 0, 0, 1]);
+  assert.equal(sterne(4, undefined), 0, 'ohne Klasse keine Sterne');
 });

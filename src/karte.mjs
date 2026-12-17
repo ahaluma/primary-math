@@ -3,7 +3,7 @@
 // hier anfangen) oder zu (noch nicht geöffnet). Ein Tipp auf einen Punkt zeigt, was in dem Knoten steckt.
 // Hier stehen nur Daten und Lage; gezeichnet wird in app/karte.mjs, die Texte macht der Katalog (karte.*).
 // Alles wird aus dem Lernstand nachgerechnet, nichts davon wird gespeichert.
-import { arten, kanten, LEITIDEEN, vorgaenger, front, knotenOffen, startklasse } from './hamburg.mjs';
+import { arten, kanten, LEITIDEEN, vorgaenger, front, knotenOffen, startklasse, sterne } from './hamburg.mjs';
 import { lernstand } from './datenmodell.mjs';
 
 // Maße der Karte in Einheiten der Zeichnung (viewBox). BAND: Höhe für die Überschrift „Klasse k“, ZEILE: Abstand
@@ -81,7 +81,7 @@ export function lage() {
  *   knoten   [{ art, name, leitidee, startklasse, x, y, stufen, gekonnt, zustand, naechste, fehlt, abKlasse, spielbar }]
  *            zustand: 'gekonnt' | 'offen' | 'zu'. Offen ist ein Knoten, wenn schon eine Stufe sitzt oder seine
  *            erste Stufe in der Front steht.
- *            naechste: { stufe, text, klasse, bereit } die erste nicht gekonnte Stufe (null, wenn alles gekonnt).
+ *            naechste: { stufe, text, klasse, sterne, bereit } die erste nicht gekonnte Stufe (null, wenn alles gekonnt).
  *            bereit heißt, sie steht in der Front und kann jetzt geübt werden.
  *            fehlt: [{ art, stufe }] was für die nächste Stufe noch gekonnt sein muss (direkte Voraussetzungen;
  *            sitzen die alle, die tieferen). abKlasse: Klasse, ab der ein zu Knoten aufgehen darf, wenn die Klasse
@@ -106,7 +106,8 @@ export function karte(kind, ereignisse, { spielbar = [] } = {}) {
     const gekonnt = Math.min(ls.stand.get(art) ?? 0, stufen.length), n = key(art, gekonnt + 1);
     const zustand = gekonnt === stufen.length ? 'gekonnt' : gekonnt > 0 || inFront.has(key(art, 1)) ? 'offen' : 'zu';
     const naechste = gekonnt < stufen.length
-      ? { stufe: gekonnt + 1, text: stufen[gekonnt].text, klasse: stufen[gekonnt].klasse, bereit: inFront.has(n) } : null;
+      ? { stufe: gekonnt + 1, text: stufen[gekonnt].text, klasse: stufen[gekonnt].klasse,
+        sterne: sterne(stufen[gekonnt].klasse, ls.klasse), bereit: inFront.has(n) } : null;
     const gesperrt = naechste && !naechste.bereit;
     return {
       art, name, leitidee, startklasse: startklasse(art), ...punkte.get(art), stufen: stufen.length, gekonnt, zustand, naechste,
