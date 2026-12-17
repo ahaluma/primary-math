@@ -72,8 +72,8 @@ test('Beziehungen: Schreibweise der Zeile, Rechenkarte in der Frage, Hilfebild e
   assert.deepEqual(u.bild, { typ: 'rechenkarte', a: 8, b: 5, minus: false, c: 13 });
   assert.equal(groessteZahl(u.bild), 13);
   assert.deepEqual(u.bildAlsHilfe, { typ: 'zwanzigerfeld', da: 8, weg: 5, leer: 7 }, '13 − 5: 8 blau, 5 durchgestrichen');
-  assert.equal(sage(u.anweisung), 'Rechne mit der Karte.', 'die Zeile ist die Umkehraufgabe, die Karte die bekannte Aufgabe');
-  assert.equal(sage(m.darstellung(karte('nachbar', 1, [6, '+', 7], [6, '+', 6])).anweisung), 'Rechne mit der Karte.');
+  assert.equal(sage(u.anweisung), 'Nutze die Umkehraufgabe.', 'die Zeile ist die Umkehraufgabe, die Karte die bekannte Aufgabe');
+  assert.equal(sage(m.darstellung(karte('nachbar', 1, [6, '+', 7], [6, '+', 6])).anweisung), 'Nutze die Hilfsaufgabe.');
   // Hilfsaufgabe bis 100: Rechenstrich mit dem Zehner der Karte, dann 1 zurück, beschriftet nur die erste Zahl
   const n = m.darstellung(karte('nachbar', 2, [47, '+', 19], [47, '+', 20]));
   assert.deepEqual(n.bildAlsHilfe, { typ: 'sprungstrich', start: 47, schritte: [20, -1], beschriftet: [47] });

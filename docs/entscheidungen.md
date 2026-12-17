@@ -660,6 +660,24 @@ Löschen, eigene Taste zum Abgeben, keine Auswahl (Entscheidung 60). Das alles w
       nicht benutzt.
     → [leitfaden.md](leitfaden.md)
 
+### Aufgabentexte klarer (17. Dezember 2026)
+
+Nach der Durchsicht der Aufgabentexte, mit dem Wunsch, möglichst die Wörter aus dem Schulheft zu verwenden.
+
+88. **Anweisungen wie im Schulheft, lange Zahlwörter sauber umbrochen.**
+    - Platzhalter: „Welche Zahl fehlt?“ statt „Ergänze die fehlende Zahl.“.
+    - Beziehungen: „Nutze die Umkehraufgabe.“ (Umkehr) und „Nutze die Hilfsaufgabe.“ (Nachbar) statt „Rechne mit der
+      Karte.“. Der alte Satz klang so, als sei die Karte selbst die Aufgabe. Die Karte zeigt die Umkehr- oder
+      Hilfsaufgabe, gerechnet wird die Zeile. Ersetzt den Satz aus Entscheidung 74. Das Problem von damals kommt nicht
+      zurück: Die Karte ist wirklich die Hilfsaufgabe der Nachbaraufgabe, und Umkehraufgaben gehören paarweise
+      zusammen (8 + 5 ist die Umkehraufgabe von 13 − 5 und umgekehrt).
+    - Die Prüfung der Anweisung (`DARSTELLUNG` in `src/stationen.mjs`, Leitfaden) kennt dafür das Verb „Nutze“ und
+      erlaubt statt des Verbs eine kurze Frage mit einem Fragewort aus `fragewoerter` („Welche“).
+    - Zahlwörter (Klasse 4) brachen am Handy mitten im Wort um (`overflow-wrap: anywhere`). Jetzt nennt der Katalog die
+      Stellen nach „tausend“, „hundert“ und „und“ (`umbruchTeile`), das Spiel setzt dort `<wbr>`. Das Wort selbst
+      bleibt zusammengeschrieben; `overflow-wrap` bleibt nur als Notlösung, falls ein Teil allein zu breit ist.
+    → [modell.md](modell.md)
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

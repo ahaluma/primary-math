@@ -25,6 +25,10 @@ function zahlwort(n) {
   const t = Math.floor(n / 1000), r = n % 1000;
   return (t ? vorTausend(t) + 'tausend' : '') + (r ? unter1000(r) : '');
 }
+// Lange Zahlwörter dürfen am Handy nur nach „tausend“, „hundert“ und „und“ umbrechen, nie mitten im Wort:
+// 'dreihundertvierzigtausendfünfhundert' → ['dreihundert', 'vierzigtausend', 'fünfhundert']. „hundert“ steht vor
+// „und“, damit h-und-ert nicht zerteilt wird. Am Ende des Worts gibt es keinen Umbruch.
+const umbruchTeile = (wort) => wort.split(/(?<=tausend|hundert|(?<!h)und)(?!$)/);
 
 const NAME = { E: 'Einer', Z: 'Zehner', H: 'Hunderter', T: 'Tausender', ZT: 'Zehntausender', HT: 'Hunderttausender' };
 // Stellenschreibweise wie im Schulbuch: Ziffer und Kürzel zusammen, Lücke nur zwischen den Stellen (4H 0Z 7E).
@@ -53,7 +57,7 @@ function vorlesen(text) {
 }
 
 export const de = {
-  sprache: 'de', sprachcode: 'de-DE', zahl, zahlwort, vorlesen,
+  sprache: 'de', sprachcode: 'de-DE', zahl, zahlwort, umbruchTeile, vorlesen,
   texte: {
     // Allgemein
     'stelle.kurz': ({ k }) => k,
@@ -235,8 +239,8 @@ export const de = {
     // Tausch-, Umkehr-, Nachbaraufgaben (Entscheidung 73). Die bekannte Aufgabe steht auf der Rechenkarte (karte).
     'beziehungen.anweisung.tausch': () => 'Ergänze die Tauschaufgabe.',
     // Die Zeile ist die Umkehr- oder Nachbaraufgabe, die Karte die bekannte Aufgabe (Entscheidung 74)
-    'beziehungen.anweisung.umkehr': () => 'Rechne mit der Karte.',
-    'beziehungen.anweisung.nachbar': () => 'Rechne mit der Karte.',
+    'beziehungen.anweisung.umkehr': () => 'Nutze die Umkehraufgabe.',
+    'beziehungen.anweisung.nachbar': () => 'Nutze die Hilfsaufgabe.',
     'beziehungen.weg.tausch.1': () => 'Bei Plus darfst du die Zahlen tauschen. Das Ergebnis bleibt gleich.',
     'beziehungen.weg.tausch.2': ({ a, b, summe }) => `Beide Seiten sind ${summe}: ${a} + ${b} = ${b} + ?`,
     'beziehungen.weg.tausch.3': ({ a, b }) => `${a} + ${b} = ${b} + ${a}`,
@@ -260,7 +264,7 @@ export const de = {
       : `Prüfe die Richtung: Das Ergebnis wird ${groesser ? 'größer' : 'kleiner'} als auf der Karte.`),
 
     // Gleichungen mit Platzhaltern (Entscheidung 75). In der Zeile fehlt eine Zahl, nicht das Ergebnis.
-    'platzhalter.anweisung': () => 'Ergänze die fehlende Zahl.',
+    'platzhalter.anweisung': () => 'Welche Zahl fehlt?',
     // Ergänzen: von u bis o, über den Zehner in zwei Schritten (7 → 10 → 13)
     'platzhalter.weg.plus.1': ({ a, c }) => `Wie viel fehlt von ${zahl(a)} bis ${zahl(c)}? Ergänze.`,
     'platzhalter.weg.minus_weg.1': ({ a, c }) => `Wie viel kommt weg? Ergänze von ${zahl(c)} bis ${zahl(a)}.`,

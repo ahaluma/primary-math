@@ -205,6 +205,16 @@ test('Zahlen: Helfer und Beispiel', () => {
   assert.equal(beispiel(m, 5, 'zahlwort').schritte.at(2), '2000 + 0 = 2000');
 });
 
+test('Sprache: lange Zahlwörter brechen nur nach tausend, hundert und und um', () => {
+  assert.deepEqual(de.umbruchTeile('dreihundertvierzigtausendfünfhundert'), ['dreihundert', 'vierzigtausend', 'fünfhundert']);
+  assert.deepEqual(de.umbruchTeile('neunhundertneunundneunzigtausendneunhundertneunundneunzig'),
+    ['neunhundert', 'neunund', 'neunzigtausend', 'neunhundert', 'neunund', 'neunzig']);
+  assert.deepEqual(de.umbruchTeile('einhundert'), ['einhundert'], 'nicht h-und-ert, kein Umbruch am Ende');
+  assert.deepEqual(de.umbruchTeile('siebzehn'), ['siebzehn']);
+  for (const n of [1, 21, 101, 1001, 21000, 340500, 727727, 999999])
+    assert.equal(de.umbruchTeile(de.zahlwort(n)).join(''), de.zahlwort(n), `zusammen wieder ${n}`);
+});
+
 test('Sprache: deutscher Katalog, Zahlen und Zahlwörter', () => {
   assert.deepEqual([5, 1000, 9999, 10000, 340500, 1000000].map(de.zahl), ['5', '1000', '9999', '10 000', '340 500', '1 000 000']);
   const w = { 1: 'eins', 11: 'elf', 21: 'einundzwanzig', 101: 'einhunderteins', 1001: 'eintausendeins', 17: 'siebzehn',
