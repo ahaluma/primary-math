@@ -908,6 +908,24 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
      - Muster und Folgen baut eine Aufgabe zu einer gewünschten Lösung jetzt gezielt (Start verschieben) statt bis zu
        3000-mal zu raten. Die Tests liefen dadurch minutenlang.
 
+104. **Auswahl nur, wo die Antwort keine Zahl ist** (17. Dezember 2026). Ändert 60 und ergänzt 38. → [leitfaden.md](leitfaden.md),
+     [modell.md](modell.md)
+     - Warum: Manche Inhalte des Bildungsplans haben keine Zahl als Antwort: Bruchteile vergleichen, Formenmuster
+       fortsetzen, „Kann das stimmen?“, Messen und Schätzen. Mit dem Ziffernblock allein fehlten sie dauerhaft. Die
+       Sorge aus 60 bleibt richtig: Knöpfe laden zum Raten ein. Darum gilt die Auswahl nur für diese Fälle, und alles
+       mit einer Zahl als Antwort wird weiter getippt. Vergleichen von ganzen Zahlen bleibt Ordnen mit getippter
+       Antwort (38), weil es dort eine Zahl zu tippen gibt.
+     - Gegen das Raten: höchstens vier Knöpfe, die Wahl steht erst im Feld und zählt erst mit ✓. Ein falscher Knopf
+       ist ein Fehlversuch wie eine falsche Zahl, mit Hilfen und gezieltem Satz. Schnelle Fehlversuche gelten wie
+       überall als geraten und nicht als Denkfehler. Wo es nur zwei Knöpfe gibt, ist die Station gemischt mit
+       getippten Varianten.
+     - Geprüft in `pruefeDarstellung`: Auswahl hat zwei bis vier Knöpfe (`DARSTELLUNG.maxOptionen`), keiner hat eine
+       Zahl als Wert, die Lösung ist einer davon, und es gibt genau ein Feld.
+     - Das Modul liefert `eingabe: { art: 'auswahl', felder: ['wahl'], optionen: [{ wert, text }] }`; das Spiel
+       zeigt die Knöpfe statt des Ziffernblocks.
+     - Erste Anwendung: Brüche bei Größen S3 bekommt die Variante `vergleichen` (¾ ☐ ⁷⁄₁₀ mit < oder >). Beide
+       Bruchteile werden als Teil von 1 m = 100 cm gerechnet. Denkfehler: nur die Nenner verglichen.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

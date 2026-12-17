@@ -683,7 +683,7 @@ Rechenzeile, die Gewichte der Balkenwaage im Bild `waage`.
 | | S3 (K4) | einheiten, mitternacht | 3 Tage = ☐ h; von 22 Uhr bis 3 Uhr = ☐ h |
 | Brüche bei Größen | S1 (K3) | haelfte, viertel | ½ von 18 = ☐; ¾ von 20 = ☐ |
 | | S2 (K4) | groessen | ¾ von 1 h = ☐ min, ebenso 1 kg, 1 m, 1 l |
-| | S3 (K4) | zehntel, von_zahl | ³⁄₁₀ von 1 m = ☐ cm; ³⁄₁₀ von 50 = ☐ |
+| | S3 (K4) | vergleichen, zehntel, von_zahl | ¾ ☐ ⁷⁄₁₀ mit Auswahl < oder > (Entscheidung 104); ³⁄₁₀ von 1 m = ☐ cm; ³⁄₁₀ von 50 = ☐ |
 
 ## Datenformat und Algorithmen
 

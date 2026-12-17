@@ -50,6 +50,12 @@ const bruch = (z, nn, n, g = null, k = null) => { const f = g ? KLEIN[g] : 1, we
     fehler: z > 1 ? [['nur_ein_teil', wert / nn]] : [['mal_statt_geteilt', wert * nn]] }; };
 const fuellen = (liter, glas) => ({ form: 'fuellen', zeile: [N(liter), E('l', liter), GETEILT, N(glas), E('ml'), GL, F()], loesung: (liter * 1000) / glas,
   p: { liter, ml: liter * 1000, glas }, fehler: [] });
+// Bruchteile vergleichen (Entscheidung 104): ¾ ☐ ⁷⁄₁₀, getippt wird < oder >. Beide als Teil von 1 m = 100 cm.
+const vergleich = (z1, n1, z2, n2) => { const c1 = (100 * z1) / n1, c2 = (100 * z2) / n2, l = c1 < c2 ? '<' : '>';
+  return { form: 'vergleich', zeile: [{ zeichen: meldung('groessen.bruchzahl', { z: z1, nn: n1 }) }, F('wahl'), { zeichen: meldung('groessen.bruchzahl', { z: z2, nn: n2 }) }],
+    loesung: l, p: { z1, n1, z2, n2, c1, c2 }, felder: ['wahl'], auswahl: true,
+    // Wer nur die Nenner vergleicht, hält ¼ für kleiner als ¹⁄₁₀
+    fehler: n1 !== n2 ? [['nenner_verglichen', n1 < n2 ? '<' : '>']] : [] }; };
 const waage = (a, b, c) => ({ form: 'waage', zeile: [N(a), OP['+'], N(b), GL, N(c), OP['+'], F()], loesung: a + b - c, p: { a, b, c, s: a + b },
   bild: { typ: 'waage', links: [a, b], rechts: [c, '?'] }, fehler: [['nur_eine_seite', a + b]] });
 
@@ -116,6 +122,9 @@ const ARTEN = {
       groessen: () => [[1, 2], [1, 4], [3, 4]].flatMap(([z, nn]) => [bruch(z, nn, 1, 'h', 'min'), bruch(z, nn, 1, 'kg', 'g'), bruch(z, nn, 1, 'm', 'cm'),
         bruch(z, nn, 2, 'h', 'min'), bruch(z, nn, 2, 'kg', 'g'), bruch(z, nn, 1, 'l', 'ml')]) } },
     { klasse: 4, max: 1000, varianten: {
+      vergleichen: () => { const B = [[1, 2], [1, 4], [3, 4], ...von(1, 9).map((z) => [z, 10])], l = [];
+        for (const [z1, n1] of B) for (const [z2, n2] of B) if (z1 * n2 !== z2 * n1 && !(n1 === 10 && n2 === 10)) l.push(vergleich(z1, n1, z2, n2));
+        return l; },
       zehntel: () => von(1, 9).flatMap((z) => [bruch(z, 10, 1, 'm', 'cm'), bruch(z, 10, 1, 'kg', 'g'), bruch(z, 10, 1, 'l', 'ml')]),
       von_zahl: () => von(2, 9).flatMap((z) => von(20, 500, 10).map((w) => bruch(z, 10, w))) } },
   ],
@@ -140,7 +149,7 @@ function baue(art) {
       const k = `${stufe} ${variante}`;
       if (!cache.has(k)) {
         const liste = ARTEN[art][stufe - 1].varianten[variante]().map((a) => ({ ...a, art, stufe, variante }))
-          .filter((a) => [a.loesung].flat().every((n) => Number.isInteger(n) && n >= 0) && [a.loesung].flat()[0] >= 1);
+          .filter((a) => a.auswahl || ([a.loesung].flat().every((n) => Number.isInteger(n) && n >= 0) && [a.loesung].flat()[0] >= 1));
         const gut = liste.filter((a) => hilfe1Ok(modul, a));
         // Beispiel nur, wo es etwas zeigt (Entscheidung 94): Rechnen mit gleichen Einheiten braucht keins.
         const b = gut[0].form === 'rechnen' ? null : gut[0];
@@ -160,6 +169,7 @@ function baue(art) {
       return passend ? z.wahl(passend) : null;
     },
     istRichtig(a, antwort) {
+      if (a.auswahl) return antwort === a.loesung;
       const werte = [antwort].flat().map(zahl), l = [a.loesung].flat();
       return werte.length === l.length && werte.every((w, i) => w === l[i]);
     },
@@ -171,6 +181,7 @@ function baue(art) {
     },
     fehler(a) {
       const h = (id) => meldung(`groessen.fehler.${id}`), l = schluessel(a.loesung);
+      if (a.auswahl) return a.fehler.filter(([, w]) => w !== a.loesung).map(([fa, w]) => ({ art: fa, wert: w, trifft: (y) => y === w, hinweis: h(fa) }));
       return a.fehler.filter(([, w]) => [w].flat().every((n) => Number.isInteger(n) && n >= 0) && schluessel(w) !== l)
         .map(([fa, w]) => ({ art: fa, wert: w, trifft: (y) => schluessel([y].flat().map(zahl)) === schluessel(w), hinweis: h(fa) }));
     },
@@ -179,9 +190,11 @@ function baue(art) {
     einfachste(stufe, variante) { return this._alle(stufe, variante).beispiel ?? null; },
     text(a) { return kennung(a); },
     darstellung(a) {
-      const anweisung = { rechnen: 'rechnen', dauer: 'dauer', bruch: 'bruch', fuellen: 'fuellen', waage: 'waage' }[a.form] ?? 'umrechnen';
-      return { anweisung: meldung(`groessen.anweisung.${anweisung}`), zeile: a.zeile, bild: a.bild ?? null, bildAlsHilfe: null,
-        eingabe: { art: 'ziffern', felder: a.felder ?? ['zahl'] } };
+      const anweisung = { rechnen: 'rechnen', dauer: 'dauer', bruch: 'bruch', fuellen: 'fuellen', waage: 'waage', vergleich: 'vergleich' }[a.form] ?? 'umrechnen';
+      const eingabe = a.auswahl
+        ? { art: 'auswahl', felder: ['wahl'], optionen: ['<', '>'].map((w) => ({ wert: w, text: meldung(`zeichen.${w === '<' ? 'kleiner' : 'groesser'}`) })) }
+        : { art: 'ziffern', felder: a.felder ?? ['zahl'] };
+      return { anweisung: meldung(`groessen.anweisung.${anweisung}`), zeile: a.zeile, bild: a.bild ?? null, bildAlsHilfe: null, eingabe };
     },
   };
   return modul;

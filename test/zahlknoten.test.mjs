@@ -284,5 +284,28 @@ test('Größen: umrechnen, Komma, Dauer über Mitternacht, Bruchteile, Balkenwaa
   assert.deepEqual([w.loesung, f(mas, w)], [6, { nur_eine_seite: 8 }]);
   // Jede Aufgabe bleibt im Zahlenraum ihrer Stufe
   for (const m of [lae, mas, hm, ko, zsp, br]) for (let seed = 1; seed <= 5; seed++) for (let st = 1; st <= m.stufen.length; st++)
-    for (const a of station(m, zufall(seed), st)) for (const n of [a.loesung].flat()) assert(n >= 0 && n <= m.stufen[st - 1].max, `${m.art} ${m.text(a)}`);
+    for (const a of station(m, zufall(seed), st)) for (const n of [a.loesung].flat().filter(Number.isInteger)) assert(n >= 0 && n <= m.stufen[st - 1].max, `${m.art} ${m.text(a)}`);
+});
+
+// Auswahl (Entscheidung 104): nur, wo die Antwort keine Zahl ist
+import { pruefeDarstellung } from '../src/stationen.mjs';
+
+test('Bruchteile vergleichen: Auswahl mit < und >, nie mit Zahlen', () => {
+  const a = br.aufgabe(zufall(1), '>', 3, 'vergleichen');
+  const d = br.darstellung(a);
+  assert.equal(d.eingabe.art, 'auswahl');
+  assert.deepEqual(d.eingabe.optionen.map((o) => sage(o.text)), ['<', '>']);
+  assert(br.istRichtig(a, '>') && !br.istRichtig(a, '<'));
+  const b = br.aufgabe(zufall(2), '<', 3, 'vergleichen');
+  const v = { ...b, ...{ zeile: b.zeile } };
+  assert.deepEqual(pruefeDarstellung(br, v), []);
+  // ¼ und ¹⁄₁₀: wer nur die Nenner vergleicht, sagt <
+  const nenner = br._alle(3, 'vergleichen').liste.find((x) => x.p.z1 === 1 && x.p.n1 === 4 && x.p.z2 === 1 && x.p.n2 === 10);
+  assert.equal(nenner.loesung, '>');
+  assert.deepEqual(br.fehler(nenner).map((f) => [f.art, f.wert]), [['nenner_verglichen', '<']]);
+  assert.deepEqual(br.rechenweg(nenner).map((m) => sage(m)), ['Nimm von beiden den Teil von 1 m = 100 cm.',
+    '¼ von 100 cm = 25 cm. ¹⁄₁₀ von 100 cm = ?', '25 cm > 10 cm, also >']);
+  // Eine Auswahl mit einer Zahl als Antwort fällt durch
+  const falsch = { ...br, darstellung: (x) => ({ ...br.darstellung(x), eingabe: { art: 'auswahl', felder: ['wahl'], optionen: [{ wert: '3', text: 'drei' }, { wert: '>', text: '>' }] } }) };
+  assert(pruefeDarstellung(falsch, a).includes('Auswahl mit einer Zahl als Antwort'));
 });

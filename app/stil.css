@@ -119,6 +119,8 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
 .werkzeuge { display: flex; gap: 8px; }
 .werkzeuge button { flex: 1; padding: 10px; border: 2px solid var(--rand); border-radius: 12px; background: #fff; font-weight: 600; }
 .werkzeuge button:last-child { flex: 0 0 56px; }
+.auswahl { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; flex: none; }
+.taste.gewaehlt { background: #fff4d6; outline: 3px solid var(--gruen); }
 .block { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .taste { height: 60px; border: none; border-radius: 14px; background: #fff; font-size: 1.7rem; font-weight: 700; box-shadow: 0 3px 0 var(--rand); }
 .taste:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--rand); }
