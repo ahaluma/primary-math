@@ -104,6 +104,8 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
 .mauer .reihe { display: flex; }
 .mauer .stein { width: 64px; height: 44px; display: grid; place-items: center; background: #fff; border: 2px solid var(--rand); margin: -1px; font-size: 1.4rem; font-weight: 700; }
 .mauer .stein.luecke { background: #fff4d6; color: var(--rot); }
+.paeckchen { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 1.4rem; font-weight: 700; color: #555; }
+.paeckchen .zeile { gap: 8px; }
 .zahlenstrahl path.pfeil { fill: var(--rot); }
 
 /* Werkzeuge und Ziffernblock */

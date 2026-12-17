@@ -26,6 +26,7 @@
     "teilbarkeit": "node beispiele/teilbarkeit-zeigen.mjs",
     "schriftlich": "node beispiele/schriftlich-zeigen.mjs",
     "zahlenstrahl": "node beispiele/zahlenstrahl-zeigen.mjs",
-    "mauern": "node beispiele/mauern-zeigen.mjs"
+    "mauern": "node beispiele/mauern-zeigen.mjs",
+    "muster": "node beispiele/muster-zeigen.mjs"
   }
 }

@@ -871,6 +871,19 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
      - Rechendreiecke aus dem Namen der Art kommen später mit einem eigenen Bild.
      - Denkfehler: nach oben minus statt plus, nach unten plus statt minus.
 
+102. **Muster und Folgen ist der zwanzigste Knoten** (17. Dezember 2026). → [modell.md](modell.md),
+     [leitfaden.md](leitfaden.md)
+     - S1 (K1): Statt Formen wiederholen sich Zahlen (1, 2, 1, 2, 1 → 2; 1, 2, 3, 1, 2 → 3). Formenmuster brauchen
+       Bilder von Formen und eine Auswahl als Eingabe und kommen damit.
+     - S2 (K1): strukturierte Päckchen bis 20. Neuer Bildtyp `paeckchen`: die ersten drei Aufgaben ausgerechnet
+       untereinander, die vierte in der Rechenzeile. Hilfe 2 zeigt, wie sich die Ergebnisse ändern.
+     - S3 (K2): Folgen bis 100 mit gleichem Schritt, vorwärts und rückwärts. S4 (K3): bis 1000, abwechselnde
+       Schritte (+ 3, + 5) und wachsende (+ 1, + 2, + 3). S5 (K4): mal 2 oder mal 10 und große Schritte wie 250 oder
+       25 000. Die Gleichheit von Termen aus dem Text von S5 bleibt offen.
+     - Die Folge steht auf fünf Zahlkarten, gefragt ist die sechste Zahl.
+     - Denkfehler: im Päckchen das letzte Ergebnis abgeschrieben, in die falsche Richtung gerechnet, den letzten
+       Schritt wiederholt statt die Regel fortzusetzen, plus statt mal.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

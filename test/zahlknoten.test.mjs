@@ -214,3 +214,21 @@ test('Zahlenmauern: Steine addieren nach oben, rückwärts nach unten, Reihe fü
   // Klasse 1 bleibt bis 20, oben steht nie mehr als der Zahlenraum
   for (let seed = 1; seed <= 20; seed++) for (const a of station(mm, zufall(seed), 1)) assert(mauer(a.unten).at(-1)[0] <= 20, mm.text(a));
 });
+
+// Muster und Folgen (Entscheidung 102)
+import { musterModul as mu } from '../src/knoten/muster.mjs';
+
+test('Muster und Folgen: Wiederholung, Päckchen, gleiche, abwechselnde, wachsende Schritte, mal', () => {
+  assert(SPIELBAR.includes('muster'));
+  const b = (st, v) => mu.einfachste(st, v);
+  assert.deepEqual([b(1, 'abc').loesung, b(2, 'plus').loesung, b(3, 'minus').loesung, b(4, 'wachsend').loesung, b(5, 'mal').loesung], [3, 9, 25, 16, 100000]);
+  assert.deepEqual(mu.darstellung(b(4, 'abwechselnd')).bild, { typ: 'zahlkarten', zahlen: [10, 11, 21, 22, 32] });
+  assert.deepEqual(mu.darstellung(b(2, 'plus')).bild.zeilen, [[1, '+', 5, 6], [2, '+', 5, 7], [3, '+', 5, 8]]);
+  const f = (x) => Object.fromEntries(mu.fehler(x).map((y) => [y.art, y.wert]));
+  assert.deepEqual(f(b(2, 'plus')), { abgeschrieben: 8 });
+  assert.deepEqual(f(b(4, 'wachsend')), { gleicher_schritt: 15 });
+  assert.deepEqual(f(b(5, 'mal')), { plus_statt_mal: 19000 });
+  // Klasse 1 bleibt bis 20, jede Folge im Zahlenraum ihrer Stufe
+  for (let seed = 1; seed <= 20; seed++) for (let st = 1; st <= 5; st++) for (const a of station(mu, zufall(seed), st))
+    assert(a.loesung >= 0 && a.loesung <= mu.stufen[st - 1].max, mu.text(a));
+});
