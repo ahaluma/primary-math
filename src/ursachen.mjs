@@ -73,6 +73,9 @@ export const ZUORDNUNG = {
   teilen: {
     '*': { nullen: 'null_platzhalter' },
   },
+  grosseseins: {
+    '*': { nullen: 'null_platzhalter' },
+  },
 };
 
 // Die Ursache eines erkannten Denkfehlers. Ohne Eintrag ist es 'art.fehler', eine Ursache nur für diese Art.

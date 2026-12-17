@@ -9,6 +9,7 @@ import { platzhalterModul } from './knoten/platzhalter.mjs';
 import { verdoppelnModul } from './knoten/verdoppeln.mjs';
 import { einmaleinsModul } from './knoten/einmaleins.mjs';
 import { teilenModul } from './knoten/teilen.mjs';
+import { grosseseinsModul } from './knoten/grosseseins.mjs';
 
-export const MODULE = { zahlen: zahlenModul, zerlegen: zerlegenModul, plusminus: plusminusModul, beziehungen: beziehungenModul, platzhalter: platzhalterModul, verdoppeln: verdoppelnModul, einmaleins: einmaleinsModul, teilen: teilenModul };
+export const MODULE = { zahlen: zahlenModul, zerlegen: zerlegenModul, plusminus: plusminusModul, beziehungen: beziehungenModul, platzhalter: platzhalterModul, verdoppeln: verdoppelnModul, einmaleins: einmaleinsModul, teilen: teilenModul, grosseseins: grosseseinsModul };
 export const SPIELBAR = Object.keys(MODULE);
