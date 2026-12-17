@@ -685,6 +685,20 @@ Rechenzeile, die Gewichte der Balkenwaage im Bild `waage`.
 | | S2 (K4) | groessen | ¾ von 1 h = ☐ min, ebenso 1 kg, 1 m, 1 l |
 | | S3 (K4) | vergleichen, zehntel, von_zahl | ¾ ☐ ⁷⁄₁₀ mit Auswahl < oder > (Entscheidung 104); ³⁄₁₀ von 1 m = ☐ cm; ³⁄₁₀ von 50 = ☐ |
 
+### Siebenundzwanzigster und achtundzwanzigster Knoten: Geld und Uhr
+
+Gebaut in `src/knoten/groessen.mjs` (Entscheidung 106), mit den Bildern `muenzen` und `uhr`.
+
+| Art | Stufe (Klasse) | Varianten | Aufgaben |
+| --- | --- | --- | --- |
+| Geld | S1 (K1) | zaehlen, wechseln | Scheine und Münzen bis 20 € zählen; 10 = 5 + ☐ |
+| | S2 (K2) | cent, euro_cent | Cent bis 100 zählen; ☐ € ☐ ct |
+| | S3 (K2) | euro, cent | 20 € − 13 € = ☐; 100 ct − 65 ct = ☐ |
+| | S4 (K3) | in_ct, gemischt, in_euro | 4 € = ☐ ct; 3 € 45 ct = ☐ ct; 700 ct = ☐ € |
+| Uhr und Zeitpunkte | S1 (K1) | voll, spaeter | ☐ Uhr; 2 Stunden später: ☐ Uhr |
+| | S2 (K2) | halb, viertel | ☐ : ☐ bei 3:30, 3:15, 3:45 |
+| | S3 (K2) | fuenf, minute | ☐ : ☐ bei 7:20, 7:23 |
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.

@@ -59,8 +59,83 @@ const vergleich = (z1, n1, z2, n2) => { const c1 = (100 * z1) / n1, c2 = (100 * 
 const waage = (a, b, c) => ({ form: 'waage', zeile: [N(a), OP['+'], N(b), GL, N(c), OP['+'], F()], loesung: a + b - c, p: { a, b, c, s: a + b },
   bild: { typ: 'waage', links: [a, b], rechts: [c, '?'] }, fehler: [['nur_eine_seite', a + b]] });
 
-// ---------- die sechs Arten ----------
+// ---------- Geld (Entscheidung 106) ----------
+// Stücke in Cent. Die Reihenfolge im Bild ist gemischt, aber fest (aus den Stücken selbst), damit dieselbe Aufgabe
+// immer gleich aussieht und das Kind nicht nur von links nach rechts zählt.
+const mischeFest = (xs) => { let s = xs.reduce((a, x, i) => a * 31 + x + i, 7) % 2147483647;
+  return xs.map((x) => { s = (s * 48271) % 2147483647; return [s, x]; }).sort((p, q) => p[0] - q[0]).map((p) => p[1]); };
+// Alle Mengen aus den Stücken, je Stück höchstens bis[i]-mal, mit min bis max Stücken
+function mengen(stuecke, bis, min, max) {
+  const l = [], rek = (i, auswahl) => {
+    if (i === stuecke.length) { if (auswahl.length >= min && auswahl.length <= max) l.push(auswahl); return; }
+    for (let k = 0; k <= bis[i]; k++) rek(i + 1, [...auswahl, ...Array(k).fill(stuecke[i])]);
+  };
+  rek(0, []);
+  return l;
+}
+const geldBild = (stuecke) => ({ typ: 'muenzen', stuecke: mischeFest(stuecke) });
+const inEuro = (stuecke) => stuecke.map((c) => c / 100);
+// Zählen: das Bild zeigt Scheine und Münzen, die Summe kommt ins Feld. In Euro (alles volle Euro) oder in Cent.
+const zaehlen = (stuecke, e) => { const werte = e === '€' ? inEuro(stuecke) : stuecke, s = werte.reduce((a, b) => a + b, 0);
+  return { form: 'zaehlen', zeile: [F(), E(e)], loesung: s, bild: geldBild(stuecke), p: { werte: [...werte].sort((a, b) => b - a), e, stueck: werte.length },
+    fehler: [['stuecke_gezaehlt', werte.length]] }; };
+// Euro und Cent zusammen: zwei Felder
+const zaehlenEuroCent = (stuecke) => { const s = stuecke.reduce((a, b) => a + b, 0), eu = stuecke.filter((c) => c >= 100), ct = stuecke.filter((c) => c < 100);
+  return { form: 'eurocent', zeile: [F(), E('€'), F('rest'), E('ct')], loesung: [Math.floor(s / 100), s % 100], felder: ['zahl', 'rest'], bild: geldBild(stuecke),
+    p: { euro: inEuro(eu).sort((a, b) => b - a), cent: ct.sort((a, b) => b - a), e: Math.floor(s / 100), c: s % 100 },
+    fehler: [['stuecke_gezaehlt', [eu.length, ct.length]]] }; };
+// Wechseln: 10 € = 5 € + 2 € + ☐ €
+const wechseln = (ganz, teile) => { const r = ganz - teile.reduce((a, b) => a + b, 0);
+  return { form: 'wechseln', zeile: [N(ganz), GL, ...teile.flatMap((t, i) => [...(i ? [OP['+']] : []), N(t)]), OP['+'], F()], loesung: r,
+    p: { ganz, teile, summe: ganz - r }, bild: geldBild([ganz * 100]), fehler: [] }; };
+// Rückgeld: Das Bild zeigt, womit bezahlt wird; gerechnet wird Bezahlt minus Preis.
+const rueckgeld = (bezahlt, preis, e) => ({ form: 'rueckgeld', zeile: [N(bezahlt), E(e), OP['−'], N(preis), E(e), GL, F()], loesung: bezahlt - preis,
+  p: { bezahlt, preis, e }, bild: geldBild([e === '€' ? bezahlt * 100 : bezahlt]), fehler: [['preis_statt_rueckgeld', preis]] });
+
+// ---------- Uhr (Entscheidung 106) ----------
+// Das Bild zeigt eine Uhr mit Zeigern, die Uhrzeit wird getippt: volle Stunde als „☐ Uhr“, sonst „☐ : ☐“. Eine Uhr
+// mit Zeigern unterscheidet nicht Vormittag und Nachmittag: 3 und 15 sind beide richtig.
+const uhrBild = (h, m) => ({ typ: 'uhr', stunde: h, minute: m });
+const naechste = (h) => (h % 12) + 1;
+const uhrVoll = (h) => ({ form: 'voll', zeile: [F(), E('uhr')], loesung: h, bild: uhrBild(h, 0), p: { h }, uhr: true,
+  fehler: [['zeiger_vertauscht', 12]] });
+const uhrSpaeter = (h, d) => ({ form: 'spaeter', zeile: [{ zeichen: meldung('groessen.spaeter', { d }) }, F(), E('uhr')], loesung: ((h + d - 1) % 12) + 1, bild: uhrBild(h, 0),
+  p: { h, d }, uhr: true, fehler: [['frueher_statt_spaeter', ((h - d + 11) % 12) + 1]] });
+const uhrZeit = (h, m) => ({ form: m % 5 ? 'minute' : 'fuenf', zeile: [F(), { zeichen: meldung('zeichen.doppelpunkt') }, F('minute')], loesung: [h, m], felder: ['zahl', 'minute'],
+  bild: uhrBild(h, m), p: { h, m, k: Math.floor(m / 5), r: m % 5, k5: Math.floor(m / 5) * 5 }, uhr: true,
+  fehler: [...(m >= 30 ? [['stunde_zu_weit', [naechste(h), m]]] : []), ...(m % 5 === 0 && m > 0 ? [['zeiger_vertauscht', [m / 5, h * 5 % 60]]] : []), ['nur_zahl_abgelesen', [h, Math.floor(m / 5)]]] });
+
+// ---------- die Arten ----------
 const ARTEN = {
+  geld: [
+    { klasse: 1, max: 20, varianten: {
+      zaehlen: () => mengen([1000, 500, 200, 100], [1, 2, 3, 3], 2, 5).filter((s) => s.reduce((a, b) => a + b, 0) <= 2000).map((s) => zaehlen(s, '€')),
+      // Höchstens zwei Teile, sonst passt die Zeile nicht in eine Reihe
+      wechseln: () => [[10, [5]], [10, [2, 2]], [10, [5, 2]], [10, [5, 1]], [10, [2, 1]], [20, [10]], [20, [10, 5]], [20, [10, 2]], [20, [5, 5]], [20, [10, 1]],
+        [5, [2]], [5, [2, 2]], [5, [1, 1]], [5, [2, 1]], [2, [1]], [20, [5, 2]], [10, [2]], [20, [5]]].map(([g, t]) => wechseln(g, t)) } },
+    { klasse: 2, max: 100, varianten: {
+      cent: () => mengen([50, 20, 10, 5, 2, 1], [1, 2, 2, 1, 2, 2], 3, 6).filter((s) => s.reduce((a, b) => a + b, 0) <= 100).map((s) => zaehlen(s, 'ct')),
+      euro_cent: () => mengen([1000, 500, 200, 100, 50, 20, 10, 5, 2, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 3, 5)
+        .filter((s) => s.some((c) => c >= 100) && s.some((c) => c < 100) && s.reduce((a, b) => a + b, 0) <= 10000).map(zaehlenEuroCent) } },
+    { klasse: 2, max: 100, varianten: {
+      euro: () => [10, 20, 50].flatMap((b) => von(1, b - 1).filter((p) => b - p > 0 && (b === 50 ? p >= 21 : true)).map((p) => rueckgeld(b, p, '€'))),
+      cent: () => von(5, 95, 5).map((p) => rueckgeld(100, p, 'ct')) } },
+    { klasse: 3, max: 100000, varianten: {
+      in_ct: () => [...von(2, 9), ...von(10, 90, 10), ...von(100, 900, 100)].map((n) => mal('€', 'ct', 100, n)),
+      gemischt: () => von(1, 20).flatMap((n) => [5, 10, 25, 30, 45, 50, 75, 90, 99].map((r) => gemischt('€', 'ct', 100, n, r))),
+      in_euro: () => [...von(2, 9), ...von(10, 90, 10), ...von(100, 900, 100)].map((q) => geteilt('€', 'ct', 100, q)) } },
+  ],
+  uhr: [
+    { klasse: 1, max: 12, varianten: {
+      voll: () => von(1, 12).map(uhrVoll),
+      spaeter: () => von(1, 12).flatMap((h) => [1, 2, 3].map((d) => uhrSpaeter(h, d))) } },
+    { klasse: 2, max: 60, varianten: {
+      halb: () => von(1, 12).map((h) => uhrZeit(h, 30)),
+      viertel: () => von(1, 12).flatMap((h) => [uhrZeit(h, 15), uhrZeit(h, 45)]) } },
+    { klasse: 2, max: 60, varianten: {
+      fuenf: () => von(1, 12).flatMap((h) => [5, 10, 20, 25, 35, 40, 50, 55].map((m) => uhrZeit(h, m))),
+      minute: () => von(1, 12).flatMap((h) => von(1, 59).filter((m) => m % 5).map((m) => uhrZeit(h, m))) } },
+  ],
   laengen: [
     { klasse: 1, max: 20, varianten: {
       plus: () => von(2, 12).flatMap((a) => von(2, 8).filter((b) => a + b <= 20).map((b) => rechnen('m', a, '+', b))),
@@ -130,7 +205,7 @@ const ARTEN = {
   ],
 };
 const schluessel = (l) => [l].flat().join(',');
-const kennung = (a) => `${a.form} ${JSON.stringify(a.zeile.map((t) => t.zahl ?? t.zeichen?.werte ?? null))}`;
+const kennung = (a) => `${a.form} ${JSON.stringify(a.zeile.map((t) => t.zahl ?? t.zeichen?.werte ?? null))}${a.bild ? ` ${JSON.stringify(a.bild)}` : ''}`;
 
 // Hilfe 1 darf keine Zahl der Lösung nennen (außer 1, 10, 100, 1000): solche Aufgaben fallen weg.
 function hilfe1Ok(modul, a) {
@@ -170,12 +245,15 @@ function baue(art) {
     },
     istRichtig(a, antwort) {
       if (a.auswahl) return antwort === a.loesung;
+      // Uhr mit Zeigern: 3 und 15 Uhr sind dieselbe Stellung
+      if (a.uhr) { const w = [antwort].flat().map(zahl), l = [a.loesung].flat();
+        return w.length === l.length && w[0] >= 1 && w[0] <= 24 && w[0] % 12 === l[0] % 12 && w.slice(1).every((x, i) => x === l[i + 1]); }
       const werte = [antwort].flat().map(zahl), l = [a.loesung].flat();
       return werte.length === l.length && werte.every((w, i) => w === l[i]);
     },
     rechenweg(a) {
       return [1, 2, 3].map((i) => {
-        if (i === 2 && a.form === 'rechnen') return null;   // „7 − 4 = ?“ sagte nur die Aufgabe noch einmal (Entscheidung 94)
+        if (i === 2 && ['rechnen', 'voll'].includes(a.form)) return null;   // Hilfe 2 sagte nur die Aufgabe noch einmal   // „7 − 4 = ?“ sagte nur die Aufgabe noch einmal (Entscheidung 94)
         return meldung(`groessen.weg.${a.form}.${i}`, { ...a.p, l: a.loesung });
       });
     },
@@ -190,7 +268,7 @@ function baue(art) {
     einfachste(stufe, variante) { return this._alle(stufe, variante).beispiel ?? null; },
     text(a) { return kennung(a); },
     darstellung(a) {
-      const anweisung = { rechnen: 'rechnen', dauer: 'dauer', bruch: 'bruch', fuellen: 'fuellen', waage: 'waage', vergleich: 'vergleich' }[a.form] ?? 'umrechnen';
+      const anweisung = { rechnen: 'rechnen', dauer: 'dauer', bruch: 'bruch', fuellen: 'fuellen', waage: 'waage', vergleich: 'vergleich', zaehlen: 'geld', eurocent: 'geld', wechseln: 'wechseln', rueckgeld: 'rueckgeld', voll: 'uhr', spaeter: 'spaeter', fuenf: 'uhr', minute: 'uhr' }[a.form] ?? 'umrechnen';
       const eingabe = a.auswahl
         ? { art: 'auswahl', felder: ['wahl'], optionen: ['<', '>'].map((w) => ({ wert: w, text: meldung(`zeichen.${w === '<' ? 'kleiner' : 'groesser'}`) })) }
         : { art: 'ziffern', felder: a.felder ?? ['zahl'] };
@@ -201,6 +279,8 @@ function baue(art) {
 }
 
 export const GROESSEN = ARTEN;
+export const geldModul = baue('geld');
+export const uhrModul = baue('uhr');
 export const laengenModul = baue('laengen');
 export const massenModul = baue('massen');
 export const hohlmasseModul = baue('hohlmasse');

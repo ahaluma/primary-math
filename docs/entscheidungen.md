@@ -938,6 +938,26 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
      - Ergänzt am selben Tag: Die Sterne stehen auch oben auf jeder Frage der Station und beim Beispiel, neben
        „Frage n von 10“. So weiß das Kind bei jeder Aufgabe, dass sie zu einer höheren Klasse gehört. Gerechnet von `sterne(stufenklasse, klasse)` in `src/hamburg.mjs`.
 
+106. **Geld und Uhr sind der siebenundzwanzigste und achtundzwanzigste Knoten** (17. Dezember 2026). → [modell.md](modell.md),
+     [leitfaden.md](leitfaden.md)
+     - Beide laufen in der Maschine der Größen (`src/knoten/groessen.mjs`, Entscheidung 103). Antworten werden getippt
+       (Entscheidung 60 und 104).
+     - Neuer Bildtyp `muenzen`: Münzen rund (Kupfer, Gold, Euro zweifarbig), Scheine eckig, jedes Stück mit seinem
+       Wert. Die Reihenfolge ist gemischt, aber für dieselbe Aufgabe immer gleich.
+     - Geld S1 (K1): Scheine und Euromünzen bis 20 € zählen, und Ergänzen bis zum ganzen Schein (10 = 5 + ☐). S2 (K2):
+       Cent bis 100 zählen, Euro und Cent in zwei Feldern. S3 (K2): Rückgeld als Bezahlt minus Preis, mit Probe.
+       S4 (K3): Euro und Cent umrechnen bis 1000 €, wie die anderen Größen.
+     - Neuer Bildtyp `uhr`: Zifferblatt mit 1 bis 12 und Minutenstrichen, kurzer schwarzer Stunden- und langer roter
+       Minutenzeiger. Uhr S1 (K1): volle Stunden (☐ Uhr) und eine bis drei Stunden später. S2 (K2): halbe und
+       Viertelstunden (☐ : ☐). S3 (K2): in Fünferschritten und minutengenau.
+     - Eine Uhr mit Zeigern zeigt nicht, ob Vormittag oder Nachmittag ist: 3 und 15 sind beide richtig.
+     - Hilfen: Die volle Stunde hat keine Hilfe 2, weil sie nur die Frage wiederholen würde (Entscheidung 94). Die
+       Minuten werden über die Fünferreihe gelesen (der lange Zeiger auf der 4 sind 4 · 5 = 20 Minuten).
+     - Denkfehler: beim Geld die Stücke gezählt statt ihres Werts, beim Rückgeld den Preis getippt; bei der Uhr die
+       Zeiger vertauscht, bei halb und Viertel vor schon die nächste Stunde gelesen, nur die Zahl am langen Zeiger
+       abgelesen, früher statt später gerechnet.
+     - Tagesabläufe (Morgen, Mittag, Abend) brauchen Bilder und kommen mit den Sachaufgaben.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

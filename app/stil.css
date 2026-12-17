@@ -108,6 +108,20 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
 .paeckchen { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 1.4rem; font-weight: 700; color: #555; }
 .paeckchen .zeile { gap: 8px; }
 .zahlenstrahl path.pfeil { fill: var(--rot); }
+.muenzen { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; max-width: 360px; margin: 0 auto; }
+.muenzen span { display: grid; place-items: center; font-weight: 700; color: #3a3a3a; }
+.muenze { width: 58px; height: 58px; border-radius: 50%; font-size: 0.95rem; border: 3px solid rgba(0, 0, 0, 0.15); }
+.muenze.kupfer { width: 48px; height: 48px; background: #d99566; }
+.muenze.gold { background: #e8c95a; }
+.muenze.euro { width: 64px; height: 64px; background: radial-gradient(circle, #e8c95a 55%, #c9ccd1 56%); }
+.schein { width: 96px; height: 54px; border-radius: 6px; font-size: 1.1rem; border: 2px solid rgba(0, 0, 0, 0.2); }
+.schein.s5 { background: #cfd6dc; } .schein.s10 { background: #f2b8a5; } .schein.s20 { background: #a9c7ea; } .schein.s50 { background: #f2c98a; }
+.uhr { width: 220px; height: 220px; display: block; margin: 0 auto; }
+.uhr .rand { fill: #fff; stroke: var(--rand); stroke-width: 4; }
+.uhr .strich { stroke: #888; stroke-width: 1; } .uhr .strich.lang { stroke: #333; stroke-width: 3; }
+.uhr text { font-size: 18px; font-weight: 700; fill: #333; }
+.uhr .stunde { stroke: #222; stroke-width: 7; stroke-linecap: round; } .uhr .minute { stroke: var(--rot); stroke-width: 4; stroke-linecap: round; }
+.uhr .mitte { fill: #222; }
 .waage { display: flex; flex-direction: column; align-items: center; width: 300px; margin: 0 auto; }
 .waage .schalen { display: flex; justify-content: space-between; width: 100%; }
 .waage .schale { display: flex; gap: 4px; justify-content: center; align-items: flex-end; width: 130px; min-height: 48px; padding: 0 6px 4px; border-bottom: 4px solid var(--rand); border-radius: 0 0 40px 40px; }

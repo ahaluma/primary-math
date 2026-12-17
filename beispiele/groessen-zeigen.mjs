@@ -1,14 +1,14 @@
-// Zeigt die Knoten der Größen (Längen, Gewichte, Hohlmaße, Kommazahlen, Zeitspannen, Brüche): je Stufe das Beispiel
+// Zeigt die Knoten der Größen (Geld, Uhr, Längen, Gewichte, Hohlmaße, Kommazahlen, Zeitspannen, Brüche): je Stufe das Beispiel
 // jeder Variante, einen Stapel mit 10 Fragen und für eine Frage die Hilfen. Aufruf: npm run groessen [Startwert]
-import { laengenModul, massenModul, hohlmasseModul, kommaModul, zeitspannenModul, bruecheModul } from '../src/knoten/groessen.mjs';
+import { laengenModul, massenModul, hohlmasseModul, kommaModul, zeitspannenModul, bruecheModul, geldModul, uhrModul } from '../src/knoten/groessen.mjs';
 import { zufall, station, hilfe, beispiel } from '../src/stationen.mjs';
 import { arten } from '../src/hamburg.mjs';
 import { sage } from '../src/sprache/index.mjs';
 import { de } from '../src/sprache/de.mjs';
 
 const seed = Number(process.argv[2] ?? 7);
-const bildKurz = (b) => (!b ? '' : b.typ === 'waage' ? `[Waage ${b.links.join(' + ')} | ${b.rechts.join(' + ')}]` : `[${b.typ}]`);
-for (const m of [laengenModul, massenModul, hohlmasseModul, kommaModul, zeitspannenModul, bruecheModul]) {
+const bildKurz = (b) => (!b ? '' : b.typ === 'waage' ? `[Waage ${b.links.join(' + ')} | ${b.rechts.join(' + ')}]` : b.typ === 'muenzen' ? `[Geld ${b.stuecke.join(' ')} ct]` : b.typ === 'uhr' ? `[Uhr ${b.stunde}:${String(b.minute).padStart(2, '0')}]` : `[${b.typ}]`);
+for (const m of [geldModul, uhrModul, laengenModul, massenModul, hohlmasseModul, kommaModul, zeitspannenModul, bruecheModul]) {
   const zeile = (a) => {
     const d = m.darstellung(a);
     const z = d.zeile.map((t) => (t.feld ? '☐' : t.zahl !== undefined ? de.zahl(t.zahl) : sage(t.zeichen))).join(' ');

@@ -309,3 +309,34 @@ test('Bruchteile vergleichen: Auswahl mit < und >, nie mit Zahlen', () => {
   const falsch = { ...br, darstellung: (x) => ({ ...br.darstellung(x), eingabe: { art: 'auswahl', felder: ['wahl'], optionen: [{ wert: '3', text: 'drei' }, { wert: '>', text: '>' }] } }) };
   assert(pruefeDarstellung(falsch, a).includes('Auswahl mit einer Zahl als Antwort'));
 });
+
+// Geld und Uhr (Entscheidung 106)
+import { geldModul as geld, uhrModul as uhr } from '../src/knoten/groessen.mjs';
+
+test('Geld: zählen mit Bild, Euro und Cent, Rückgeld; Uhr: Zeiger lesen, 3 und 15 Uhr gelten beide', () => {
+  assert(SPIELBAR.includes('geld') && SPIELBAR.includes('uhr'));
+  const f = (m, a) => Object.fromEntries(m.fehler(a).map((y) => [y.art, y.wert]));
+  // Zählen: Wer die Stücke zählt statt ihren Wert, hat die Anzahl
+  const z = geld.aufgabe(zufall(1), 96, 2, 'cent');
+  assert.equal(geld.darstellung(z).bild.typ, 'muenzen');
+  assert.equal(z.bild.stuecke.reduce((a, b) => a + b, 0), 96);
+  assert.equal(f(geld, z).stuecke_gezaehlt, z.bild.stuecke.length);
+  // Euro und Cent in zwei Feldern
+  const ec = geld.einfachste(2, 'euro_cent');
+  assert(geld.istRichtig(ec, ['1', '3']) && !geld.istRichtig(ec, ['103', '0']));
+  // Rückgeld: wer den Preis tippt, hat die Frage falsch gelesen
+  const r = geld.aufgabe(zufall(1), 22, 3, 'euro');
+  assert.equal(f(geld, r).preis_statt_rueckgeld, r.p.preis);
+  assert.equal(sage(geld.rechenweg(r)[2]), `${r.p.bezahlt} − ${r.p.preis} = 22. Probe: ${r.p.preis} + 22 = ${r.p.bezahlt}, also 22`);
+  // Uhr: volle Stunde ohne Hilfe 2, 3 und 15 Uhr sind dieselbe Zeigerstellung
+  const v = uhr.aufgabe(zufall(1), 3, 1, 'voll');
+  assert.deepEqual(uhr.darstellung(v).bild, { typ: 'uhr', stunde: 3, minute: 0 });
+  assert(uhr.istRichtig(v, '3') && uhr.istRichtig(v, '15') && !uhr.istRichtig(v, '4') && !uhr.istRichtig(v, '0'));
+  assert.equal(uhr.rechenweg(v)[1], null);
+  // Halb drei: Der kurze Zeiger steht zwischen 3 und 4, nicht schon bei 4
+  const h = uhr.aufgabe(zufall(1), [3, 30], 2, 'halb');
+  assert.deepEqual(f(uhr, h), { stunde_zu_weit: [4, 30], zeiger_vertauscht: [6, 15], nur_zahl_abgelesen: [3, 6] });
+  assert(uhr.istRichtig(h, ['15', '30']) && !uhr.istRichtig(h, ['3', '6']));
+  const m = uhr.aufgabe(zufall(1), [7, 23], 3, 'minute');
+  assert.equal(sage(uhr.rechenweg(m)[1]), 'Der lange Zeiger steht 3 Striche nach der 4. 4 · 5 + 3 = ?');
+});

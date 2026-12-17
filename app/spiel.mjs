@@ -127,6 +127,27 @@ function bild(b, a, { antippen = false } = {}) {
     case 'paeckchen': return el('div', { class: 'paeckchen' }, b.zeilen.map(([a, op, c, e]) => el('div', { class: 'zeile' },
       el('span', { class: 'zahl' }, katalog.zahl(a)), el('span', { class: 'zeichen' }, op), el('span', { class: 'zahl' }, katalog.zahl(c)),
       el('span', { class: 'zeichen' }, t('zeichen.gleich')), el('span', { class: 'zahl' }, katalog.zahl(e)))));
+    // Geld (Entscheidung 106): Münzen rund, Scheine eckig, jedes Stück mit seinem Wert
+    case 'muenzen': return el('div', { class: 'muenzen' }, b.stuecke.map((c) => {
+      const art = c >= 500 ? `schein s${c / 100}` : c >= 100 ? 'muenze euro' : c >= 10 ? 'muenze gold' : 'muenze kupfer';
+      return el('span', { class: art }, c >= 100 ? `${katalog.zahl(c / 100)} €` : `${katalog.zahl(c)} ct`);
+    }));
+    // Uhr (Entscheidung 106): Zifferblatt mit 1 bis 12, Minutenstrichen, kurzem Stunden- und langem Minutenzeiger
+    case 'uhr': {
+      const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 200 200'); svg.setAttribute('class', 'uhr');
+      const neu = (name, attr) => { const e = document.createElementNS(ns, name); Object.entries(attr).forEach(([p, v]) => e.setAttribute(p, v)); svg.append(e); return e; };
+      const punkt = (grad, r) => [100 + r * Math.sin((grad * Math.PI) / 180), 100 - r * Math.cos((grad * Math.PI) / 180)];
+      neu('circle', { cx: 100, cy: 100, r: 94, class: 'rand' });
+      for (let i = 0; i < 60; i++) { const [x1, y1] = punkt(i * 6, i % 5 ? 88 : 82), [x2, y2] = punkt(i * 6, 92);
+        neu('line', { x1, y1, x2, y2, class: i % 5 ? 'strich' : 'strich lang' }); }
+      for (let i = 1; i <= 12; i++) { const [x, y] = punkt(i * 30, 68); neu('text', { x, y: y + 7, 'text-anchor': 'middle' }).textContent = katalog.zahl(i); }
+      const zeiger = (grad, r, klasse) => { const [x, y] = punkt(grad, r); neu('line', { x1: 100, y1: 100, x2: x, y2: y, class: klasse }); };
+      zeiger(((b.stunde % 12) + b.minute / 60) * 30, 46, 'stunde');
+      zeiger(b.minute * 6, 80, 'minute');
+      neu('circle', { cx: 100, cy: 100, r: 5, class: 'mitte' });
+      return svg;
+    }
     // Balkenwaage (Entscheidung 103): ein gerader Balken auf einem Ständer, links und rechts eine Schale mit Gewichten.
     // Das gesuchte Gewicht ist ein Stein mit Fragezeichen.
     case 'waage': {
