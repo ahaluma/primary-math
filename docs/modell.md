@@ -736,7 +736,7 @@ Gebaut in `src/knoten/geometrie.mjs` (Entscheidung 110), mit den Bildern `figure
 | Figuren S1 (K1) erkennen | dreiecke, vierecke, kreise | 6 bis 8 Figuren, eine Art zählen |
 | Figuren S2 (K2) Ecken und Seiten | ecken, quadrate | Ecken eines Vielecks (3 bis 8); Quadrate zwischen Rechtecken |
 | Figuren S3 (K3) Eigenschaften | rechte, parallel | rechte Winkel und Paare paralleler Seiten an gedrehten Figuren |
-| Figuren S4 (K4) klassifizieren | benennen | Quadrat, Rechteck, Raute, Parallelogramm (Auswahl) |
+| Figuren S4 (K4) klassifizieren | benennen, zeichnen | Quadrat, Rechteck, Raute, Parallelogramm (Auswahl); Rechteck genau zeichnen (Zeichenfeld, Entscheidung 112) |
 | Fläche S1 (K2) Einheitsquadrate | flaeche, umfang | 4 bis 12 Kästchen zählen; Kästchenseiten am Rand |
 | Fläche S2 (K3) vergleichen | vergleich, flaeche | Rot minus Blau; 10 bis 18 Kästchen |
 | Fläche S3 (K4) Rechtecke | umfang, flaeche | 2 bis 12 cm mal 2 bis 9 cm: 2 · (a + b) und a · b |
@@ -761,9 +761,9 @@ Gebaut in `src/knoten/raum.mjs` (Entscheidung 111), mit den Bildern `kaestchen`,
 | Körper S4 (K4) | nennen, pyramide, netz | Quader, Zylinder, Kegel, Pyramide; Pyramide 5, 8, 5; Würfelnetz ja oder nein |
 | Symmetrie S1 (K1) | falten | passt die Figur an der Achse aufeinander? |
 | Symmetrie S2 (K2) | achsen | Symmetrieachsen von Quadrat (4) bis Drachen (1) |
-| Symmetrie S3 (K3) | ergaenzen | fehlende Kästchen des Spiegelbilds |
+| Symmetrie S3 (K3) | ergaenzen, zeichnen | fehlende Kästchen des Spiegelbilds zählen; Spiegelbild einzeichnen (Entscheidung 112) |
 | Symmetrie S4 (K4) | spalte | Spalte 1 → Spalte ☐ an der Achse |
-| Vergrößern S1 (K4) | doppelt, halb, flaeche4 | Seiten doppelt und halb; Fläche bei doppelten Seiten |
+| Vergrößern S1 (K4) | doppelt, halb, flaeche4, raster | Seiten doppelt und halb; Fläche bei doppelten Seiten; Figur doppelt so groß zeichnen (Entscheidung 112) |
 | Vergrößern S2 (K4) | echt, plan | Maßstab 1 : 10 und 1 : 100 |
 
 ## Datenformat und Algorithmen

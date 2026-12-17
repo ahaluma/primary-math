@@ -124,6 +124,8 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
 .geo .c0 { fill: #f2a7a5; } .geo .c1 { fill: #9cc3ef; } .geo .c2 { fill: #9fd3b5; } .geo .c3 { fill: #f3d87a; }
 .geo .raster { fill: #fff; stroke: #cfd8e3; stroke-width: 1; }
 .geo .zelle { stroke: #333; stroke-width: 1.5; } .geo .k0 { fill: #e5534b; } .geo .k1 { fill: #2f7bd1; }
+.geo .k4 { fill: #3aa76d; } .geo .tippfeld { fill: transparent; cursor: pointer; }
+.geo.kaestchen { width: 360px; max-width: 100%; max-height: 270px; }
 .geo .k2 { fill: #e9eef4; } .geo .k3 { fill: #f6e3a1; }
 .geo .zeichen { font-size: 22px; font-weight: 700; } .geo .z0 { fill: #d9534f; } .geo .z1 { fill: #2f7bd1; } .geo .z2 { fill: #2e8b57; } .geo .z3 { fill: #d39e00; } .geo .z9 { fill: #222; }
 .geo .achse { stroke: #222; stroke-width: 3; stroke-dasharray: 8 5; }

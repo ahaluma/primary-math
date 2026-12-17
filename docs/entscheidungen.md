@@ -1066,6 +1066,25 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
      - Offen: Zeichnen (Körper skizzieren, Spiegelbilder zeichnen, Symmetrieachsen einzeichnen) braucht ein
        Zeichenfeld. Hier wird gezählt und gewählt.
 
+112. **Zeichenfeld: Antworten im Kästchenraster einzeichnen** (17. Dezember 2026). → [leitfaden.md](leitfaden.md),
+     [modell.md](modell.md), [datenmodell.md](datenmodell.md)
+     - Neue Eingabe `raster`: Das Kästchenbild der Aufgabe wird zum Zeichenfeld. Das Kind tippt freie Kästchen an
+       (noch einmal tippen nimmt sie wieder weg), die Kästchen der Aufgabe bleiben fest. Unten stehen nur
+       „Löschen“ und Fertig, das Antwortfeld in der Zeile zeigt, wie viele Kästchen gezeichnet sind.
+     - Antippen statt freihändig zeichnen: Im Raster ist eine Zeichnung eindeutig richtig oder falsch, Kinder in
+       Klasse 3 und 4 zeichnen im Heft genauso Kästchen für Kästchen, und es geht mit dem Finger auf dem Handy.
+     - Eine Zeichnung ist ein Text aus Kästchen („x,y x,y …“, sortiert), Hilfen in `src/raster.mjs`. Bei freien
+       Aufgaben (`frei`) zählt nur die Form, nicht die Stelle im Raster.
+     - Drei neue Varianten: Ebene Figuren S4 `zeichnen` (Rechteck mit Länge und Höhe genau zeichnen; Denkfehler
+       vertauscht, nur der Rand), Spiegeln und Symmetrie S3 `zeichnen` (Spiegelbild an der Achse einzeichnen; Denkfehler
+       nur verschoben) und Vergrößern S1 `raster` (Figur doppelt so groß zeichnen; Denkfehler gleich groß, nur
+       breiter).
+     - Die Lösung einer Zeichnung steht als Bild da (grün im Raster), nicht als Text. Deshalb prüft `pruefeHilfen`
+       bei Zeichnungen nicht, ob der Lösungssatz die Lösung nennt. Fehler finden (Entscheidung 63) gibt es hier nicht,
+       weil sich eine falsche Zeichnung nicht vormachen lässt.
+     - Neues Anweisungsverb „Zeichne“.
+     - Offen: Symmetrieachsen einzeichnen (eine Linie statt Kästchen) und Körper skizzieren bleiben draußen.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

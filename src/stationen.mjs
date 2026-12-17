@@ -196,7 +196,7 @@ export function beispiel(modul, stufe, variante, sprache) {
 export const DARSTELLUNG = {
   maxWoerter: 6,          // Anweisung: Verb zuerst, höchstens 6 Wörter
   // Erlaubte Verben am Anfang der Anweisung (deutscher Text). Ein neues Verb kommt bewusst hierher.
-  verben: ['Zähle', 'Schreibe', 'Ergänze', 'Ordne', 'Rechne', 'Zerlege', 'Verdopple', 'Halbiere', 'Nutze', 'Runde', 'Überschlage', 'Vergleiche', 'Gehe', 'Drehe', 'Spiegle'],
+  verben: ['Zähle', 'Schreibe', 'Ergänze', 'Ordne', 'Rechne', 'Zerlege', 'Verdopple', 'Halbiere', 'Nutze', 'Runde', 'Überschlage', 'Vergleiche', 'Gehe', 'Drehe', 'Spiegle', 'Zeichne'],
   // Oder eine kurze Frage wie im Schulheft („Welche Zahl fehlt?“), mit einem Fragewort dieser Liste (Entscheidung 88).
   fragewoerter: ['Welche', 'Kann', 'Wo', 'Wie'],   // „Kann das stimmen?“ (Entscheidung 107)
   maxZeilenTeile: 7,
@@ -263,6 +263,10 @@ export function pruefeDarstellung(modul, aufgabe) {
     if (werte.some((w) => /^\d+$/.test(String(w)))) probleme.push('Auswahl mit einer Zahl als Antwort');
     if (!werte.includes(aufgabe.loesung)) probleme.push('Die Lösung ist kein Knopf der Auswahl');
     if (felder.length !== 1) probleme.push('Auswahl mit mehr als einem Feld');
+  } else if (d.eingabe.art === 'raster') {
+    // Zeichenfeld (Entscheidung 112): ein Feld, gezeichnet wird im Kästchenbild der Aufgabe
+    if (felder.length !== 1) probleme.push('Zeichenfeld mit mehr als einem Feld');
+    if (d.bild?.typ !== 'kaestchen') probleme.push('Zeichenfeld ohne Kästchenbild');
   } else if (d.eingabe.art && d.eingabe.art !== 'ziffern') probleme.push(`Unbekannte Eingabe ${d.eingabe.art}`);
   if (felder.length !== antwortteile) probleme.push('Anzahl Felder passt nicht zur Antwort');
   for (const b of [d.bild, d.bildAlsHilfe].filter(Boolean)) {
@@ -307,12 +311,14 @@ export function pruefeHilfen(modul, aufgabe, sprache = 'de') {
   const leer = (t) => t === null || t === undefined;
   if (leer(schritte.at(2)) || !String(schritte.at(2)).trim()) return ['Die Lösung (Schritt 3) fehlt'];
   for (const [i, t] of schritte.slice(0, 2).entries()) if (!leer(t) && !String(t).trim()) probleme.push(`Hilfe ${i + 1} ist ein leerer Text statt null`);
-  const [weg, erster, loesung] = schritte.map((t) => (leer(t) ? null : String(t))), teile = [aufgabe.loesung].flat();
+  const [weg, erster, loesung] = schritte.map((t) => (leer(t) ? null : String(t)));
+  // Eine Zeichnung steht als Bild in der Lösung, nicht im Text (Entscheidung 112)
+  const teile = modul.darstellung?.(aufgabe)?.eingabe?.art === 'raster' ? [] : [aufgabe.loesung].flat();
   if (weg) for (const n of teile) if (!STUFENZAHLEN.includes(n) && nennt(weg, n)) probleme.push(`Hilfe 1 nennt ${n} aus der Lösung: ${weg}`);
   if (erster && !erster.trim().endsWith('?')) probleme.push(`Hilfe 2 endet nicht offen mit „?“: ${erster}`);
   for (const n of teile) if (!nennt(loesung, n)) probleme.push(`Lösung nennt ${n} nicht: ${loesung}`);
   const letzte = String(teile.at(-1));
-  if (!ohneLuecken(loesung).replace(/[.!]$/, '').endsWith(letzte)) probleme.push(`Lösung endet nicht mit ${letzte}: ${loesung}`);
+  if (teile.length && !ohneLuecken(loesung).replace(/[.!]$/, '').endsWith(letzte)) probleme.push(`Lösung endet nicht mit ${letzte}: ${loesung}`);
   for (const t of [weg, erster, loesung].filter(Boolean)) if (STELLE_GETRENNT.test(t)) probleme.push(`Stelle getrennt geschrieben: ${t}`);
   for (const t of [weg, erster, loesung].filter(Boolean)) if (t.length > DARSTELLUNG.maxHilfe) probleme.push(`Hilfe länger als ${DARSTELLUNG.maxHilfe} Zeichen: ${t}`);
   for (const f of fehlerVon(modul, aufgabe)) {
