@@ -119,10 +119,18 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
 .saeulen .skala { font-size: 12px; fill: #555; }
 .saeulen .name { font-size: 13px; font-weight: 700; fill: #333; }
 .saeulen .s0 { fill: #d9534f; } .saeulen .s1 { fill: #2f7bd1; } .saeulen .s2 { fill: #2e8b57; } .saeulen .s3 { fill: #e0a800; }
+.geo { display: block; margin: 0 auto; width: 320px; max-height: 230px; }
+.geo .fig { stroke: #333; stroke-width: 2; stroke-linejoin: round; }
+.geo .c0 { fill: #f2a7a5; } .geo .c1 { fill: #9cc3ef; } .geo .c2 { fill: #9fd3b5; } .geo .c3 { fill: #f3d87a; }
+.geo .raster { fill: #fff; stroke: #cfd8e3; stroke-width: 1; }
+.geo .zelle { stroke: #333; stroke-width: 1.5; } .geo .k0 { fill: #e5534b; } .geo .k1 { fill: #2f7bd1; }
+.geo .mass { font-size: 15px; font-weight: 700; fill: #333; }
 .formen { display: flex; justify-content: center; gap: 14px; font-size: 2.6rem; }
 .form.f0 { color: #d9534f; } .form.f1 { color: #2f7bd1; } .form.f2 { color: #2e8b57; } .form.f3 { color: #e0a800; }
 .auswahl .taste { font-size: 1.9rem; }
 .auswahl .taste.fertig { grid-column: 1 / -1; }
+.auswahl.lang { grid-template-columns: 1fr 1fr; }
+.auswahl.lang .taste { font-size: 1.3rem; }
 .muenzen { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; max-width: 360px; margin: 0 auto; }
 .muenzen span { display: grid; place-items: center; font-weight: 700; color: #3a3a3a; }
 .muenze { width: 58px; height: 58px; border-radius: 50%; font-size: 0.95rem; border: 3px solid rgba(0, 0, 0, 0.15); }
