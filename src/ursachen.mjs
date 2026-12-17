@@ -106,6 +106,10 @@ export const ZUORDNUNG = {
   schriftlichGeteilt: {
     '*': { null_vergessen: 'null_platzhalter' },
   },
+  // Zahlenstrahl (Entscheidung 100): einen Strich daneben ist verzählt.
+  zahlenstrahl: {
+    '*': { um_eins: 'um_eins' },
+  },
 };
 
 // Die Ursache eines erkannten Denkfehlers. Ohne Eintrag ist es 'art.fehler', eine Ursache nur für diese Art.

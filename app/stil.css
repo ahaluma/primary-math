@@ -99,6 +99,8 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
 .strich path.bogen { fill: none; stroke: var(--blau); stroke-width: 2; }
 .strich path.pfeil { fill: var(--blau); }   /* Pfeilspitze am Ende jedes Bogens (Entscheidung 74) */
 .strich text { font-size: 14px; font-weight: 700; fill: var(--rot); }
+.zahlenstrahl text { fill: var(--text); font-size: 13px; }
+.zahlenstrahl path.pfeil { fill: var(--rot); }
 
 /* Werkzeuge und Ziffernblock */
 .werkzeuge { display: flex; gap: 8px; }

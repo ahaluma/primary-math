@@ -623,6 +623,19 @@ S2, Geteilt braucht Schriftlich multiplizieren S1, Geteilt und Rest S3 und Schri
 | Geteilt | S1 (K4) ohne Rest | Ergebnis ab 100, durch 3 bis 9 | 8 : 4 = 2. Weiter: 5 : 4 = ? | 852 : 4 |
 | | S2 (K4) mit Rest | ebenso, zwei Felder | ebenso | 853 : 4 |
 
+### Achtzehnter Knoten: Zahlenstrahl
+
+Gebaut in `src/knoten/zahlenstrahl.mjs` (Entscheidung 100), mit dem Bild `zahlenstrahl`. Jede Stufe braucht die
+passende Stufe von Zahlen darstellen und ordnen.
+
+| Stufe (Klasse) | Varianten: Schritt | beschriftet | Beispiel |
+| --- | --- | --- | --- |
+| S1 (K1) bis 20 | einer: 1 | 0, 10, 20 | Pfeil auf 3 |
+| S2 (K2) bis 100 | einer: 1, zweier: 2, fuenfer: 5 | jeder 10. Strich | 32, 4, 5 |
+| S3 (K3) bis 1000 | zehner: 10, ungewohnt: 20, 25 oder 50 | jeder 10., 5. oder 4. Strich | 20, 50 |
+| S4 (K4) bis 10 000 | hunderter: 100, ungewohnt: 200, 250 oder 500 | ebenso | 200, 500 |
+| S5 (K4) bis 1 000 000 | zehntausender: 10 000, ungewohnt: 20 000, 25 000 oder 50 000 | ebenso | 20 000, 50 000 |
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.

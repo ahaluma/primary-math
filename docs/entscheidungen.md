@@ -846,6 +846,19 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
     - Denkfehler: Übertrag vergessen (347 · 6 → 1842, Ursache `uebertrag`), Zehnerprodukt nicht verschoben
       (347 · 26 → 2776), Null im Ergebnis vergessen (824 : 4 → 26, Ursache `null_platzhalter`), Rest zu groß.
 
+100. **Der Zahlenstrahl ist der achtzehnte Knoten** (17. Dezember 2026). Damit ist die Leitidee Zahl und Operation
+     ganz spielbar. → [modell.md](modell.md), [leitfaden.md](leitfaden.md)
+     - Neuer Bildtyp `zahlenstrahl`: ein Ausschnitt mit 8 bis 20 Abschnitten, beschriftet ist jeder 4., 5. oder 10.
+       Strich, dazwischen halb lange Striche. Ein roter Pfeil von oben zeigt auf einen unbeschrifteten Strich, die
+       Anweisung fragt „Welche Zahl zeigt der Pfeil?“.
+     - S1 (K1) 0 bis 20 in Einern; S2 (K2) Ausschnitte bis 100 mit Schritt 1, 2 oder 5; S3 (K3) bis 1000 mit Schritt
+       10 oder ungewohnt 20, 25, 50; S4 (K4) bis 10 000 mit 100 oder 200, 250, 500; S5 (K4) bis 1 000 000 mit 10 000
+       oder 20 000, 25 000, 50 000.
+     - Hilfe 1 fragt nach dem Schritt, Hilfe 2 nennt ihn und zählt vom nächsten beschrifteten Strich aus, auch
+       rückwärts (400 − 40).
+     - „Eintragen“ aus dem Text von S1 braucht ein Antippen am Strich und bleibt offen.
+     - Denkfehler: jeden Strich als 1 gezählt, obwohl ein Schritt mehr ist, und einen Strich daneben (`um_eins`).
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
