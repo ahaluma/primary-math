@@ -153,7 +153,7 @@ function bild(b, a, { antippen = false } = {}) {
       return svg;
     }
     // Geometrie (Entscheidung 110): Figuren als Punkte oder Kreise, Kästchen im Raster, Rechteck mit Seitenlängen
-    case 'figuren': case 'kaestchen': case 'rechteck': {
+    case 'figuren': case 'kaestchen': case 'rechteck': case 'wuerfel': case 'koerper': {
       const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
       const neu = (name, attr) => { const e = document.createElementNS(ns, name); Object.entries(attr).forEach(([p, v]) => e.setAttribute(p, v)); svg.append(e); return e; };
       if (b.typ === 'figuren') {
@@ -167,6 +167,44 @@ function bild(b, a, { antippen = false } = {}) {
         svg.setAttribute('viewBox', `0 0 ${b.breite * k + 2} ${b.hoehe * k + 2}`);
         for (let x = 0; x < b.breite; x++) for (let y = 0; y < b.hoehe; y++) neu('rect', { x: 1 + x * k, y: 1 + y * k, width: k, height: k, class: 'raster' });
         for (const [x, y, f] of b.zellen) neu('rect', { x: 1 + x * k, y: 1 + y * k, width: k, height: k, class: `zelle k${f}` });
+        // Entscheidung 111: Zeichen in Kästchen (Formen, S und Z, Zahlen im Bauplan), Spiegelachse, Spaltennummern
+        for (const [x, y, z, f] of b.zeichen ?? []) neu('text', { x: 1 + x * k + k / 2, y: 1 + y * k + k / 2 + 7, 'text-anchor': 'middle', class: `zeichen z${f}` }).textContent = z;
+        if (b.achse) neu('line', b.achse.x !== undefined ? { x1: 1 + b.achse.x * k, y1: -4, x2: 1 + b.achse.x * k, y2: b.hoehe * k + 6, class: 'achse' }
+          : { x1: -4, y1: 1 + b.achse.y * k, x2: b.breite * k + 6, y2: 1 + b.achse.y * k, class: 'achse' });
+        if (b.nummern) {
+          svg.setAttribute('viewBox', `0 -22 ${b.breite * k + 2} ${b.hoehe * k + 24}`);
+          for (let x = 0; x < b.breite; x++) neu('text', { x: 1 + x * k + k / 2, y: -6, 'text-anchor': 'middle', class: 'nummer' }).textContent = katalog.zahl(x + 1);
+        } else if (b.achse) svg.setAttribute('viewBox', `0 -6 ${b.breite * k + 2} ${b.hoehe * k + 14}`);
+      } else if (b.typ === 'wuerfel') {
+        // Würfelbauwerk schräg von vorne: hinten zuerst, in jeder Reihe von links nach rechts, jeder Turm von unten
+        const s = 34, t = s / 2, D = b.hoehen.length, C = b.hoehen[0].length, H = Math.max(...b.hoehen.flat());
+        const B = C * s + (D - 1) * t + t + 2, Ho = H * s + (D - 1) * t + t + 2;
+        svg.setAttribute('viewBox', `0 0 ${B} ${Ho}`);
+        b.hoehen.forEach((reihe, r) => reihe.forEach((h, c) => { for (let z = 0; z < h; z++) {
+          const x = 1 + c * s + (D - 1 - r) * t, y = Ho - 1 - s - z * s - (D - 1 - r) * t;
+          const p = (...pk) => pk.map((q) => q.join(',')).join(' ');
+          neu('polygon', { points: p([x, y], [x + t, y - t], [x + s + t, y - t], [x + s, y]), class: `wf oben c${b.farbe}` });
+          neu('polygon', { points: p([x + s, y], [x + s + t, y - t], [x + s + t, y + s - t], [x + s, y + s]), class: `wf seite c${b.farbe}` });
+          neu('rect', { x, y, width: s, height: s, class: `wf vorne c${b.farbe}` });
+        } }));
+      } else if (b.typ === 'koerper') {
+        // Körper nebeneinander, bei mehr als drei in zwei Reihen
+        const n = b.koerper.length, proReihe = n > 3 ? Math.ceil(n / 2) : n, reihen = Math.ceil(n / proReihe);
+        svg.setAttribute('viewBox', `0 0 ${proReihe * 100} ${reihen * 100}`);
+        b.koerper.forEach(({ art, farbe }, i) => {
+          const cx = (i % proReihe) * 100 + 50, cy = Math.floor(i / proReihe) * 100 + 50, c = `kf c${farbe}`;
+          const poly = (pk, extra = '') => neu('polygon', { points: pk.map(([x, y]) => `${cx + x},${cy + y}`).join(' '), class: `${c}${extra}` });
+          const kasten = (w, h, d) => { poly([[-w / 2, -h / 2 + d], [-w / 2 + d, -h / 2], [w / 2 + d, -h / 2], [w / 2, -h / 2 + d]], ' hell');
+            poly([[w / 2, -h / 2 + d], [w / 2 + d, -h / 2], [w / 2 + d, h / 2], [w / 2, h / 2 + d]], ' dunkel');
+            poly([[-w / 2, -h / 2 + d], [w / 2, -h / 2 + d], [w / 2, h / 2 + d], [-w / 2, h / 2 + d]]); };
+          if (art === 'Würfel') kasten(50, 50, 16);
+          else if (art === 'Quader') kasten(66, 36, 14);
+          else if (art === 'Kugel') { neu('circle', { cx, cy, r: 34, class: c }); neu('ellipse', { cx: cx - 10, cy: cy - 12, rx: 9, ry: 6, class: 'glanz' }); }
+          else if (art === 'Zylinder') { neu('rect', { x: cx - 26, y: cy - 30, width: 52, height: 60, class: c }); neu('ellipse', { cx, cy: cy + 30, rx: 26, ry: 9, class: c });
+            neu('rect', { x: cx - 25, y: cy - 30, width: 50, height: 60, class: `${c} ohne` }); neu('ellipse', { cx, cy: cy - 30, rx: 26, ry: 9, class: `${c} hell` }); }
+          else if (art === 'Kegel') { neu('ellipse', { cx, cy: cy + 28, rx: 30, ry: 10, class: c }); poly([[-30, 28], [0, -38], [30, 28]]); neu('path', { d: `M ${cx - 30} ${cy + 28} A 30 10 0 0 0 ${cx + 30} ${cy + 28}`, class: `${c} ohne linie` }); }
+          else { poly([[-34, 26], [0, -38], [10, 34]]); poly([[10, 34], [0, -38], [36, 18]], ' dunkel'); }
+        });
       } else {
         // Möglichst groß, die Seiten im richtigen Verhältnis
         const k = Math.min(36, 240 / b.a, 170 / b.b), w = b.a * k, h = b.b * k, x0 = (320 - w - 50) / 2, y0 = (220 - h - 30) / 2;
@@ -475,7 +513,7 @@ function hilfenListe(eintraege, hilfebild = null) {
 // Auswahl statt Ziffernblock (Entscheidung 104): ein Knopf je Möglichkeit, dann ✓ wie beim Tippen.
 function auswahl(d) {
   // Lange Wörter (Figurennamen) stehen zu zweit in einer Reihe und kleiner
-  const lang = d.eingabe.optionen.some((o) => String(sage(o.text, SPRACHE)).length > 6);
+  const lang = d.eingabe.optionen.some((o) => String(sage(o.text, SPRACHE)).length > 5);
   return el('div', { class: `auswahl${lang ? ' lang' : ''}` },
     d.eingabe.optionen.map((o) => el('button', { class: `taste${werte[0] === o.wert ? ' gewaehlt' : ''}`, disabled: gesperrt,
       onclick: () => { werte[0] = o.wert; meldungText = null; frage(); } }, sage(o.text, SPRACHE))),

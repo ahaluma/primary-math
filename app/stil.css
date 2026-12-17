@@ -124,6 +124,14 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
 .geo .c0 { fill: #f2a7a5; } .geo .c1 { fill: #9cc3ef; } .geo .c2 { fill: #9fd3b5; } .geo .c3 { fill: #f3d87a; }
 .geo .raster { fill: #fff; stroke: #cfd8e3; stroke-width: 1; }
 .geo .zelle { stroke: #333; stroke-width: 1.5; } .geo .k0 { fill: #e5534b; } .geo .k1 { fill: #2f7bd1; }
+.geo .k2 { fill: #e9eef4; } .geo .k3 { fill: #f6e3a1; }
+.geo .zeichen { font-size: 22px; font-weight: 700; } .geo .z0 { fill: #d9534f; } .geo .z1 { fill: #2f7bd1; } .geo .z2 { fill: #2e8b57; } .geo .z3 { fill: #d39e00; } .geo .z9 { fill: #222; }
+.geo .achse { stroke: #222; stroke-width: 3; stroke-dasharray: 8 5; }
+.geo .nummer { font-size: 14px; font-weight: 700; fill: #555; }
+.geo .wf { stroke: #333; stroke-width: 1.5; stroke-linejoin: round; } .geo .wf.oben { filter: brightness(1.15); } .geo .wf.seite { filter: brightness(0.8); }
+.geo .kf { stroke: #333; stroke-width: 2; stroke-linejoin: round; } .geo .kf.hell { filter: brightness(1.15); } .geo .kf.dunkel { filter: brightness(0.8); }
+.geo .kf.ohne { stroke: none; } .geo .kf.linie { fill: none; stroke: #333; } .geo .glanz { fill: #fff; opacity: 0.5; }
+.geo.koerper, .geo.wuerfel { max-height: 210px; }
 .geo .mass { font-size: 15px; font-weight: 700; fill: #333; }
 .formen { display: flex; justify-content: center; gap: 14px; font-size: 2.6rem; }
 .form.f0 { color: #d9534f; } .form.f1 { color: #2f7bd1; } .form.f2 { color: #2e8b57; } .form.f3 { color: #e0a800; }

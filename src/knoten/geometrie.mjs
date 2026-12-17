@@ -15,12 +15,12 @@ const von = (a, b, s = 1) => Array.from({ length: Math.floor((b - a) / s) + 1 },
 const r1 = (x) => Math.round(x * 10) / 10;
 
 // Fester Zufall: dieselbe Aufgabe sieht immer gleich aus
-function zufall(seed) { let s = seed % 2147483646 + 1; return (n) => { s = (s * 48271) % 2147483647; return s % n; }; }
+export function zufall(seed) { let s = seed % 2147483646 + 1; return (n) => { s = (s * 48271) % 2147483647; return s % n; }; }
 
 // ---------- Figuren als Punkte ----------
-const drehe = (pkte, cx, cy, grad) => { const w = (grad * Math.PI) / 180, c = Math.cos(w), s = Math.sin(w);
+export const drehe = (pkte, cx, cy, grad) => { const w = (grad * Math.PI) / 180, c = Math.cos(w), s = Math.sin(w);
   return pkte.map(([x, y]) => [r1(cx + (x - cx) * c - (y - cy) * s), r1(cy + (x - cx) * s + (y - cy) * c)]); };
-const vieleck = (n, cx, cy, r, grad) => drehe(von(0, n - 1).map((k) => [cx + r * Math.sin((2 * Math.PI * k) / n), cy - r * Math.cos((2 * Math.PI * k) / n)]), cx, cy, grad);
+export const vieleck = (n, cx, cy, r, grad) => drehe(von(0, n - 1).map((k) => [cx + r * Math.sin((2 * Math.PI * k) / n), cy - r * Math.cos((2 * Math.PI * k) / n)]), cx, cy, grad);
 const rechteckPkte = (cx, cy, w, h, grad) => drehe([[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2]], cx, cy, grad);
 // Vierecke nach Art: q Quadrat, r Rechteck, ra Raute, p Parallelogramm, t Trapez, rt rechtwinkliges Trapez
 function viereck(art, cx, cy, g, grad) {
@@ -77,7 +77,7 @@ const benennen = (name, grad, farbe) => ({ form: 'benennen', zeile: [PFEIL, { fe
 
 // ---------- Kästchen ----------
 // Eine zusammenhängende Figur aus k Kästchen im Raster 7 × 5, aus festem Zufall gewachsen
-function polyomino(seed, k, x0 = 3, y0 = 2, b = 7, h = 5) {
+export function polyomino(seed, k, x0 = 3, y0 = 2, b = 7, h = 5) {
   const r = zufall(seed), zellen = [[x0, y0]], hat = (x, y) => zellen.some(([a, c]) => a === x && c === y);
   for (let t = 0; zellen.length < k && t < 500; t++) {
     const [x, y] = zellen[r(zellen.length)], [dx, dy] = [[1, 0], [-1, 0], [0, 1], [0, -1]][r(4)], nx = x + dx, ny = y + dy;

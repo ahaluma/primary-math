@@ -1032,6 +1032,40 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
      - Offen: genau zeichnen (S4) braucht ein Zeichenfeld und bleibt draußen. Körper, Würfelbauwerke, Symmetrie,
        Lage und Vergrößern folgen als zweiter Teil.
 
+111. **Geometrie, zweiter Teil: Lage und Wege, Würfelbauwerke, Körper, Spiegeln und Symmetrie, Vergrößern und
+     Verkleinern** (17. Dezember 2026). Damit sind alle Knoten der Leitidee Raum und Form spielbar, zusammen
+     achtunddreißig Knoten. → [modell.md](modell.md), [leitfaden.md](leitfaden.md)
+     - Gebaut in `src/knoten/raum.mjs` mit der Maschine der Größen. Neue Bilder: `wuerfel` (Würfelbauwerk schräg
+       von vorne, aus den Turmhöhen gezeichnet) und `koerper` (Würfel, Quader, Kugel, Zylinder, Kegel, Pyramide).
+       Das Bild `kaestchen` kann jetzt auch Zeichen in Kästchen (Formen, S und Z, Zahlen im Bauplan), eine
+       gestrichelte Spiegelachse und Spaltennummern zeigen.
+     - Lage und Wege. S1 (K1): Wo liegt eine Form von einer anderen aus (links, rechts, oben, unten)? S2 (K2):
+       Einen Weg aus Pfeilen gehen und die Form am Ziel wählen. S3 (K3): Die Schritte von S nach Z zählen, zur Seite
+       und nach oben oder unten. S4 (K4): Einen Pfeil um ¼, ½ oder ¾ drehen.
+     - Würfelbauwerke. S1 (K1): Würfel in einer Reihe zählen, alle sichtbar. S2 (K2): zwei Reihen, auch verdeckte
+       Würfel zählen. S3 (K3): Baupläne zusammenrechnen und eine fehlende Zahl im Bauplan ergänzen. S4 (K4): Quadrate
+       der Ansicht von vorne, oben und rechts zählen.
+     - Körper. S1 (K1): Würfel und Kugel benennen, sagen, ob ein Körper rollt. S2 (K2): Ecken, Kanten und Flächen von
+       Würfel und Quader. S3 (K3): in einer Gruppe die Körper zählen, die rollen oder nur ebene Flächen haben. S4
+       (K4): Quader, Zylinder, Kegel, Pyramide benennen, die Pyramide zählen, Würfelnetze erkennen. Ob ein Netz ein
+       Würfel wird, prüft das Modul, indem es den Würfel über das Netz rollt: jedes Kästchen muss eine andere Seite
+       treffen.
+     - Spiegeln und Symmetrie. S1 (K1): Passt die Figur beim Falten an der Achse? S2 (K2): Symmetrieachsen ebener
+       Figuren zählen. S3 (K3): fehlende Kästchen des Spiegelbilds zählen. S4 (K4): ein Kästchen an der Achse spiegeln
+       und die Spalte nennen.
+     - Vergrößern und Verkleinern. S1 (K4): Seiten verdoppeln und halbieren, die Fläche bei doppelten Seiten. S2
+       (K4): Maßstab 1 : 10 und 1 : 100 in beide Richtungen.
+     - Wo die Antwort keine Zahl ist (Richtung, Form, Pfeil, Körpername, ja oder nein), wird gewählt
+       (Entscheidung 104). Lange Wörter auf den Knöpfen stehen ab sechs Buchstaben zu zweit in einer Reihe.
+     - Die Anweisungen brauchen neue Wörter: die Verben „Gehe“, „Drehe“ und „Spiegle“ und die Fragewörter „Wo“ und
+       „Wie“. Die Regel bleibt sonst gleich: am Anfang ein Verb oder ein Fragewort, Fragen enden mit „?“.
+     - Denkfehler: Seiten vertauscht, Pfeile oben und unten oder links und rechts vertauscht, falsch herum gedreht,
+       nur die vorderen Würfel, nur die sichtbaren Ecken, Felder statt Würfel, alle Würfel statt der Ansicht, Würfel
+       und Quader oder Kegel und Zylinder verwechselt, die Achse als Kästchen mitgezählt, nur eine Seite verdoppelt,
+       doppelte statt vierfacher Fläche, beim Maßstab Zentimeter statt Meter.
+     - Offen: Zeichnen (Körper skizzieren, Spiegelbilder zeichnen, Symmetrieachsen einzeichnen) braucht ein
+       Zeichenfeld. Hier wird gezählt und gewählt.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

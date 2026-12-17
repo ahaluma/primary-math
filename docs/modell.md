@@ -741,6 +741,31 @@ Gebaut in `src/knoten/geometrie.mjs` (Entscheidung 110), mit den Bildern `figure
 | Fläche S2 (K3) vergleichen | vergleich, flaeche | Rot minus Blau; 10 bis 18 Kästchen |
 | Fläche S3 (K4) Rechtecke | umfang, flaeche | 2 bis 12 cm mal 2 bis 9 cm: 2 · (a + b) und a · b |
 
+### Vierunddreißigster bis achtunddreißigster Knoten: Lage, Würfelbauwerke, Körper, Symmetrie, Vergrößern
+
+Gebaut in `src/knoten/raum.mjs` (Entscheidung 111), mit den Bildern `kaestchen`, `wuerfel`, `koerper`, `figuren` und `rechteck`.
+
+| Knoten, Stufe (Klasse) | Varianten | Aufgaben |
+| --- | --- | --- |
+| Lage S1 (K1) | richtung | Der Stern liegt ☐ vom Kreis (links, rechts, oben, unten) |
+| Lage S2 (K2) | weg | ←↑↑ = ☐ (Form am Ziel wählen) |
+| Lage S3 (K3) | karte | → ☐ ↓ ☐ von S nach Z |
+| Lage S4 (K4) | drehen | ↑ ¼ Drehung nach rechts → ☐ |
+| Würfelbau S1 (K1) | zaehlen | eine Reihe Türme, alle Würfel sichtbar |
+| Würfelbau S2 (K2) | versteckt | zwei Reihen, hinten höher |
+| Würfelbau S3 (K3) | plan, fehlt | Bauplan zusammenrechnen; fehlende Zahl bei bekannter Summe |
+| Würfelbau S4 (K4) | vorne, oben, seite | Quadrate einer Ansicht |
+| Körper S1 (K1) | nennen, rollen | Würfel oder Kugel; rollt der Körper? |
+| Körper S2 (K2) | ecken, kanten, flaechen | Würfel und Quader: 8, 12, 6 |
+| Körper S3 (K3) | rollen, eben | in einer Gruppe von 4 bis 6 Körpern zählen |
+| Körper S4 (K4) | nennen, pyramide, netz | Quader, Zylinder, Kegel, Pyramide; Pyramide 5, 8, 5; Würfelnetz ja oder nein |
+| Symmetrie S1 (K1) | falten | passt die Figur an der Achse aufeinander? |
+| Symmetrie S2 (K2) | achsen | Symmetrieachsen von Quadrat (4) bis Drachen (1) |
+| Symmetrie S3 (K3) | ergaenzen | fehlende Kästchen des Spiegelbilds |
+| Symmetrie S4 (K4) | spalte | Spalte 1 → Spalte ☐ an der Achse |
+| Vergrößern S1 (K4) | doppelt, halb, flaeche4 | Seiten doppelt und halb; Fläche bei doppelten Seiten |
+| Vergrößern S2 (K4) | echt, plan | Maßstab 1 : 10 und 1 : 100 |
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.

@@ -438,3 +438,41 @@ test('Geometrie: Figuren zählen und benennen, Umfang und Fläche', () => {
   for (const m of [figuren, flaeche]) for (let seed = 1; seed <= 10; seed++) for (let st = 1; st <= m.stufen.length; st++)
     for (const a of station(m, zufall(seed), st)) assert(a.auswahl || (a.loesung >= 1 && a.loesung <= m.stufen[st - 1].max), m.text(a));
 });
+
+// Geometrie, zweiter Teil (Entscheidung 111)
+import { lageModul as lage, wuerfelbauModul as wuerfelbau, koerperModul as koerper, symmetrieModul as symmetrie, vergroessernModul as vergroessern, istWuerfelnetz } from '../src/knoten/raum.mjs';
+
+test('Raum und Form: Lage, Würfelbauwerke, Körper, Symmetrie, Vergrößern', () => {
+  for (const art of ['lage', 'wuerfelbau', 'koerper', 'symmetrie', 'vergroessern']) assert(SPIELBAR.includes(art));
+  const f = (m, a) => Object.fromEntries(m.fehler(a).map((y) => [y.art, y.wert]));
+  // Lage: Richtung wählen, Weg in zwei Zahlen, Pfeil drehen
+  const r = lage.einfachste(1, 'richtung');
+  assert.deepEqual([r.loesung, f(lage, r), lage.darstellung(r).eingabe.art], ['rechts', { seiten_vertauscht: 'links' }, 'auswahl']);
+  const k = lage.einfachste(3, 'karte');
+  assert.deepEqual([k.loesung, f(lage, k)], [[1, 2], { vertauscht: [2, 1] }]);
+  assert(lage.istRichtig(k, ['1', '2']) && !lage.istRichtig(k, ['2', '1']));
+  const d = lage.einfachste(4, 'drehen');
+  assert.deepEqual([d.p.start, d.loesung, f(lage, d)], ['↑', '→', { falsch_herum: '←' }]);
+  // Würfelbauwerke: versteckte Würfel mitzählen, Ansicht von vorne
+  const w = wuerfelbau.einfachste(2, 'versteckt');
+  assert.deepEqual([w.bild.hoehen, w.loesung, f(wuerfelbau, w)], [[[2, 2, 2], [1, 1, 1]], 9, { nur_vorne: 3 }]);
+  const v = wuerfelbau.einfachste(4, 'vorne');
+  assert.deepEqual([v.bild.hoehen, v.loesung], [[[4, 2, 3], [3, 0, 2]], 9]);
+  // Körper: auch die Ecken hinten zählen; Würfelnetze
+  const e = koerper.einfachste(2, 'ecken');
+  assert.deepEqual([e.loesung, f(koerper, e)], [8, { nur_sichtbare: 7 }]);
+  const kreuz = [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2], [1, 3]], block = [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]];
+  assert(istWuerfelnetz(kreuz) && !istWuerfelnetz(block));
+  const netze = koerper._alle(4, 'netz').liste;
+  assert(netze.filter((a) => a.loesung === 'ja').length >= 20 && netze.filter((a) => a.loesung === 'nein').length >= 20);
+  // Symmetrie: an der Achse zwischen Spalte 2 und 3 wird aus Spalte 1 Spalte 4
+  const s = symmetrie.einfachste(4, 'spalte');
+  assert.deepEqual([s.p.c, s.loesung, f(symmetrie, s)], [1, 4, { achse_mitgezaehlt: 5 }]);
+  // Vergrößern: doppelt so lange Seiten, viermal so viel Fläche; Maßstab
+  const q = vergroessern.einfachste(1, 'flaeche4');
+  assert.deepEqual([q.loesung, f(vergroessern, q)], [8, { nur_doppelt: 4 }]);
+  const m = vergroessern.einfachste(2, 'echt');
+  assert.deepEqual([m.loesung, f(vergroessern, m)], [20, { null_vergessen: 200 }]);
+  for (const mod of [lage, wuerfelbau, koerper, symmetrie, vergroessern]) for (let seed = 1; seed <= 10; seed++) for (let st = 1; st <= mod.stufen.length; st++)
+    for (const a of station(mod, zufall(seed), st)) assert(a.auswahl || [a.loesung].flat().every((n) => n >= 0 && n <= mod.stufen[st - 1].max), mod.text(a));
+});
