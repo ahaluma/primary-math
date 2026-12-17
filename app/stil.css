@@ -100,6 +100,10 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
 .strich path.pfeil { fill: var(--blau); }   /* Pfeilspitze am Ende jedes Bogens (Entscheidung 74) */
 .strich text { font-size: 14px; font-weight: 700; fill: var(--rot); }
 .zahlenstrahl text { fill: var(--text); font-size: 13px; }
+.mauer { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.mauer .reihe { display: flex; }
+.mauer .stein { width: 64px; height: 44px; display: grid; place-items: center; background: #fff; border: 2px solid var(--rand); margin: -1px; font-size: 1.4rem; font-weight: 700; }
+.mauer .stein.luecke { background: #fff4d6; color: var(--rot); }
 .zahlenstrahl path.pfeil { fill: var(--rot); }
 
 /* Werkzeuge und Ziffernblock */

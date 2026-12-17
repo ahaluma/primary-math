@@ -582,6 +582,20 @@ export const de = {
     'zahlenstrahl.fehler.strich_als_eins': () => 'Ein Strich ist hier nicht eins. Schau, wie viel ein Schritt ist.',
     'zahlenstrahl.fehler.um_eins': () => 'Fast: Zähle die Striche noch einmal genau.',
 
+    // Zahlenmauern (Entscheidung 101)
+    'mauern.anweisung': () => 'Welche Zahl fehlt in der Mauer?',
+    'mauern.weg.oben.1': () => 'Zwei Steine nebeneinander ergeben zusammen den Stein darüber.',
+    'mauern.weg.oben.2': ({ p, q }) => `${zahl(p)} + ${zahl(q)} = ?`,
+    'mauern.weg.oben.3': ({ p, q, l }) => `${zahl(p)} + ${zahl(q)} = ${zahl(l)}`,
+    'mauern.weg.unten.1': () => 'Der Stein darüber ist so viel wie die zwei darunter. Rechne rückwärts mit Minus.',
+    'mauern.weg.unten.2': ({ ueber, nachbar }) => `${zahl(ueber)} − ${zahl(nachbar)} = ?`,
+    'mauern.weg.unten.3': ({ ueber, nachbar, l }) => `${zahl(ueber)} − ${zahl(nachbar)} = ${zahl(l)}`,
+    'mauern.weg.reihen.1': () => 'Rechne Reihe für Reihe nach oben: Je zwei Steine ergeben den darüber.',
+    'mauern.weg.reihen.2': ({ r }) => `Reihe 2: ${r[1].map(zahl).join(', ')}. Reihe 3: ${r[2].map(zahl).join(', ')}. Oben: ?`,
+    'mauern.weg.reihen.3': ({ r, l }) => `${zahl(r[2][0])} + ${zahl(r[2][1])} = ${zahl(l)}`,
+    'mauern.fehler.minus_statt_plus': () => 'Das ist minus gerechnet. Nach oben wird zusammengezählt.',
+    'mauern.fehler.plus_statt_minus': () => 'Das ist zu viel. Von oben nach unten rechnest du minus.',
+
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',
     'app.waehle_stufe': () => 'Wähle eine Stufe.',

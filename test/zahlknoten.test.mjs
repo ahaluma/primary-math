@@ -192,3 +192,25 @@ test('Zahlenstrahl: Pfeil nie auf einem beschrifteten Strich, Schritt erkennen, 
   assert.deepEqual(Object.fromEntries(zs.fehler(x).map((y) => [y.art, y.wert])), { strich_als_eins: 396, um_eins: 350 });
   assert.equal(ursacheVon('zahlenstrahl', 'zehner', 'um_eins'), 'um_eins');
 });
+
+// Zahlenmauern (Entscheidung 101)
+import { mauernModul as mm, mauer } from '../src/knoten/mauern.mjs';
+
+test('Zahlenmauern: Steine addieren nach oben, rückwärts nach unten, Reihe für Reihe', () => {
+  assert(SPIELBAR.includes('mauern'));
+  assert.deepEqual(mauer([2, 3, 1]), [[2, 3, 1], [5, 4], [9]]);
+  const auf = (stufe, variante, unten, k = 0) => { const x = { art: 'mauern', stufe, variante, unten, k }; return { ...x, loesung: mm.einfachste(stufe, variante) && mm.istRichtig && null }; };
+  const mit = (x) => { for (let l = 0; l <= 1000; l++) if (mm.istRichtig(x, String(l))) return { ...x, loesung: l }; return x; };
+  const unten = mit(auf(1, 'unten', [5, 2, 1], 1));
+  assert.equal(unten.loesung, 2);
+  assert.deepEqual(mm.darstellung(unten).bild.reihen, [[5, '?', 1], [7, 3], [10]]);
+  assert.deepEqual(Object.fromEntries(mm.fehler(unten).map((y) => [y.art, y.wert])), { plus_statt_minus: 12 });
+  const mitte = mit(auf(3, 'mitte', [5, 10, 6], 1));
+  assert.deepEqual(mm.darstellung(mitte).bild.reihen, [[null, null, null], [15, '?'], [31]]);
+  assert.equal(mitte.loesung, 16);
+  const oben = mit(auf(4, 'oben', [20, 30, 25, 40]));
+  assert.equal(oben.loesung, 225);
+  assert.equal(sage(mm.rechenweg(oben)[1]), 'Reihe 2: 50, 55, 65. Reihe 3: 105, 120. Oben: ?');
+  // Klasse 1 bleibt bis 20, oben steht nie mehr als der Zahlenraum
+  for (let seed = 1; seed <= 20; seed++) for (const a of station(mm, zufall(seed), 1)) assert(mauer(a.unten).at(-1)[0] <= 20, mm.text(a));
+});

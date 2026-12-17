@@ -636,6 +636,17 @@ passende Stufe von Zahlen darstellen und ordnen.
 | S4 (K4) bis 10 000 | hunderter: 100, ungewohnt: 200, 250 oder 500 | ebenso | 200, 500 |
 | S5 (K4) bis 1 000 000 | zehntausender: 10 000, ungewohnt: 20 000, 25 000 oder 50 000 | ebenso | 20 000, 50 000 |
 
+### Neunzehnter Knoten: Zahlenmauern
+
+Gebaut in `src/knoten/mauern.mjs` (Entscheidung 101), mit dem Bild `mauer`. Braucht Plus und Minus S2.
+
+| Stufe (Klasse) | Varianten | Mauer | Rechenweg | Beispiel |
+| --- | --- | --- | --- | --- |
+| S1 (K1) bis 20 | oben, unten | drei Steine unten, alles zu sehen außer der Lücke | 5 + 4; 5 − 2 | 2 3 1 |
+| S2 (K2) bis 100 | oben, unten | ebenso | 35 + 25; 35 − 20 | 20 15 10 |
+| S3 (K2) bis 100 | unten, mitte | mitte: untere Reihe versteckt | 31 − 15 | 5 10 6 |
+| S4 (K3) bis 1000 | oben, unten | vier Steine unten; oben: nur die untere Reihe | Reihe für Reihe | 20 30 25 40 |
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.

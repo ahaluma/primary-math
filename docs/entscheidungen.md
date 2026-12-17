@@ -859,6 +859,18 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
      - „Eintragen“ aus dem Text von S1 braucht ein Antippen am Strich und bleibt offen.
      - Denkfehler: jeden Strich als 1 gezählt, obwohl ein Schritt mehr ist, und einen Strich daneben (`um_eins`).
 
+101. **Zahlenmauern sind der neunzehnte Knoten** (17. Dezember 2026). → [modell.md](modell.md),
+     [leitfaden.md](leitfaden.md)
+     - „Drei Steine“ und „vier Steine“ im Wald zählen die untere Reihe: drei Steine unten sind sechs in der Mauer,
+       vier sind zehn. Nur so passt „vier Steine“ zu einer Mauer.
+     - Neuer Bildtyp `mauer`: die Steine Reihe über Reihe, die Lücke gelb mit Fragezeichen, versteckte Steine leer.
+       Die Anweisung fragt „Welche Zahl fehlt in der Mauer?“.
+     - S1 (K1) und S2 (K2): die Spitze (oben) oder ein Stein der unteren Reihe (unten), bis 20 und bis 100. S3 (K2):
+       unten oder in der Mitte, dann ist die untere Reihe versteckt. S4 (K3): nur die untere Reihe von vier Steinen
+       ist zu sehen, die Spitze wird Reihe für Reihe gerechnet; oder ein Stein unten fehlt.
+     - Rechendreiecke aus dem Namen der Art kommen später mit einem eigenen Bild.
+     - Denkfehler: nach oben minus statt plus, nach unten plus statt minus.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
