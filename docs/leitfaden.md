@@ -212,11 +212,11 @@ Werten, der Katalog schreibt sie. Gespeichert werden nie Texte. Einzelheiten in 
 - **Zerlegen und Ergänzen** (Entscheidung 69), **Plus und Minus im Kopf** (Entscheidungen 71 und 72), **Tausch-,
   Umkehr-, Nachbaraufgaben** (Entscheidung 73), **Gleichungen mit Platzhaltern** (Entscheidungen 75 und 76), **Verdoppeln
   und Halbieren** (Entscheidung 77), **Kleines Einmaleins** und **Geteilt und Rest** (Entscheidung 90), **Zehner- und großes
-  Einmaleins** (Entscheidung 92) und **Halbschriftlich rechnen** (Entscheidung 93) sind nach
+  Einmaleins** (Entscheidung 92) und **Halbschriftlich rechnen** (Entscheidung 93) und **Rechengesetze** (Entscheidung 95) sind nach
   diesem Leitfaden neu gebaut, Plus und Minus nach dem
   Entfernen des frühen Entwurfs (Entscheidung 59).
 - Im Spiel wählbar sind die Knoten in `src/module.mjs`: Zahlen darstellen und ordnen, Zerlegen und Ergänzen, Plus
   und Minus im Kopf, Tausch-, Umkehr-, Nachbaraufgaben, Gleichungen mit Platzhaltern, Verdoppeln und Halbieren, Kleines Einmaleins, Geteilt und Rest, Zehner- und großes
-  Einmaleins sowie Halbschriftlich rechnen.
+  Einmaleins, Halbschriftlich rechnen sowie Rechengesetze und geschickt rechnen.
   Ein fertiger Knoten kommt dort hinein und seine Datei in die Liste in `sw.js`, dann steht er in der Stufenwahl
   und hat auf der Karte den Knopf „Spielen“.

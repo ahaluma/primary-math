@@ -554,6 +554,20 @@ nicht mal genommen (7 · 34 → 214), beim Geteilt einen Teil vergessen (96 : 4 
 `test/zahlknoten.test.mjs` prüft die Einzelfälle beider Knoten, `npm run grosseseins` und `npm run halbschriftlich`
 zeigen je Stufe Beispiele, einen Stapel und die Hilfen.
 
+### Elfter Knoten: Rechengesetze und geschickt rechnen
+
+Gebaut in `src/knoten/rechengesetze.mjs` (Entscheidung 95). Braucht Kleines Einmaleins S4 und Plus und Minus S5, für S2
+und S3 das Zehner-Einmaleins. Anweisung immer „Rechne geschickt.“, kein Bild.
+
+| Stufe (Klasse) | Variante | Aufgaben | Rechenweg | Beispiel |
+| --- | --- | --- | --- | --- |
+| S1 (K3) Vertauschen und Verbinden | verbinden_plus | 27 + 38 + 13, Partner außen, bis 200 | 27 + 13 = 40, 40 + 38 | 17 + 25 + 13 |
+| | verbinden_mal | 2 · 9 · 5, 4 · 7 · 25 | 2 · 5 = 10, 10 · 9 | 2 · 7 · 5 |
+| S2 (K3) Verteilen, Malkreuz | verteilen | 8 · 19, 3 · 38 | 8 · 20 − 8 | 3 · 19 |
+| | malkreuz | 11 bis 19 mal 11 bis 19 | 100 + 40 + 30 + 12 | 11 · 12 |
+| S3 (K4) geschickt rechnen | konstanz | 402 − 198, 8625 − 3997 | 404 − 200 | 403 − 198 |
+| | gegensinnig | 5 · 48, 25 · 36, 50 · 14 | 10 · 24 | 5 · 14 |
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.

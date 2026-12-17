@@ -81,6 +81,11 @@ export const ZUORDNUNG = {
   halbschriftlich: {
     '*': { ohne_uebertrag: 'uebertrag', kleiner_von_groesser: 'kleiner_von_groesser', falsche_richtung: 'ausgleich_richtung' },
   },
+  // Rechengesetze (Entscheidung 95): Bei der Konstanz der Differenz in die falsche Richtung verändert ist derselbe
+  // Fehler wie beim Ausgleichen einer Hilfsaufgabe. Die anderen gibt es nur hier.
+  rechengesetze: {
+    '*': { falsche_richtung: 'ausgleich_richtung' },
+  },
 };
 
 // Die Ursache eines erkannten Denkfehlers. Ohne Eintrag ist es 'art.fehler', eine Ursache nur für diese Art.

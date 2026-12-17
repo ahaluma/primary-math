@@ -50,3 +50,30 @@ test('Halbschriftlich: Schritte, Hilfsaufgabe, Zerlegen beim Mal und Geteilt', (
   for (let seed = 1; seed <= 30; seed++) for (const st of [1, 2]) for (const a of station(hs, zufall(seed), st))
     if (a.variante !== 'hilfsaufgabe') assert(hs.fehler(a).length, `${hs.text(a)} hat einen Übergang`);
 });
+
+// Rechengesetze und geschickt rechnen (Entscheidung 95)
+import { rechengesetzeModul as rg } from '../src/knoten/rechengesetze.mjs';
+
+test('Rechengesetze: Verbinden, Verteilen, Malkreuz, Konstanz, gegensinnig', () => {
+  assert(SPIELBAR.includes('rechengesetze'));
+  const auf = (stufe, variante, x) => ({ art: 'rechengesetze', stufe, variante, ...x,
+    loesung: x.c !== undefined ? (x.op === '+' ? x.a + x.b + x.c : x.a * x.b * x.c) : x.op === '−' ? x.a - x.b : x.a * x.b });
+  const weg = (x) => rg.rechenweg(x).map((m) => sage(m));
+  assert.equal(weg(auf(1, 'verbinden_plus', { a: 27, b: 38, c: 13, op: '+' })).at(2), '27 + 13 + 38 = 40 + 38 = 78');
+  assert.equal(weg(auf(1, 'verbinden_mal', { a: 4, b: 7, c: 25, op: '·' })).at(1), '4 · 25 = 100. 100 · 7 = ?');
+  assert.equal(weg(auf(2, 'verteilen', { a: 8, b: 19, op: '·' })).at(2), '8 · 19 = 160 − 8 = 152');
+  assert.equal(weg(auf(2, 'malkreuz', { a: 13, b: 14, op: '·' })).at(2), '13 · 14 = 100 + 40 + 30 + 12 = 182');
+  assert.equal(weg(auf(3, 'konstanz', { a: 402, b: 198, op: '−' })).at(2), '402 − 198 = 404 − 200 = 204');
+  assert.equal(weg(auf(3, 'gegensinnig', { a: 25, b: 36, op: '·' })).at(2), '25 · 36 = 100 · 9 = 900');
+  const f = (x) => Object.fromEntries(rg.fehler(x).map((y) => [y.art, y.wert]));
+  assert.deepEqual(f(auf(1, 'verbinden_mal', { a: 2, b: 9, c: 5, op: '·' })), { plus_statt_mal: 16 });
+  assert.deepEqual(f(auf(2, 'verteilen', { a: 8, b: 19, op: '·' })), { falsch_abgezogen: 159 });
+  assert.deepEqual(f(auf(2, 'malkreuz', { a: 13, b: 14, op: '·' })), { teile_vergessen: 112 });
+  assert.deepEqual(f(auf(3, 'konstanz', { a: 402, b: 198, op: '−' })), { falsche_richtung: 200 });
+  assert.equal(ursacheVon('rechengesetze', 'konstanz', 'falsche_richtung'), 'ausgleich_richtung');
+  // Jede Aufgabe aus dem Stapel ist ganzzahlig und lässt sich mit dem Gesetz rechnen
+  for (let seed = 1; seed <= 30; seed++) for (const st of [1, 2, 3]) for (const a of station(rg, zufall(seed), st)) {
+    assert([a.a, a.b, a.c ?? 1, a.loesung].every(Number.isInteger), rg.text(a));
+    if (a.variante === 'verbinden_plus') assert.equal((a.a + a.c) % 10, 0, rg.text(a));
+  }
+});

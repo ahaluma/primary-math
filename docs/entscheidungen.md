@@ -780,6 +780,18 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
     - Geprüft und behalten: Zahlen, Zerlegen, Plus und Minus, Platzhalter, Verdoppeln, Zehner-Einmaleins und
       Halbschriftlich. Dort zeigt jede Hilfe einen Schritt und jedes Beispiel einen Weg oder eine neue Aufgabenform.
 
+95. **Rechengesetze und geschickt rechnen ist der elfte Knoten** (17. Dezember 2026). Jede Aufgabe lässt sich mit einem
+    Gesetz leichter rechnen als der Reihe nach, die Anweisung ist immer „Rechne geschickt.“ → [modell.md](modell.md)
+    - S1 (K3) Vertauschen und Verbinden: 27 + 38 + 13 (die Zehnerpartner stehen außen) und 2 · 9 · 5, 4 · 7 · 25.
+    - S2 (K3) Verteilen: 8 · 19 = 8 · 20 − 8; Malkreuz 13 · 14 = 100 + 40 + 30 + 12, ohne eigenes Bild, die vier
+      Teilprodukte stehen in Hilfe 2.
+    - S3 (K4) Konstanz der Differenz (402 − 198 = 404 − 200) und gegensinniges Verändern (5 · 48 = 10 · 24, 25 · 36 =
+      100 · 9). „Rechenwege vergleichen“ aus dem Text der Stufe ist damit abgedeckt: Hilfe 2 zeigt den leichteren Weg.
+    - Ein Beispiel bei jeder Variante: Das Gesetz ist der Kniff, Vormachen zeigt ihn (Entscheidung 94).
+    - Denkfehler: plus statt mal, beim Verteilen nur die Einerzahl abgezogen (8 · 19 → 159), im Malkreuz zwei Teile
+      vergessen (13 · 14 → 112), bei der Konstanz gegensinnig verändert (Ursache `ausgleich_richtung`), beim Mal
+      gleichsinnig verändert.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

@@ -459,6 +459,33 @@ export const de = {
     'halbschriftlich.fehler.einer_vergessen': () => 'Nimm beide Teile mal, nicht nur den ersten.',
     'halbschriftlich.fehler.teil_vergessen': () => 'Teile beide Teile und zähle die Ergebnisse zusammen.',
 
+    // Rechengesetze und geschickt rechnen (Entscheidung 95)
+    'rechengesetze.anweisung': () => 'Rechne geschickt.',
+    'rechengesetze.weg.verbinden_plus.1': () => 'Suche zwei Zahlen, die zusammen volle Zehner ergeben. Rechne die zuerst.',
+    'rechengesetze.weg.verbinden_plus.2': ({ a, b, c, paar }) => `${zahl(a)} + ${zahl(c)} = ${zahl(paar)}. ${zahl(paar)} + ${zahl(b)} = ?`,
+    'rechengesetze.weg.verbinden_plus.3': ({ a, b, c, paar, l }) => `${zahl(a)} + ${zahl(c)} + ${zahl(b)} = ${zahl(paar)} + ${zahl(b)} = ${zahl(l)}`,
+    'rechengesetze.weg.verbinden_mal.1': () => 'Suche zwei Zahlen, die mal genommen 10 oder 100 ergeben. Rechne die zuerst.',
+    'rechengesetze.weg.verbinden_mal.2': ({ a, b, c, paar }) => `${zahl(a)} · ${zahl(c)} = ${zahl(paar)}. ${zahl(paar)} · ${zahl(b)} = ?`,
+    'rechengesetze.weg.verbinden_mal.3': ({ a, b, c, paar, l }) => `${zahl(a)} · ${zahl(c)} · ${zahl(b)} = ${zahl(paar)} · ${zahl(b)} = ${zahl(l)}`,
+    'rechengesetze.weg.verteilen.1': ({ a, rund, k }) => `Rechne erst ${zahl(a)} · ${zahl(rund)}. Nimm dann ${k === 1 ? 'einmal' : 'zweimal'} ${zahl(a)} weg.`,
+    'rechengesetze.weg.verteilen.2': ({ a, rund, p, ak }) => `${zahl(a)} · ${zahl(rund)} = ${zahl(p)}. ${zahl(p)} − ${zahl(ak)} = ?`,
+    'rechengesetze.weg.verteilen.3': ({ a, b, p, ak, l }) => `${zahl(a)} · ${zahl(b)} = ${zahl(p)} − ${zahl(ak)} = ${zahl(l)}`,
+    'rechengesetze.weg.malkreuz.1': () => 'Zerlege beide Zahlen in Zehner und Einer. Nimm jeden Teil mit jedem mal.',
+    'rechengesetze.weg.malkreuz.2': ({ t }) => `${t.map(zahl).join(' + ')} = ?`,
+    'rechengesetze.weg.malkreuz.3': ({ a, b, t, l }) => `${zahl(a)} · ${zahl(b)} = ${t.map(zahl).join(' + ')} = ${zahl(l)}`,
+    'rechengesetze.weg.konstanz.1': () => 'Gib zu beiden Zahlen gleich viel dazu. Der Unterschied bleibt gleich.',
+    'rechengesetze.weg.konstanz.2': ({ a, b, a2, rund }) => `${zahl(a)} − ${zahl(b)} = ${zahl(a2)} − ${zahl(rund)}. ${zahl(a2)} − ${zahl(rund)} = ?`,
+    'rechengesetze.weg.konstanz.3': ({ a, b, a2, rund, l }) => `${zahl(a)} − ${zahl(b)} = ${zahl(a2)} − ${zahl(rund)} = ${zahl(l)}`,
+    'rechengesetze.weg.gegensinnig.1': ({ f }) => (f === 2 ? 'Verdopple die eine Zahl und halbiere die andere. Das Ergebnis bleibt.'
+      : 'Nimm die eine Zahl mal 4 und teile die andere durch 4. Das Ergebnis bleibt.'),
+    'rechengesetze.weg.gegensinnig.2': ({ a, b, a2, b2 }) => `${zahl(a)} · ${zahl(b)} = ${zahl(a2)} · ${zahl(b2)}. ${zahl(a2)} · ${zahl(b2)} = ?`,
+    'rechengesetze.weg.gegensinnig.3': ({ a, b, a2, b2, l }) => `${zahl(a)} · ${zahl(b)} = ${zahl(a2)} · ${zahl(b2)} = ${zahl(l)}`,
+    'rechengesetze.fehler.plus_statt_mal': () => 'Das ist plus gerechnet. Hier steht mal.',
+    'rechengesetze.fehler.falsch_abgezogen': () => 'Du hast zu wenig weggenommen. Nimm die ganze Zahl so oft weg.',
+    'rechengesetze.fehler.teile_vergessen': () => 'Es fehlen Teile. Nimm jeden Teil mit jedem mal: vier Ergebnisse.',
+    'rechengesetze.fehler.falsche_richtung': () => 'Verändere beide Zahlen in dieselbe Richtung, sonst ändert sich der Unterschied.',
+    'rechengesetze.fehler.gleichsinnig': () => 'Wird eine Zahl größer, muss die andere kleiner werden.',
+
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',
     'app.waehle_stufe': () => 'Wähle eine Stufe.',
