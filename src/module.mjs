@@ -19,8 +19,10 @@ import { schriftlichMalModul, schriftlichGeteiltModul } from './knoten/schriftli
 import { zahlenstrahlModul } from './knoten/zahlenstrahl.mjs';
 import { mauernModul } from './knoten/mauern.mjs';
 import { musterModul } from './knoten/muster.mjs';
+import { laengenModul, massenModul, hohlmasseModul, kommaModul, zeitspannenModul, bruecheModul } from './knoten/groessen.mjs';
 
 export const MODULE = { zahlen: zahlenModul, zerlegen: zerlegenModul, plusminus: plusminusModul, beziehungen: beziehungenModul, platzhalter: platzhalterModul, verdoppeln: verdoppelnModul, einmaleins: einmaleinsModul, teilen: teilenModul, grosseseins: grosseseinsModul, halbschriftlich: halbschriftlichModul, rechengesetze: rechengesetzeModul, runden: rundenModul, teilbarkeit: teilbarkeitModul, schriftlichPlus: schriftlichPlusModul, schriftlichMinus: schriftlichMinusModul,
   schriftlichMal: schriftlichMalModul, schriftlichGeteilt: schriftlichGeteiltModul, zahlenstrahl: zahlenstrahlModul,
-  mauern: mauernModul, muster: musterModul };
+  mauern: mauernModul, muster: musterModul,
+  laengen: laengenModul, massen: massenModul, hohlmasse: hohlmasseModul, komma: kommaModul, zeitspannen: zeitspannenModul, brueche: bruecheModul };
 export const SPIELBAR = Object.keys(MODULE);

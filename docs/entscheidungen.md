@@ -884,6 +884,30 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
      - Denkfehler: im Päckchen das letzte Ergebnis abgeschrieben, in die falsche Richtung gerechnet, den letzten
        Schritt wiederholt statt die Regel fortzusetzen, plus statt mal.
 
+103. **Die Größen sind der einundzwanzigste bis sechsundzwanzigste Knoten** (17. Dezember 2026). → [modell.md](modell.md),
+     [leitfaden.md](leitfaden.md)
+     - Längen, Gewichte, Hohlmaße, Größen mit Komma, Zeitspannen und Brüche bei Größen teilen sich eine Maschine in
+       `src/knoten/groessen.mjs`. Jede Variante zählt ihre Aufgaben auf; eine Aufgabe trägt ihre Rechenzeile, ihre
+       Lösung, die Form ihres Rechenwegs und ihre Denkfehler.
+     - Die Einheit steht in der Rechenzeile (3 m = ☐ cm). Umgerechnet wird immer über die Umrechnungszahl:
+       „1 m = 100 cm“ ist Hilfe 1, „3 · 100 = ?“ Hilfe 2. Gemischte Angaben (1 m 25 cm) werden umgerechnet und
+       dazugezählt, zerlegt wird in zwei Felder (90 min = ☐ h ☐ min), Kommazahlen über die ganzen Einheiten
+       (2,05 m = 200 cm + 5 cm), Euro und Cent auch zurück (345 ct = ☐ , ☐ €).
+     - Längen S1 (K1): Rechnen mit Metern bis 20. Messen, Vergleichen und Schätzen braucht Bilder und eine Auswahl
+       und kommt später. Gewichte S1 (K2): neuer Bildtyp `waage`, eine Balkenwaage mit Gewichten in zwei Schalen;
+       gefragt ist das Gewicht, das sie ins Gleichgewicht bringt. Zeitspannen S1 (K2): volle Stunden (von 8 Uhr bis
+       11 Uhr), S3 (K4) auch über Mitternacht in zwei Teilen. Brüche: ½, ¼ und ¾ von Mengen (K3), von 1 h, 1 kg,
+       1 m und 1 l (K4) und Zehntel (K4). Das Vergleichen von Bruchteilen aus dem Text von S3 braucht eine Auswahl.
+     - Hilfen und Beispiele nach Entscheidung 94: Rechnen mit gleichen Einheiten (Längen S1) hat kein Beispiel und
+       keine Hilfe 2, weil beides nur die Aufgabe wiederholen würde. Alle anderen Formen zeigen im Beispiel den
+       Kniff (umrechnen, zerlegen, über Mitternacht, Teil und Teile).
+     - Denkfehler: die kleinen Einheiten vergessen, die falsche Umrechnungszahl (1 h = 100 min), beim Komma nur die
+       Ziffern abgeschrieben (1,25 kg = 125 g), über Mitternacht falsch herum gerechnet, nur einen Teil statt
+       mehrerer genommen, auf der Waage die rechte Seite vergessen. Neue Ursache `umrechnung` für die falsche
+       Umrechnungszahl in allen Größen, am einfachsten zu üben bei Meter und Zentimeter (Längen S2).
+     - Muster und Folgen baut eine Aufgabe zu einer gewünschten Lösung jetzt gezielt (Start verschieben) statt bis zu
+       3000-mal zu raten. Die Tests liefen dadurch minutenlang.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

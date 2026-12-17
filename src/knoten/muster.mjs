@@ -61,7 +61,8 @@ function gut(x) {
   return true;
 }
 
-function ziehe(z, stufe, variante) {
+// Eine Folge ziehen, ohne zu prüfen
+function roh(z, stufe, variante) {
   const r = (a, b) => z.zahl(a, b);
   let x;
   if (stufe === 1) { const teil = z.mische([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, variante === 'ab' ? 2 : 3); x = { teil }; }
@@ -72,8 +73,24 @@ function ziehe(z, stufe, variante) {
   if (variante === 'mal') { const d = z.wahl([2, 10]); x = { start: d === 2 ? r(10, 900) : r(1, 99), d }; }
   if (variante === 'gross') { const d = z.wahl([250, 500, 1500, 2500, 25000]); x = { start: r(1, 300) * 1000, d, minus: r(0, 1) === 1 }; }
   if (variante === 'gross' && x.minus) x = { ...x, d: -x.d };
-  x = { stufe, variante, ...x };
+  return { stufe, variante, ...x };
+}
+function ziehe(z, stufe, variante) {
+  const x = roh(z, stufe, variante);
   return gut(x) ? { ...x, loesung: loesungVon(x) } : null;
+}
+// Eine gezogene Folge so verschieben, dass sie mit l endet: den Start (oder im Päckchen die erste Zahl) anpassen,
+// beim Wiederholungsmuster l an die gesuchte Stelle setzen. So trifft aufgabe die Lösung gleich beim ersten Ziehen,
+// statt tausendmal zu raten (die Tests liefen sonst minutenlang).
+function triff(x, l) {
+  if (x.stufe === 1) {
+    const teil = [...x.teil], i = 5 % teil.length, j = teil.indexOf(l);
+    if (j >= 0) [teil[i], teil[j]] = [teil[j], teil[i]]; else teil[i] = l;
+    return { ...x, teil };
+  }
+  if (x.stufe === 2) return { ...x, a: x.a + l - paeckchen(x)[3].c };
+  if (x.variante === 'mal') return { ...x, start: l / x.d ** 5 };
+  return { ...x, start: x.start + l - folge(x)[5] };
 }
 
 const BEISPIELE = {
@@ -98,9 +115,9 @@ export const musterModul = {
 
   aufgabe(z, l, stufe, variante) {
     const b = BEISPIELE[stufe]?.[variante];
-    for (let i = 0; i < 3000; i++) {
-      const x = ziehe(z, stufe, variante);
-      if (x && x.loesung === l && !(b && kennung(x) === kennung({ stufe, variante, ...b }))) return { art: 'muster', ...x };
+    for (let i = 0; i < 300; i++) {
+      const x = triff(roh(z, stufe, variante), l);
+      if (gut(x) && loesungVon(x) === l && !(b && kennung(x) === kennung({ stufe, variante, ...b }))) return { art: 'muster', ...x, loesung: l };
     }
     return null;
   },

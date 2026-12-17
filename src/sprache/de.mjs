@@ -30,6 +30,16 @@ function zahlwort(n) {
 // „und“, damit h-und-ert nicht zerteilt wird. Am Ende des Worts gibt es keinen Umbruch.
 const umbruchTeile = (wort) => wort.split(/(?<=tausend|hundert|(?<!h)und)(?!$)/);
 
+// Einheiten: Einzahl und Mehrzahl (1 Tag, 3 Tage). Kurzzeichen bleiben gleich.
+const EINHEIT = { mm: ['mm', 'mm'], cm: ['cm', 'cm'], dm: ['dm', 'dm'], m: ['m', 'm'], km: ['km', 'km'], g: ['g', 'g'], kg: ['kg', 'kg'],
+  t: ['t', 't'], ml: ['ml', 'ml'], l: ['l', 'l'], s: ['s', 's'], min: ['min', 'min'], h: ['h', 'h'], tag: ['Tag', 'Tage'],
+  woche: ['Woche', 'Wochen'], monat: ['Monat', 'Monate'], jahr: ['Jahr', 'Jahre'], ct: ['ct', 'ct'], '€': ['€', '€'] };
+const ein = (e, n = 2) => EINHEIT[e][n === 1 ? 0 : 1];
+// Brüche wie im Heft: ½, ¼, ¾, sonst hochgestellter Zähler und tiefgestellter Nenner (³⁄₁₀)
+const HOCH = '⁰¹²³⁴⁵⁶⁷⁸⁹', TIEF = '₀₁₂₃₄₅₆₇₈₉';
+const bruchzeichen = (z, nn) => ({ '1/2': '½', '1/4': '¼', '3/4': '¾' })[`${z}/${nn}`]
+  ?? `${[...String(z)].map((d) => HOCH[d]).join('')}⁄${[...String(nn)].map((d) => TIEF[d]).join('')}`;
+
 const NAME = { E: 'Einer', Z: 'Zehner', H: 'Hunderter', T: 'Tausender', ZT: 'Zehntausender', HT: 'Hunderttausender' };
 // Stellenschreibweise wie im Schulbuch: Ziffer und Kürzel zusammen, Lücke nur zwischen den Stellen (4H 0Z 7E).
 const stelle = (z, k) => `${z}${k}`;
@@ -622,6 +632,59 @@ export const de = {
     'muster.fehler.gleicher_schritt': () => 'Der Schritt ändert sich. Schau dir alle Schritte an.',
     'muster.fehler.plus_statt_mal': () => 'Die Schritte werden immer größer. Hier wird mal genommen.',
 
+    // Größen (Entscheidung 103): Einheiten, Brüche und Zeitangaben in der Rechenzeile
+    'einheit': ({ e, n }) => EINHEIT[e][n === 1 ? 0 : 1],
+    'groessen.bruch': ({ z, nn }) => `${bruchzeichen(z, nn)} von`,
+    'groessen.von_bis': ({ a, b }) => `von ${zahl(a)} Uhr bis ${zahl(b)} Uhr`,
+    'groessen.anweisung.umrechnen': () => 'Rechne um.',
+    'groessen.anweisung.rechnen': () => 'Rechne mit den Größen.',
+    'groessen.anweisung.dauer': () => 'Rechne die Dauer aus.',
+    'groessen.anweisung.bruch': () => 'Rechne den Bruchteil aus.',
+    'groessen.anweisung.fuellen': () => 'Rechne, wie viele Gläser es sind.',
+    'groessen.anweisung.waage': () => 'Welche Zahl macht die Waage gleich?',
+    'groessen.weg.mal.1': ({ g, k, f }) => `1 ${ein(g, 1)} = ${zahl(f)} ${ein(k)}.`,
+    'groessen.weg.mal.2': ({ n, f }) => `${zahl(n)} · ${zahl(f)} = ?`,
+    'groessen.weg.mal.3': ({ n, g, f, k, l }) => `${zahl(n)} ${ein(g, n)} = ${zahl(n)} · ${zahl(f)} ${ein(k)} = ${zahl(l)}`,
+    'groessen.weg.gemischt.1': ({ g, k, f }) => `1 ${ein(g, 1)} = ${zahl(f)} ${ein(k)}. Rechne um und zähle dazu.`,
+    'groessen.weg.gemischt.2': ({ nf, r }) => `${zahl(nf)} + ${zahl(r)} = ?`,
+    'groessen.weg.gemischt.3': ({ n, g, k, nf, r, l }) => `${zahl(n)} ${ein(g, n)} = ${zahl(nf)} ${ein(k)}. ${zahl(nf)} + ${zahl(r)} = ${zahl(l)}`,
+    'groessen.weg.geteilt.1': ({ g, k, f }) => `${zahl(f)} ${ein(k)} = 1 ${ein(g, 1)}.`,
+    'groessen.weg.geteilt.2': ({ n, f }) => `${zahl(n)} : ${zahl(f)} = ?`,
+    'groessen.weg.geteilt.3': ({ n, f, l }) => `${zahl(n)} : ${zahl(f)} = ${zahl(l)}`,
+    'groessen.weg.zerlegen.1': ({ g, k, f }) => `1 ${ein(g, 1)} = ${zahl(f)} ${ein(k)}. Nimm so viele ganze ${ein(g)} wie möglich.`,
+    'groessen.weg.zerlegen.2': ({ n, qf }) => `${zahl(n)} = ${zahl(qf)} + ?`,
+    'groessen.weg.zerlegen.3': ({ n, qf, q, r, g }) => `${zahl(n)} = ${zahl(qf)} + ${zahl(r)}. Das sind ${zahl(q)} ${ein(g, q)} und ${zahl(r)}`,
+    'groessen.weg.komma.1': ({ g, k, f }) => `Vor dem Komma stehen die ganzen ${ein(g)}. 1 ${ein(g, 1)} = ${zahl(f)} ${ein(k)}.`,
+    'groessen.weg.komma.2': ({ gf, teil }) => `${zahl(gf)} + ${zahl(teil)} = ?`,
+    'groessen.weg.komma.3': ({ ganz, g, gf, k, teil, l }) => `${zahl(ganz)} ${ein(g, ganz)} = ${zahl(gf)} ${ein(k)}. ${zahl(gf)} + ${zahl(teil)} = ${zahl(l)}`,
+    'groessen.weg.zurueck.1': ({ g, k, f }) => `${zahl(f)} ${ein(k)} = 1 ${ein(g, 1)}. Vor das Komma kommen die ganzen ${ein(g)}.`,
+    'groessen.weg.zurueck.2': ({ n, gf }) => `${zahl(n)} = ${zahl(gf)} + ?`,
+    'groessen.weg.zurueck.3': ({ n, ganz, teil, g, k }) => `${zahl(n)} ${ein(k)} = ${zahl(ganz)} ${ein(g, ganz)} ${zahl(teil)} ${ein(k)}, also ${zahl(ganz)},${teil}`,
+    'groessen.weg.rechnen.1': () => 'Die Einheit bleibt gleich. Rechne nur mit den Zahlen.',
+    'groessen.weg.rechnen.3': ({ a, op, b, l }) => `${zahl(a)} ${op} ${zahl(b)} = ${zahl(l)}`,
+    'groessen.weg.dauer.1': ({ ueber }) => (ueber ? 'Rechne erst bis Mitternacht, dann weiter bis zum Ende.' : 'Rechne vom Ende zurück zum Anfang.'),
+    'groessen.weg.dauer.2': ({ a, b, ueber, bis24 }) => (ueber ? `24 − ${zahl(a)} = ${zahl(bis24)}. ${zahl(bis24)} + ${zahl(b)} = ?` : `${zahl(b)} − ${zahl(a)} = ?`),
+    'groessen.weg.dauer.3': ({ a, b, ueber, bis24, l }) => (ueber ? `Bis 24 Uhr sind es ${zahl(bis24)} h. ${zahl(bis24)} + ${zahl(b)} = ${zahl(l)}` : `${zahl(b)} − ${zahl(a)} = ${zahl(l)}`),
+    'groessen.weg.bruch.1': ({ z, nn, n, g, k, wert, umgerechnet }) => `${umgerechnet ? `${zahl(n)} ${ein(g, n)} = ${zahl(wert)} ${ein(k)}. ` : ''}Teile in ${zahl(nn)} gleiche Teile${z > 1 ? `, nimm ${zahl(z)} davon` : ''}.`,
+    'groessen.weg.bruch.2': ({ wert, nn }) => `${zahl(wert)} : ${zahl(nn)} = ?`,
+    'groessen.weg.bruch.3': ({ z, nn, wert, teil, l }) => (z > 1 ? `${zahl(wert)} : ${zahl(nn)} = ${zahl(teil)}, ${zahl(teil)} · ${zahl(z)} = ${zahl(l)}` : `${zahl(wert)} : ${zahl(nn)} = ${zahl(l)}`),
+    'groessen.weg.fuellen.1': ({ liter, ml }) => `${zahl(liter)} ${ein('l', liter)} = ${zahl(ml)} ml. Wie oft passt ein Glas hinein?`,
+    'groessen.weg.fuellen.2': ({ ml, glas }) => `${zahl(ml)} : ${zahl(glas)} = ?`,
+    'groessen.weg.fuellen.3': ({ ml, glas, l }) => `${zahl(ml)} : ${zahl(glas)} = ${zahl(l)}`,
+    'groessen.weg.waage.1': () => 'Auf beiden Seiten muss gleich viel liegen.',
+    'groessen.weg.waage.2': ({ a, b, s, c }) => `${zahl(a)} + ${zahl(b)} = ${zahl(s)}. ${zahl(s)} − ${zahl(c)} = ?`,
+    'groessen.weg.waage.3': ({ a, b, s, c, l }) => `${zahl(a)} + ${zahl(b)} = ${zahl(s)}, ${zahl(s)} − ${zahl(c)} = ${zahl(l)}`,
+    'groessen.fehler.rest_vergessen': () => 'Die kleinen Einheiten gehören noch dazu.',
+    'groessen.fehler.falscher_faktor': () => 'Schau genau: Wie viele kleine Einheiten sind eine große?',
+    'groessen.fehler.als_hundert': () => '1 Stunde hat 60 Minuten, nicht 100.',
+    'groessen.fehler.nur_ziffern': () => 'Schau, wie viele Stellen nach dem Komma stehen.',
+    'groessen.fehler.minus_statt_plus': () => 'Schau auf das Rechenzeichen.',
+    'groessen.fehler.plus_statt_minus': () => 'Schau auf das Rechenzeichen.',
+    'groessen.fehler.falsch_herum': () => 'Die Zeit läuft über Mitternacht weiter.',
+    'groessen.fehler.nur_ein_teil': () => 'Das ist erst ein Teil. Du brauchst mehrere davon.',
+    'groessen.fehler.mal_statt_geteilt': () => 'Ein Bruchteil ist kleiner als das Ganze. Teile.',
+    'groessen.fehler.nur_eine_seite': () => 'Rechts liegt schon etwas. Ziehe es ab.',
+
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',
     'app.waehle_stufe': () => 'Wähle eine Stufe.',
@@ -757,6 +820,7 @@ export const de = {
     'bericht.ursache.kleiner_von_groesser': () => 'Zieht beim Minusrechnen die kleine Ziffer von der großen ab (53 − 8 = 55).',
     'bericht.ursache.gleichheitszeichen': () => 'Liest das Gleichheitszeichen als „rechne aus“ (2 + 9 = 9 + 11).',
     'bericht.ursache.ausgleich_richtung': () => 'Gleicht bei einer Nachbaraufgabe in die falsche Richtung aus (15 − 9: 5 − 1 statt 5 + 1).',
+    'bericht.ursache.umrechnung': () => 'Rechnet Größen mit der falschen Umrechnungszahl um (1 h = 100 min, 1,25 kg = 125 g).',
     'bericht.ursache.stellen_einzeln': () => 'Ergänzt jede Stelle für sich zu 10 (37 + 73 = 100).',
     'bericht.zustand.vermutet': () => 'einmal aufgefallen',
     'bericht.zustand.erkannt': ({ gezeigt }) => `${gezeigt}-mal aufgefallen, wird gezielt geübt`,

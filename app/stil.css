@@ -107,6 +107,13 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
 .paeckchen { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 1.4rem; font-weight: 700; color: #555; }
 .paeckchen .zeile { gap: 8px; }
 .zahlenstrahl path.pfeil { fill: var(--rot); }
+.waage { display: flex; flex-direction: column; align-items: center; width: 300px; margin: 0 auto; }
+.waage .schalen { display: flex; justify-content: space-between; width: 100%; }
+.waage .schale { display: flex; gap: 4px; justify-content: center; align-items: flex-end; width: 130px; min-height: 48px; padding: 0 6px 4px; border-bottom: 4px solid var(--rand); border-radius: 0 0 40px 40px; }
+.waage .gewicht { min-width: 44px; height: 40px; padding: 0 6px; display: grid; place-items: center; background: #fff; border: 2px solid var(--rand); border-radius: 8px 8px 4px 4px; font-size: 1.3rem; font-weight: 700; }
+.waage .gewicht.luecke { background: #fff4d6; color: var(--rot); }
+.waage .balken { width: 100%; height: 6px; background: var(--rand); border-radius: 3px; margin-top: 8px; }
+.waage .staender { width: 8px; height: 40px; background: var(--rand); border-radius: 0 0 4px 4px; box-shadow: 0 40px 0 0 transparent; border-bottom: 6px solid var(--rand); }
 
 /* Werkzeuge und Ziffernblock */
 .werkzeuge { display: flex; gap: 8px; }
