@@ -205,7 +205,7 @@ const ARTEN = {
   ],
 };
 const schluessel = (l) => [l].flat().join(',');
-const kennung = (a) => `${a.form} ${JSON.stringify(a.zeile.map((t) => t.zahl ?? t.zeichen?.werte ?? null))}${a.bild ? ` ${JSON.stringify(a.bild)}` : ''}`;
+const kennung = (a) => `${a.form} ${JSON.stringify(a.zeile.map((t) => t.zahl ?? t.zeichen ?? t.wort ?? null))}${a.bild ? ` ${JSON.stringify(a.bild)}` : ''}`;
 
 // Hilfe 1 darf keine Zahl der Lösung nennen (außer 1, 10, 100, 1000): solche Aufgaben fallen weg.
 function hilfe1Ok(modul, a) {
@@ -215,15 +215,17 @@ function hilfe1Ok(modul, a) {
   return ![a.loesung].flat().some((n) => ![1, 10, 100, 1000].includes(n) && new RegExp(`(^|[^\\d])${n}([^\\d]|$)`).test(text));
 }
 
-function baue(art) {
-  const stufen = ARTEN[art].map((s) => ({ klasse: s.klasse, max: s.max, varianten: Object.keys(s.varianten) }));
+// Die Maschine nutzen auch andere Knoten (Daten, Kombinatorik): def sind ihre Stufen, ns der Anfang ihrer Texte.
+// Eine Aufgabe kann ihre Anweisung selbst nennen (a.anweisung) und Hilfe 2 auslassen (a.ohneHilfe2).
+export function baue(art, def = ARTEN[art], ns = 'groessen') {
+  const stufen = def.map((s) => ({ klasse: s.klasse, max: s.max, varianten: Object.keys(s.varianten) }));
   const cache = new Map();
   const modul = {
     art, stufen,
     _alle(stufe, variante) {
       const k = `${stufe} ${variante}`;
       if (!cache.has(k)) {
-        const liste = ARTEN[art][stufe - 1].varianten[variante]().map((a) => ({ ...a, art, stufe, variante }))
+        const liste = def[stufe - 1].varianten[variante]().map((a) => ({ ...a, art, stufe, variante }))
           .filter((a) => a.auswahl || ([a.loesung].flat().every((n) => Number.isInteger(n) && n >= 0) && [a.loesung].flat()[0] >= 1));
         const gut = liste.filter((a) => hilfe1Ok(modul, a));
         // Beispiel nur, wo es etwas zeigt (Entscheidung 94): Rechnen mit gleichen Einheiten braucht keins.
@@ -253,12 +255,13 @@ function baue(art) {
     },
     rechenweg(a) {
       return [1, 2, 3].map((i) => {
-        if (i === 2 && ['rechnen', 'voll'].includes(a.form)) return null;   // Hilfe 2 sagte nur die Aufgabe noch einmal   // „7 − 4 = ?“ sagte nur die Aufgabe noch einmal (Entscheidung 94)
-        return meldung(`groessen.weg.${a.form}.${i}`, { ...a.p, l: a.loesung });
+        // Hilfe 2 sagte nur die Aufgabe noch einmal („7 − 4 = ?“, Entscheidung 94)
+        if (i === 2 && (a.ohneHilfe2 || ['rechnen', 'voll'].includes(a.form))) return null;
+        return meldung(`${ns}.weg.${a.form}.${i}`, { ...a.p, l: a.loesung });
       });
     },
     fehler(a) {
-      const h = (id) => meldung(`groessen.fehler.${id}`), l = schluessel(a.loesung);
+      const h = (id) => meldung(`${ns}.fehler.${id}`), l = schluessel(a.loesung);
       if (a.auswahl) return a.fehler.filter(([, w]) => w !== a.loesung).map(([fa, w]) => ({ art: fa, wert: w, trifft: (y) => y === w, hinweis: h(fa) }));
       return a.fehler.filter(([, w]) => [w].flat().every((n) => Number.isInteger(n) && n >= 0) && schluessel(w) !== l)
         .map(([fa, w]) => ({ art: fa, wert: w, trifft: (y) => schluessel([y].flat().map(zahl)) === schluessel(w), hinweis: h(fa) }));
@@ -272,7 +275,7 @@ function baue(art) {
       const eingabe = a.auswahl
         ? { art: 'auswahl', felder: ['wahl'], optionen: ['<', '>'].map((w) => ({ wert: w, text: meldung(`zeichen.${w === '<' ? 'kleiner' : 'groesser'}`) })) }
         : { art: 'ziffern', felder: a.felder ?? ['zahl'] };
-      return { anweisung: meldung(`groessen.anweisung.${anweisung}`), zeile: a.zeile, bild: a.bild ?? null, bildAlsHilfe: null, eingabe };
+      return { anweisung: meldung(`${ns}.anweisung.${a.anweisung ?? anweisung}`), zeile: a.zeile, bild: a.bild ?? null, bildAlsHilfe: null, eingabe };
     },
   };
   return modul;

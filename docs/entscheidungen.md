@@ -972,6 +972,27 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
      - Mit nur zwei Knöpfen ist Raten leicht. Deshalb ist „Kann das stimmen?“ nur eine von vier Varianten der Stufe;
        die anderen werden getippt.
 
+108. **Daten und Kombinatorik sind der neunundzwanzigste und dreißigste Knoten** (17. Dezember 2026). → [modell.md](modell.md),
+     [leitfaden.md](leitfaden.md)
+     - Beide in `src/knoten/daten.mjs`, mit der Maschine der Größen. Die Maschine nimmt dafür die Stufen und den
+       Anfang der Texte als Argument (`baue(art, def, ns)`), eine Aufgabe kann ihre Anweisung selbst nennen und
+       Hilfe 2 auslassen.
+     - Daten: neue Bildtypen `strichliste` (Fünferbündel mit rotem Querstrich) und `saeulen` (Säulendiagramm mit
+       Skala). S1 (K1): Strichliste bis 20 ablesen und Unterschied. S2 (K2): Säulen mit Skala in Zehnern, Werte auf
+       den Linien, bis 100, auch alle zusammen. S3 (K3): Werte auch zwischen zwei Linien (45). S4 (K4): Skala in
+       Hundertern, Werte bis 1000, und „wie viel mal so viel“. Die Daten kommen aus drei Sachgebieten (Obst, Tiere,
+       Farben) und sind fest, damit dieselbe Aufgabe immer gleich aussieht.
+     - Liegt die Säule genau auf einer Linie, gibt es keine Hilfe 2, weil sie die Lösung nennen würde (Entscheidung 94).
+     - Kombinatorik: eine kurze Geschichte in der Zeile, getippt wird die Zahl der Möglichkeiten. S1 (K1): jedes mit
+       jedem (2 Hosen, 3 Pullis) und Türme oder Ketten aus 2 Teilen. S2 (K2): 3 Dinge in einer Reihe, Türme aus 3.
+       S3 (K3): zweistellige Zahlen aus Ziffern mit und ohne Wiederholung, drei Sorten. S4 (K4): Händeschütteln
+       (ohne Reihenfolge) und Platz 1 und 2 (mit Reihenfolge), Reihen aus 4 und 5.
+     - Denkfehler: Bündel als einen Strich gezählt, nur einen Wert statt des Unterschieds, eine Säule vergessen,
+       Unterschied statt „mal so viel“; bei Kombinatorik addiert statt jedes mit jedem, nur n statt aller Reihen, mit
+       statt ohne Wiederholung und umgekehrt, Handschläge doppelt gezählt.
+     - Offen: „Diagramme kritisch lesen“ (S4) braucht Diagramme, die täuschen, und die Auswahl; Baumdiagramme als Bild.
+       Zufall und Strategiespiele kommen später.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

@@ -700,6 +700,21 @@ Gebaut in `src/knoten/groessen.mjs` (Entscheidung 106), mit den Bildern `muenzen
 | | S2 (K2) | halb, viertel | ☐ : ☐ bei 3:30, 3:15, 3:45 |
 | | S3 (K2) | fuenf, minute | ☐ : ☐ bei 7:20, 7:23 |
 
+### Neunundzwanzigster und dreißigster Knoten: Daten und Kombinatorik
+
+Gebaut in `src/knoten/daten.mjs` (Entscheidung 108), mit den Bildern `strichliste` und `saeulen`.
+
+| Art | Stufe (Klasse) | Varianten | Aufgaben |
+| --- | --- | --- | --- |
+| Daten erfassen und darstellen | S1 (K1) | ablesen, unterschied | Strichliste bis 20: Äpfel = ☐; Äpfel − Birnen = ☐ |
+| | S2 (K2) | ablesen, unterschied, summe | Säulen bis 100, Skala in Zehnern, Werte auf den Linien |
+| | S3 (K3) | ablesen, unterschied, summe | auch zwischen den Linien (45) |
+| | S4 (K4) | ablesen, unterschied, mal | Skala in Hundertern bis 1000; 800 : 400 = ☐ |
+| Alle Möglichkeiten finden | S1 (K1) | paare, tuerme | 2 Hosen und 3 Pullis; Türme aus 2 Steinen |
+| | S2 (K2) | reihe, tuerme, paare | 3 Kinder in einer Reihe; Türme aus 3 Steinen |
+| | S3 (K3) | zahlen, drei, paare | Zahlen aus 1, 3, 5 mit und ohne Wiederholung; Hosen, Pullis und Mützen |
+| | S4 (K4) | haende, sieger, reihe | 5 Kinder geben sich die Hand; Platz 1 und 2 |
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.
