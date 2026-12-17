@@ -196,10 +196,11 @@ export function beispiel(modul, stufe, variante, sprache) {
 export const DARSTELLUNG = {
   maxWoerter: 6,          // Anweisung: Verb zuerst, höchstens 6 Wörter
   // Erlaubte Verben am Anfang der Anweisung (deutscher Text). Ein neues Verb kommt bewusst hierher.
-  verben: ['Zähle', 'Schreibe', 'Ergänze', 'Ordne', 'Rechne', 'Zerlege', 'Verdopple', 'Halbiere', 'Nutze', 'Runde', 'Überschlage'],
+  verben: ['Zähle', 'Schreibe', 'Ergänze', 'Ordne', 'Rechne', 'Zerlege', 'Verdopple', 'Halbiere', 'Nutze', 'Runde', 'Überschlage', 'Vergleiche'],
   // Oder eine kurze Frage wie im Schulheft („Welche Zahl fehlt?“), mit einem Fragewort dieser Liste (Entscheidung 88).
   fragewoerter: ['Welche'],
-  maxZeilenTeile: 7,      // Rechenzeile passt hochkant in eine Zeile
+  maxZeilenTeile: 7,
+  maxOptionen: 4,         // Auswahl: höchstens vier Knöpfe (Entscheidung 104)      // Rechenzeile passt hochkant in eine Zeile
   maxHilfe: 90,           // Zeichen je Hilfe und je gezieltem Satz: ein bis zwei kurze Sätze
   bilder: { zehnerfeld: 10, zwanzigerfeld: 20, hunderterfeld: 100, rechenstrich: 100, sprungstrich: 100000, stellenwerttafel: 1000000, stellenmaterial: 999, zahlkarten: 1000000, plaettchen: 20, rechenkarte: 1000000, punktefeld: 100, schriftlich: 1000000, zahlenstrahl: 1000000, mauer: 1000, paeckchen: 100, waage: 100 },
   // schriftlich: Zahlen untereinander (Entscheidung 98), zahlenstrahl (Entscheidung 100), mauer (Entscheidung 101), paeckchen (Entscheidung 102),
@@ -246,6 +247,15 @@ export function pruefeDarstellung(modul, aufgabe) {
   if (felder.length === 0) probleme.push('Kein Antwortfeld');
   if (JSON.stringify(felder) !== JSON.stringify(d.eingabe.felder)) probleme.push('Felder in Zeile und Eingabe passen nicht');
   const antwortteile = Array.isArray(aufgabe.loesung) ? aufgabe.loesung.length : 1;
+  // Auswahl (Entscheidung 104): nur, wo die Antwort keine Zahl ist, mit zwei bis vier Knöpfen und einem Feld.
+  // Eine Zahl wird immer getippt, sonst lädt die Auswahl zum Raten ein (Entscheidung 60).
+  if (d.eingabe.art === 'auswahl') {
+    const werte = (d.eingabe.optionen ?? []).map((o) => o.wert);
+    if (werte.length < 2 || werte.length > DARSTELLUNG.maxOptionen) probleme.push(`Auswahl mit ${werte.length} Knöpfen`);
+    if (werte.some((w) => /^\d+$/.test(String(w)))) probleme.push('Auswahl mit einer Zahl als Antwort');
+    if (!werte.includes(aufgabe.loesung)) probleme.push('Die Lösung ist kein Knopf der Auswahl');
+    if (felder.length !== 1) probleme.push('Auswahl mit mehr als einem Feld');
+  } else if (d.eingabe.art && d.eingabe.art !== 'ziffern') probleme.push(`Unbekannte Eingabe ${d.eingabe.art}`);
   if (felder.length !== antwortteile) probleme.push('Anzahl Felder passt nicht zur Antwort');
   for (const b of [d.bild, d.bildAlsHilfe].filter(Boolean)) {
     const grenze = DARSTELLUNG.bilder[b.typ], groesste = groessteZahl(b);

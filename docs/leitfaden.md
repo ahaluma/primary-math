@@ -69,7 +69,9 @@ Dazwischen scrollen Bild und Hilfen. `pruefeDarstellung` prüft:
 - **Bild** (`bild`): immer da, wenn die Aufgabe ohne es nicht lösbar wäre (Plättchen zählen, Zahl aus der Tafel).
 - **Hilfebild** (`bildAlsHilfe`): kommt erst mit Hilfe 2 und steht im Spiel direkt unter ihr, siehe Abschnitt 5.
 - **Zahlenraum der Bilder:** Die größte Zahl eines Bildes (`groessteZahl`) liegt unter der Grenze seines Typs.
-- **Eingabe:** unten, mit dem Daumen erreichbar: der Ziffernblock. Knöpfe zum Auswählen gibt es nicht (Entscheidung 60).
+- **Eingabe:** unten, mit dem Daumen erreichbar: der Ziffernblock. Jede Zahl wird getippt (Entscheidung 60). Knöpfe zum
+  Auswählen (zwei bis vier) gibt es nur, wo die Antwort keine Zahl ist, etwa < oder > beim Vergleichen von Bruchteilen
+  (Entscheidung 104). Die Begründung steht dort.
   Am Laptop geht dasselbe über die Tastatur: Ziffern, Rücktaste, Enter, Pfeile für das Feld (Entscheidung 87).
 
 ## 4. Schreibweise wie im Schulbuch

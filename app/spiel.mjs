@@ -16,6 +16,9 @@ const SPRACHE = 'de';
 const katalog = kataloge[SPRACHE];
 const t = (id, werte) => sage(meldung(id, werte), SPRACHE);
 const zahlText = (x) => (Array.isArray(x) ? x.map(katalog.zahl).join(', ') : katalog.zahl(x));
+// Auswahl (Entscheidung 104): der Text des Knopfs mit diesem Wert, etwa „<“
+const wahlText = (d, w) => sage(d.eingabe.optionen.find((o) => o.wert === w)?.text ?? String(w), SPRACHE);
+const antwortText = (d, x) => (d.eingabe.art === 'auswahl' ? wahlText(d, x) : zahlText(x));
 const MAX_ZIFFERN = 7;
 
 const wurzel = document.getElementById('spiel');
@@ -216,7 +219,7 @@ function zeile(d, felder, { aktivesFeld = -1, beimTippen } = {}) {
     if (teil.feld) {
       const k = ++i, w = felder.at(k) ?? '';
       return el('button', { class: `feld${k === aktivesFeld ? ' aktiv' : ''}${w === '' ? ' frei' : ''}`, 'aria-label': teil.feld,
-        onclick: beimTippen ? () => beimTippen(k) : null }, w === '' ? '' : katalog.zahl(Number(w)));
+        onclick: beimTippen ? () => beimTippen(k) : null }, w === '' ? '' : d.eingabe.art === 'auswahl' ? wahlText(d, w) : katalog.zahl(Number(w)));
     }
     if (teil.zahl !== undefined) return el('span', { class: 'zahl' }, katalog.zahl(teil.zahl));
     if (teil.wort) return el('span', { class: 'wort' }, umbruchMoeglich(sage(teil.wort, SPRACHE)));
@@ -355,7 +358,7 @@ function frage() {
     el('div', { class: 'werkzeuge' },
       beispiel(runde) ? el('button', { onclick: () => zeigeBeispiel(frage), disabled: gesperrt }, '👀 ', t('app.beispiel')) : null,
       el('button', { onclick: () => vorlesen([anweisung, vorgemacht].filter(Boolean).join(' ')), 'aria-label': t('app.vorlesen') }, '🔊')),
-    ziffernblock()));
+    d.eingabe.art === 'auswahl' ? auswahl(d) : ziffernblock()));
   // Neue Hilfen stehen unten: nach unten scrollen, damit die neueste Hilfe samt Hilfebild zu sehen ist, aber nie
   // weiter, als dass sie oben beginnt. So bleibt vom Bild der Aufgabe so viel wie möglich stehen.
   if (hilfen.length) {
@@ -383,6 +386,14 @@ function hilfenListe(eintraege, hilfebild = null) {
     return [el('p', { class: `${h.art}${neu}` }, el('strong', {}, titel, ': '), zusammen(h.text)),
       h.art === 'hilfe' && h.n === 2 && hilfebild ? el('div', { class: 'hilfebild' }, hilfebild) : null];
   }), !unterHilfe2 && hilfebild ? el('div', { class: `hilfebild${eintraege.length ? '' : ' neueste'}` }, hilfebild) : null);
+}
+
+// Auswahl statt Ziffernblock (Entscheidung 104): ein Knopf je Möglichkeit, dann ✓ wie beim Tippen.
+function auswahl(d) {
+  return el('div', { class: 'auswahl' },
+    d.eingabe.optionen.map((o) => el('button', { class: `taste${werte[0] === o.wert ? ' gewaehlt' : ''}`, disabled: gesperrt,
+      onclick: () => { werte[0] = o.wert; meldungText = null; frage(); } }, sage(o.text, SPRACHE))),
+    el('button', { class: 'taste fertig', onclick: abgeben, disabled: gesperrt || !vollstaendig(werte), 'aria-label': t('app.fertig') }, '✓'));
 }
 
 function ziffernblock() {
@@ -446,7 +457,7 @@ function abgeben() {
     gesperrt = true;
     if (klasse1()) vorlesen([r.gezielt, r.loesungText].filter(Boolean).join(' '));
     zeige(el('main', { class: 'frage' }, el('section', { class: 'aufgabe' },
-      el('p', { class: 'meldung schlecht' }, t('app.loesung_war', { l: zahlText(a.loesung) })),
+      el('p', { class: 'meldung schlecht' }, t('app.loesung_war', { l: antwortText(runde.modul.darstellung(a), a.loesung) })),
       bild(runde.modul.darstellung(a).bild, a),
       bild(runde.modul.darstellung(a).bildAlsHilfe, a),
       zeile(runde.modul.darstellung(a), [a.loesung].flat().map(String)),

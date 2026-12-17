@@ -62,7 +62,7 @@ function vorlesen(text) {
     .replace(/=\s*\?/g, 'gleich wie viel?')
     .replace(/\s\?$/, ' wie viel?')
     .replace(/ \+ /g, ' plus ').replace(/ [−-] /g, ' minus ').replace(/ · /g, ' mal ').replace(/ : /g, ' geteilt durch ').replace(/ R /g, ' Rest ').replace(/ ≈ /g, ' ungefähr ')
-    .replace(/ = /g, ' gleich ').replace(/ < /g, ' kleiner als ').replace(/ → /g, ', ')
+    .replace(/ = /g, ' gleich ').replace(/ < /g, ' kleiner als ').replace(/ > /g, ' größer als ').replace(/ → /g, ', ')
     .replace(/ \| /g, ', ').replace(/ … /g, ' ');
 }
 
@@ -74,6 +74,7 @@ export const de = {
     // Rechenzeichen: Die Module liefern nur die Kennung, das Zeichen schreibt der Katalog.
     'zeichen.gleich': () => '=',
     'zeichen.kleiner': () => '<',
+    'zeichen.groesser': () => '>',
     'zeichen.komma': () => ',',
     'zeichen.pfeil': () => '→',
     'zeichen.plus': () => '+',
@@ -635,12 +636,14 @@ export const de = {
     // Größen (Entscheidung 103): Einheiten, Brüche und Zeitangaben in der Rechenzeile
     'einheit': ({ e, n }) => EINHEIT[e][n === 1 ? 0 : 1],
     'groessen.bruch': ({ z, nn }) => `${bruchzeichen(z, nn)} von`,
+    'groessen.bruchzahl': ({ z, nn }) => bruchzeichen(z, nn),
     'groessen.von_bis': ({ a, b }) => `von ${zahl(a)} Uhr bis ${zahl(b)} Uhr`,
     'groessen.anweisung.umrechnen': () => 'Rechne um.',
     'groessen.anweisung.rechnen': () => 'Rechne mit den Größen.',
     'groessen.anweisung.dauer': () => 'Rechne die Dauer aus.',
     'groessen.anweisung.bruch': () => 'Rechne den Bruchteil aus.',
     'groessen.anweisung.fuellen': () => 'Rechne, wie viele Gläser es sind.',
+    'groessen.anweisung.vergleich': () => 'Vergleiche die Bruchteile.',
     'groessen.anweisung.waage': () => 'Welche Zahl macht die Waage gleich?',
     'groessen.weg.mal.1': ({ g, k, f }) => `1 ${ein(g, 1)} = ${zahl(f)} ${ein(k)}.`,
     'groessen.weg.mal.2': ({ n, f }) => `${zahl(n)} · ${zahl(f)} = ?`,
@@ -671,6 +674,9 @@ export const de = {
     'groessen.weg.fuellen.1': ({ liter, ml }) => `${zahl(liter)} ${ein('l', liter)} = ${zahl(ml)} ml. Wie oft passt ein Glas hinein?`,
     'groessen.weg.fuellen.2': ({ ml, glas }) => `${zahl(ml)} : ${zahl(glas)} = ?`,
     'groessen.weg.fuellen.3': ({ ml, glas, l }) => `${zahl(ml)} : ${zahl(glas)} = ${zahl(l)}`,
+    'groessen.weg.vergleich.1': () => 'Nimm von beiden den Teil von 1 m = 100 cm.',
+    'groessen.weg.vergleich.2': ({ z1, n1, c1, z2, n2 }) => `${bruchzeichen(z1, n1)} von 100 cm = ${zahl(c1)} cm. ${bruchzeichen(z2, n2)} von 100 cm = ?`,
+    'groessen.weg.vergleich.3': ({ c1, c2, l }) => `${zahl(c1)} cm ${l} ${zahl(c2)} cm, also ${l}`,
     'groessen.weg.waage.1': () => 'Auf beiden Seiten muss gleich viel liegen.',
     'groessen.weg.waage.2': ({ a, b, s, c }) => `${zahl(a)} + ${zahl(b)} = ${zahl(s)}. ${zahl(s)} − ${zahl(c)} = ?`,
     'groessen.weg.waage.3': ({ a, b, s, c, l }) => `${zahl(a)} + ${zahl(b)} = ${zahl(s)}, ${zahl(s)} − ${zahl(c)} = ${zahl(l)}`,
@@ -683,6 +689,7 @@ export const de = {
     'groessen.fehler.falsch_herum': () => 'Die Zeit läuft über Mitternacht weiter.',
     'groessen.fehler.nur_ein_teil': () => 'Das ist erst ein Teil. Du brauchst mehrere davon.',
     'groessen.fehler.mal_statt_geteilt': () => 'Ein Bruchteil ist kleiner als das Ganze. Teile.',
+    'groessen.fehler.nenner_verglichen': () => 'Je mehr Teile, desto kleiner ist ein Teil.',
     'groessen.fehler.nur_eine_seite': () => 'Rechts liegt schon etwas. Ziehe es ab.',
 
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
