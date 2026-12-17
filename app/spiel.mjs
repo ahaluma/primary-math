@@ -120,6 +120,14 @@ function bild(b, a, { antippen = false } = {}) {
       el('span', { class: 'zahl' }, katalog.zahl(b.a)), el('span', { class: 'zeichen' }, t(b.minus ? 'zeichen.minus' : 'zeichen.plus')),
       el('span', { class: 'zahl' }, katalog.zahl(b.b)), el('span', { class: 'zeichen' }, t('zeichen.gleich')),
       el('span', { class: 'zahl' }, katalog.zahl(b.c)));
+    // Päckchen (Entscheidung 102): die ersten Aufgaben untereinander, ausgerechnet; die nächste steht in der Rechenzeile.
+    case 'paeckchen': return el('div', { class: 'paeckchen' }, b.zeilen.map(([a, op, c, e]) => el('div', { class: 'zeile' },
+      el('span', { class: 'zahl' }, katalog.zahl(a)), el('span', { class: 'zeichen' }, op), el('span', { class: 'zahl' }, katalog.zahl(c)),
+      el('span', { class: 'zeichen' }, t('zeichen.gleich')), el('span', { class: 'zahl' }, katalog.zahl(e)))));
+    // Zahlenmauer (Entscheidung 101): Reihe für Reihe von oben nach unten, jede Reihe mittig über der darunter. Ein
+    // versteckter Stein ist leer, die Lücke trägt ein Fragezeichen.
+    case 'mauer': return el('div', { class: 'mauer' }, [...b.reihen].reverse().map((reihe) => el('div', { class: 'reihe' },
+      reihe.map((w) => el('span', { class: `stein${w === '?' ? ' luecke' : ''}` }, w === null ? '' : w === '?' ? '?' : katalog.zahl(w))))));
     // Zahlenstrahl (Entscheidung 100): ein Ausschnitt mit Teilstrichen. Beschriftete Striche sind lang, jeder halbe Weg
     // dazwischen halb lang; ein Pfeil von oben zeigt auf den gesuchten Strich.
     case 'zahlenstrahl': {

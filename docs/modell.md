@@ -636,6 +636,30 @@ passende Stufe von Zahlen darstellen und ordnen.
 | S4 (K4) bis 10 000 | hunderter: 100, ungewohnt: 200, 250 oder 500 | ebenso | 200, 500 |
 | S5 (K4) bis 1 000 000 | zehntausender: 10 000, ungewohnt: 20 000, 25 000 oder 50 000 | ebenso | 20 000, 50 000 |
 
+### Neunzehnter Knoten: Zahlenmauern
+
+Gebaut in `src/knoten/mauern.mjs` (Entscheidung 101), mit dem Bild `mauer`. Braucht Plus und Minus S2.
+
+| Stufe (Klasse) | Varianten | Mauer | Rechenweg | Beispiel |
+| --- | --- | --- | --- | --- |
+| S1 (K1) bis 20 | oben, unten | drei Steine unten, alles zu sehen außer der Lücke | 5 + 4; 5 − 2 | 2 3 1 |
+| S2 (K2) bis 100 | oben, unten | ebenso | 35 + 25; 35 − 20 | 20 15 10 |
+| S3 (K2) bis 100 | unten, mitte | mitte: untere Reihe versteckt | 31 − 15 | 5 10 6 |
+| S4 (K3) bis 1000 | oben, unten | vier Steine unten; oben: nur die untere Reihe | Reihe für Reihe | 20 30 25 40 |
+
+### Zwanzigster Knoten: Muster und Folgen
+
+Gebaut in `src/knoten/muster.mjs` (Entscheidung 102). Die Folge steht auf Zahlkarten, die Päckchen im Bild
+`paeckchen`. Braucht Plus und Minus S2 (S2), Zahlen S3, S4 und S6 (S3 bis S5).
+
+| Stufe (Klasse) | Varianten | Aufgaben | Beispiel |
+| --- | --- | --- | --- |
+| S1 (K1) Muster fortsetzen | ab, abc | 2, 5, 2, 5, 2 → 5 | 1, 2, 1, 2, 1 |
+| S2 (K1) Päckchen bis 20 | plus, minus | a oder b ändert sich je Zeile um 1 oder 2 | 1 + 5, 2 + 5, 3 + 5, 4 + 5 |
+| S3 (K2) Folgen bis 100 | plus, minus | Schritt 2 bis 10 | 2, 4, 6, 8, 10 |
+| S4 (K3) Folgen bis 1000 | abwechselnd, wachsend | + 6, + 42 …; + 2, + 4, + 6 … | 10, 11, 21, 22, 32; 1, 2, 4, 7, 11 |
+| S5 (K4) große Folgen | mal, gross | mal 2 oder 10; Schritt 250 bis 25 000 | 1, 10, 100 …; 1000, 1500 … |
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.
