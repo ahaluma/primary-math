@@ -597,6 +597,20 @@ Einmaleins S4 und Zahlen S4. Die Zeile ist n → ☐, bei den Zweierschritten 4,
 | | quersumme | dreistellig | 3 + 4 + 5 | 123 → 6 |
 | | teiler | 6 bis 60 mit mindestens 4 Teilern | 1 · 12, 2 · 6, 3 · 4 | 6 → 4 |
 
+### Vierzehnter und fünfzehnter Knoten: Schriftlich addieren und subtrahieren
+
+Beide in `src/knoten/schriftlich.mjs` (Entscheidung 98). Plus braucht Halbschriftlich S2 und Zahlen S4, Minus
+ebenso. Die Aufgabe steht im Bild `schriftlich` untereinander, das Ergebnis kommt ins Feld der Rechenzeile.
+
+| Art | Stufe (Klasse) | Aufgaben | Hilfe 2 | Beispiel |
+| --- | --- | --- | --- | --- |
+| Plus | S1 (K3) ohne Übertrag | zwei dreistellige, keine Stelle über 9 | Einer: 1 + 5 = 6. Zehner: 3 + 4 = ? | 231 + 145 |
+| | S2 (K3) mit Übertrag | zwei dreistellige, bis 999 | Einer: 7 + 5 = 12. Schreibe 2, merke 1. Zehner: 4 + 8 + 1 = ? | 247 + 135 |
+| | S3 (K4) drei Zahlen | fünf- oder sechsstellig, vier-, dreistellig | ebenso mit drei Ziffern | 12 345 + 2345 + 345 |
+| Minus | S1 (K3) ohne Entbündeln | dreistellig, oben überall mehr | Einer: 5 − 2 = 3. Zehner: 7 − 4 = ? | 375 − 142 |
+| | S2 (K3) mit Entbündeln | dreistellig | Einer: 1 Zehner entbündeln, 12 − 7 = 5. Zehner: … | 352 − 127 |
+| | S3 (K4) über Nullen | vier- bis sechsstellig, Null oben im Weg | ebenso | 4003 − 1251 |
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.

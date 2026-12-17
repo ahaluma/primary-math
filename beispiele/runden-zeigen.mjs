@@ -1,4 +1,4 @@
-// Zeigt den Knoten „Zehner- und großes Einmaleins“: je Stufe das Beispiel jeder Variante, einen Stapel mit
+// Zeigt den Knoten „Runden und Überschlagen“: je Stufe das Beispiel jeder Variante, einen Stapel mit
 // 10 Fragen und für eine Frage die Hilfen. Aufruf: npm run runden [Startwert]
 import { rundenModul as m, RUNDEN as STUFEN } from '../src/knoten/runden.mjs';
 import { zufall, station, hilfe, beispiel } from '../src/stationen.mjs';

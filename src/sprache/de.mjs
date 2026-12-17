@@ -542,6 +542,20 @@ export const de = {
     'teilbarkeit.fehler.ziffer_vergessen': () => 'Eine Ziffer fehlt. Zähle alle Ziffern zusammen.',
     'teilbarkeit.fehler.randteiler_vergessen': () => 'Denk auch an die 1 und an die Zahl selbst.',
 
+    // Schriftlich addieren und subtrahieren (Entscheidung 98)
+    'schriftlich.anweisung': () => 'Rechne schriftlich.',
+    'schriftlichPlus.weg.1': ({ mit }) => (mit ? 'Rechne Stelle für Stelle von rechts. Ab 10 schreibst du die Einer, den Rest merkst du.'
+      : 'Rechne Stelle für Stelle von rechts: erst die Einer, dann die Zehner, dann die Hunderter.'),
+    'schriftlichPlus.weg.2': ({ e, z }) => `Einer: ${e.ziffern.join(' + ')} = ${e.summe}.${e.neu ? ` Schreibe ${e.schreibe}, merke ${e.neu}.` : ''} Zehner: ${[...z.ziffern, ...(z.merke ? [z.merke] : [])].join(' + ')} = ?`,
+    'schriftlichPlus.weg.3': ({ zahlen, l }) => `${zahlen.map(zahl).join(' + ')} = ${zahl(l)}`,
+    'schriftlichPlus.fehler.ohne_uebertrag': () => 'Du hast den Übertrag vergessen. Schreib die gemerkte Zahl klein über die nächste Stelle.',
+    'schriftlichMinus.weg.1': ({ mit }) => (mit ? 'Rechne Stelle für Stelle von rechts. Ist oben zu wenig, entbündle von der nächsten Stelle.'
+      : 'Rechne Stelle für Stelle von rechts: oben minus unten.'),
+    'schriftlichMinus.weg.2': ({ e, z }) => `Einer: ${e.entbuendelt ? `1 Zehner entbündeln, ${e.oben + 10}` : e.oben} − ${e.unten} = ${e.schreibe}. Zehner: ${z.entbuendelt ? `1 Hunderter entbündeln, ${z.oben + 10}` : z.oben} − ${z.unten} = ?`,
+    'schriftlichMinus.weg.3': ({ zahlen, l }) => `${zahl(zahlen[0])} − ${zahl(zahlen[1])} = ${zahl(l)}`,
+    'schriftlichMinus.fehler.kleiner_von_groesser': () => 'Rechne immer oben minus unten. Ist oben zu wenig, entbündle.',
+    'schriftlichMinus.fehler.nicht_verringert': () => 'Nach dem Entbündeln hat die nächste Stelle oben eins weniger.',
+
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',
     'app.waehle_stufe': () => 'Wähle eine Stufe.',

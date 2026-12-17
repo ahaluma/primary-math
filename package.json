@@ -23,6 +23,7 @@
     "halbschriftlich": "node beispiele/halbschriftlich-zeigen.mjs",
     "rechengesetze": "node beispiele/rechengesetze-zeigen.mjs",
     "runden": "node beispiele/runden-zeigen.mjs",
-    "teilbarkeit": "node beispiele/teilbarkeit-zeigen.mjs"
+    "teilbarkeit": "node beispiele/teilbarkeit-zeigen.mjs",
+    "schriftlich": "node beispiele/schriftlich-zeigen.mjs"
   }
 }

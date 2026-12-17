@@ -1,4 +1,4 @@
-// Zeigt den Knoten „Zehner- und großes Einmaleins“: je Stufe das Beispiel jeder Variante, einen Stapel mit
+// Zeigt den Knoten „Rechengesetze und geschickt rechnen“: je Stufe das Beispiel jeder Variante, einen Stapel mit
 // 10 Fragen und für eine Frage die Hilfen. Aufruf: npm run rechengesetze [Startwert]
 import { rechengesetzeModul as m, RECHENGESETZE as STUFEN } from '../src/knoten/rechengesetze.mjs';
 import { zufall, station, hilfe, beispiel } from '../src/stationen.mjs';

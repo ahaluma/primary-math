@@ -104,6 +104,17 @@ function bild(b, a, { antippen = false } = {}) {
       return el('div', { class: 'material' }, paare.map((p) => el('div', { class: 'stelle' }, p.gruppen)));
     }
     case 'zahlkarten': return el('div', { class: 'karten' }, b.zahlen.map((z) => el('span', { class: 'karte' }, katalog.zahl(z))));
+    // Schriftlich (Entscheidung 98): Stelle unter Stelle, das Rechenzeichen vor der letzten Zahl, darunter der Strich.
+    // Das Ergebnis kommt ins Feld der Rechenzeile. Eine Spalte mehr als die längste Zahl, beim Plus für einen Übertrag.
+    case 'schriftlich': {
+      const n = Math.max(...b.zahlen.map((z) => String(z).length)) + (b.op === '+' ? 1 : 0);
+      const kuerzel = ['E', 'Z', 'H', 'T', 'ZT', 'HT', 'M'].slice(0, n).reverse();
+      const reihe = (z, zeichenText = '') => el('tr', {}, el('td', { class: 'op' }, zeichenText),
+        [...String(z).padStart(n, ' ')].map((d) => el('td', {}, d.trim())));
+      return el('table', { class: 'tafel schriftlich' },
+        el('tr', {}, el('th', {}, ''), kuerzel.map((k) => el('th', {}, t('stelle.kurz', { k })))),
+        b.zahlen.map((z, i) => reihe(z, i === b.zahlen.length - 1 ? b.op : '')));
+    }
     // Rechenkarte: die bekannte Aufgabe mit Ergebnis, wie eine Karte der Einspluseins-Tafel (Entscheidung 73)
     case 'rechenkarte': return el('div', { class: 'rechenkarte' },
       el('span', { class: 'zahl' }, katalog.zahl(b.a)), el('span', { class: 'zeichen' }, t(b.minus ? 'zeichen.minus' : 'zeichen.plus')),

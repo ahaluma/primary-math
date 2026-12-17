@@ -819,6 +819,21 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
       `um_eins`), beim Quadrat verdoppelt (6 → 12), eine Ziffer der Quersumme vergessen, 1 oder die Zahl selbst
       nicht als Teiler gezählt.
 
+98. **Schriftlich addieren und subtrahieren sind der vierzehnte und fünfzehnte Knoten** (17. Dezember 2026).
+    → [modell.md](modell.md)
+    - Neuer Bildtyp `schriftlich`: die Zahlen untereinander, Stelle unter Stelle mit den Kürzeln darüber, das
+      Rechenzeichen vor der letzten Zahl, darunter ein Strich. Das Kind tippt das ganze Ergebnis ins Feld der
+      Rechenzeile; Ziffer für Ziffer unter dem Strich zu schreiben, wäre eine eigene Eingabe.
+    - Plus: S1 (K3) ohne Übertrag, S2 (K3) mit Übertrag, S3 (K4) drei Zahlen bis zur Million. Bei drei Zahlen ist die
+      Rechenzeile nur „= ☐“, die Zahlen stehen im Bild.
+    - Minus mit **Abziehen und Entbündeln**: S1 (K3) ohne, S2 (K3) mit Entbündeln, S3 (K4) über Nullen bis zur Million
+      (4003 − 1251). Ob Hamburger Schulen eher das Ergänzungsverfahren lehren, sollte eine Lehrkraft bestätigen; die
+      Hilfen sind dann leicht umzuschreiben. Die Probe aus dem Text von S3 bleibt offen.
+    - Hilfe 1 das Verfahren, Hilfe 2 die Einer ganz und die Zehner bis zum Gleichheitszeichen, die Lösung die Aufgabe
+      mit Ergebnis. Beispiel bei jeder Stufe: Das Verfahren ist neu.
+    - Denkfehler: Übertrag vergessen (Ursache `uebertrag`), an jeder Stelle die kleinere von der größeren Ziffer
+      (`kleiner_von_groesser`), nach dem Entbündeln die nächste Stelle nicht verringert (nur hier).
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
