@@ -11,7 +11,7 @@ import { neueRunde, aktuelleFrage, antworte, hilfebildZeigen, beispiel, vollstae
 import { oeffne, sicherungFaellig, kindVon, kinderVon, waehleKind, merkeStation, stufenwahl as wahlFuer, anpassungFuer } from './speicher.mjs';
 import { sperre, kindFormular, elternseite } from './eltern.mjs';
 import { zeigeKarte } from './karte.mjs';
-import { zellenAus, umschalten } from '../src/raster.mjs';
+import { zellenAus, umschalten, umschaltenLinie } from '../src/raster.mjs';
 
 const SPRACHE = 'de';
 const katalog = kataloge[SPRACHE];
@@ -64,8 +64,10 @@ function raster(spalten, zellen, klasse = '') {
 }
 // antippen: Plättchen lassen sich beim Zählen antippen und sind dann als gezählt markiert (Hilfe 1 bei der Menge:
 // „Tippe jedes Plättchen einmal an“). Nochmal Tippen nimmt die Markierung zurück. Nur in der Frage, nicht im Beispiel.
-function bild(b, a, { antippen = false, tippen = null, fest = [] } = {}) {
+function bild(b, a, { antippen = false, tippen = null, fest = [], tippenLinie = null } = {}) {
   if (!b) return null;
+  // Körper skizzieren (Entscheidung 113): über dem Zeichenfeld steht das Bild des Körpers
+  if (b.vorlage) return el('div', { class: 'mitvorlage' }, bild(b.vorlage, a), bild({ ...b, vorlage: undefined }, a, { antippen, tippen, fest, tippenLinie }));
   switch (b.typ) {
     case 'plaettchen': {
       const [sp, ze] = b.raster;
@@ -176,6 +178,18 @@ function bild(b, a, { antippen = false, tippen = null, fest = [] } = {}) {
           svg.setAttribute('viewBox', `0 -22 ${b.breite * k + 2} ${b.hoehe * k + 24}`);
           for (let x = 0; x < b.breite; x++) neu('text', { x: 1 + x * k + k / 2, y: -6, 'text-anchor': 'middle', class: 'nummer' }).textContent = katalog.zahl(x + 1);
         } else if (b.achse) svg.setAttribute('viewBox', `0 -6 ${b.breite * k + 2} ${b.hoehe * k + 14}`);
+        // Symmetrieachsen einzeichnen (Entscheidung 113): gewählte Linien gestrichelt, die Lösung grün; jede innere
+        // Rasterlinie hat einen breiten unsichtbaren Streifen zum Antippen
+        for (const [l, art] of b.linien ?? []) {
+          const n = Number(l.slice(1));
+          neu('line', l[0] === 's' ? { x1: 1 + n * k, y1: -4, x2: 1 + n * k, y2: b.hoehe * k + 6, class: `achse ${art}` }
+            : { x1: -4, y1: 1 + n * k, x2: b.breite * k + 6, y2: 1 + n * k, class: `achse ${art}` });
+        }
+        if (b.linien) svg.setAttribute('viewBox', `-6 -6 ${b.breite * k + 14} ${b.hoehe * k + 14}`);
+        if (tippenLinie) {
+          for (let n = 1; n < b.breite; n++) neu('rect', { x: 1 + n * k - 7, y: 0, width: 14, height: b.hoehe * k, class: 'tippfeld' }).addEventListener('click', () => tippenLinie(`s${n}`));
+          for (let n = 1; n < b.hoehe; n++) neu('rect', { x: 0, y: 1 + n * k - 7, width: b.breite * k, height: 14, class: 'tippfeld' }).addEventListener('click', () => tippenLinie(`w${n}`));
+        }
         // Zeichenfeld (Entscheidung 112): jedes freie Kästchen lässt sich antippen, die Kästchen der Aufgabe nicht
         if (tippen) for (let x = 0; x < b.breite; x++) for (let y = 0; y < b.hoehe; y++) {
           if (fest.some(([a, c]) => a === x && c === y)) continue;
@@ -480,7 +494,9 @@ function frage() {
     el('p', { class: 'anweisung' }, anweisung),
     vorgemacht ? el('p', { class: 'vorgemacht' }, vorgemacht) : null,
     el('section', { class: 'aufgabe' },
-      d.eingabe.art === 'raster' ? bild(gezeichnet(d.bild, werte[0]), a, { tippen: gesperrt ? null : (x, y) => { werte[0] = umschalten(werte[0], x, y); meldungText = null; frage(); }, fest: d.bild.zellen })
+      d.eingabe.art === 'raster' ? bild(gezeichnet(d, werte[0]), a, d.eingabe.modus === 'linien'
+        ? { tippenLinie: gesperrt ? null : (l) => { werte[0] = umschaltenLinie(werte[0], l); meldungText = null; frage(); } }
+        : { tippen: gesperrt ? null : (x, y) => { werte[0] = umschalten(werte[0], x, y); meldungText = null; frage(); }, fest: d.bild.zellen })
         : bild(d.bild, a, { antippen: !gesperrt }),
       meldungText ? el('p', { class: `meldung ${meldungText.art}` }, meldungText.text) : null,
       hilfen.length || hilfebild ? hilfenListe(hilfen, hilfebild) : null),
@@ -525,8 +541,10 @@ function rasterKnoepfe() {
     el('button', { class: 'taste', disabled: gesperrt || !werte[0], onclick: () => { werte[0] = ''; frage(); } }, '⌫ ', t('app.loeschen')),
     el('button', { class: 'taste fertig', onclick: abgeben, disabled: gesperrt || !vollstaendig(werte), 'aria-label': t('app.fertig') }, '✓'));
 }
-// Das Kästchenbild mit einer Zeichnung darin: gezeichnet blau, die Lösung grün
-const gezeichnet = (b, text, farbe = 1) => ({ ...b, zellen: [...b.zellen, ...zellenAus(text).map(([x, y]) => [x, y, farbe])] });
+// Das Kästchenbild mit einer Zeichnung darin: gezeichnet blau, die Lösung grün. Linien (Symmetrieachsen) ebenso.
+const gezeichnet = (d, text, farbe = 1) => (d.eingabe.modus === 'linien'
+  ? { ...d.bild, linien: zellenAus(text).length ? String(text).trim().split(/\s+/).map((l) => [l, farbe === 4 ? 'loesung' : 'gewaehlt']) : [] }
+  : { ...d.bild, zellen: [...d.bild.zellen, ...zellenAus(text).map(([x, y]) => [x, y, farbe])] });
 
 function auswahl(d) {
   // Lange Wörter (Figurennamen) stehen zu zweit in einer Reihe und kleiner
@@ -600,7 +618,7 @@ function abgeben() {
     zeige(el('main', { class: 'frage' }, el('section', { class: 'aufgabe' },
       el('p', { class: 'meldung schlecht' }, runde.modul.darstellung(a).eingabe.art === 'raster' ? t('app.loesung_bild')
         : t('app.loesung_war', { l: antwortText(runde.modul.darstellung(a), a.loesung) })),
-      bild(runde.modul.darstellung(a).eingabe.art === 'raster' ? gezeichnet(runde.modul.darstellung(a).bild, a.loesung, 4) : runde.modul.darstellung(a).bild, a),
+      bild(runde.modul.darstellung(a).eingabe.art === 'raster' ? gezeichnet(runde.modul.darstellung(a), a.loesung, 4) : runde.modul.darstellung(a).bild, a),
       bild(runde.modul.darstellung(a).bildAlsHilfe, a),
       zeile(runde.modul.darstellung(a), [a.loesung].flat().map(String)),
       hilfenListe([...(r.gezielt ? [{ art: 'gezielt', text: r.gezielt }] : []), { art: 'loesung', text: r.loesungText }]),
@@ -631,7 +649,7 @@ function zeigeBeispiel(weiter = frage) {
     el('section', { class: 'aufgabe' },
       el('p', { class: 'kopf' }, t('app.so_geht_das')),
       el('p', { class: 'anweisung' }, anweisung),
-      bild(d.eingabe.art === 'raster' ? gezeichnet(d.bild, b.loesung, 4) : d.bild, b.aufgabe),
+      bild(d.eingabe.art === 'raster' ? gezeichnet(d, b.loesung, 4) : d.bild, b.aufgabe),
       zeile(d, [b.loesung].flat().map(String)),
       el('div', { class: 'hilfen' },
         erster ? el('p', { class: 'hilfe' }, el('strong', {}, ueber, ' '), zusammen(erster)) : null,

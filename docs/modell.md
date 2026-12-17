@@ -757,10 +757,10 @@ Gebaut in `src/knoten/raum.mjs` (Entscheidung 111), mit den Bildern `kaestchen`,
 | Würfelbau S4 (K4) | vorne, oben, seite | Quadrate einer Ansicht |
 | Körper S1 (K1) | nennen, rollen | Würfel oder Kugel; rollt der Körper? |
 | Körper S2 (K2) | ecken, kanten, flaechen | Würfel und Quader: 8, 12, 6 |
-| Körper S3 (K3) | rollen, eben | in einer Gruppe von 4 bis 6 Körpern zählen |
-| Körper S4 (K4) | nennen, pyramide, netz | Quader, Zylinder, Kegel, Pyramide; Pyramide 5, 8, 5; Würfelnetz ja oder nein |
+| Körper S3 (K3) | rollen, eben, skizze | in einer Gruppe von 4 bis 6 Körpern zählen; Ansicht eines Quaders zeichnen (Entscheidung 113) |
+| Körper S4 (K4) | nennen, pyramide, netz, netz_ergaenzen | Quader, Zylinder, Kegel, Pyramide; Pyramide 5, 8, 5; Würfelnetz ja oder nein; Netz um ein Kästchen ergänzen (Entscheidung 113) |
 | Symmetrie S1 (K1) | falten | passt die Figur an der Achse aufeinander? |
-| Symmetrie S2 (K2) | achsen | Symmetrieachsen von Quadrat (4) bis Drachen (1) |
+| Symmetrie S2 (K2) | achsen, einzeichnen | Symmetrieachsen von Quadrat (4) bis Drachen (1) zählen; Achsen als Linie einzeichnen (Entscheidung 113) |
 | Symmetrie S3 (K3) | ergaenzen, zeichnen | fehlende Kästchen des Spiegelbilds zählen; Spiegelbild einzeichnen (Entscheidung 112) |
 | Symmetrie S4 (K4) | spalte | Spalte 1 → Spalte ☐ an der Achse |
 | Vergrößern S1 (K4) | doppelt, halb, flaeche4, raster | Seiten doppelt und halb; Fläche bei doppelten Seiten; Figur doppelt so groß zeichnen (Entscheidung 112) |

@@ -1085,6 +1085,23 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
      - Neues Anweisungsverb „Zeichne“.
      - Offen: Symmetrieachsen einzeichnen (eine Linie statt Kästchen) und Körper skizzieren bleiben draußen.
 
+113. **Zeichnen, zweiter Teil: Symmetrieachsen, Körper skizzieren, Würfelnetz ergänzen; Fehler bei Würfelnetzen
+     behoben** (17. Dezember 2026). → [leitfaden.md](leitfaden.md), [modell.md](modell.md)
+     - Symmetrieachsen als Linie (Spiegeln und Symmetrie S2, `einzeichnen`): Das Kind tippt Rasterlinien an, jede
+       innere Linie hat einen breiten Streifen zum Antippen. Die Antwort ist die Menge der Linien („s4 w3“, `modus:
+       'linien'`). Welche Linien Achsen sind, rechnet das Modul an der Figur aus. Denkfehler: nur eine von zwei Achsen.
+     - Körper skizzieren (Körper S3, `skizze`): Über dem Zeichenfeld steht ein Quader aus Würfeln (`vorlage` im
+       Kästchenbild), das Kind zeichnet die Ansicht von vorne oder oben als Rechteck. Die Stelle zählt nicht.
+       Denkfehler: die andere Ansicht. Ein Schrägbild freihändig zu skizzieren lässt sich im Raster nicht eindeutig
+       prüfen; die Ansicht ist die Skizze, die Kinder in Klasse 3 im Heft zeichnen.
+     - Würfelnetz ergänzen (Körper S4, `netz_ergaenzen`): Fünf Kästchen stehen fest, das Kind zeichnet das sechste.
+       Richtig ist jedes Kästchen, mit dem sich das Netz zum Würfel faltet, nicht nur das eine aus der Lösung.
+     - Fehler behoben: Beim Abrollen nach rechts drehte der Würfel falsch. Dadurch galten 13 der 60 Aufgaben „Kann man
+       daraus einen Würfel falten?“ (Entscheidung 111) als falsch bewertet. Jetzt prüft ein Test, dass von den 35
+       Hexominos genau die 11 bekannten Würfelnetze erkannt werden, unabhängig von der Reihenfolge. Die Prüfung steht
+       jetzt in `src/raster.mjs`.
+     - Damit sind alle Stufen der Leitidee Raum und Form spielbar. Was weiter fehlt: freihändiges Zeichnen.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

@@ -9,7 +9,8 @@
 import { meldung } from '../sprache/index.mjs';
 import { baue } from './groessen.mjs';
 import { zufall, vieleck, drehe, polyomino } from './geometrie.mjs';
-import { kanon } from '../raster.mjs';
+import { kanon, istWuerfelnetz } from '../raster.mjs';
+export { istWuerfelnetz };
 
 const zeichen = (k) => ({ zeichen: meldung(`zeichen.${k}`) });
 const GL = zeichen('gleich'), PFEIL = zeichen('pfeil');
@@ -19,6 +20,7 @@ const Z = (k, p) => ({ zeichen: meldung(`raum.${k}`, p) }), T = (k, p) => ({ wor
 const von = (a, b, s = 1) => Array.from({ length: Math.floor((b - a) / s) + 1 }, (_, i) => a + i * s);
 const seeds = (n, start = 1) => von(start, start + n - 1);
 const wahl = (optionen) => ({ auswahl: true, felder: ['wahl'], optionen });
+const RASTER = { raster: true, felder: ['raster'] };   // Zeichenfeld (Entscheidung 112)
 
 // ---------- Lage und Wege ----------
 const FORM = ['●', '▲', '■', '★'];
@@ -133,19 +135,6 @@ const menge = (seed, was) => {
   return { form: `menge_${was}`, zeile: [Z(`menge.${was}`), GL, F()], loesung: l, bild: bildK(liste), anweisung: `menge_${was}`, ohneHilfe2: true, p: { n: l }, fehler: [['alle_gezaehlt', n]] };
 };
 // Würfelnetz: den Würfel über das Netz rollen; jedes Kästchen muss eine andere Seite treffen
-export function istWuerfelnetz(zellen) {
-  const roll = { rechts: (w) => ({ ...w, u: w.o, o: w.w, w: w.d, d: w.u }), links: (w) => ({ ...w, u: w.w, w: w.d, d: w.o, o: w.u }),
-    unten: (w) => ({ ...w, u: w.s, s: w.d, d: w.n, n: w.u }), oben: (w) => ({ ...w, u: w.n, n: w.d, d: w.s, s: w.u }) };
-  const start = { u: 0, d: 1, n: 2, s: 3, o: 4, w: 5 }, k = (x, y) => `${x},${y}`, lage = new Map([[k(...zellen[0]), start]]), offen = [zellen[0]];
-  while (offen.length) {
-    const [x, y] = offen.pop();
-    for (const [dir, [dx, dy]] of Object.entries(RICHTUNG)) {
-      const n = [x + dx, y + dy], dreh = { links: 'links', rechts: 'rechts', oben: 'oben', unten: 'unten' }[dir];
-      if (zellen.some(([a, b]) => a === n[0] && b === n[1]) && !lage.has(k(...n))) { lage.set(k(...n), roll[dreh](lage.get(k(x, y)))); offen.push(n); }
-    }
-  }
-  return new Set([...lage.values()].map((w) => w.u)).size === 6;
-}
 const normal = (z) => { const mx = Math.min(...z.map((p) => p[0])), my = Math.min(...z.map((p) => p[1]));
   return z.map(([x, y]) => [x - mx, y - my]).sort((a, b) => a[0] - b[0] || a[1] - b[1]); };
 function netze() {
@@ -163,6 +152,28 @@ function netze() {
   });
 }
 
+// Körper skizzieren (Entscheidung 113): die Ansicht eines Quaders aus Würfeln ins Raster zeichnen
+const skizze = (breite, hoch, tief, was, farbe) => {
+  const [w, h] = was === 'vorne' ? [breite, hoch] : [breite, tief], [w2, h2] = was === 'vorne' ? [breite, tief] : [breite, hoch];
+  const rechteck = (ww, hh) => von(0, hh - 1).flatMap((y) => von(0, ww - 1).map((x) => [1 + x, 5 - hh + y]));
+  return { form: `skizze_${was}`, zeile: [Z('kaestchen'), GL, F('raster')], loesung: kanon(rechteck(w, h)), ...RASTER, frei: true, anweisung: `skizze_${was}`,
+    bild: { typ: 'kaestchen', breite: 6, hoehe: 5, zellen: [], vorlage: { typ: 'wuerfel', hoehen: von(1, tief).map(() => von(1, breite).map(() => hoch)), farbe } },
+    ohneHilfe2: true, p: { w, h }, fehler: w2 === w && h2 === h ? [] : [['falsche_ansicht', kanon(rechteck(w2, h2))]] };
+};
+// Würfelnetz ergänzen: ein Kästchen fehlt; richtig ist jedes Kästchen, mit dem sich das Netz zum Würfel faltet
+function netzErgaenzen(netz, i) {
+  const fest = netz.filter((_, j) => j !== i), fehlt = netz[i];
+  const zusammen = (z) => { const seen = new Set([z[0].join()]), offen = [z[0]];
+    while (offen.length) { const [x, y] = offen.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = `${x + dx},${y + dy}`;
+      if (!seen.has(k) && z.some((p) => p.join() === k)) { seen.add(k); offen.push([x + dx, y + dy]); } } }
+    return seen.size === z.length; };
+  if (!zusammen(fest)) return null;
+  return { form: 'netz_ergaenzen', zeile: [Z('kaestchen'), GL, F('raster')], loesung: kanon([fehlt]), ...RASTER, netz: true, fest, anweisung: 'netz_ergaenzen',
+    bild: { typ: 'kaestchen', breite: 5, hoehe: 4, zellen: fest.map(([x, y]) => [x, y, 0]) }, ohneHilfe2: true, p: {}, fehler: [] };
+}
+const netzAufgaben = () => netze().filter((a) => a.loesung === 'ja').flatMap((a, k) => [k % 6, (k + 3) % 6]
+  .map((i) => netzErgaenzen(a.bild.zellen.map(([x, y]) => [x, y]), i))).filter(Boolean);
+
 export const KOERPER_STUFEN = [
   { klasse: 1, max: 1, varianten: {
     nennen: () => ['Würfel', 'Kugel'].flatMap((k) => von(0, 3).map((f) => nennen(k, f, ['Würfel', 'Kugel', 'Zylinder']))),
@@ -173,11 +184,13 @@ export const KOERPER_STUFEN = [
     flaechen: () => ['Würfel', 'Quader'].flatMap((k) => von(0, 3).map((f) => zaehleK(k, 'flaechen', f))) } },
   { klasse: 3, max: 6, varianten: {
     rollen: () => seeds(80).map((s) => menge(s, 'rollen')),
-    eben: () => seeds(80, 300).map((s) => menge(s, 'eben')) } },
+    eben: () => seeds(80, 300).map((s) => menge(s, 'eben')),
+    skizze: () => von(1, 4).flatMap((b) => von(1, 3).flatMap((h) => von(1, 3).flatMap((t) => ['vorne', 'oben'].map((was, i) => skizze(b, h, t, was, (b + h + t + i) % 4))))) } },
   { klasse: 4, max: 8, varianten: {
     nennen: () => ['Quader', 'Zylinder', 'Kegel', 'Pyramide'].flatMap((k) => von(0, 3).map((f) => nennen(k, f, ['Quader', 'Zylinder', 'Kegel', 'Pyramide']))),
     pyramide: () => ['ecken', 'kanten', 'flaechen'].flatMap((was) => von(0, 3).map((f) => zaehleK('Pyramide', was, f))),
-    netz: netze } },
+    netz: netze,
+    netz_ergaenzen: netzAufgaben } },
 ];
 
 // ---------- Spiegeln und Symmetrie ----------
@@ -211,12 +224,31 @@ function ergaenzen(seed) {
     p: { n: halb.length, schon: schon.length }, fehler: [['alle_gezaehlt', halb.length]] };
 }
 // S3: Das Spiegelbild selbst einzeichnen (Zeichenfeld, Entscheidung 112)
-const RASTER = { raster: true, felder: ['raster'] };
 function spiegelZeichnen(seed) {
   const r = zufall(seed), halb = polyomino(seed, 3 + r(4), 2, 2, 4, 5);
   return { form: 'zeichnen', zeile: [Z('kaestchen'), GL, F('raster')], loesung: kanon(halb.map(([x, y]) => [7 - x, y])), ...RASTER, anweisung: 'zeichnen',
     bild: { typ: 'kaestchen', breite: 8, hoehe: 5, zellen: halb.map(([x, y]) => [x, y, 0]), achse: { x: 4 } }, ohneHilfe2: true, p: {},
     fehler: [['verschoben', kanon(halb.map(([x, y]) => [x + 4, y]))]] };
+}
+// S2: Symmetrieachsen als Linie einzeichnen (Entscheidung 113). Die Achsen rechnet das Modul an der fertigen Figur aus.
+const achsenVon = (zellen, b, h) => {
+  const hat = (x, y) => zellen.some(([a, c]) => a === x && c === y), l = [];
+  for (let s = 1; s < b; s++) if (zellen.every(([x, y]) => hat(2 * s - 1 - x, y))) l.push(`s${s}`);
+  for (let w = 1; w < h; w++) if (zellen.every(([x, y]) => hat(x, 2 * w - 1 - y))) l.push(`w${w}`);
+  return l;
+};
+function achsenZeichnen(seed) {
+  const r = zufall(seed), art = ['s', 'w', 'sw'][r(3)], teil = polyomino(seed, 2 + r(3), 2, 1, 3, 2);
+  let z = teil;
+  if (art.includes('s')) z = [...z, ...z.map(([x, y]) => [7 - x, y])];
+  if (art.includes('w')) z = [...z, ...z.map(([x, y]) => [x, 5 - y])];
+  if (art === 's') z = z.map(([x, y]) => [x, y + 1 + r(2)]);
+  z = [...new Map(z.map((p) => [p.join(','), p])).values()];
+  const achsen = achsenVon(z, 8, 6);
+  if (!achsen.length) return null;
+  return { form: 'einzeichnen', zeile: [Z('achsen'), GL, F('raster')], loesung: achsen.join(' '), ...RASTER, linien: true, anweisung: 'einzeichnen',
+    bild: { typ: 'kaestchen', breite: 8, hoehe: 6, zellen: z.map(([x, y]) => [x, y, 0]) }, ohneHilfe2: true, p: { n: achsen.length },
+    fehler: achsen.length > 1 ? [['nur_eine_achse', achsen[0]]] : [] };
 }
 // S4: Ein Kästchen an der Achse spiegeln, die Spalten sind nummeriert
 function spalte(a, c) {
@@ -228,7 +260,8 @@ function spalte(a, c) {
 
 export const SYMMETRIE = [
   { klasse: 1, max: 1, varianten: { falten: () => seeds(200).map(falten).filter(Boolean) } },
-  { klasse: 2, max: 6, varianten: { achsen: () => Object.keys(ACHSEN).flatMap((art) => [0, 20, 45, 70].map((g, i) => achsen(art, g, i))) } },
+  { klasse: 2, max: 6, varianten: { achsen: () => Object.keys(ACHSEN).flatMap((art) => [0, 20, 45, 70].map((g, i) => achsen(art, g, i))),
+    einzeichnen: () => seeds(200, 40).map(achsenZeichnen).filter(Boolean) } },
   { klasse: 3, max: 10, varianten: { ergaenzen: () => seeds(120, 50).map(ergaenzen), zeichnen: () => seeds(120, 700).map(spiegelZeichnen) } },
   { klasse: 4, max: 10, varianten: { spalte: () => von(2, 8).flatMap((a) => von(1, 10).filter((c) => c !== a && c !== a + 1).map((c) => spalte(a, c))
     .filter((x) => x.loesung >= 1 && x.loesung <= 10)) } },

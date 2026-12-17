@@ -18,7 +18,11 @@
 
 import { zahl } from '../stationen.mjs';
 import { meldung, sage } from '../sprache/index.mjs';
-import { gleich } from '../raster.mjs';
+import { gleich, zellenAus, istWuerfelnetz, linienKanon } from '../raster.mjs';
+// Passt eine gezeichnete Antwort zu x? Linien als Menge, Würfelnetz durch Falten, sonst Kästchen (Entscheidungen 112, 113)
+const passt = (a, antwort, x) => (a.linien ? linienKanon(antwort) === linienKanon(x)
+  : a.netz && x === a.loesung ? (() => { const z = zellenAus(antwort); return z.length === 1 && istWuerfelnetz([...a.fest, ...z]); })()
+  : gleich(antwort, x, a.frei));
 
 const zeichen = (k) => ({ zeichen: meldung(`zeichen.${k}`) });
 const GL = zeichen('gleich'), KOMMA = zeichen('komma'), GETEILT = zeichen('geteilt'), OP = { '+': zeichen('plus'), '−': zeichen('minus') };
@@ -248,7 +252,7 @@ export function baue(art, def = ARTEN[art], ns = 'groessen') {
     },
     istRichtig(a, antwort) {
       if (a.auswahl) return antwort === a.loesung;
-      if (a.raster) return gleich(antwort, a.loesung, a.frei);   // Zeichenfeld (Entscheidung 112)
+      if (a.raster) return passt(a, antwort, a.loesung);   // Zeichenfeld (Entscheidung 112)
       // Uhr mit Zeigern: 3 und 15 Uhr sind dieselbe Stellung
       if (a.uhr) { const w = [antwort].flat().map(zahl), l = [a.loesung].flat();
         return w.length === l.length && w[0] >= 1 && w[0] <= 24 && w[0] % 12 === l[0] % 12 && w.slice(1).every((x, i) => x === l[i + 1]); }
@@ -265,7 +269,7 @@ export function baue(art, def = ARTEN[art], ns = 'groessen') {
     fehler(a) {
       const h = (id) => meldung(`${ns}.fehler.${id}`), l = schluessel(a.loesung);
       if (a.auswahl) return a.fehler.filter(([, w]) => w !== a.loesung).map(([fa, w]) => ({ art: fa, wert: w, trifft: (y) => y === w, hinweis: h(fa) }));
-      if (a.raster) return a.fehler.filter(([, w]) => !gleich(w, a.loesung, a.frei)).map(([fa, w]) => ({ art: fa, wert: w, trifft: (y) => gleich(y, w, a.frei), hinweis: h(fa) }));
+      if (a.raster) return a.fehler.filter(([, w]) => !passt(a, w, a.loesung)).map(([fa, w]) => ({ art: fa, wert: w, trifft: (y) => passt(a, y, w), hinweis: h(fa) }));
       return a.fehler.filter(([, w]) => [w].flat().every((n) => Number.isInteger(n) && n >= 0) && schluessel(w) !== l)
         .map(([fa, w]) => ({ art: fa, wert: w, trifft: (y) => schluessel([y].flat().map(zahl)) === schluessel(w), hinweis: h(fa) }));
     },
@@ -276,7 +280,7 @@ export function baue(art, def = ARTEN[art], ns = 'groessen') {
     text(a) { return kennung(a); },
     darstellung(a) {
       const anweisung = { rechnen: 'rechnen', dauer: 'dauer', bruch: 'bruch', fuellen: 'fuellen', waage: 'waage', vergleich: 'vergleich', zaehlen: 'geld', eurocent: 'geld', wechseln: 'wechseln', rueckgeld: 'rueckgeld', voll: 'uhr', spaeter: 'spaeter', fuenf: 'uhr', minute: 'uhr' }[a.form] ?? 'umrechnen';
-      const eingabe = a.raster ? { art: 'raster', felder: ['raster'] } : a.auswahl
+      const eingabe = a.raster ? { art: 'raster', felder: ['raster'], ...(a.linien ? { modus: 'linien' } : {}) } : a.auswahl
         ? { art: 'auswahl', felder: ['wahl'], optionen: a.optionen ? a.optionen.map((w) => ({ wert: w, text: meldung(`${ns}.wahl.${w}`) }))
           : ['<', '>'].map((w) => ({ wert: w, text: meldung(`zeichen.${w === '<' ? 'kleiner' : 'groesser'}`) })) }
         : { art: 'ziffern', felder: a.felder ?? ['zahl'] };
