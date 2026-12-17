@@ -678,10 +678,37 @@ Nach der Durchsicht der Aufgabentexte, mit dem Wunsch, möglichst die Wörter au
       bleibt zusammengeschrieben; `overflow-wrap` bleibt nur als Notlösung, falls ein Teil allein zu breit ist.
     → [modell.md](modell.md)
 
+### Abhängigkeiten und Klassen geprüft (17. Dezember 2026)
+
+Nach einem Review des Aufgabenwalds: Kreise, Klassen und jede Kante gegen den Hamburger Bildungsplan 2022 geprüft.
+
+89. **Teilen vor Geteilt-Aufgaben, Zahlenmauern ab Klasse 1, Alltagsbrüche in Klasse 3.**
+    - Neue Kante Geteilt und Rest S1 → Zehner- und großes Einmaleins S1. Dort steht „durch 10 und 100“, und darauf
+      bauen Halbschriftlich S3 (96 : 4) und Großes Einmaleins S3 (24 000 : 6) auf. Bisher konnte ein Kind
+      Geteilt-Aufgaben bekommen, ohne Teilen gelernt zu haben.
+    - Hohlmaße S1 braucht jetzt Zehner-Einmaleins S1 (umrechnen ml und l) statt Gewichte S2. Zwischen Hohlmaßen
+      und Gewichten gibt es fachlich keinen Zusammenhang.
+    - Zahlenmauern S1 (drei Steine bis 20) gehört in Klasse 1: Der Bildungsplan nennt Zahlenmauern und
+      Rechendreiecke als Übungsformat in Klasse 1 (S. 34). Sie braucht jetzt Plus und Minus S2 (bis 20 ohne
+      Zehnerübergang) statt S3. Sonst gälte bei einem starken Start in Klasse 1 schon der Zehnerübergang als gekonnt,
+      weil `startStand` die erste Stufe jeder Art der eigenen Klasse samt Vorgängern hochstuft.
+    - Brüche bei Größen hat eine neue S1 in Klasse 3, Alltagsbrüche: Der Plan nennt sie in Klasse 3 (S. 48, auch
+      „ein Viertel des Tausenderstreifens“, S. 45). Sie braucht Geteilt und Rest S1. Die bisherigen Stufen rücken
+      zu S2 und S3 auf, ihre Kanten mit ihnen. Gespeichert ist dadurch nichts falsch: Für Brüche und Hohlmaße gibt
+      es noch keine Station, und der Start (`startStand`) wird aus der Klasse nachgerechnet.
+    - **Überflüssige Kanten bleiben.** 8 Kanten folgen schon aus anderen (Zahlen S4 → Plus und Minus S6, Schriftlich
+      addieren S1, Geld S4, Längen S3, Gewichte S2; Zahlen S5 → Runden S3; Zahlen S3 → Uhr S3; Einmaleins S4 →
+      Halbschriftlich S3). Für das Öffnen ändern sie nichts. Sie bestimmen aber, was nach zweimaligem Scheitern
+      wiederkommt, denn `pruefziele` nimmt die direkten Vorgänger. Das ist gewollt. Damit ist die offene Frage
+      „Wird jede Kante gebraucht?“ beantwortet.
+    - **Über den Plan hinaus, als Erweiterung:** Quersumme (Gerade, ungerade, Teiler S3) und Maßstab 1 : 10 und
+      1 : 100 (Vergrößern und Verkleinern S2) stehen nicht im Bildungsplan. Sie bleiben, wo sie sind.
+    - Jetzt 41 Arten, 144 Stufen, 133 Kanten. Die Karte hat weiter 41 Linien.
+    → [modell.md](modell.md)
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
-- Prüfen lassen, ob jede der 131 Kanten wirklich gebraucht wird.
 - Wechsel zu IndexedDB, wenn der Speicherstand groß wird (66).
 
 Vorschlag vom 15. Dezember 2026, noch nicht angenommen:

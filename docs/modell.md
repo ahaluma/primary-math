@@ -4,7 +4,7 @@ Stand: 16. Dezember 2026, nach Entscheidung 76. Dies ist die eine vollständige 
 
 ## Kurzfassung
 
-- **Der Hamburger Wald** deckt Klasse 1 bis 4 ab: 41 Aufgabenarten mit 143 Stufen und 131 Kanten, gegliedert nach den fünf Leitideen des Bildungsplans.
+- **Der Hamburger Wald** deckt Klasse 1 bis 4 ab: 41 Aufgabenarten mit 144 Stufen und 133 Kanten, gegliedert nach den fünf Leitideen des Bildungsplans.
 - **Ein Knoten ist eine Aufgabenart, die über die Klassen gleich bleibt und nur schwerer wird.** Ein Beispiel ist Plus und Minus im Kopf: sieben Stufen, von „bis 10“ in Klasse 1 bis zu „Tausender“ in Klasse 4. Jede Stufe nennt die Klasse, in die der Bildungsplan sie legt. Neue Knoten öffnen nach Lernstand, höchstens eine Klasse voraus. Innerhalb eines Knotens wählt nur der Lernstand die Stufe. Wer scheitert, geht zu den Vorgängern zurück. Wer schnell ist, darf in höhere Klassen vorgreifen.
 - **12 Arten starten sofort und parallel**, das sind die Wurzeln des Walds: Zahlen darstellen und ordnen, Uhr, Längen, Gewichte (ab Klasse 2), Muster, Zuordnungen, Lage und Wege, Ebene Figuren, Körper, Spiegeln, Alle Möglichkeiten finden, Zufall. Vier davon brauchen auch auf keiner höheren Stufe etwas anderes: Zahlen darstellen und ordnen, Lage und Wege, Ebene Figuren, Spiegeln und Symmetrie.
 - **Danach entscheidet die Front:** Sie enthält alles, dessen Voraussetzungen gerade erfüllt sind. Am ersten Schultag in Klasse 1 sind das 12 Arten, mit Gewichte aus Klasse 2, weil neue Knoten eine Klasse vorausgreifen dürfen. Wer alles Erreichbare parallel lernt, braucht mindestens 15 Lernrunden, so lang ist die längste Kette.
@@ -44,9 +44,9 @@ Die Leiter innerhalb einer Art ist selbst eine Kette von Kanten (★ → ★★ 
 
 Jede Zeile ist eine Aufgabenart. Eingerückt steht sie unter ihrem Hauptvorgänger, also unter der ersten Voraussetzung ihrer ersten Stufe. Die Punkte rechts sind ihre Stufen, eingetragen in der Klasse, in die sie nach dem Bildungsplan gehören. Fett gedruckte Arten sind Wurzeln und können sofort beginnen. Weitere Voraussetzungen, die Querkanten, stehen in den Tabellen darunter. Die Tabellen schreibt `npm run tabellen` aus `src/hamburg.mjs`, ein Test meldet, wenn sie nicht mehr zum Code passen.
 
-*Bild im Dokument: Aufgabenwald Klasse 1 bis 4 (Aufgabenwald Klasse 1 bis 4 · 41 Arten, 12 Wurzeln)*
+*Bild im Dokument: Aufgabenwald Klasse 1 bis 4 (Aufgabenwald Klasse 1 bis 4 · 41 Arten, 12 starten sofort, 4 davon ohne jede Voraussetzung)*
 
-Grundlage sind die Inhalte je Klasse und die Anforderungen am Ende von Klasse 4 im [Hamburger Bildungsplan Mathematik Grundschule 2022](https://epub.sub.uni-hamburg.de/epub/volltexte/2023/144943/pdf/mathematik_gs_2022.pdf). Für Klasse 1 bis 3 nennt der Plan die Inhalte im Einzelnen. Für Klasse 4 nennt er nur die Themen und die Anforderungen am Ende der Grundschule. Deshalb ist die Aufteilung in Stufen dort ein Vorschlag, besonders bei schriftlich multiplizieren und dividieren, Brüchen bei Größen und Vergrößern mit Maßstab. „S2“ heißt Stufe 2, „K3“ heißt Klasse 3.
+Grundlage sind die Inhalte je Klasse und die Anforderungen am Ende von Klasse 4 im [Hamburger Bildungsplan Mathematik Grundschule 2022](https://epub.sub.uni-hamburg.de/epub/volltexte/2023/144943/pdf/mathematik_gs_2022.pdf). Für Klasse 1 bis 3 nennt der Plan die Inhalte im Einzelnen. Für Klasse 4 nennt er nur die Themen und die Anforderungen am Ende der Grundschule. Deshalb ist die Aufteilung in Stufen dort ein Vorschlag, besonders bei schriftlich multiplizieren und dividieren, Brüchen bei Größen und Vergrößern mit Maßstab. Zwei Inhalte gehen bewusst über den Plan hinaus und sind eine Erweiterung (Entscheidung 89): die Quersumme (Gerade, ungerade, Teiler S3) und der Maßstab 1 : 10 und 1 : 100 (Vergrößern und Verkleinern S2). „S2“ heißt Stufe 2, „K3“ heißt Klasse 3.
 
 <!-- Tabellen: erzeugt mit npm run tabellen, nicht von Hand ändern -->
 
@@ -64,7 +64,7 @@ Grundlage sind die Inhalte je Klasse und die Anforderungen am Ende von Klasse 4 
 | **Gleichungen mit Platzhaltern** | S1 K1: 3 + ? = 8 bis 20 · S2 K2: ? − 7 = 25 bis 100 · S3 K3: mit Mal und Geteilt · S4 K4: zwei Rechenschritte: 3 · ? + 5 = 26 | S1: Tausch-, Umkehr-, Nachbaraufgaben S1 · S2: Plus und Minus im Kopf S5, Tausch-, Umkehr-, Nachbaraufgaben S2 · S3: Geteilt und Rest S1, Kleines Einmaleins S4 |
 | **Kleines Einmaleins** | S1 K2: Grundvorstellung: Punktefelder, gleiche Summanden · S2 K2: Kernaufgaben: mal 1, 2, 5, 10 · S3 K2: abgeleitete Reihen: 3, 4, 6 bis 9 · S4 K2: alle Reihen gemischt, auswendig | S1: Plus und Minus im Kopf S3, Zahlen darstellen und ordnen S3 |
 | **Geteilt und Rest** | S1 K2: Aufteilen und Verteilen, Umkehraufgabe · S2 K3: Division mit Rest · S3 K4: große Zahlen durch einstellige Zahlen im Kopf | S1: Kleines Einmaleins S2 · S2: Kleines Einmaleins S4 · S3: Zehner- und großes Einmaleins S3 |
-| **Zehner- und großes Einmaleins** | S1 K3: mal und durch 10 und 100, Zehner-Einmaleins (3 · 40) · S2 K3: großes Einmaleins herleiten (13 · 7) · S3 K4: mit Nullen bis zur Million (40 · 300, 24 000 : 6) | S1: Kleines Einmaleins S4, Zahlen darstellen und ordnen S4 · S2: Halbschriftlich rechnen S3 · S3: Zahlen darstellen und ordnen S5 |
+| **Zehner- und großes Einmaleins** | S1 K3: mal und durch 10 und 100, Zehner-Einmaleins (3 · 40) · S2 K3: großes Einmaleins herleiten (13 · 7) · S3 K4: mit Nullen bis zur Million (40 · 300, 24 000 : 6) | S1: Kleines Einmaleins S4, Zahlen darstellen und ordnen S4, Geteilt und Rest S1 · S2: Halbschriftlich rechnen S3 · S3: Zahlen darstellen und ordnen S5 |
 | **Rechengesetze und geschickt rechnen** | S1 K3: Vertauschen und Verbinden · S2 K3: Verteilen, Malkreuz · S3 K4: geschickt rechnen, Rechenwege vergleichen | S1: Kleines Einmaleins S4, Plus und Minus im Kopf S5 · S2: Zehner- und großes Einmaleins S1 · S3: Zehner- und großes Einmaleins S3 |
 | **Halbschriftlich rechnen** | S1 K2: Plus und Minus bis 100: schrittweise, Hilfsaufgabe · S2 K3: Plus und Minus bis 1000 · S3 K3: Mal und Geteilt bis 1000 (7 · 34, 96 : 4) · S4 K4: flexibel mit großen Zahlen, Fehler finden | S1: Plus und Minus im Kopf S4 · S2: Plus und Minus im Kopf S6 · S3: Kleines Einmaleins S4, Zehner- und großes Einmaleins S1 · S4: Zahlen darstellen und ordnen S5 |
 | **Runden und Überschlagen** | S1 K3: auf Zehner und Hunderter runden · S2 K3: Überschlag bei Plus und Minus · S3 K4: große Zahlen, Überschlag bei Mal und Geteilt, „Kann das stimmen?“ | S1: Zahlen darstellen und ordnen S4 · S2: Plus und Minus im Kopf S6 · S3: Zahlen darstellen und ordnen S5, Zehner- und großes Einmaleins S3 |
@@ -83,16 +83,16 @@ Grundlage sind die Inhalte je Klasse und die Anforderungen am Ende von Klasse 4 
 | **Zeitspannen** | S1 K2: Dauer in vollen Stunden · S2 K3: Dauer in Stunden und Minuten, umrechnen · S3 K4: Sekunden bis Jahre, über Mitternacht | S1: Uhr und Zeitpunkte S1, Plus und Minus im Kopf S2 · S2: Uhr und Zeitpunkte S3, Plus und Minus im Kopf S5 · S3: Kleines Einmaleins S4 |
 | **Längen** · Wurzel | S1 K1: Meter, vergleichen und schätzen · S2 K2: cm und m, mit dem Lineal messen und zeichnen · S3 K3: dm und km, in Nachbareinheiten umrechnen · S4 K4: mm, alle Einheiten | S2: Zahlen darstellen und ordnen S3 · S3: Zahlen darstellen und ordnen S4, Zehner- und großes Einmaleins S1 |
 | **Gewichte** · Wurzel | S1 K2: leichter und schwerer, Balkenwaage · S2 K3: g und kg, wiegen, umrechnen · S3 K4: t | S2: Zahlen darstellen und ordnen S4, Zehner- und großes Einmaleins S1 · S3: Zahlen darstellen und ordnen S5 |
-| **Hohlmaße** | S1 K4: l und ml, Gefäße füllen · S2 K4: umrechnen, ½ l, ¼ l, ¾ l | S1: Gewichte S2 · S2: Brüche bei Größen S1 |
+| **Hohlmaße** | S1 K4: l und ml, Gefäße füllen · S2 K4: umrechnen, ½ l, ¼ l, ¾ l | S1: Zehner- und großes Einmaleins S1 · S2: Brüche bei Größen S2 |
 | **Größen mit Komma** | S1 K4: Geld: 3,45 € in Cent und zurück · S2 K4: Längen und Gewichte: 2,05 m, 1,5 kg | S1: Geld S4 · S2: Längen S3, Gewichte S2 |
-| **Brüche bei Größen** | S1 K4: Hälfte, Viertel, Dreiviertel von 1 h, 1 kg, 1 m · S2 K4: Zehntel und Bruchteile vergleichen | S1: Geteilt und Rest S2, Gewichte S2 |
+| **Brüche bei Größen** | S1 K3: Alltagsbrüche: Hälfte, Viertel, Dreiviertel von Mengen und Streifen · S2 K4: Hälfte, Viertel, Dreiviertel von 1 h, 1 kg, 1 m · S3 K4: Zehntel und Bruchteile vergleichen | S1: Geteilt und Rest S1 · S2: Geteilt und Rest S2, Gewichte S2 |
 
 ### Muster, Strukturen und funktionaler Zusammenhang
 
 | Aufgabenart | Stufen (Klasse) | Voraussetzungen |
 | --- | --- | --- |
 | **Muster und Folgen** · Wurzel | S1 K1: Formenmuster fortsetzen · S2 K1: strukturierte Päckchen bis 20 · S3 K2: Zahlenfolgen bis 100, Regel beschreiben · S4 K3: Zahlenfolgen bis 1000, Regel finden · S5 K4: große Zahlenfolgen, Gleichheit von Termen | S2: Plus und Minus im Kopf S2 · S3: Zahlen darstellen und ordnen S3 · S4: Zahlen darstellen und ordnen S4 · S5: Zahlen darstellen und ordnen S5 |
-| **Zahlenmauern und Rechendreiecke** | S1 K2: drei Steine bis 20 · S2 K2: drei Steine bis 100 · S3 K2: Lücken unten und in der Mitte · S4 K3: vier Steine bis 1000, forschen | S1: Plus und Minus im Kopf S3 · S2: Plus und Minus im Kopf S5 · S3: Gleichungen mit Platzhaltern S2 · S4: Plus und Minus im Kopf S6 |
+| **Zahlenmauern und Rechendreiecke** | S1 K1: drei Steine bis 20 · S2 K2: drei Steine bis 100 · S3 K2: Lücken unten und in der Mitte · S4 K3: vier Steine bis 1000, forschen | S1: Plus und Minus im Kopf S2 · S2: Plus und Minus im Kopf S5 · S3: Gleichungen mit Platzhaltern S2 · S4: Plus und Minus im Kopf S6 |
 | **Zuordnungen und Tabellen** · Wurzel | S1 K1: Eins-zu-eins-Zuordnung · S2 K2: Anzahl und Preis in Tabellen · S3 K3: proportionale Tabellen · S4 K4: funktionale Beziehungen: Weg und Zeit | S2: Kleines Einmaleins S2 · S3: Kleines Einmaleins S4 · S4: Zehner- und großes Einmaleins S3 |
 
 ### Raum und Form
@@ -513,4 +513,4 @@ Der ganze Hamburger Wald mit allen 41 Arten, Kanten und diesen Funktionen liegt 
 
 - [x] Mehrere Vorgänger, nur UND, Rückschritt Schritt für Schritt, jede Kante sperrt, Stufen nach Bedarf: entschieden, siehe „Entscheidungen zum Graphen“.
 - [ ] Klasse 4 im Einzelnen: Der Bildungsplan nennt dort nur Themen und Anforderungen. Die Stufen von schriftlich multiplizieren und dividieren, Brüchen und Maßstab sind ein Vorschlag und sollten mit einer Lehrkraft oder einem Hamburger Schulbuch abgeglichen werden.
-- [ ] Ob jede der 132 Kanten wirklich gebraucht wird, ist ein fachlicher Entwurf und sollte mit einer Lehrkraft geprüft werden.
+- [x] Ob jede Kante gebraucht wird: geprüft am 17. Dezember 2026 (Entscheidung 89). 8 der 133 Kanten folgen schon aus anderen und bleiben bewusst stehen, weil sie den Rückschritt bestimmen.

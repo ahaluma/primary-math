@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   arten, kanten, pruefen, wurzeln, sofort, front, hochstufen, zurueckstufen,
-  pruefziele, klassenstand, bewerteStation, stufeGekonnt, VORGRIFF,
+  pruefziele, klassenstand, bewerteStation, stufeGekonnt, VORGRIFF, vorgaenger,
 } from '../src/hamburg.mjs';
 import { readFileSync } from 'node:fs';
 import { DATEI, mitTabellen } from '../werkzeug/tabellen.mjs';
@@ -11,10 +11,10 @@ test('der Wald hat keine Kreise und keine Kanten auf fehlende Stufen', () => {
   assert.deepEqual(pruefen().fehler, []);
 });
 
-test('Größe des Hamburger Walds: 41 Arten, 143 Stufen, 131 Kanten, jede sperrt', () => {
+test('Größe des Hamburger Walds: 41 Arten, 144 Stufen, 133 Kanten, jede sperrt', () => {
   assert.equal(Object.keys(arten).length, 41);
-  assert.equal(Object.values(arten).reduce((n, a) => n + a.stufen.length, 0), 143);
-  assert.equal(kanten.length, 131);
+  assert.equal(Object.values(arten).reduce((n, a) => n + a.stufen.length, 0), 144);
+  assert.equal(kanten.length, 133);
   assert(kanten.every((k) => k.length === 4), 'keine empfohlenen Kanten mehr (Entscheidung 59)');
 });
 
@@ -66,7 +66,7 @@ test('Rückschritt: gezielt zurückstufen, die schwere Stufe wartet', () => {
 test('Klassenstand zählt gekonnte Stufen je Klasse', () => {
   const ks = klassenstand(hochstufen(new Map(), 'einmaleins', 2));
   for (const k of [1, 2, 3, 4]) assert(ks[k].gekonnt <= ks[k].gesamt);
-  assert.equal(ks[1].gesamt + ks[2].gesamt + ks[3].gesamt + ks[4].gesamt, 143);
+  assert.equal(ks[1].gesamt + ks[2].gesamt + ks[3].gesamt + ks[4].gesamt, 144);
 });
 
 test('Station bewerten: 8 ohne Hilfe und 9 insgesamt', () => {
@@ -86,4 +86,16 @@ test('gekonnt erst nach zwei verschiedenen Tagen', () => {
 test('Die Tabellen in docs/modell.md passen zum Code (sonst npm run tabellen)', () => {
   const text = readFileSync(DATEI, 'utf8');
   assert.equal(text, mitTabellen(text));
+});
+
+test('Geteilt-Aufgaben erst nach Geteilt und Rest, Zahlenmauern ab Klasse 1, Alltagsbrüche in Klasse 3 (Entscheidung 89)', () => {
+  const v = vorgaenger(), vorfahren = (n) => {
+    const out = new Set(), offen = [...v.get(n)];
+    while (offen.length) { const x = offen.pop(); if (!out.has(x)) { out.add(x); offen.push(...v.get(x)); } }
+    return out;
+  };
+  for (const n of ['grosseseins:1', 'halbschriftlich:3', 'grosseseins:3', 'brueche:1'])
+    assert.ok(vorfahren(n).has('teilen:1'), n);
+  assert.equal(arten.mauern.stufen[0].klasse, 1);
+  assert.equal(arten.brueche.stufen[0].klasse, 3);
 });
