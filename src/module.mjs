@@ -15,6 +15,8 @@ import { rechengesetzeModul } from './knoten/rechengesetze.mjs';
 import { rundenModul } from './knoten/runden.mjs';
 import { teilbarkeitModul } from './knoten/teilbarkeit.mjs';
 import { schriftlichPlusModul, schriftlichMinusModul } from './knoten/schriftlich.mjs';
+import { schriftlichMalModul, schriftlichGeteiltModul } from './knoten/schriftlichmal.mjs';
 
-export const MODULE = { zahlen: zahlenModul, zerlegen: zerlegenModul, plusminus: plusminusModul, beziehungen: beziehungenModul, platzhalter: platzhalterModul, verdoppeln: verdoppelnModul, einmaleins: einmaleinsModul, teilen: teilenModul, grosseseins: grosseseinsModul, halbschriftlich: halbschriftlichModul, rechengesetze: rechengesetzeModul, runden: rundenModul, teilbarkeit: teilbarkeitModul, schriftlichPlus: schriftlichPlusModul, schriftlichMinus: schriftlichMinusModul };
+export const MODULE = { zahlen: zahlenModul, zerlegen: zerlegenModul, plusminus: plusminusModul, beziehungen: beziehungenModul, platzhalter: platzhalterModul, verdoppeln: verdoppelnModul, einmaleins: einmaleinsModul, teilen: teilenModul, grosseseins: grosseseinsModul, halbschriftlich: halbschriftlichModul, rechengesetze: rechengesetzeModul, runden: rundenModul, teilbarkeit: teilbarkeitModul, schriftlichPlus: schriftlichPlusModul, schriftlichMinus: schriftlichMinusModul,
+  schriftlichMal: schriftlichMalModul, schriftlichGeteilt: schriftlichGeteiltModul };
 export const SPIELBAR = Object.keys(MODULE);

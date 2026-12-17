@@ -834,6 +834,18 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
     - Denkfehler: Übertrag vergessen (Ursache `uebertrag`), an jeder Stelle die kleinere von der größeren Ziffer
       (`kleiner_von_groesser`), nach dem Entbündeln die nächste Stelle nicht verringert (nur hier).
 
+99. **Schriftlich multiplizieren und dividieren sind der sechzehnte und siebzehnte Knoten** (17. Dezember 2026).
+    → [modell.md](modell.md)
+    - Die Aufgabe steht in einer Zeile wie im Heft (347 · 6 = ☐, 852 : 4 = ☐), ohne Bild: Beim Mal und Geteilt
+      schreibt man nicht untereinander.
+    - Mal S1 (K4): drei- oder vierstellig mal einstellig, mit mindestens zwei Überträgen. S2 (K4): dreistellig mal
+      zweistellig (21 bis 99), erst mal die Zehner, dann mal die Einer, dann zusammen.
+    - Geteilt S1 (K4): drei- oder vierstellig durch 3 bis 9 ohne Rest, mit mindestens einem Rest unterwegs. S2 (K4):
+      mit Rest, zwei Felder wie bei Geteilt und Rest. Die Probe mit Mal aus dem Text von S2 bleibt offen.
+    - Hilfe 2 rechnet den ersten Schritt und fragt nach dem zweiten. Beispiel bei jeder Stufe: Das Verfahren ist neu.
+    - Denkfehler: Übertrag vergessen (347 · 6 → 1842, Ursache `uebertrag`), Zehnerprodukt nicht verschoben
+      (347 · 26 → 2776), Null im Ergebnis vergessen (824 : 4 → 26, Ursache `null_platzhalter`), Rest zu groß.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

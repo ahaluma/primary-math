@@ -1,6 +1,7 @@
-// Zeigt die Knoten „Schriftlich addieren“ und „Schriftlich subtrahieren“: je Stufe das Beispiel jeder Variante, einen Stapel mit
+// Zeigt die Knoten des schriftlichen Rechnens (Plus, Minus, Mal, Geteilt): je Stufe das Beispiel jeder Variante, einen Stapel mit
 // 10 Fragen und für eine Frage die Hilfen. Aufruf: npm run schriftlich [Startwert]
 import { schriftlichPlusModul, schriftlichMinusModul } from '../src/knoten/schriftlich.mjs';
+import { schriftlichMalModul, schriftlichGeteiltModul } from '../src/knoten/schriftlichmal.mjs';
 import { zufall, station, hilfe, beispiel } from '../src/stationen.mjs';
 import { arten } from '../src/hamburg.mjs';
 import { sage } from '../src/sprache/index.mjs';
@@ -19,7 +20,7 @@ const zeile = (a) => {
   const z = d.zeile.map((t) => (t.feld ? '☐' : t.zahl !== undefined ? de.zahl(t.zahl) : sage(t.wort ?? t.zeichen))).join(' ');
   return `${z}  ${bildKurz(d.bild)}${d.bildAlsHilfe ? ` Hilfe: ${bildKurz(d.bildAlsHilfe)}` : ''}`;
 };
-for (m of [schriftlichPlusModul, schriftlichMinusModul]) {
+for (m of [schriftlichPlusModul, schriftlichMinusModul, schriftlichMalModul, schriftlichGeteiltModul]) {
 console.log(`\n##### ${arten[m.art].name}`);
 for (let st = 1; st <= m.stufen.length; st++) {
   console.log(`\n=== Stufe ${st} (Klasse ${m.stufen[st - 1].klasse}): ${arten[m.art].stufen[st - 1].text}`);

@@ -611,6 +611,18 @@ ebenso. Die Aufgabe steht im Bild `schriftlich` untereinander, das Ergebnis komm
 | | S2 (K3) mit Entbündeln | dreistellig | Einer: 1 Zehner entbündeln, 12 − 7 = 5. Zehner: … | 352 − 127 |
 | | S3 (K4) über Nullen | vier- bis sechsstellig, Null oben im Weg | ebenso | 4003 − 1251 |
 
+### Sechzehnter und siebzehnter Knoten: Schriftlich multiplizieren und dividieren
+
+Beide in `src/knoten/schriftlichmal.mjs` (Entscheidung 99). Mal braucht Zehner-Einmaleins S2 und Schriftlich addieren
+S2, Geteilt braucht Schriftlich multiplizieren S1, Geteilt und Rest S3 und Schriftlich subtrahieren S2.
+
+| Art | Stufe (Klasse) | Aufgaben | Hilfe 2 | Beispiel |
+| --- | --- | --- | --- | --- |
+| Mal | S1 (K4) mal einstellig | 123 bis 2999 mal 3 bis 9, zwei Überträge | 6 · 7 = 42. Schreibe 2, merke 4. 6 · 4 + 4 = ? | 123 · 4 |
+| | S2 (K4) mal zweistellig | 102 bis 999 mal 21 bis 99 | 347 · 20 = 6940. 347 · 6 = 2082. 6940 + 2082 = ? | 123 · 23 |
+| Geteilt | S1 (K4) ohne Rest | Ergebnis ab 100, durch 3 bis 9 | 8 : 4 = 2. Weiter: 5 : 4 = ? | 852 : 4 |
+| | S2 (K4) mit Rest | ebenso, zwei Felder | ebenso | 853 : 4 |
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.

@@ -556,6 +556,21 @@ export const de = {
     'schriftlichMinus.fehler.kleiner_von_groesser': () => 'Rechne immer oben minus unten. Ist oben zu wenig, entbündle.',
     'schriftlichMinus.fehler.nicht_verringert': () => 'Nach dem Entbündeln hat die nächste Stelle oben eins weniger.',
 
+    // Schriftlich multiplizieren und dividieren (Entscheidung 99)
+    'schriftlichMal.weg.einstellig.1': () => 'Rechne von rechts jede Ziffer mal. Ab 10 schreibst du die Einer, den Rest merkst du.',
+    'schriftlichMal.weg.einstellig.2': ({ b, e, z }) => `${zahl(b)} · ${e.ziffer} = ${e.p}.${e.neu ? ` Schreibe ${e.schreibe}, merke ${e.neu}.` : ''} ${zahl(b)} · ${z.ziffer}${z.merke ? ` + ${z.merke}` : ''} = ?`,
+    'schriftlichMal.weg.einstellig.3': ({ a, b, l }) => `${zahl(a)} · ${zahl(b)} = ${zahl(l)}`,
+    'schriftlichMal.weg.zweistellig.1': () => 'Rechne erst mal die Zehner, dann mal die Einer. Zähle beide Ergebnisse zusammen.',
+    'schriftlichMal.weg.zweistellig.2': ({ a, zz, ee, pz, pe }) => `${zahl(a)} · ${zahl(zz)} = ${zahl(pz)}. ${zahl(a)} · ${zahl(ee)} = ${zahl(pe)}. ${zahl(pz)} + ${zahl(pe)} = ?`,
+    'schriftlichMal.weg.zweistellig.3': ({ a, b, pz, pe, l }) => `${zahl(a)} · ${zahl(b)} = ${zahl(pz)} + ${zahl(pe)} = ${zahl(l)}`,
+    'schriftlichMal.fehler.ohne_uebertrag': () => 'Du hast den Übertrag vergessen. Zähle die gemerkte Zahl zum nächsten Produkt.',
+    'schriftlichMal.fehler.nicht_verschoben': () => 'Mal die Zehner heißt mal 20, 30 …: Das Ergebnis rückt eine Stelle nach links.',
+    'schriftlichGeteilt.weg.1': () => 'Teile von links Stelle für Stelle. Was übrig bleibt, nimmst du zur nächsten Ziffer mit.',
+    'schriftlichGeteilt.weg.2': ({ d, s }) => `${zahl(s[0].teil)} : ${zahl(d)} = ${s[0].q}${s[0].rest ? `, Rest ${s[0].rest}` : ''}. Weiter: ${zahl(s[1].teil)} : ${zahl(d)} = ?`,
+    'schriftlichGeteilt.weg.3': ({ n, d, q, r, mitRest }) => `${zahl(n)} : ${zahl(d)} = ${zahl(q)}${mitRest ? ` R ${zahl(r)}` : ''}`,
+    'schriftlichGeteilt.fehler.null_vergessen': () => 'Passt die Zahl an einer Stelle nicht hinein, schreibst du dort eine 0.',
+    'schriftlichGeteilt.fehler.rest_zu_gross': () => 'Der Rest ist zu groß. Die Zahl passt noch einmal hinein.',
+
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',
     'app.waehle_stufe': () => 'Wähle eine Stufe.',

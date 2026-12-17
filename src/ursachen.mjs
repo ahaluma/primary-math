@@ -99,6 +99,13 @@ export const ZUORDNUNG = {
   schriftlichMinus: {
     '*': { kleiner_von_groesser: 'kleiner_von_groesser' },
   },
+  // Schriftlich multiplizieren und dividieren (Entscheidung 99): Übertrag und vergessene Null wie überall.
+  schriftlichMal: {
+    '*': { ohne_uebertrag: 'uebertrag' },
+  },
+  schriftlichGeteilt: {
+    '*': { null_vergessen: 'null_platzhalter' },
+  },
 };
 
 // Die Ursache eines erkannten Denkfehlers. Ohne Eintrag ist es 'art.fehler', eine Ursache nur für diese Art.
