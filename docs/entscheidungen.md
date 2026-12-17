@@ -934,7 +934,9 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
        zwei Klassen ★★, drei Klassen ★★★. Stufen der eigenen oder einer früheren Klasse haben keine Sterne, Kinder
        ohne Klasse auch nicht. Die Sterne sperren nichts.
      - Zu sehen in der Stufenwahl neben „Klasse k“, mit einem Satz unter der Liste, was die Sterne bedeuten, und auf
-       der Karte bei „Als Nächstes“. Gerechnet von `sterne(stufenklasse, klasse)` in `src/hamburg.mjs`.
+       der Karte bei „Als Nächstes“.
+     - Ergänzt am selben Tag: Die Sterne stehen auch oben auf jeder Frage der Station und beim Beispiel, neben
+       „Frage n von 10“. So weiß das Kind bei jeder Aufgabe, dass sie zu einer höheren Klasse gehört. Gerechnet von `sterne(stufenklasse, klasse)` in `src/hamburg.mjs`.
 
 ## Noch offen
 
