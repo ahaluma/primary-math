@@ -157,3 +157,14 @@ test('Hilfe 2 heißt auch „Hilfe 2“, wenn Hilfe 1 leer war', () => {
   antworte(r, ['1']);
   assert.deepEqual(antworte(r, ['1']).hilfen.at(-1).n, 2);
 });
+
+test('Ziffernblock: Tastatur am Laptop und Beschriftung für Bildschirmleser (Entscheidung 87)', async () => {
+  // Das Spiel zeichnet im Browser; hier wird nur geprüft, dass die Teile da sind.
+  const quelle = await readFile(new URL('../app/spiel.mjs', import.meta.url), 'utf8');
+  assert.match(quelle, /'aria-label': t\('app\.loeschen'\) \}, '⌫'/, '⌫ ist beschriftet');
+  assert.match(quelle, /'aria-label': t\('app\.fertig'\) \}, '✓'/, '✓ ist beschriftet');
+  assert.match(quelle, /addEventListener\('keydown'/, 'die Tastatur wird gehört');
+  assert.match(quelle, /!wurzel\.querySelector\('\.block'\)\) return/, 'nur, solange der Ziffernblock zu sehen ist');
+  assert.match(quelle, /closest\?\.\('input, textarea, select'\)\) return/, 'nicht in Textfeldern');
+  for (const taste of ["'Backspace' ? loesche", "'Enter' ? abgeben"]) assert.ok(quelle.includes(taste), taste);
+});

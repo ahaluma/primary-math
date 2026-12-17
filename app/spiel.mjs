@@ -344,8 +344,32 @@ function ziffernblock() {
   const taste = (inhalt, wenn, klasse = '') => el('button', { class: `taste ${klasse}`, onclick: wenn, disabled: gesperrt }, inhalt);
   return el('div', { class: 'block' },
     [1, 2, 3, 4, 5, 6, 7, 8, 9].map((z) => taste(String(z), () => tippe(String(z)))),
-    taste('⌫', loesche, 'loeschen'), taste('0', () => tippe('0')),
-    el('button', { class: 'taste fertig', onclick: abgeben, disabled: gesperrt || !vollstaendig(werte) }, '✓'));
+    el('button', { class: 'taste loeschen', onclick: loesche, disabled: gesperrt, 'aria-label': t('app.loeschen') }, '⌫'),
+    taste('0', () => tippe('0')),
+    el('button', { class: 'taste fertig', onclick: abgeben, disabled: gesperrt || !vollstaendig(werte), 'aria-label': t('app.fertig') }, '✓'));
+}
+
+// Tastatur am Laptop (Entscheidung 87): Ziffern tippen, Rücktaste löscht, Enter gibt ab, Pfeile wechseln das Feld.
+// Nur, solange eine Frage mit Ziffernblock zu sehen ist, und nicht in Textfeldern (Elternseite).
+// Enter auf einem Knopf mit Fokus bleibt bei diesem Knopf.
+addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || !wurzel.querySelector('.block')) return;
+  if (e.target.closest?.('input, textarea, select')) return;
+  if (e.key === 'Enter' && e.target.closest?.('button')) return;
+  const tat = /^[0-9]$/.test(e.key) ? () => tippe(e.key)
+    : e.key === 'Backspace' ? loesche
+    : e.key === 'Enter' ? abgeben
+    : e.key === 'ArrowLeft' || e.key === 'ArrowRight' ? () => wechsleFeld(e.key === 'ArrowLeft' ? -1 : 1)
+    : null;
+  if (!tat) return;
+  e.preventDefault();
+  tat();
+});
+function wechsleFeld(schritt) {
+  const neu = aktiv + schritt;
+  if (gesperrt || neu < 0 || neu >= werte.length) return;
+  aktiv = neu;
+  frage();
 }
 
 function tippe(z) {

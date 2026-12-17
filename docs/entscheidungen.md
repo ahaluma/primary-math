@@ -646,6 +646,20 @@ Eine Durchsicht des ganzen Projekts fand sechs Fehler. Die Entscheidungen 82 bis
 86. **Die Tests laufen bei jedem Pull Request und auf `main`** (`.github/workflows/test.yml`, Node.js 20 und 22).
     Jeder Stand auf `main` wird sofort veröffentlicht, bisher lief `npm test` nur von Hand.
 
+### Ziffernblock am Laptop und für Bildschirmleser (17. Dezember 2026)
+
+Geprüft wurde, ob die Eingabe für Klasse 1 passt: eigener großer Ziffernblock statt Handy-Tastatur, Taste zum
+Löschen, eigene Taste zum Abgeben, keine Auswahl (Entscheidung 60). Das alles war schon so. Zwei Lücken fehlten.
+
+87. **Der Ziffernblock geht auch über die Tastatur und ist für Bildschirmleser beschriftet.**
+    - Am Laptop tippt das Kind Ziffern auf der Tastatur (auch dem Zahlenblock), die Rücktaste löscht wie ⌫, Enter
+      gibt ab wie ✓, die Pfeile links und rechts wechseln das Feld. Das gilt nur, solange eine Frage mit Ziffernblock
+      zu sehen ist, nicht in Textfeldern der Elternseite und nicht mit Strg, Alt oder Cmd. Enter auf einem Knopf mit
+      Fokus drückt diesen Knopf. Es gelten dieselben Regeln wie beim Antippen (`gesperrt`, höchstens 7 Ziffern).
+    - ⌫ und ✓ tragen `aria-label` „Löschen“ und „Fertig“ aus dem Katalog. Die Texte standen schon dort, wurden aber
+      nicht benutzt.
+    → [leitfaden.md](leitfaden.md)
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
