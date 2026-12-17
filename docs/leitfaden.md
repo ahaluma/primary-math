@@ -59,10 +59,10 @@ Hochkant, eine Frage je Bildschirm, wenig Text. Oben steht fest die Anweisung, u
 Dazwischen scrollen Bild und Hilfen. `pruefeDarstellung` prüft:
 
 - **Anweisung:** Verb zuerst, höchstens 6 Wörter, eindeutig. Das erste Wort steht in `DARSTELLUNG.verben`
-  (Zähle, Schreibe, Ergänze, Ordne, Rechne, Zerlege, Verdopple, Halbiere, Nutze, Runde, Überschlage); ein neues Verb kommt
+  (Zähle, Schreibe, Ergänze, Ordne, Rechne, Zerlege, Verdopple, Halbiere, Nutze, Runde, Überschlage, Vergleiche, Gehe, Drehe, Spiegle); ein neues Verb kommt
   bewusst dorthin.
   Statt des Verbs geht auch eine kurze Frage wie im Schulheft, die mit einem Wort aus `DARSTELLUNG.fragewoerter`
-  beginnt und mit „?“ endet („Welche Zahl fehlt?“, Entscheidung 88). Wörter wie im Schulheft haben Vorrang. In Klasse 1 liest das Spiel sie von selbst vor, wenn die
+  beginnt (Welche, Kann, Wo, Wie) und mit „?“ endet („Welche Zahl fehlt?“, Entscheidung 88, „Wo liegt die Form?“, Entscheidung 111). Wörter wie im Schulheft haben Vorrang. In Klasse 1 liest das Spiel sie von selbst vor, wenn die
   Frage zum ersten Mal erscheint, sonst auf Knopfdruck.
 - **Rechenzeile:** Zahlen, Zeichen und Antwortfelder, höchstens 7 Teile. Jedes Zeichen ist eine Meldung (Abschnitt 4). So viele Felder, wie die Antwort Teile hat.
   Setzt man die Lösung in die Felder, muss der Prüfer sie annehmen.
@@ -112,7 +112,9 @@ gezeichnet. Ein neuer Typ braucht alle drei.
 | `strichliste` | Daten | je Zeile Name und Striche, fünf als Bündel mit rotem Querstrich (Entscheidung 108) |
 | `saeulen` | Daten | Säulendiagramm mit Skala links und Namen unter den Säulen (Entscheidung 108) |
 | `figuren` | Ebene Figuren | Vielecke und Kreise in vier Farben, auch gedreht (Entscheidung 110) |
-| `kaestchen` | Umfang und Fläche | Raster mit farbigen Einheitsquadraten (Entscheidung 110) |
+| `kaestchen` | Umfang und Fläche, Lage, Bauplan, Symmetrie | Raster mit farbigen Einheitsquadraten (Entscheidung 110), dazu Zeichen in Kästchen, Spiegelachse, Spaltennummern (Entscheidung 111) |
+| `wuerfel` | Würfelbauwerke | Türme aus Würfeln schräg von vorne, aus den Höhen gezeichnet (Entscheidung 111) |
+| `koerper` | Körper | Würfel, Quader, Kugel, Zylinder, Kegel, Pyramide nebeneinander (Entscheidung 111) |
 | `rechteck` | Umfang und Fläche | Rechteck mit Seitenlängen in cm, Seiten im richtigen Verhältnis (Entscheidung 110) |
 | `formen` | Formenmuster | Kreis, Dreieck, Quadrat, Stern groß in je eigener Farbe (Entscheidung 107) |
 | `muenzen` | Geld | Münzen rund, Scheine eckig, jedes Stück mit Wert, gemischt (Entscheidung 106) |
@@ -231,11 +233,11 @@ Werten, der Katalog schreibt sie. Gespeichert werden nie Texte. Einzelheiten in 
   Überschlagen** (Entscheidung 96) **Gerade, ungerade, Teiler** (Entscheidung 97) und
   **Schriftlich addieren und subtrahieren** (Entscheidung 98) , **Schriftlich multiplizieren und dividieren**
   (Entscheidung 99) **Zahlenstrahl** (Entscheidung 100) , **Zahlenmauern**
-  (Entscheidung 101), **Muster und Folgen** (Entscheidung 102) die sechs **Größen** (Entscheidung 103) **Geld** und **Uhr** (Entscheidung 106) **Daten** und **Kombinatorik** (Entscheidung 108) **Sachaufgaben** (Entscheidung 109) sowie **Ebene Figuren** und **Umfang und Fläche** (Entscheidung 110) sind nach
+  (Entscheidung 101), **Muster und Folgen** (Entscheidung 102) die sechs **Größen** (Entscheidung 103) **Geld** und **Uhr** (Entscheidung 106) **Daten** und **Kombinatorik** (Entscheidung 108) **Sachaufgaben** (Entscheidung 109) **Ebene Figuren** und **Umfang und Fläche** (Entscheidung 110) sowie **Lage und Wege**, **Würfelbauwerke**, **Körper**, **Spiegeln und Symmetrie** und **Vergrößern und Verkleinern** (Entscheidung 111) sind nach
   diesem Leitfaden neu gebaut, Plus und Minus nach dem
   Entfernen des frühen Entwurfs (Entscheidung 59).
 - Im Spiel wählbar sind die Knoten in `src/module.mjs`: Zahlen darstellen und ordnen, Zerlegen und Ergänzen, Plus
   und Minus im Kopf, Tausch-, Umkehr-, Nachbaraufgaben, Gleichungen mit Platzhaltern, Verdoppeln und Halbieren, Kleines Einmaleins, Geteilt und Rest, Zehner- und großes
-  Einmaleins, Halbschriftlich rechnen, Rechengesetze und geschickt rechnen, Runden und Überschlagen, Gerade, ungerade, Teiler sowie Schriftlich addieren, subtrahieren, multiplizieren und dividieren, der Zahlenstrahl, die Zahlenmauern, Muster und Folgen sowie Längen, Gewichte, Hohlmaße, Größen mit Komma, Zeitspannen und Brüche bei Größen, Geld und Uhr, Daten erfassen und darstellen, Alle Möglichkeiten finden, Sachaufgaben sowie Ebene Figuren und Umfang und Fläche.
+  Einmaleins, Halbschriftlich rechnen, Rechengesetze und geschickt rechnen, Runden und Überschlagen, Gerade, ungerade, Teiler sowie Schriftlich addieren, subtrahieren, multiplizieren und dividieren, der Zahlenstrahl, die Zahlenmauern, Muster und Folgen sowie Längen, Gewichte, Hohlmaße, Größen mit Komma, Zeitspannen und Brüche bei Größen, Geld und Uhr, Daten erfassen und darstellen, Alle Möglichkeiten finden, Sachaufgaben, Ebene Figuren, Umfang und Fläche, Lage und Wege, Würfelbauwerke, Körper, Spiegeln und Symmetrie sowie Vergrößern und Verkleinern.
   Ein fertiger Knoten kommt dort hinein und seine Datei in die Liste in `sw.js`, dann steht er in der Stufenwahl
   und hat auf der Karte den Knopf „Spielen“.

@@ -30,6 +30,7 @@
     "muster": "node beispiele/muster-zeigen.mjs",
     "groessen": "node beispiele/groessen-zeigen.mjs",
     "daten": "node beispiele/daten-zeigen.mjs",
-    "geometrie": "node beispiele/geometrie-zeigen.mjs"
+    "geometrie": "node beispiele/geometrie-zeigen.mjs",
+    "raum": "node beispiele/raum-zeigen.mjs"
   }
 }
