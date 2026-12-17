@@ -345,8 +345,9 @@ zeigt. Was man ohne Karte rechnet, kommt nicht: ohne Übergang (19 − 9, 4 + 5)
 unter 10, zwei gleiche Zahlen (9 + 9), bis 100 die + 11. Eine Umkehraufgabe und ihre Karte bilden eine Zahlenfamilie:
 15 − 7 mit Karte 8 + 7 und 8 + 7 mit Karte 15 − 7 kommen nicht im selben Stapel (`text` ist die Familie).
 
-**Anweisung.** „Ergänze die Tauschaufgabe.“, bei Umkehr und Nachbar „Rechne mit der Karte.“: Die Zeile ist die
-Umkehr- oder Nachbaraufgabe, die Karte die bekannte Aufgabe (Entscheidung 74).
+**Anweisung.** „Ergänze die Tauschaufgabe.“, bei Umkehr „Nutze die Umkehraufgabe.“, bei Nachbar „Nutze die Hilfsaufgabe.“
+(Wörter wie im Schulheft, Entscheidung 88): Die Zeile ist die Umkehr- oder Nachbaraufgabe, die Karte die bekannte
+Aufgabe (Entscheidung 74).
 
 **Helfer.** Tausch: „Bei Plus darfst du die Zahlen tauschen. Das Ergebnis bleibt gleich.“, „Beide Seiten sind 11:
 2 + 9 = 9 + ?“, „2 + 9 = 9 + 2“. Umkehr: „Schau auf die Karte: Minus macht das Plus rückgängig.“, „8 + 5 = 13. Nimm
@@ -402,7 +403,7 @@ bis 100 nur Ergänzen über den Zehner, bei dem Stelle für Stelle abziehen schi
 von links (8 + 4 = ☐ + 4 wäre nur eine Tauschaufgabe). Das Beispiel kommt auch gespiegelt nicht in den Stapel
 (☐ · 2 = 6 neben 2 · ☐ = 6), weil die Kennung die Seite der Lücke nicht unterscheidet.
 
-**Anweisung.** „Ergänze die fehlende Zahl.“ für alle Varianten, ohne Bild in der Frage.
+**Anweisung.** „Welche Zahl fehlt?“ für alle Varianten, ohne Bild in der Frage (Entscheidung 88).
 
 **Helfer.** Plus: „Wie viel fehlt von 47 bis 63? Ergänze.“, „Von 47 bis 50 sind 3. Von 50 bis 63 sind 13.
 3 + 13 = ?“, „Von 47 bis 63: 3 + 13 = 16“; ohne Zehner „Zähle von 3 weiter bis 8. Wie viele Schritte sind das?“, „Von 3 bis 8

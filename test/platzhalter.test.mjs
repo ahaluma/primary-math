@@ -69,7 +69,7 @@ test('Platzhalter: Schreibweise der Zeile, Hilfebild erst mit Hilfe 2 und ohne d
   assert.equal(zeile(auf(3, 'geteilt_weg', { a: 42, c: 7, loesung: 6 })), '42 : ☐ = 7');
   assert.equal(zeile(auf(4, 'mal_plus', { a: 3, b: 5, c: 26, loesung: 7 })), '3 · ☐ + 5 = 26');
   assert.equal(zeile(auf(4, 'geteilt_plus', { a: 3, b: 5, c: 12, loesung: 21 })), '☐ : 3 + 5 = 12');
-  assert.equal(sage(m.darstellung(auf(1, 'plus', { a: 3, c: 8, loesung: 5 })).anweisung), 'Ergänze die fehlende Zahl.');
+  assert.equal(sage(m.darstellung(auf(1, 'plus', { a: 3, c: 8, loesung: 5 })).anweisung), 'Welche Zahl fehlt?');
   assert.equal(zeile(auf(1, 'gleich', { a: 8, b: 4, d: 5, vorne: false, loesung: 7 })), '8 + 4 = ☐ + 5');
   assert.equal(zeile(auf(1, 'gleich', { a: 8, b: 4, d: 5, vorne: true, loesung: 7 })), '☐ + 5 = 8 + 4');
   // Bis 20: das Feld zeigt die Zahl, von der aus ergänzt wird, eingekreist der Punkt, bis zu dem ergänzt wird

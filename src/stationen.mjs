@@ -194,7 +194,9 @@ export function beispiel(modul, stufe, variante, sprache) {
 export const DARSTELLUNG = {
   maxWoerter: 6,          // Anweisung: Verb zuerst, höchstens 6 Wörter
   // Erlaubte Verben am Anfang der Anweisung (deutscher Text). Ein neues Verb kommt bewusst hierher.
-  verben: ['Zähle', 'Schreibe', 'Ergänze', 'Ordne', 'Rechne', 'Zerlege', 'Verdopple', 'Halbiere'],
+  verben: ['Zähle', 'Schreibe', 'Ergänze', 'Ordne', 'Rechne', 'Zerlege', 'Verdopple', 'Halbiere', 'Nutze'],
+  // Oder eine kurze Frage wie im Schulheft („Welche Zahl fehlt?“), mit einem Fragewort dieser Liste (Entscheidung 88).
+  fragewoerter: ['Welche'],
   maxZeilenTeile: 7,      // Rechenzeile passt hochkant in eine Zeile
   maxHilfe: 90,           // Zeichen je Hilfe und je gezieltem Satz: ein bis zwei kurze Sätze
   bilder: { zehnerfeld: 10, zwanzigerfeld: 20, hunderterfeld: 100, rechenstrich: 100, sprungstrich: 100000, stellenwerttafel: 1000000, stellenmaterial: 999, zahlkarten: 1000000, plaettchen: 20, rechenkarte: 1000000, punktefeld: 100 },
@@ -228,7 +230,8 @@ export function pruefeDarstellung(modul, aufgabe) {
   const anweisung = sage(d.anweisung, 'de');   // geprüft wird am deutschen Text
   const woerter = anweisung.trim().split(/\s+/);
   if (woerter.length > DARSTELLUNG.maxWoerter) probleme.push(`Anweisung zu lang (${woerter.length} Wörter)`);
-  if (!DARSTELLUNG.verben.includes(woerter.at(0).replace(/[.,:!]$/, ''))) probleme.push(`Anweisung beginnt nicht mit einem Verb der Liste: ${anweisung}`);
+  const frage = DARSTELLUNG.fragewoerter.includes(woerter.at(0)) && anweisung.trim().endsWith('?');
+  if (!frage && !DARSTELLUNG.verben.includes(woerter.at(0).replace(/[.,:!]$/, ''))) probleme.push(`Anweisung beginnt nicht mit einem Verb der Liste: ${anweisung}`);
   if (d.zeile.length > DARSTELLUNG.maxZeilenTeile) probleme.push('Rechenzeile zu lang für hochkant');
   const felder = d.zeile.filter((t) => t.feld).map((t) => t.feld);
   if (felder.length === 0) probleme.push('Kein Antwortfeld');

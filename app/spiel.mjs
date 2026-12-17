@@ -165,6 +165,9 @@ function bild(b, a, { antippen = false } = {}) {
 // ---------- Rechenzeile ----------
 // Ein Stellenkürzel (Z, E …) klebt an der Zahl oder dem Feld davor: 4Z 1E, nicht 4 Z 1 E.
 const istKuerzel = (teil) => teil.zeichen?.id === 'stelle.kurz';
+// Ein langes Zahlwort bricht nur an den Stellen um, die der Katalog nennt (<wbr>), nicht mitten im Wort.
+const umbruchMoeglich = (text) => (katalog.umbruchTeile ? katalog.umbruchTeile(text) : [text])
+  .flatMap((s, k) => (k ? [el('wbr'), s] : [s]));
 function zeile(d, felder, { aktivesFeld = -1, beimTippen } = {}) {
   let i = -1;
   const teile = d.zeile.map((teil) => {
@@ -174,7 +177,7 @@ function zeile(d, felder, { aktivesFeld = -1, beimTippen } = {}) {
         onclick: beimTippen ? () => beimTippen(k) : null }, w === '' ? '' : katalog.zahl(Number(w)));
     }
     if (teil.zahl !== undefined) return el('span', { class: 'zahl' }, katalog.zahl(teil.zahl));
-    if (teil.wort) return el('span', { class: 'wort' }, sage(teil.wort, SPRACHE));
+    if (teil.wort) return el('span', { class: 'wort' }, umbruchMoeglich(sage(teil.wort, SPRACHE)));
     return el('span', { class: istKuerzel(teil) ? 'kuerzel' : 'zeichen' }, sage(teil.zeichen, SPRACHE));
   });
   const gruppen = [];

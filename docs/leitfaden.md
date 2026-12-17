@@ -59,7 +59,9 @@ Hochkant, eine Frage je Bildschirm, wenig Text. Oben steht fest die Anweisung, u
 Dazwischen scrollen Bild und Hilfen. `pruefeDarstellung` prüft:
 
 - **Anweisung:** Verb zuerst, höchstens 6 Wörter, eindeutig. Das erste Wort steht in `DARSTELLUNG.verben`
-  (Zähle, Schreibe, Ergänze, Ordne, Rechne, Zerlege, Verdopple, Halbiere); ein neues Verb kommt bewusst dorthin. In Klasse 1 liest das Spiel sie von selbst vor, wenn die
+  (Zähle, Schreibe, Ergänze, Ordne, Rechne, Zerlege, Verdopple, Halbiere, Nutze); ein neues Verb kommt bewusst dorthin.
+  Statt des Verbs geht auch eine kurze Frage wie im Schulheft, die mit einem Wort aus `DARSTELLUNG.fragewoerter`
+  beginnt und mit „?“ endet („Welche Zahl fehlt?“, Entscheidung 88). Wörter wie im Schulheft haben Vorrang. In Klasse 1 liest das Spiel sie von selbst vor, wenn die
   Frage zum ersten Mal erscheint, sonst auf Knopfdruck.
 - **Rechenzeile:** Zahlen, Zeichen und Antwortfelder, höchstens 7 Teile. Jedes Zeichen ist eine Meldung (Abschnitt 4). So viele Felder, wie die Antwort Teile hat.
   Setzt man die Lösung in die Felder, muss der Prüfer sie annehmen.
