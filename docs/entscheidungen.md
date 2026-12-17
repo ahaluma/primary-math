@@ -780,6 +780,45 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
     - Geprüft und behalten: Zahlen, Zerlegen, Plus und Minus, Platzhalter, Verdoppeln, Zehner-Einmaleins und
       Halbschriftlich. Dort zeigt jede Hilfe einen Schritt und jedes Beispiel einen Weg oder eine neue Aufgabenform.
 
+95. **Rechengesetze und geschickt rechnen ist der elfte Knoten** (17. Dezember 2026). Jede Aufgabe lässt sich mit einem
+    Gesetz leichter rechnen als der Reihe nach, die Anweisung ist immer „Rechne geschickt.“ → [modell.md](modell.md)
+    - S1 (K3) Vertauschen und Verbinden: 27 + 38 + 13 (die Zehnerpartner stehen außen) und 2 · 9 · 5, 4 · 7 · 25.
+    - S2 (K3) Verteilen: 8 · 19 = 8 · 20 − 8; Malkreuz 13 · 14 = 100 + 40 + 30 + 12, ohne eigenes Bild, die vier
+      Teilprodukte stehen in Hilfe 2.
+    - S3 (K4) Konstanz der Differenz (402 − 198 = 404 − 200) und gegensinniges Verändern (5 · 48 = 10 · 24, 25 · 36 =
+      100 · 9). „Rechenwege vergleichen“ aus dem Text der Stufe ist damit abgedeckt: Hilfe 2 zeigt den leichteren Weg.
+    - Ein Beispiel bei jeder Variante: Das Gesetz ist der Kniff, Vormachen zeigt ihn (Entscheidung 94).
+    - Denkfehler: plus statt mal, beim Verteilen nur die Einerzahl abgezogen (8 · 19 → 159), im Malkreuz zwei Teile
+      vergessen (13 · 14 → 112), bei der Konstanz gegensinnig verändert (Ursache `ausgleich_richtung`), beim Mal
+      gleichsinnig verändert.
+
+96. **Runden und Überschlagen ist der zwölfte Knoten** (17. Dezember 2026). → [modell.md](modell.md),
+    [leitfaden.md](leitfaden.md)
+    - S1 (K3): 347 auf Zehner (350) und auf Hunderter (300). Hilfe 1 nennt die Regel (0 bis 4 ab, 5 bis 9 auf), Hilfe 2
+      die beiden Nachbarn und die entscheidende Ziffer.
+    - S2 (K3): Überschlag bei Plus und Minus, beide Zahlen auf Hunderter: 387 + 412 ≈ 400 + 400 = 800. Die Anweisung
+      sagt „mit Hunderterzahlen“, damit genau eine Antwort richtig ist. Nie eine Aufgabe, bei der der Überschlag das
+      genaue Ergebnis ist.
+    - S3 (K4): große Zahlen auf Tausender, Überschlag bei Mal (7 · 389 ≈ 7 · 400) und Geteilt (2830 : 7 ≈ 2800 : 7).
+      „Kann das stimmen?“ braucht eine Eingabe für Ja und Nein, die es noch nicht gibt. Bis dahin übt es die gezeigte
+      falsche Antwort der Fallen (Entscheidung 85).
+    - Neu: das Zeichen ≈ (`zeichen.ungefaehr`, vorgelesen „ungefähr“) und die Verben „Runde“ und „Überschlage“.
+    - Denkfehler: in die falsche Richtung gerundet, auf die falsche Stelle gerundet, genau gerechnet statt
+      überschlagen. Alle drei nur in dieser Art.
+
+97. **Gerade, ungerade, Teiler ist der dreizehnte Knoten** (17. Dezember 2026). Gefragt wird immer eine Zahl, weil es
+    nur den Ziffernblock gibt. „Ist 17 gerade?“ mit Ja und Nein kommt, wenn es eine Auswahl als Eingabe gibt.
+    → [modell.md](modell.md)
+    - S1 (K1): die nächste gerade oder ungerade Zahl nach 7 (8, 9) und Zweierschritte (4, 6, 8, ☐), alles bis 20.
+      Hilfe 1 sagt, was gerade heißt (in Paare aufteilen, ohne Rest), Hilfe 2 die Endziffern.
+    - S2 (K2): ebenso bis 100 und die nächste Quadratzahl nach 30 (36), bis 100.
+    - S3 (K3): das nächste Vielfache von 6 nach 41 (42), die Quersumme von 345 (12) und die Zahl der Teiler von 12
+      (6). Die Quersumme ist im Wald eine Erweiterung über den Bildungsplan hinaus (Entscheidung 89).
+    - Beispiel bei jeder Variante: Jede ist eine neue Aufgabenform, die man einmal gesehen haben muss.
+    - Denkfehler: einfach die Zahl danach (7 → 8 bei „ungerade“), die Zahl selbst, in Einerschritten gezählt (Ursache
+      `um_eins`), beim Quadrat verdoppelt (6 → 12), eine Ziffer der Quersumme vergessen, 1 oder die Zahl selbst
+      nicht als Teiler gezählt.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

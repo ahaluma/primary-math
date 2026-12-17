@@ -196,7 +196,7 @@ export function beispiel(modul, stufe, variante, sprache) {
 export const DARSTELLUNG = {
   maxWoerter: 6,          // Anweisung: Verb zuerst, höchstens 6 Wörter
   // Erlaubte Verben am Anfang der Anweisung (deutscher Text). Ein neues Verb kommt bewusst hierher.
-  verben: ['Zähle', 'Schreibe', 'Ergänze', 'Ordne', 'Rechne', 'Zerlege', 'Verdopple', 'Halbiere', 'Nutze'],
+  verben: ['Zähle', 'Schreibe', 'Ergänze', 'Ordne', 'Rechne', 'Zerlege', 'Verdopple', 'Halbiere', 'Nutze', 'Runde', 'Überschlage'],
   // Oder eine kurze Frage wie im Schulheft („Welche Zahl fehlt?“), mit einem Fragewort dieser Liste (Entscheidung 88).
   fragewoerter: ['Welche'],
   maxZeilenTeile: 7,      // Rechenzeile passt hochkant in eine Zeile

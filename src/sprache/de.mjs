@@ -51,7 +51,7 @@ function vorlesen(text) {
     .replace(/(\d)(HT|ZT|T|H|Z|E)(?![A-Za-zÄÖÜäöüß])/g, (_, d, k) => `${d} ${NAME[k]}`)
     .replace(/=\s*\?/g, 'gleich wie viel?')
     .replace(/\s\?$/, ' wie viel?')
-    .replace(/ \+ /g, ' plus ').replace(/ [−-] /g, ' minus ').replace(/ · /g, ' mal ').replace(/ : /g, ' geteilt durch ').replace(/ R /g, ' Rest ')
+    .replace(/ \+ /g, ' plus ').replace(/ [−-] /g, ' minus ').replace(/ · /g, ' mal ').replace(/ : /g, ' geteilt durch ').replace(/ R /g, ' Rest ').replace(/ ≈ /g, ' ungefähr ')
     .replace(/ = /g, ' gleich ').replace(/ < /g, ' kleiner als ').replace(/ → /g, ', ')
     .replace(/ \| /g, ', ').replace(/ … /g, ' ');
 }
@@ -71,6 +71,7 @@ export const de = {
     'zeichen.mal': () => '·',
     'zeichen.geteilt': () => ':',
     'zeichen.rest': () => 'R',
+    'zeichen.ungefaehr': () => '≈',
     // Namen der Aufgabenarten und Stufen aus dem Hamburger Wald (src/hamburg.mjs ist deutsch geschrieben)
     'wald.art': ({ art }) => arten[art].name,
     'wald.stufe': ({ art, stufe }) => arten[art].stufen.at(stufe - 1).text,
@@ -458,6 +459,88 @@ export const de = {
     'halbschriftlich.fehler.falsche_richtung': () => 'Prüfe die Richtung: Was du zu viel gerechnet hast, gleichst du wieder aus.',
     'halbschriftlich.fehler.einer_vergessen': () => 'Nimm beide Teile mal, nicht nur den ersten.',
     'halbschriftlich.fehler.teil_vergessen': () => 'Teile beide Teile und zähle die Ergebnisse zusammen.',
+
+    // Rechengesetze und geschickt rechnen (Entscheidung 95)
+    'rechengesetze.anweisung': () => 'Rechne geschickt.',
+    'rechengesetze.weg.verbinden_plus.1': () => 'Suche zwei Zahlen, die zusammen volle Zehner ergeben. Rechne die zuerst.',
+    'rechengesetze.weg.verbinden_plus.2': ({ a, b, c, paar }) => `${zahl(a)} + ${zahl(c)} = ${zahl(paar)}. ${zahl(paar)} + ${zahl(b)} = ?`,
+    'rechengesetze.weg.verbinden_plus.3': ({ a, b, c, paar, l }) => `${zahl(a)} + ${zahl(c)} + ${zahl(b)} = ${zahl(paar)} + ${zahl(b)} = ${zahl(l)}`,
+    'rechengesetze.weg.verbinden_mal.1': () => 'Suche zwei Zahlen, die mal genommen 10 oder 100 ergeben. Rechne die zuerst.',
+    'rechengesetze.weg.verbinden_mal.2': ({ a, b, c, paar }) => `${zahl(a)} · ${zahl(c)} = ${zahl(paar)}. ${zahl(paar)} · ${zahl(b)} = ?`,
+    'rechengesetze.weg.verbinden_mal.3': ({ a, b, c, paar, l }) => `${zahl(a)} · ${zahl(c)} · ${zahl(b)} = ${zahl(paar)} · ${zahl(b)} = ${zahl(l)}`,
+    'rechengesetze.weg.verteilen.1': ({ a, rund, k }) => `Rechne erst ${zahl(a)} · ${zahl(rund)}. Nimm dann ${k === 1 ? 'einmal' : 'zweimal'} ${zahl(a)} weg.`,
+    'rechengesetze.weg.verteilen.2': ({ a, rund, p, ak }) => `${zahl(a)} · ${zahl(rund)} = ${zahl(p)}. ${zahl(p)} − ${zahl(ak)} = ?`,
+    'rechengesetze.weg.verteilen.3': ({ a, b, p, ak, l }) => `${zahl(a)} · ${zahl(b)} = ${zahl(p)} − ${zahl(ak)} = ${zahl(l)}`,
+    'rechengesetze.weg.malkreuz.1': () => 'Zerlege beide Zahlen in Zehner und Einer. Nimm jeden Teil mit jedem mal.',
+    'rechengesetze.weg.malkreuz.2': ({ t }) => `${t.map(zahl).join(' + ')} = ?`,
+    'rechengesetze.weg.malkreuz.3': ({ a, b, t, l }) => `${zahl(a)} · ${zahl(b)} = ${t.map(zahl).join(' + ')} = ${zahl(l)}`,
+    'rechengesetze.weg.konstanz.1': () => 'Gib zu beiden Zahlen gleich viel dazu. Der Unterschied bleibt gleich.',
+    'rechengesetze.weg.konstanz.2': ({ a, b, a2, rund }) => `${zahl(a)} − ${zahl(b)} = ${zahl(a2)} − ${zahl(rund)}. ${zahl(a2)} − ${zahl(rund)} = ?`,
+    'rechengesetze.weg.konstanz.3': ({ a, b, a2, rund, l }) => `${zahl(a)} − ${zahl(b)} = ${zahl(a2)} − ${zahl(rund)} = ${zahl(l)}`,
+    'rechengesetze.weg.gegensinnig.1': ({ f }) => (f === 2 ? 'Verdopple die eine Zahl und halbiere die andere. Das Ergebnis bleibt.'
+      : 'Nimm die eine Zahl mal 4 und teile die andere durch 4. Das Ergebnis bleibt.'),
+    'rechengesetze.weg.gegensinnig.2': ({ a, b, a2, b2 }) => `${zahl(a)} · ${zahl(b)} = ${zahl(a2)} · ${zahl(b2)}. ${zahl(a2)} · ${zahl(b2)} = ?`,
+    'rechengesetze.weg.gegensinnig.3': ({ a, b, a2, b2, l }) => `${zahl(a)} · ${zahl(b)} = ${zahl(a2)} · ${zahl(b2)} = ${zahl(l)}`,
+    'rechengesetze.fehler.plus_statt_mal': () => 'Das ist plus gerechnet. Hier steht mal.',
+    'rechengesetze.fehler.falsch_abgezogen': () => 'Du hast zu wenig weggenommen. Nimm die ganze Zahl so oft weg.',
+    'rechengesetze.fehler.teile_vergessen': () => 'Es fehlen Teile. Nimm jeden Teil mit jedem mal: vier Ergebnisse.',
+    'rechengesetze.fehler.falsche_richtung': () => 'Verändere beide Zahlen in dieselbe Richtung, sonst ändert sich der Unterschied.',
+    'rechengesetze.fehler.gleichsinnig': () => 'Wird eine Zahl größer, muss die andere kleiner werden.',
+
+    // Runden und Überschlagen (Entscheidung 96)
+    'runden.anweisung.zehner': () => 'Runde auf Zehner.',
+    'runden.anweisung.hunderter': () => 'Runde auf Hunderter.',
+    'runden.anweisung.gross': () => 'Runde auf Tausender.',
+    'runden.anweisung.ueberschlag': () => 'Überschlage mit Hunderterzahlen.',
+    'runden.anweisung.geteilt': () => 'Überschlage.',
+    'runden.weg.runden.1': ({ p }) => `Schau auf die ${({ 10: 'Einer', 100: 'Zehner', 1000: 'Hunderter' })[p]}: Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf.`,
+    'runden.weg.runden.2': ({ n, unten, oben, ziffer, p }) => `${zahl(n)} liegt zwischen ${zahl(unten)} und ${zahl(oben)}. Bei den ${({ 10: 'Einern', 100: 'Zehnern', 1000: 'Hundertern' })[p]} steht ${ziffer}. Also ?`,
+    'runden.weg.runden.3': ({ n, l }) => `${zahl(n)} ≈ ${zahl(l)}`,
+    'runden.weg.ueberschlag.1': ({ variante }) => (variante === 'mal' ? 'Runde die große Zahl auf Hunderter. Rechne dann mit der runden Zahl.'
+      : 'Runde beide Zahlen auf Hunderter. Rechne dann mit den runden Zahlen.'),
+    'runden.weg.ueberschlag.2': ({ a, b, op, ra, rb, variante }) => (variante === 'mal' ? `${zahl(b)} ≈ ${zahl(rb)}. ${zahl(ra)} · ${zahl(rb)} = ?`
+      : `${zahl(a)} ≈ ${zahl(ra)}, ${zahl(b)} ≈ ${zahl(rb)}. ${zahl(ra)} ${op} ${zahl(rb)} = ?`),
+    'runden.weg.ueberschlag.3': ({ a, b, op, ra, rb, l }) => `${zahl(a)} ${op} ${zahl(b)} ≈ ${zahl(ra)} ${op} ${zahl(rb)} = ${zahl(l)}`,
+    'runden.weg.geteilt.1': ({ b }) => `Suche in der Nähe eine Zahl, die sich leicht durch ${zahl(b)} teilen lässt.`,
+    'runden.weg.geteilt.2': ({ a, b, ra }) => `${zahl(a)} ≈ ${zahl(ra)}. ${zahl(ra)} : ${zahl(b)} = ?`,
+    'runden.weg.geteilt.3': ({ a, b, ra, l }) => `${zahl(a)} : ${zahl(b)} ≈ ${zahl(ra)} : ${zahl(b)} = ${zahl(l)}`,
+    'runden.fehler.falsche_richtung': () => 'Schau noch einmal auf die Ziffer rechts davon: auf- oder abrunden?',
+    'runden.fehler.falsche_stelle': () => 'Prüfe die Stelle: Auf welche Stelle sollst du runden?',
+    'runden.fehler.genau_gerechnet': () => 'Das ist genau gerechnet. Beim Überschlag rechnest du mit runden Zahlen.',
+
+    // Gerade, ungerade, Teiler (Entscheidung 97)
+    'teilbarkeit.anweisung.gerade': () => 'Schreibe die nächste gerade Zahl.',
+    'teilbarkeit.anweisung.ungerade': () => 'Schreibe die nächste ungerade Zahl.',
+    'teilbarkeit.anweisung.zweier': () => 'Zähle in Zweierschritten weiter.',
+    'teilbarkeit.anweisung.quadrat': () => 'Schreibe die nächste Quadratzahl.',
+    'teilbarkeit.anweisung.vielfaches': ({ d }) => `Schreibe das nächste Vielfache von ${zahl(d)}.`,
+    'teilbarkeit.anweisung.quersumme': () => 'Schreibe die Quersumme.',
+    'teilbarkeit.anweisung.teiler': () => 'Zähle die Teiler der Zahl.',
+    'teilbarkeit.weg.naechste.1': ({ gerade }) => (gerade ? 'Eine gerade Zahl kannst du in Paare aufteilen, ohne dass eins übrig bleibt.'
+      : 'Bei einer ungeraden Zahl bleibt beim Aufteilen in Paare eins übrig.'),
+    'teilbarkeit.weg.naechste.2': ({ n, gerade }) => `${gerade ? 'Gerade' : 'Ungerade'} Zahlen enden auf ${gerade ? '0, 2, 4, 6 oder 8' : '1, 3, 5, 7 oder 9'}. Welche kommt nach ${zahl(n)}?`,
+    'teilbarkeit.weg.naechste.3': ({ n, l, gerade }) => `Die nächste ${gerade ? 'gerade' : 'ungerade'} Zahl nach ${zahl(n)} ist ${zahl(l)}`,
+    'teilbarkeit.weg.zweier.1': () => 'Jede Zahl ist um 2 größer als die davor.',
+    'teilbarkeit.weg.zweier.2': ({ schritte }) => `${zahl(schritte[2])} + 2 = ?`,
+    'teilbarkeit.weg.zweier.3': ({ schritte, l }) => `${zahl(schritte[2])} + 2 = ${zahl(l)}`,
+    'teilbarkeit.weg.quadrat.1': () => 'Eine Quadratzahl ist eine Zahl mal sich selbst: 1 · 1, 2 · 2, 3 · 3 …',
+    'teilbarkeit.weg.quadrat.2': ({ k }) => `${zahl(k)} · ${zahl(k)} = ${zahl(k * k)}. Die nächste: ${zahl(k + 1)} · ${zahl(k + 1)} = ?`,
+    'teilbarkeit.weg.quadrat.3': ({ k, l }) => `${zahl(k + 1)} · ${zahl(k + 1)} = ${zahl(l)}`,
+    'teilbarkeit.weg.vielfaches.1': ({ d }) => `Vielfache von ${zahl(d)} sind die Zahlen der ${zahl(d)}er-Reihe. Suche die nächste.`,
+    'teilbarkeit.weg.vielfaches.2': ({ d, vorher }) => `${zahl(vorher / d)} · ${zahl(d)} = ${zahl(vorher)}. Dann ${zahl(vorher / d + 1)} · ${zahl(d)} = ?`,
+    'teilbarkeit.weg.vielfaches.3': ({ d, vorher, l }) => `${zahl(vorher / d + 1)} · ${zahl(d)} = ${zahl(l)}`,
+    'teilbarkeit.weg.quersumme.1': () => 'Die Quersumme ist die Summe aller Ziffern.',
+    'teilbarkeit.weg.quersumme.2': ({ ziffern }) => `${ziffern.join(' + ')} = ?`,
+    'teilbarkeit.weg.quersumme.3': ({ ziffern, l }) => `${ziffern.join(' + ')} = ${zahl(l)}`,
+    'teilbarkeit.weg.teiler.1': () => 'Suche alle Malaufgaben mit diesem Ergebnis. Denk an 1 und die Zahl selbst.',
+    'teilbarkeit.weg.teiler.2': ({ paare }) => `${paare.map(([a, b]) => `${zahl(a)} · ${zahl(b)}`).join(', ')}. Wie viele Zahlen sind das?`,
+    'teilbarkeit.weg.teiler.3': ({ teiler, l }) => `Teiler: ${teiler.map(zahl).join(', ')}. Das sind ${zahl(l)}`,
+    'teilbarkeit.fehler.nachfolger': () => 'Das ist nur die Zahl danach. Prüfe, ob sie passt.',
+    'teilbarkeit.fehler.die_zahl_selbst': () => 'Gesucht ist die nächste Zahl, nicht die Zahl selbst.',
+    'teilbarkeit.fehler.um_eins': () => 'Zähle in Zweierschritten, nicht in Einerschritten.',
+    'teilbarkeit.fehler.verdoppelt': () => 'Das ist verdoppelt. Bei einer Quadratzahl rechnest du die Zahl mal sich selbst.',
+    'teilbarkeit.fehler.ziffer_vergessen': () => 'Eine Ziffer fehlt. Zähle alle Ziffern zusammen.',
+    'teilbarkeit.fehler.randteiler_vergessen': () => 'Denk auch an die 1 und an die Zahl selbst.',
 
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',

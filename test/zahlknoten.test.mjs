@@ -50,3 +50,79 @@ test('Halbschriftlich: Schritte, Hilfsaufgabe, Zerlegen beim Mal und Geteilt', (
   for (let seed = 1; seed <= 30; seed++) for (const st of [1, 2]) for (const a of station(hs, zufall(seed), st))
     if (a.variante !== 'hilfsaufgabe') assert(hs.fehler(a).length, `${hs.text(a)} hat einen Übergang`);
 });
+
+// Rechengesetze und geschickt rechnen (Entscheidung 95)
+import { rechengesetzeModul as rg } from '../src/knoten/rechengesetze.mjs';
+
+test('Rechengesetze: Verbinden, Verteilen, Malkreuz, Konstanz, gegensinnig', () => {
+  assert(SPIELBAR.includes('rechengesetze'));
+  const auf = (stufe, variante, x) => ({ art: 'rechengesetze', stufe, variante, ...x,
+    loesung: x.c !== undefined ? (x.op === '+' ? x.a + x.b + x.c : x.a * x.b * x.c) : x.op === '−' ? x.a - x.b : x.a * x.b });
+  const weg = (x) => rg.rechenweg(x).map((m) => sage(m));
+  assert.equal(weg(auf(1, 'verbinden_plus', { a: 27, b: 38, c: 13, op: '+' })).at(2), '27 + 13 + 38 = 40 + 38 = 78');
+  assert.equal(weg(auf(1, 'verbinden_mal', { a: 4, b: 7, c: 25, op: '·' })).at(1), '4 · 25 = 100. 100 · 7 = ?');
+  assert.equal(weg(auf(2, 'verteilen', { a: 8, b: 19, op: '·' })).at(2), '8 · 19 = 160 − 8 = 152');
+  assert.equal(weg(auf(2, 'malkreuz', { a: 13, b: 14, op: '·' })).at(2), '13 · 14 = 100 + 40 + 30 + 12 = 182');
+  assert.equal(weg(auf(3, 'konstanz', { a: 402, b: 198, op: '−' })).at(2), '402 − 198 = 404 − 200 = 204');
+  assert.equal(weg(auf(3, 'gegensinnig', { a: 25, b: 36, op: '·' })).at(2), '25 · 36 = 100 · 9 = 900');
+  const f = (x) => Object.fromEntries(rg.fehler(x).map((y) => [y.art, y.wert]));
+  assert.deepEqual(f(auf(1, 'verbinden_mal', { a: 2, b: 9, c: 5, op: '·' })), { plus_statt_mal: 16 });
+  assert.deepEqual(f(auf(2, 'verteilen', { a: 8, b: 19, op: '·' })), { falsch_abgezogen: 159 });
+  assert.deepEqual(f(auf(2, 'malkreuz', { a: 13, b: 14, op: '·' })), { teile_vergessen: 112 });
+  assert.deepEqual(f(auf(3, 'konstanz', { a: 402, b: 198, op: '−' })), { falsche_richtung: 200 });
+  assert.equal(ursacheVon('rechengesetze', 'konstanz', 'falsche_richtung'), 'ausgleich_richtung');
+  // Jede Aufgabe aus dem Stapel ist ganzzahlig und lässt sich mit dem Gesetz rechnen
+  for (let seed = 1; seed <= 30; seed++) for (const st of [1, 2, 3]) for (const a of station(rg, zufall(seed), st)) {
+    assert([a.a, a.b, a.c ?? 1, a.loesung].every(Number.isInteger), rg.text(a));
+    if (a.variante === 'verbinden_plus') assert.equal((a.a + a.c) % 10, 0, rg.text(a));
+  }
+});
+
+// Runden und Überschlagen (Entscheidung 96)
+import { rundenModul as ru, runde } from '../src/knoten/runden.mjs';
+
+test('Runden: Zehner, Hunderter, Tausender, Überschlag bei allen vier Rechenarten', () => {
+  assert(SPIELBAR.includes('runden'));
+  assert.deepEqual([runde(345, 10), runde(344, 10), runde(350, 100), runde(349, 100), runde(45678, 1000)], [350, 340, 400, 300, 46000]);
+  const n = (stufe, variante, z) => ({ art: 'runden', stufe, variante, n: z, loesung: runde(z, { zehner: 10, hunderter: 100, gross: 1000 }[variante]) });
+  const weg = (x) => ru.rechenweg(x).map((m) => sage(m));
+  assert.deepEqual(weg(n(1, 'zehner', 347)), ['Schau auf die Einer: Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf.',
+    '347 liegt zwischen 340 und 350. Bei den Einern steht 7. Also ?', '347 ≈ 350']);
+  const f = (x) => Object.fromEntries(ru.fehler(x).map((y) => [y.art, y.wert]));
+  assert.deepEqual(f(n(1, 'zehner', 347)), { falsche_richtung: 340 });
+  assert.deepEqual(f(n(1, 'hunderter', 347)), { falsche_richtung: 400, falsche_stelle: 350 });
+  const plus = { art: 'runden', stufe: 2, variante: 'plus', a: 387, b: 412, op: '+', loesung: 800 };
+  assert.equal(weg(plus).at(2), '387 + 412 ≈ 400 + 400 = 800');
+  assert.deepEqual(f(plus), { genau_gerechnet: 799 });
+  assert(ru.istRichtig(plus, '800') && !ru.istRichtig(plus, '799'));
+  const geteilt = { art: 'runden', stufe: 3, variante: 'geteilt', a: 2830, b: 7, op: ':', loesung: 400 };
+  assert.equal(weg(geteilt).at(2), '2830 : 7 ≈ 2800 : 7 = 400');
+  // Ein Überschlag ist nie zufällig das genaue Ergebnis
+  for (let seed = 1; seed <= 30; seed++) for (const st of [2, 3]) for (const a of station(ru, zufall(seed), st))
+    if (a.a !== undefined && a.op !== ':') assert.notEqual(a.loesung, a.op === '+' ? a.a + a.b : a.op === '−' ? a.a - a.b : a.a * a.b, ru.text(a));
+});
+
+// Gerade, ungerade, Teiler (Entscheidung 97)
+import { teilbarkeitModul as tb, teiler, aufgaben as tbAufgaben } from '../src/knoten/teilbarkeit.mjs';
+
+test('Teilbarkeit: gerade, ungerade, Zweierschritte, Quadratzahlen, Vielfache, Quersumme, Teiler', () => {
+  assert(SPIELBAR.includes('teilbarkeit'));
+  const l = (stufe, variante, x) => tb.einfachste(stufe, variante) && tbAufgaben(stufe, variante).find((y) => y.n === x.n && y.d === x.d)?.loesung;
+  assert.equal(l(1, 'gerade', { n: 7 }), 8);
+  assert.equal(l(1, 'gerade', { n: 8 }), 10);
+  assert.equal(l(1, 'ungerade', { n: 7 }), 9);
+  assert.equal(l(2, 'quadrat', { n: 30 }), 36);
+  assert.equal(l(2, 'quadrat', { n: 36 }), 49, 'nach einer Quadratzahl die nächste');
+  assert.equal(l(3, 'vielfaches', { n: 41, d: 6 }), 42);
+  assert.equal(l(3, 'quersumme', { n: 345 }), 12);
+  assert.deepEqual(teiler(12), [1, 2, 3, 4, 6, 12]);
+  assert.equal(l(3, 'teiler', { n: 12 }), 6);
+  const auf = (stufe, variante, x) => ({ art: 'teilbarkeit', stufe, variante, ...x, loesung: l(stufe, variante, x) });
+  const f = (x) => Object.fromEntries(tb.fehler(x).map((y) => [y.art, y.wert]));
+  assert.deepEqual(f(auf(1, 'ungerade', { n: 7 })), { nachfolger: 8, die_zahl_selbst: 7 });
+  assert.deepEqual(f(auf(2, 'quadrat', { n: 30 })), { verdoppelt: 12 });
+  assert.equal(sage(tb.rechenweg(auf(3, 'teiler', { n: 12 })).at(2)), 'Teiler: 1, 2, 3, 4, 6, 12. Das sind 6');
+  assert.equal(ursacheVon('teilbarkeit', 'zweier', 'um_eins'), 'um_eins');
+  // Klasse 1 bleibt bis 20
+  for (const v of ['gerade', 'ungerade', 'zweier']) assert(tbAufgaben(1, v).every((x) => x.loesung <= 20), v);
+});

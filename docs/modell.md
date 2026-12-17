@@ -554,6 +554,49 @@ nicht mal genommen (7 · 34 → 214), beim Geteilt einen Teil vergessen (96 : 4 
 `test/zahlknoten.test.mjs` prüft die Einzelfälle beider Knoten, `npm run grosseseins` und `npm run halbschriftlich`
 zeigen je Stufe Beispiele, einen Stapel und die Hilfen.
 
+### Elfter Knoten: Rechengesetze und geschickt rechnen
+
+Gebaut in `src/knoten/rechengesetze.mjs` (Entscheidung 95). Braucht Kleines Einmaleins S4 und Plus und Minus S5, für S2
+und S3 das Zehner-Einmaleins. Anweisung immer „Rechne geschickt.“, kein Bild.
+
+| Stufe (Klasse) | Variante | Aufgaben | Rechenweg | Beispiel |
+| --- | --- | --- | --- | --- |
+| S1 (K3) Vertauschen und Verbinden | verbinden_plus | 27 + 38 + 13, Partner außen, bis 200 | 27 + 13 = 40, 40 + 38 | 17 + 25 + 13 |
+| | verbinden_mal | 2 · 9 · 5, 4 · 7 · 25 | 2 · 5 = 10, 10 · 9 | 2 · 7 · 5 |
+| S2 (K3) Verteilen, Malkreuz | verteilen | 8 · 19, 3 · 38 | 8 · 20 − 8 | 3 · 19 |
+| | malkreuz | 11 bis 19 mal 11 bis 19 | 100 + 40 + 30 + 12 | 11 · 12 |
+| S3 (K4) geschickt rechnen | konstanz | 402 − 198, 8625 − 3997 | 404 − 200 | 403 − 198 |
+| | gegensinnig | 5 · 48, 25 · 36, 50 · 14 | 10 · 24 | 5 · 14 |
+
+### Zwölfter Knoten: Runden und Überschlagen
+
+Gebaut in `src/knoten/runden.mjs` (Entscheidung 96). Braucht Zahlen S4, für S2 Plus und Minus S6, für S3 Zahlen S6 und
+das Zehner-Einmaleins S3. Die Zeile endet mit ≈ ☐, kein Bild.
+
+| Stufe (Klasse) | Variante | Aufgaben | Rechenweg | Beispiel |
+| --- | --- | --- | --- | --- |
+| S1 (K3) auf Zehner und Hunderter | zehner | 101 bis 999 | 347 liegt zwischen 340 und 350, Einer 7 | 127 ≈ 130 |
+| | hunderter | 101 bis 999 | zwischen 300 und 400, Zehner 4 | 270 ≈ 300 |
+| S2 (K3) Überschlag Plus und Minus | plus, minus | dreistellig | 387 ≈ 400, 412 ≈ 400, 400 + 400 | 198 + 304, 512 − 196 |
+| S3 (K4) große Zahlen, Mal, Geteilt | gross | 1001 bis 99 999 auf Tausender | wie S1 | 4600 ≈ 5000 |
+| | mal | 3 bis 9 mal dreistellig | 7 · 400 | 3 · 198 |
+| | geteilt | in der Nähe eines Vielfachen von d · 100 | 2800 : 7 | 610 : 3 |
+
+### Dreizehnter Knoten: Gerade, ungerade, Teiler
+
+Gebaut in `src/knoten/teilbarkeit.mjs` (Entscheidung 97). Braucht Verdoppeln S1, für S2 Zahlen S3, für S3 Kleines
+Einmaleins S4 und Zahlen S4. Die Zeile ist n → ☐, bei den Zweierschritten 4, 6, 8, ☐. Kein Bild.
+
+| Stufe (Klasse) | Variante | Aufgaben | Rechenweg | Beispiel |
+| --- | --- | --- | --- | --- |
+| S1 (K1) bis 20 | gerade, ungerade | nach 1 bis 18 | Endziffer 0, 2, 4, 6, 8 oder 1, 3, 5, 7, 9 | 3 → 4, 2 → 3 |
+| | zweier | ab 1 bis 12 | 6 + 2 | 2, 4, 6, 8 |
+| S2 (K2) bis 100 | gerade, ungerade | nach 21 bis 97 | wie S1 | 23 → 24, 30 → 31 |
+| | quadrat | nach 5 bis 99 | 5 · 5 = 25, 6 · 6 = 36 | 10 → 16 |
+| S3 (K3) Teiler, Vielfache | vielfaches | Vielfache von 3 bis 9 nach 20 bis 90 | 6 · 6 = 36, 7 · 6 = 42 | Vielfaches von 3 nach 10 |
+| | quersumme | dreistellig | 3 + 4 + 5 | 123 → 6 |
+| | teiler | 6 bis 60 mit mindestens 4 Teilern | 1 · 12, 2 · 6, 3 · 4 | 6 → 4 |
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.

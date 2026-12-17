@@ -20,6 +20,9 @@
     "einmaleins": "node beispiele/einmaleins-zeigen.mjs",
     "teilen": "node beispiele/teilen-zeigen.mjs",
     "grosseseins": "node beispiele/grosseseins-zeigen.mjs",
-    "halbschriftlich": "node beispiele/halbschriftlich-zeigen.mjs"
+    "halbschriftlich": "node beispiele/halbschriftlich-zeigen.mjs",
+    "rechengesetze": "node beispiele/rechengesetze-zeigen.mjs",
+    "runden": "node beispiele/runden-zeigen.mjs",
+    "teilbarkeit": "node beispiele/teilbarkeit-zeigen.mjs"
   }
 }
