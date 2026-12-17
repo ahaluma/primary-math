@@ -958,6 +958,20 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
        abgelesen, früher statt später gerechnet.
      - Tagesabläufe (Morgen, Mittag, Abend) brauchen Bilder und kommen mit den Sachaufgaben.
 
+107. **Formenmuster und „Kann das stimmen?“ mit Auswahl** (17. Dezember 2026). → [modell.md](modell.md),
+     [leitfaden.md](leitfaden.md)
+     - Beide haben keine Zahl als Antwort und nutzen darum die Auswahl aus Entscheidung 104.
+     - Muster und Folgen S1 (K1) bekommt die Variante `formen`: fünf Formen (●, ▲, ■, ★) im neuen Bild `formen`,
+       zwei oder drei wiederholen sich, gefragt ist die sechste. Die vier Formen sind auch die Knöpfe. Die Formen
+       sind Zeichen und damit in jeder Sprache gleich; vorgelesen werden sie als Kreis, Dreieck, Quadrat und Stern.
+       Denkfehler: die letzte Form noch einmal genommen.
+     - Runden und Überschlagen S3 (K4) bekommt die Variante `stimmt`: „Kann das stimmen?“ zu 7 · 389 = 2723 mit Ja
+       und Nein. Gezeigt ist das genaue Ergebnis oder eins mit einer Null zu viel oder zu wenig, das weit vom
+       Überschlag liegt. Die Hilfen überschlagen wie bei Mal. Denkfehler: das gezeigte Ergebnis ungeprüft geglaubt.
+       „Kann“ ist darum neben „Welche“ als Fragewort einer Anweisung erlaubt.
+     - Mit nur zwei Knöpfen ist Raten leicht. Deshalb ist „Kann das stimmen?“ nur eine von vier Varianten der Stufe;
+       die anderen werden getippt.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

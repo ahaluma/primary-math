@@ -108,6 +108,10 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
 .paeckchen { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 1.4rem; font-weight: 700; color: #555; }
 .paeckchen .zeile { gap: 8px; }
 .zahlenstrahl path.pfeil { fill: var(--rot); }
+.formen { display: flex; justify-content: center; gap: 14px; font-size: 2.6rem; }
+.form.f0 { color: #d9534f; } .form.f1 { color: #2f7bd1; } .form.f2 { color: #2e8b57; } .form.f3 { color: #e0a800; }
+.auswahl .taste { font-size: 1.9rem; }
+.auswahl .taste.fertig { grid-column: 1 / -1; }
 .muenzen { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; max-width: 360px; margin: 0 auto; }
 .muenzen span { display: grid; place-items: center; font-weight: 700; color: #3a3a3a; }
 .muenze { width: 58px; height: 58px; border-radius: 50%; font-size: 0.95rem; border: 3px solid rgba(0, 0, 0, 0.15); }

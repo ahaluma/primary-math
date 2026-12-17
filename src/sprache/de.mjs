@@ -63,7 +63,8 @@ function vorlesen(text) {
     .replace(/\s\?$/, ' wie viel?')
     .replace(/ \+ /g, ' plus ').replace(/ [−-] /g, ' minus ').replace(/ · /g, ' mal ').replace(/ : /g, ' geteilt durch ').replace(/ R /g, ' Rest ').replace(/ ≈ /g, ' ungefähr ')
     .replace(/ = /g, ' gleich ').replace(/ < /g, ' kleiner als ').replace(/ > /g, ' größer als ').replace(/ → /g, ', ')
-    .replace(/ \| /g, ', ').replace(/ … /g, ' ');
+    .replace(/ \| /g, ', ').replace(/ … /g, ' ')
+    .replace(/●/g, 'Kreis').replace(/▲/g, 'Dreieck').replace(/■/g, 'Quadrat').replace(/★/g, 'Stern');
 }
 
 export const de = {
@@ -505,6 +506,13 @@ export const de = {
     'runden.anweisung.gross': () => 'Runde auf Tausender.',
     'runden.anweisung.ueberschlag': () => 'Überschlage mit Hunderterzahlen.',
     'runden.anweisung.geteilt': () => 'Überschlage.',
+    'runden.anweisung.stimmt': () => 'Kann das stimmen?',
+    'wahl.ja': () => 'Ja',
+    'wahl.nein': () => 'Nein',
+    'runden.weg.stimmt.1': () => 'Überschlage: Runde die große Zahl auf Hunderter und rechne.',
+    'runden.weg.stimmt.2': ({ b, rb, a }) => `${zahl(b)} ≈ ${zahl(rb)}. ${zahl(a)} · ${zahl(rb)} = ?`,
+    'runden.weg.stimmt.3': ({ ueber, gezeigt, l }) => `Ungefähr ${zahl(ueber)}. ${zahl(gezeigt)} ist ${l === 'ja' ? 'nahe dabei' : 'weit weg'}, also ${l}`,
+    'runden.fehler.nicht_geprueft': () => 'Überschlage erst und vergleiche dann.',
     'runden.weg.runden.1': ({ p }) => `Schau auf die ${({ 10: 'Einer', 100: 'Zehner', 1000: 'Hunderter' })[p]}: Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf.`,
     'runden.weg.runden.2': ({ n, unten, oben, ziffer, p }) => `${zahl(n)} liegt zwischen ${zahl(unten)} und ${zahl(oben)}. Bei den ${({ 10: 'Einern', 100: 'Zehnern', 1000: 'Hundertern' })[p]} steht ${ziffer}. Also ?`,
     'runden.weg.runden.3': ({ n, l }) => `${zahl(n)} ≈ ${zahl(l)}`,
@@ -610,6 +618,8 @@ export const de = {
 
     // Muster und Folgen (Entscheidung 102)
     'muster.anweisung.folge': () => 'Ergänze die nächste Zahl.',
+    'muster.anweisung.formen': () => 'Welche Form kommt als Nächstes?',
+    'muster.fehler.letzte_wiederholt': () => 'Das war die letzte Form. Was kommt danach?',
     'muster.anweisung.paeckchen': () => 'Rechne das Päckchen weiter.',
     'muster.weg.wiederholen.1': () => 'Suche den Teil, der sich immer wiederholt.',
     'muster.weg.wiederholen.2': ({ teil, letzte }) => `Es wiederholt sich: ${teil.join(', ')}. Was kommt nach ${letzte}?`,

@@ -581,6 +581,7 @@ das Zehner-Einmaleins S3. Die Zeile endet mit ≈ ☐, kein Bild.
 | S3 (K4) große Zahlen, Mal, Geteilt | gross | 1001 bis 99 999 auf Tausender | wie S1 | 4600 ≈ 5000 |
 | | mal | 3 bis 9 mal dreistellig | 7 · 400 | 3 · 198 |
 | | geteilt | in der Nähe eines Vielfachen von d · 100 | 2800 : 7 | 610 : 3 |
+| | stimmt | „Kann das stimmen?“ mit Ja und Nein (Entscheidung 107) | Überschlag wie bei mal | 3 · 198 = 5940: nein |
 
 ### Dreizehnter Knoten: Gerade, ungerade, Teiler
 
@@ -654,7 +655,7 @@ Gebaut in `src/knoten/muster.mjs` (Entscheidung 102). Die Folge steht auf Zahlka
 
 | Stufe (Klasse) | Varianten | Aufgaben | Beispiel |
 | --- | --- | --- | --- |
-| S1 (K1) Muster fortsetzen | ab, abc | 2, 5, 2, 5, 2 → 5 | 1, 2, 1, 2, 1 |
+| S1 (K1) Muster fortsetzen | ab, abc, formen | 2, 5, 2, 5, 2 → 5; ● ▲ ● ▲ ● → ▲ mit Auswahl (Entscheidung 107) | 1, 2, 1, 2, 1 |
 | S2 (K1) Päckchen bis 20 | plus, minus | a oder b ändert sich je Zeile um 1 oder 2 | 1 + 5, 2 + 5, 3 + 5, 4 + 5 |
 | S3 (K2) Folgen bis 100 | plus, minus | Schritt 2 bis 10 | 2, 4, 6, 8, 10 |
 | S4 (K3) Folgen bis 1000 | abwechselnd, wachsend | + 6, + 42 …; + 2, + 4, + 6 … | 10, 11, 21, 22, 32; 1, 2, 4, 7, 11 |

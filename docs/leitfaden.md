@@ -109,6 +109,7 @@ gezeichnet. Ein neuer Typ braucht alle drei.
 | `mauer` | Zahlenmauern | Steine Reihe über Reihe, die Lücke mit Fragezeichen, versteckte Steine leer (Entscheidung 101) |
 | `paeckchen` | Muster und Folgen: strukturierte Päckchen | die ersten Aufgaben ausgerechnet untereinander, die nächste in der Rechenzeile (Entscheidung 102) |
 | `waage` | Gewichte: Balkenwaage | zwei Schalen mit Gewichten, das gesuchte mit Fragezeichen (Entscheidung 103) |
+| `formen` | Formenmuster | Kreis, Dreieck, Quadrat, Stern groß in je eigener Farbe (Entscheidung 107) |
 | `muenzen` | Geld | Münzen rund, Scheine eckig, jedes Stück mit Wert, gemischt (Entscheidung 106) |
 | `uhr` | Uhr | Zifferblatt 1 bis 12 mit Minutenstrichen, kurzer schwarzer und langer roter Zeiger (Entscheidung 106) |
 

@@ -2,24 +2,28 @@
 //
 // Vorgänger im Wald: Plus und Minus S2 für S2, Zahlen S3, S4 und S6 für S3 bis S5. Fünf Stufen wie im Wald.
 //   S1 (K1)  ab, abc                 3, 5, 3, 5, 3 → ☐      ein Muster aus Zahlen wiederholt sich
+//            formen                  ● ▲ ● ▲ ● → ☐          Formenmuster mit Auswahl (Entscheidung 107)
 //   S2 (K1)  plus, minus             Päckchen bis 20         3 + 5, 4 + 5, 5 + 5, dann 6 + 5 = ☐
 //   S3 (K2)  plus, minus             5, 9, 13, 17, 21 → ☐   bis 100, immer derselbe Schritt
 //   S4 (K3)  abwechselnd, wachsend   +3 +5 +3 +5 …; +2 +4 +6 …   bis 1000
 //   S5 (K4)  mal, gross              mal 2 oder mal 10; Schritte wie 250 oder 2500, bis 1 000 000
 // Die Folge steht auf Zahlkarten, die nächste Zahl kommt ins Feld. Die Päckchen zeigen die ersten drei Aufgaben im
 // Bild `paeckchen`, die vierte steht in der Rechenzeile.
-// Offen: Formenmuster (S1) brauchen Bilder von Formen und eine Auswahl, die Gleichheit von Termen (S5) eine eigene Form.
+// Offen: die Gleichheit von Termen (S5) braucht eine eigene Form.
 
 import { zahl } from '../stationen.mjs';
 import { meldung } from '../sprache/index.mjs';
 
 export const MUSTER = [
-  { klasse: 1, max: 9, varianten: ['ab', 'abc'] },
+  { klasse: 1, max: 9, varianten: ['ab', 'abc', 'formen'] },
   { klasse: 1, max: 20, varianten: ['plus', 'minus'] },
   { klasse: 2, max: 100, varianten: ['plus', 'minus'] },
   { klasse: 3, max: 1000, varianten: ['abwechselnd', 'wachsend'] },
   { klasse: 4, max: 1000000, varianten: ['mal', 'gross'] },
 ];
+
+// Formen als Zeichen: in jeder Sprache gleich, im Bild und auf den Knöpfen (Entscheidung 107)
+export const FORMEN = ['●', '▲', '■', '★'];
 
 const zeichen = (kennung) => ({ zeichen: meldung(`zeichen.${kennung}`) });
 const PFEIL = zeichen('pfeil'), GLEICH = zeichen('gleich'), Z = { '+': zeichen('plus'), '−': zeichen('minus') };
@@ -65,7 +69,7 @@ function gut(x) {
 function roh(z, stufe, variante) {
   const r = (a, b) => z.zahl(a, b);
   let x;
-  if (stufe === 1) { const teil = z.mische([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, variante === 'ab' ? 2 : 3); x = { teil }; }
+  if (stufe === 1) { const teil = variante === 'formen' ? z.mische(FORMEN).slice(0, z.wahl([2, 3])) : z.mische([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, variante === 'ab' ? 2 : 3); x = { teil }; }
   if (stufe === 2) { const [da, db] = z.wahl([[1, 0], [0, 1], [1, 1], [-1, 0], [0, -1], [2, 0]]); x = { a: r(0, 15), b: r(0, 9), da, db }; }
   if (stufe === 3) x = { start: r(0, 90), d: r(2, 10) };
   if (variante === 'abwechselnd') x = { start: r(0, 700), d: r(2, 50), d2: r(2, 50) };
@@ -94,7 +98,7 @@ function triff(x, l) {
 }
 
 const BEISPIELE = {
-  1: { ab: { teil: [1, 2] }, abc: { teil: [1, 2, 3] } },
+  1: { ab: { teil: [1, 2] }, abc: { teil: [1, 2, 3] }, formen: { teil: ['●', '▲'] } },
   2: { plus: { a: 1, b: 5, da: 1, db: 0 }, minus: { a: 9, b: 1, da: 1, db: 0 } },
   3: { plus: { start: 2, d: 2 }, minus: { start: 50, d: 5 } },
   4: { abwechselnd: { start: 10, d: 1, d2: 10 }, wachsend: { start: 1, d: 1 } },
@@ -123,6 +127,7 @@ export const musterModul = {
   },
 
   istRichtig(x, antwort) {
+    if (x.variante === 'formen') return antwort === loesungVon(x);
     const n = zahl(antwort);
     return Number.isFinite(n) && n === loesungVon(x);
   },
@@ -145,6 +150,8 @@ export const musterModul = {
     const l = loesungVon(x), h = (id) => meldung(`muster.fehler.${id}`);
     const f = (art, w) => ({ art, wert: w, trifft: (y) => zahl(y) === w, hinweis: h(art) });
     const liste = [];
+    // Formen: einfach die letzte Form noch einmal genommen
+    if (x.variante === 'formen') { const w = folge(x)[4]; return w === l ? [] : [{ art: 'letzte_wiederholt', wert: w, trifft: (y) => y === w, hinweis: h('letzte_wiederholt') }]; }
     if (x.stufe === 2) liste.push(f('abgeschrieben', paeckchen(x)[2].c));
     else if (x.stufe > 2) {
       const fo = folge(x), letzte = fo[4], vorher = schritt(x, 3);
@@ -177,6 +184,12 @@ export const musterModul = {
         eingabe: { art: 'ziffern', felder: ['zahl'] },
       };
     }
+    if (x.variante === 'formen') return {
+      anweisung: meldung('muster.anweisung.formen'),
+      zeile: [PFEIL, { feld: 'wahl' }],
+      bild: { typ: 'formen', formen: folge(x).slice(0, 5) }, bildAlsHilfe: null,
+      eingabe: { art: 'auswahl', felder: ['wahl'], optionen: FORMEN.map((f) => ({ wert: f, text: f })) },
+    };
     return {
       anweisung: meldung('muster.anweisung.folge'),
       zeile: [PFEIL, { feld: 'zahl' }],

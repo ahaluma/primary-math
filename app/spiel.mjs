@@ -127,6 +127,8 @@ function bild(b, a, { antippen = false } = {}) {
     case 'paeckchen': return el('div', { class: 'paeckchen' }, b.zeilen.map(([a, op, c, e]) => el('div', { class: 'zeile' },
       el('span', { class: 'zahl' }, katalog.zahl(a)), el('span', { class: 'zeichen' }, op), el('span', { class: 'zahl' }, katalog.zahl(c)),
       el('span', { class: 'zeichen' }, t('zeichen.gleich')), el('span', { class: 'zahl' }, katalog.zahl(e)))));
+    // Formenmuster (Entscheidung 107): jede Form groß in ihrer Farbe
+    case 'formen': return el('div', { class: 'formen' }, b.formen.map((f) => el('span', { class: `form f${'●▲■★'.indexOf(f)}` }, f)));
     // Geld (Entscheidung 106): Münzen rund, Scheine eckig, jedes Stück mit seinem Wert
     case 'muenzen': return el('div', { class: 'muenzen' }, b.stuecke.map((c) => {
       const art = c >= 500 ? `schein s${c / 100}` : c >= 100 ? 'muenze euro' : c >= 10 ? 'muenze gold' : 'muenze kupfer';
