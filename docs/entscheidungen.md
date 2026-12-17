@@ -706,6 +706,47 @@ Nach einem Review des Aufgabenwalds: Kreise, Klassen und jede Kante gegen den Ha
     - Jetzt 41 Arten, 144 Stufen, 133 Kanten. Die Karte hat weiter 41 Linien.
     → [modell.md](modell.md)
 
+### Einmaleins und Teilen spielbar (17. Dezember 2026)
+
+Nach dem Review: Nur 6 von 41 Arten waren spielbar, und jedes Kind blieb bei Gleichungen mit Platzhaltern S3 stehen,
+weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
+
+90. **Kleines Einmaleins und Geteilt und Rest sind der siebte und achte Knoten, gebaut nach dem Leitfaden und im Spiel
+    wählbar.** → [modell.md](modell.md)
+    - Zeile a · b = ☐ und n : d = ☐; a ist die Anzahl der Reihen (3 · 4 = dreimal die 4, 3 Reihen zu 4 im Punktefeld).
+    - Einmaleins: S1 Grundvorstellung (Punktefeld zählen, Plus mit gleichen Zahlen), S2 Kernaufgaben mal 1, 2, 5, 10
+      und ihre Tauschaufgaben, S3 abgeleitete Reihen über die Kernaufgaben (6 · 7 = 5 · 7 + 7, 8 · 7 = 70 − 14),
+      S4 gemischt und die Quadratzahlen. Ab S3 rechnet die Hilfe über die Kernaufgaben, das Punktefeld zeigt mit der
+      Lücke nach 5 Reihen den Weg.
+    - **Neue Stufe bei Geteilt und Rest:** S2 „Umkehraufgaben des Einmaleins auswendig“ (Klasse 3, Bildungsplan
+      „Grundaufgaben Einmaleins und Umkehrungen“). Bisher gab es keine Stufe, auf der 56 : 8 sitzen muss. Division mit
+      Rest und große Zahlen rücken zu S3 und S4, ihre Kanten mit ihnen (Großes Einmaleins S3 → Teilen S4, Teilen S3 →
+      Schriftlich dividieren S1). Brüche S2 braucht jetzt Teilen S2, die Umkehraufgaben. Kein gespeicherter Lernstand
+      verschiebt sich, weil Teilen bisher nicht spielbar war.
+    - Geteilt wird über die Umkehraufgabe gerechnet: „Welche Zahl mal 5 ergibt 20?“. S1 nur durch 2, 5 und 10, wie die
+      Kernaufgaben, auf die S1 aufbaut. Mit Rest zwei Felder, das neue Zeichen `rest` (R, vorgelesen „Rest“). S4 im Kopf:
+      ohne Nullen rechnen und anhängen (3500 : 7) oder in Tausender und Hunderter zerlegen (4800 : 4).
+    - Denkfehler: plus statt mal, eine Reihe daneben (Falle ab Einmaleins S3), mal oder minus statt geteilt, Rest zu
+      groß (Falle auf S3), Nullen (Falle auf S4, Ursache `null_platzhalter`).
+    - Jetzt 41 Arten, 145 Stufen, 133 Kanten. Im Browser noch nicht durchgespielt.
+
+### Zwischenstufe im Zahlenraum (17. Dezember 2026)
+
+91. **Zahlen darstellen und ordnen und der Zahlenstrahl bekommen eine Stufe „bis 10 000“.** Der Sprung von 1000 auf
+    1 000 000 in einer Stufe war zu groß; Schulbücher der Klasse 4 gehen erst bis 10 000. → [modell.md](modell.md),
+    [datenmodell.md](datenmodell.md)
+    - Zahlen S5 (K4) bis 10 000 mit denselben Varianten wie bis 1 000 000 (Stellenwert bis T, Stelle ablesen, Zahlwort,
+      Ordnen), die alte S5 ist jetzt S6. Zahlenstrahl S4 bis 10 000, die alte S4 ist S5.
+    - Alle Kanten, die Zahlen S5 brauchten, brauchen jetzt Zahlen S6 (bis 1 000 000), weil sie große Zahlen meinen
+      (Plus und Minus S7, Zerlegen S5, Runden S3 …). Neu: Zahlen S5 → Zahlenstrahl S4.
+    - **Speicherstand Version 3.** Ältere Stationen auf Zahlen 5 werden beim Laden zu Stationen auf Zahlen 6 mit
+      `uebernimmt: 5`. Eine bestandene Station dieser Art macht die neue Stufe 5 gekonnt, damit kein Kind verliert, was
+      es schon kann. Eine nicht bestandene schenkt nichts.
+    - **Plus und Minus S5 bleibt eine Stufe.** Im Review hieß es, S5 fasse ZE ± E und ZE ± ZE zusammen. Das stimmt
+      nicht: S5 übt nur ZE ± E mit Übergang (47 + 8). ZE ± ZE (47 + 38) gehört zu Halbschriftlich S1 und kommt mit
+      diesem Knoten.
+    - Jetzt 41 Arten, 147 Stufen, 134 Kanten.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

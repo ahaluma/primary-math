@@ -15,8 +15,21 @@ import { ursacheVon, fehlerZu, URSACHEN } from './ursachen.mjs';
 
 // Version 2 (Entscheidung 62): je Frage dazu falle und antworten. Ein Stand der Version 1 ist ohne Änderung auch
 // einer der Version 2, weil beide Felder freiwillig sind. Er wird beim Laden angenommen und als 2 gespeichert.
-export const VERSION = 2;
-const VERSIONEN = [1, 2];
+// Version 3 (Entscheidung 91): Zahlen darstellen und ordnen hat eine Zwischenstufe 5 „bis 10 000“ bekommen. Die
+// alte Stufe 5 (bis 1 000 000) ist jetzt Stufe 6. Ein älterer Stand wird beim Laden umgestellt (umstellen): Seine
+// Stationen auf Zahlen 5 werden Stationen auf Zahlen 6 und tragen uebernimmt: 5. So bleibt erhalten, was das Kind
+// schon kann, siehe lernstand.
+export const VERSION = 3;
+const VERSIONEN = [1, 2, 3];
+
+// Stufen, die nach einer Version eingeschoben wurden: Stationen ab dieser Stufe rücken um eins nach oben.
+export const UMZUEGE = [{ bisVersion: 2, art: 'zahlen', neu: 5 }];
+export function umstellen(ereignisse, version) {
+  return ereignisse.map((e) => {
+    const u = UMZUEGE.find((x) => version <= x.bisVersion && e?.typ === 'station' && e.art === x.art && Number.isInteger(e.stufe) && e.stufe >= x.neu);
+    return u ? { ...e, stufe: e.stufe + 1, ...(e.stufe === u.neu ? { uebernimmt: u.neu } : {}) } : e;
+  });
+}
 
 /**
  * @typedef {{ id: string, name: string, klasse: 1|2|3|4, start?: 'leicht'|'mittel'|'stark', angelegt: string }} Kind
@@ -136,6 +149,7 @@ export function pruefeEreignis(e) {
     return f;
   }
   if (!stufeGibtEs(e.art, e.stufe)) f.push(`${wo}: Stufe ${String(e.art).slice(0, 20)} ${e.stufe} gibt es nicht`);
+  if (e.uebernimmt !== undefined && !(Number.isInteger(e.uebernimmt) && e.uebernimmt === e.stufe - 1)) f.push(`${wo}: uebernimmt ungültig`);
   if (e.typ === 'station') {
     if (!Number.isInteger(e.seed)) f.push(`${wo}: seed fehlt`);
     f.push(...pruefeFragen(e.fragen, wo));
@@ -183,6 +197,7 @@ export function laden(json) {
   if (!Array.isArray(s.kinder)) kopf.push('kinder fehlt');
   if (!Array.isArray(s.ereignisse)) kopf.push('ereignisse fehlt');
   if (kopf.length) return { ok: false, fehler: kopf };
+  s = { ...s, ereignisse: umstellen(s.ereignisse, s.version) };
   const fehler = [], kinder = [], ereignisse = [], ids = new Set(), evIds = new Set();
   for (const k of s.kinder) {
     const f = pruefeKind(k);
@@ -262,6 +277,12 @@ export function lernstand(kind, ereignisse) {
 
   for (const e of eigene) {
     if (e.typ === 'klasse') { klasse = e.klasse; continue; }
+    // Eine Station von vor einer eingeschobenen Stufe (umstellen, Entscheidung 91): Damals kam nach Stufe 4 gleich
+    // die schwerere Stufe. Bestand das Kind sie, gilt die eingeschobene leichtere Stufe als gekonnt.
+    if (e.uebernimmt && !gekonnt(e.art, e.uebernimmt) && gekonnt(e.art, e.uebernimmt - 1)
+      && bewerteStation(e.fragen.map((q) => q.ergebnis)) === 'gekonnt') {
+      const vorher = stand; stand = hochstufen(stand, e.art, e.uebernimmt); nachHochstufen(vorher, e.tag);
+    }
     if (!waehlbar(stand, klasse, e.art, e.stufe)) continue;
     const x = st(e.art, e.stufe);
     x.stationen++;
