@@ -270,6 +270,9 @@ function werSpielt() {
 // Wählen darf das Kind gekonnte Stufen (zum Wiederholen) und die Stufen, die dran sind; die anderen sind gesperrt.
 // Bei der nächsten Stufe steht, was noch fehlt. Gekonnte Stufen sind markiert, die nächste ist hervorgehoben.
 // Beim ersten Start wird das erste Kind angelegt (Name, Klasse, Start), ohne Sperre: Es gibt noch nichts zu schützen.
+// Sterne (Entscheidung 105): ★ je Klasse, die die Stufe über der des Kindes liegt. null bei keiner.
+const sterneMarke = (n) => (n ? [' ', el('b', { class: 'sterne', title: t('app.sterne', { n }), 'aria-label': t('app.sterne', { n }) }, '★'.repeat(n))] : null);
+
 function stufenwahl() {
   runde = null;
   // Ist der gespeicherte Stand nicht lesbar, führt der erste Weg zur Elternseite: Dort steht, was passiert ist.
@@ -293,7 +296,7 @@ function stufenwahl() {
       class: `stufe${x.gekonnt ? ' gekonnt' : ''}${x.naechste && x.waehlbar ? ' naechste' : ''}${x.waehlbar ? '' : ' gesperrt'}`,
       disabled: !x.waehlbar, onclick: () => starte(x.stufe) },
     el('strong', {}, t('app.stufe', { n: x.stufe })),
-    el('span', {}, t('app.klasse', { k: x.klasse }), x.sterne ? [' ', el('b', { class: 'sterne', title: t('app.sterne', { n: x.sterne }), 'aria-label': t('app.sterne', { n: x.sterne }) }, '★'.repeat(x.sterne))] : null),
+    el('span', {}, t('app.klasse', { k: x.klasse }), sterneMarke(x.sterne)),
     el('small', {}, t('wald.stufe', { art, stufe: x.stufe })),
     x.gekonnt ? el('em', {}, '✓ ', t('app.gekonnt'))
       : x.waehlbar ? (x.naechste ? el('em', {}, t('app.weiter_hier')) : null)
@@ -304,11 +307,13 @@ function stufenwahl() {
 }
 
 function starte(stufe) {
-  if (!wahlFuer(speicher, aktivesKind(), SPIELBAR, art).stufen.at(stufe - 1)?.waehlbar) return stufenwahl();
+  const gewaehlt = wahlFuer(speicher, aktivesKind(), SPIELBAR, art).stufen.at(stufe - 1);
+  if (!gewaehlt?.waehlbar) return stufenwahl();
   // ?seed=123 in der Adresse ergibt immer denselben Stapel, zum Nachstellen von Fehlern.
   const vorgabe = Number(new URLSearchParams(location.search).get('seed'));
   const seed = Number.isInteger(vorgabe) && vorgabe > 0 ? vorgabe : crypto.getRandomValues(new Uint32Array(1))[0];
   runde = neueRunde(MODULE[art], stufe, seed, SPRACHE, { anpassung: anpassungFuer(speicher, aktivesKind(), art, stufe) });
+  runde.sterne = gewaehlt.sterne;   // auf jeder Frage oben zu sehen
   neueFrage();
 }
 
@@ -348,7 +353,7 @@ function frage() {
   zeige(el('main', { class: 'frage' },
     el('header', {},
       el('button', { class: 'klein', onclick: stufenwahl }, '‹ ', t('app.zurueck')),
-      el('span', {}, t('app.frage_von', { nr: gezeigt + 1, von: runde.fragen.length }))),
+      el('span', {}, t('app.frage_von', { nr: gezeigt + 1, von: runde.fragen.length }), sterneMarke(runde.sterne))),
     fortschritt,
     el('p', { class: 'anweisung' }, anweisung),
     vorgemacht ? el('p', { class: 'vorgemacht' }, vorgemacht) : null,
@@ -487,7 +492,7 @@ function zeigeBeispiel(weiter = frage) {
   zeige(el('main', { class: 'frage beispielseite' },
     el('header', {},
       el('button', { class: 'klein', onclick: stufenwahl }, '‹ ', t('app.zurueck')),
-      el('span', {}, t('app.frage_von', { nr: gezeigt + 1, von: runde.fragen.length }))),
+      el('span', {}, t('app.frage_von', { nr: gezeigt + 1, von: runde.fragen.length }), sterneMarke(runde.sterne))),
     el('section', { class: 'aufgabe' },
       el('p', { class: 'kopf' }, t('app.so_geht_das')),
       el('p', { class: 'anweisung' }, anweisung),

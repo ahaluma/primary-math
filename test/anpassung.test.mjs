@@ -325,7 +325,7 @@ test('Stufenwahl: nur offene Knoten als Reiter, nur gekonnte und fällige Stufen
 test('Die Stufenwahl im Spiel lässt gesperrte Stufen nicht starten', async () => {
   const quelle = await readFile(new URL('../app/spiel.mjs', import.meta.url), 'utf8');
   assert.match(quelle, /disabled: !x\.waehlbar/);
-  assert.match(quelle, /function starte\(stufe\) \{\n  if \(!wahlFuer/);
+  assert.match(quelle, /function starte\(stufe\) \{\n  const gewaehlt = wahlFuer\(.*\n  if \(!gewaehlt\?\.waehlbar\)/);
 });
 
 test('Stufenwahl: Stufen aus höheren Klassen tragen Sterne (Entscheidung 105)', async () => {
@@ -336,5 +336,7 @@ test('Stufenwahl: Stufen aus höheren Klassen tragen Sterne (Entscheidung 105)',
   assert.deepEqual(w.stufen.map((x) => x.sterne), w.stufen.map((x) => Math.max(0, x.klasse - 1)));
   assert.ok(w.stufen.some((x) => x.sterne === 3), 'Zahlen reicht bis Klasse 4');
   const quelle = await readFile(new URL('../app/spiel.mjs', import.meta.url), 'utf8');
-  assert.match(quelle, /'★'\.repeat\(x\.sterne\)/);
+  assert.match(quelle, /'★'\.repeat\(n\)/);
+  assert.match(quelle, /sterneMarke\(x\.sterne\)/, 'in der Stufenwahl');
+  assert.equal(quelle.match(/frage_von.*sterneMarke\(runde\.sterne\)/g)?.length, 2, 'auf jeder Frage und beim Beispiel');
 });
