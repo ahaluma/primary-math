@@ -154,12 +154,12 @@ test('Auffrischen: höchstens eine Falle mehr, weniger als bei einem erkannten F
   assert(ohne <= auf && auf <= ohne + 30 && auf < mit, `ohne ${ohne}, auffrischen ${auf}, erkannt ${mit}`);
 });
 
-test('Speicherformat: Version 1 wird gelesen, Version 2 geschrieben, falsche Eingaben geprüft', () => {
+test('Speicherformat: Version 1 wird gelesen, Version 3 geschrieben, falsche Eingaben geprüft', () => {
   const kind = neuesKind('Mia', 3, { id: 'kind_mia', tag: '2026-12-01' });
   const alt = laden(JSON.stringify({ version: 1, kinder: [kind], ereignisse: [] }));
   assert.equal(alt.ok, true);
-  assert.equal(VERSION, 2);
-  assert.equal(JSON.parse(speichern(alt.kinder, alt.ereignisse)).version, 2);
+  assert.equal(VERSION, 3);
+  assert.equal(JSON.parse(speichern(alt.kinder, alt.ereignisse)).version, 3);
   const ev = (q) => ({ id: 'ev_1', kind: kind.id, tag: '2026-12-01', typ: 'station', art: 'zahlen', stufe: 4, seed: 1,
     fragen: [q, ...Array(9).fill({ ergebnis: 'ohne', hilfen: 0, variante: 'ordnen' })] });
   const q = { ergebnis: 'mit', hilfen: 1, variante: 'stellenwert', falle: ['nullen'], antworten: ['47'] };
@@ -304,7 +304,7 @@ test('Stufenwahl: nur offene Knoten als Reiter, nur gekonnte und fällige Stufen
   let w = stufenwahl(s, kind, spielbar, 'plusminus');
   assert.deepEqual(w.arten, ['zahlen'], 'Zerlegen und Plus und Minus warten auf Zahlen');
   assert.equal(w.art, 'zahlen', 'eine gesperrte Art wird nicht gezeigt');
-  assert.deepEqual(w.stufen.map((x) => x.waehlbar), [true, false, false, false, false], 'Klasse 4 (Stufe 5) ist zu');
+  assert.deepEqual(w.stufen.map((x) => x.waehlbar), [true, false, false, false, false, false], 'Klasse 4 (Stufen 5 und 6) ist zu');
   assert.ok(w.stufen.at(0).naechste);
   // Zahlen 1 an zwei Tagen gekonnt: Zahlen 2 ist dran, Zahlen 1 bleibt zum Wiederholen, Zerlegen öffnet.
   const st = (tag) => ({ id: `ev_${tag}`, kind: kind.id, tag, typ: 'station', art: 'zahlen', stufe: 1, seed: 1,
@@ -312,8 +312,8 @@ test('Stufenwahl: nur offene Knoten als Reiter, nur gekonnte und fällige Stufen
   s.ereignisse.push(st('2026-12-01'), st('2026-12-02'));
   w = stufenwahl(s, kind, spielbar, 'zahlen');
   assert.ok(w.arten.includes('zerlegen'));
-  assert.deepEqual(w.stufen.map((x) => x.waehlbar), [true, true, false, false, false]);
-  assert.deepEqual(w.stufen.map((x) => x.gekonnt), [true, false, false, false, false]);
+  assert.deepEqual(w.stufen.map((x) => x.waehlbar), [true, true, false, false, false, false]);
+  assert.deepEqual(w.stufen.map((x) => x.gekonnt), [true, false, false, false, false, false]);
   // Zerlegen 1 gekonnt, Zahlen 2 noch nicht: Zerlegen 2 ist die nächste Stufe, gesperrt, und nennt, was fehlt.
   s.ereignisse.push({ ...st('2026-12-03'), id: 'ev_z1', art: 'zerlegen' }, { ...st('2026-12-04'), id: 'ev_z2', art: 'zerlegen' });
   w = stufenwahl(s, kind, spielbar, 'zerlegen');

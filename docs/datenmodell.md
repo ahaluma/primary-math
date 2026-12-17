@@ -170,7 +170,7 @@ Null beim Bündeln dieselbe Ursache hat.
 ## Speicherstand
 
 ```json
-{ "version": 2, "kinder": [ ... ], "ereignisse": [ ... ] }
+{ "version": 3, "kinder": [ ... ], "ereignisse": [ ... ] }
 ```
 
 `speichern(kinder, ereignisse)` erzeugt den JSON-Text, `laden(text)` liest ihn wieder ein. Geprüft wird jeder
@@ -199,5 +199,10 @@ Eine Datei ohne ein gültiges Kind wird abgelehnt.
 - Version 2 seit Entscheidung 62 (`falle`, `antworten` und mit 63 `vorgemacht` je Frage). Alle drei Felder sind freiwillig, deshalb ist ein
   Stand der Version 1 ohne Änderung gültig: Er wird gelesen und als 2 gespeichert. Jede weitere Änderung am Format
   braucht eine neue Version.
+- Version 3 seit Entscheidung 91: Zahlen darstellen und ordnen hat eine Zwischenstufe 5 „bis 10 000“, die alte
+  Stufe 5 ist jetzt 6. Beim Laden eines älteren Stands stellt `umstellen` jede Station auf Zahlen 5 auf Zahlen 6 um
+  und gibt ihr `uebernimmt: 5`. Bestand das Kind eine solche Station, gilt Stufe 5 als gekonnt (`lernstand`), und die
+  Station zählt für Stufe 6 wie früher für Stufe 5. Eine nicht bestandene schenkt nichts. Weitere eingeschobene
+  Stufen kommen in `UMZUEGE`.
 - Gespeichert wird im `localStorage` (etwa 1 MB je 1 000 Stationen, erlaubt sind rund 5 MB). Wächst der Stand in
   die Nähe davon, kommt IndexedDB (Entscheidung 66).

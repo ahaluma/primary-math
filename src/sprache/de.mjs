@@ -51,7 +51,7 @@ function vorlesen(text) {
     .replace(/(\d)(HT|ZT|T|H|Z|E)(?![A-Za-zÄÖÜäöüß])/g, (_, d, k) => `${d} ${NAME[k]}`)
     .replace(/=\s*\?/g, 'gleich wie viel?')
     .replace(/\s\?$/, ' wie viel?')
-    .replace(/ \+ /g, ' plus ').replace(/ [−-] /g, ' minus ').replace(/ · /g, ' mal ').replace(/ : /g, ' geteilt durch ')
+    .replace(/ \+ /g, ' plus ').replace(/ [−-] /g, ' minus ').replace(/ · /g, ' mal ').replace(/ : /g, ' geteilt durch ').replace(/ R /g, ' Rest ')
     .replace(/ = /g, ' gleich ').replace(/ < /g, ' kleiner als ').replace(/ → /g, ', ')
     .replace(/ \| /g, ', ').replace(/ … /g, ' ');
 }
@@ -70,6 +70,7 @@ export const de = {
     'zeichen.minus': () => '−',
     'zeichen.mal': () => '·',
     'zeichen.geteilt': () => ':',
+    'zeichen.rest': () => 'R',
     // Namen der Aufgabenarten und Stufen aus dem Hamburger Wald (src/hamburg.mjs ist deutsch geschrieben)
     'wald.art': ({ art }) => arten[art].name,
     'wald.stufe': ({ art, stufe }) => arten[art].stufen.at(stufe - 1).text,
@@ -344,6 +345,69 @@ export const de = {
     'verdoppeln.fehler.ziffern_einzeln': ({ stelle }) => `Die ${NAME[stelle]} sind ungerade. Zerlege in gerade ${NAME[stelle]} und den Rest.`,
     'verdoppeln.fehler.um_eins': ({ verdoppeln }) => (verdoppeln ? 'Zähle noch einmal: Beide Reihen sind gleich lang.'
       : 'Prüfe: Beide Teile zusammen geben die Zahl.'),
+
+    // Kleines Einmaleins (Entscheidung 90). Rechenzeile a · b = ☐: a Reihen zu je b.
+    'einmaleins.anweisung.rechne_punktefeld': () => 'Rechne mit dem Punktefeld.',
+    'einmaleins.anweisung.rechne_plus': () => 'Rechne mit Plus.',
+    'einmaleins.anweisung.rechne': () => 'Rechne die Malaufgabe.',
+    'einmaleins.anweisung.tausch': () => 'Nutze die Tauschaufgabe.',
+    'einmaleins.weg.zaehlen.1': ({ b }) => `Jede Reihe hat ${zahl(b)} Punkte. Zähle in Schritten von ${zahl(b)}.`,
+    'einmaleins.weg.zaehlen.2': ({ schritte }) => `${schritte.slice(0, -1).map(zahl).join(', ')}, ?`,
+    'einmaleins.weg.zaehlen.3': ({ a, b, l, schritte }) => `${schritte.map(zahl).join(', ')}. ${zahl(a)} · ${zahl(b)} = ${zahl(l)}`,
+    'einmaleins.weg.plus.1': ({ a, b }) => `${zahl(a)} · ${zahl(b)} heißt: ${zahl(a)}-mal die ${zahl(b)}.`,
+    'einmaleins.weg.plus.2': ({ a, b }) => `${Array(a).fill(zahl(b)).join(' + ')} = ?`,
+    'einmaleins.weg.plus.3': ({ a, b, l }) => `${zahl(a)} · ${zahl(b)} = ${Array(a).fill(zahl(b)).join(' + ')} = ${zahl(l)}`,
+    'einmaleins.weg.eins.1': () => 'Einmal eine Zahl ist die Zahl selbst.',
+    'einmaleins.weg.eins.2': ({ b }) => `1 · ${zahl(b)}: einmal die ${zahl(b)}. Das ist ?`,
+    'einmaleins.weg.eins.3': ({ b, l }) => `1 · ${zahl(b)} = ${zahl(l)}`,
+    'einmaleins.weg.doppelt.1': () => 'Mal 2 heißt verdoppeln.',
+    'einmaleins.weg.doppelt.2': ({ b }) => `${zahl(b)} + ${zahl(b)} = ?`,
+    'einmaleins.weg.doppelt.3': ({ a, b, l }) => `${zahl(a)} · ${zahl(b)} = ${zahl(b)} + ${zahl(b)} = ${zahl(l)}`,
+    'einmaleins.weg.zehn.1': () => 'Mal 10: Aus jedem Einer wird ein Zehner.',
+    'einmaleins.weg.zehn.2': ({ a, b }) => `${zahl(a)} · ${zahl(b)} = ${a === 10 ? b : a}Z = ?`,
+    'einmaleins.weg.zehn.3': ({ a, b, l }) => `${zahl(a)} · ${zahl(b)} = ${a === 10 ? b : a}Z = ${zahl(l)}`,
+    'einmaleins.weg.fuenf.1': () => 'Mal 5 ist die Hälfte von mal 10.',
+    'einmaleins.weg.fuenf.2': ({ b, zehn }) => `10 · ${zahl(b)} = ${zahl(zehn)}. Die Hälfte davon ist ?`,
+    'einmaleins.weg.fuenf.3': ({ a, b, l, zehn }) => `${zahl(a)} · ${zahl(b)} ist die Hälfte von ${zahl(zehn)}: ${zahl(l)}`,
+    'einmaleins.weg.nachbar.1': ({ b, k, plus }) => `Rechne erst ${zahl(k)} · ${zahl(b)}. ${plus ? 'Nimm dann noch einmal' : 'Nimm dann einmal'} ${zahl(b)} ${plus ? 'dazu' : 'weg'}.`,
+    'einmaleins.weg.nachbar.2': ({ b, k, kb, plus }) => `${zahl(k)} · ${zahl(b)} = ${zahl(kb)}. ${zahl(kb)} ${plus ? '+' : '−'} ${zahl(b)} = ?`,
+    'einmaleins.weg.nachbar.3': ({ a, b, l, kb, plus }) => `${zahl(a)} · ${zahl(b)} = ${zahl(kb)} ${plus ? '+' : '−'} ${zahl(b)} = ${zahl(l)}`,
+    'einmaleins.weg.zwei.1': ({ b, k, m, plus }) => (k === m ? `Rechne erst 2 · ${zahl(b)}. Verdopple dann.`
+      : `Rechne ${zahl(k)} · ${zahl(b)} und ${zahl(m)} · ${zahl(b)}. ${plus ? 'Rechne dann zusammen.' : 'Ziehe dann ab.'}`),
+    'einmaleins.weg.zwei.2': ({ b, k, kb, m, mb, plus }) => (k === m ? `2 · ${zahl(b)} = ${zahl(kb)}. Das Doppelte: ${zahl(kb)} + ${zahl(kb)} = ?`
+      : `${zahl(k)} · ${zahl(b)} = ${zahl(kb)} und ${zahl(m)} · ${zahl(b)} = ${zahl(mb)}. ${zahl(kb)} ${plus ? '+' : '−'} ${zahl(mb)} = ?`),
+    'einmaleins.weg.zwei.3': ({ a, b, l, kb, mb, plus }) => `${zahl(a)} · ${zahl(b)} = ${zahl(kb)} ${plus ? '+' : '−'} ${zahl(mb)} = ${zahl(l)}`,
+    'einmaleins.weg.tausch.1': () => 'Tausche die Zahlen. Das Ergebnis bleibt gleich.',
+    'einmaleins.weg.tausch.2': ({ a, b }) => `${zahl(a)} · ${zahl(b)} = ${zahl(b)} · ${zahl(a)}. ${zahl(b)} · ${zahl(a)} = ?`,
+    'einmaleins.weg.tausch.3': ({ a, b, l }) => `${zahl(a)} · ${zahl(b)} = ${zahl(b)} · ${zahl(a)} = ${zahl(l)}`,
+    'einmaleins.fehler.plus_statt_mal': () => 'Das ist Plus gerechnet. Mal heißt: dieselbe Zahl mehrmals.',
+    'einmaleins.fehler.reihe_daneben': () => 'Zähle die Reihen: Eine ist zu viel oder fehlt.',
+    'einmaleins.fehler.um_eins': () => 'Zähle noch einmal: Jede Reihe ist gleich lang.',
+
+    // Geteilt und Rest (Entscheidung 90). Rechenzeile n : d = ☐, mit Rest n : d = ☐ R ☐.
+    'teilen.anweisung.aufteilen': () => 'Rechne mit dem Punktefeld.',
+    'teilen.anweisung.rechne': () => 'Rechne die Geteiltaufgabe.',
+    'teilen.anweisung.rest': () => 'Rechne mit Rest.',
+    'teilen.weg.aufteilen.1': ({ d }) => `Jede Reihe hat ${zahl(d)} Punkte. Zähle die Reihen.`,
+    'teilen.weg.aufteilen.2': ({ n, d }) => `Zähle in Schritten von ${zahl(d)} bis ${zahl(n)}. Wie viele Schritte?`,
+    'teilen.weg.aufteilen.3': ({ n, d, q }) => `${zahl(q)} · ${zahl(d)} = ${zahl(n)}, also ${zahl(n)} : ${zahl(d)} = ${zahl(q)}`,
+    'teilen.weg.umkehr.1': ({ d, auswendig }) => (auswendig ? `Denk an die Malaufgaben mit ${zahl(d)}. Mal macht Geteilt rückgängig.`
+      : 'Rechne mit der Umkehraufgabe. Mal macht Geteilt rückgängig.'),
+    'teilen.weg.umkehr.2': ({ n, d }) => `Welche Zahl mal ${zahl(d)} ergibt ${zahl(n)}?`,
+    'teilen.weg.umkehr.3': ({ n, d, q }) => `${zahl(q)} · ${zahl(d)} = ${zahl(n)}, also ${zahl(n)} : ${zahl(d)} = ${zahl(q)}`,
+    'teilen.weg.rest.1': ({ n, d }) => `Welche Malaufgabe mit ${zahl(d)} passt gerade noch in ${zahl(n)}?`,
+    'teilen.weg.rest.2': ({ n, d, q, qd, naechste }) => `${zahl(q)} · ${zahl(d)} = ${zahl(qd)}, ${zahl(q + 1)} · ${zahl(d)} = ${zahl(naechste)} ist zu viel. ${zahl(n)} − ${zahl(qd)} = ?`,
+    'teilen.weg.rest.3': ({ n, d, q, r }) => `${zahl(n)} : ${zahl(d)} = ${zahl(q)} R ${zahl(r)}`,
+    'teilen.weg.nullen.1': () => 'Rechne erst ohne die Nullen. Hänge sie dann wieder an.',
+    'teilen.weg.nullen.2': ({ n, d, kn, kq }) => `${zahl(kn)} : ${zahl(d)} = ${zahl(kq)}. Dann ${zahl(n)} : ${zahl(d)} = ?`,
+    'teilen.weg.nullen.3': ({ n, d, q, kn, kq }) => `${zahl(kn)} : ${zahl(d)} = ${zahl(kq)}, also ${zahl(n)} : ${zahl(d)} = ${zahl(q)}`,
+    'teilen.weg.zerlegen.1': () => 'Zerlege in Tausender und Hunderter. Teile jeden Teil.',
+    'teilen.weg.zerlegen.2': ({ d, n1, n2, q1, q2 }) => `${zahl(n1)} : ${zahl(d)} = ${zahl(q1)}, ${zahl(n2)} : ${zahl(d)} = ${zahl(q2)}. Zusammen?`,
+    'teilen.weg.zerlegen.3': ({ n, d, q, q1, q2 }) => `${zahl(n)} : ${zahl(d)} = ${zahl(q1)} + ${zahl(q2)} = ${zahl(q)}`,
+    'teilen.fehler.mal_gerechnet': () => 'Das ist Mal gerechnet. Beim Teilen wird es weniger.',
+    'teilen.fehler.minus_gerechnet': () => 'Das ist Minus gerechnet. Frag: Wie oft passt die Zahl hinein?',
+    'teilen.fehler.rest_zu_gross': () => 'Der Rest ist zu groß. Die Zahl passt noch einmal hinein.',
+    'teilen.fehler.nullen': () => 'Prüfe die Nullen: Zähle sie in der Aufgabe und im Ergebnis.',
 
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',
