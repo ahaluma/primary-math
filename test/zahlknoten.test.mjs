@@ -393,3 +393,24 @@ test('Daten: Strichliste und Säulen lesen; Kombinatorik: Möglichkeiten zählen
   // Jede Stufe hat genug Aufgaben für Stationen mit Fallen
   for (const m of [dat, kom]) for (let seed = 1; seed <= 10; seed++) for (let st = 1; st <= m.stufen.length; st++) assert.equal(station(m, zufall(seed), st).length, 10);
 });
+
+// Sachaufgaben (Entscheidung 109)
+import { sachModul as sach } from '../src/knoten/sach.mjs';
+
+test('Sachaufgaben: Geschichte in der Zeile, erst die Rechenart, dann rechnen', () => {
+  assert(SPIELBAR.includes('sach'));
+  const f = (a) => Object.fromEntries(sach.fehler(a).map((y) => [y.art, y.wert]));
+  // Klasse 1 mit Bild: was weggeht, ist durchgestrichen
+  const w = sach.einfachste(1, 'weg');
+  assert.deepEqual(sach.darstellung(w).bild, { typ: 'zwanzigerfeld', da: 3, weg: 2, leer: 15 });
+  assert.equal(sage(sach.darstellung(w).zeile[0].wort), '5 Vögel sitzen im Baum. 2 fliegen weg. Wie viele bleiben?');
+  assert.deepEqual(f(w), { falsche_rechenart: 7 });
+  // Zwei Schritte: wer nach dem ersten aufhört, hat die Kosten statt des Rückgelds
+  const e = sach.einfachste(4, 'einkauf');
+  assert.deepEqual([e.loesung, f(e)], [6, { nur_erster_schritt: 4, nur_ein_stueck: 8 }]);
+  // Überflüssige Angabe: das Alter des Busses wird nicht gebraucht
+  const u = sach.einfachste(5, 'ueberfluessig');
+  assert.deepEqual([u.loesung, f(u)], [27, { ueberfluessig_genutzt: 22 }]);
+  for (let seed = 1; seed <= 10; seed++) for (let st = 1; st <= 5; st++)
+    for (const a of station(sach, zufall(seed), st)) assert(a.loesung >= 1 && a.loesung <= sach.stufen[st - 1].max, sach.text(a));
+});

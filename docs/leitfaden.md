@@ -228,11 +228,11 @@ Werten, der Katalog schreibt sie. Gespeichert werden nie Texte. Einzelheiten in 
   Überschlagen** (Entscheidung 96) **Gerade, ungerade, Teiler** (Entscheidung 97) und
   **Schriftlich addieren und subtrahieren** (Entscheidung 98) , **Schriftlich multiplizieren und dividieren**
   (Entscheidung 99) **Zahlenstrahl** (Entscheidung 100) , **Zahlenmauern**
-  (Entscheidung 101), **Muster und Folgen** (Entscheidung 102) die sechs **Größen** (Entscheidung 103) **Geld** und **Uhr** (Entscheidung 106) sowie **Daten** und **Kombinatorik** (Entscheidung 108) sind nach
+  (Entscheidung 101), **Muster und Folgen** (Entscheidung 102) die sechs **Größen** (Entscheidung 103) **Geld** und **Uhr** (Entscheidung 106) **Daten** und **Kombinatorik** (Entscheidung 108) sowie **Sachaufgaben** (Entscheidung 109) sind nach
   diesem Leitfaden neu gebaut, Plus und Minus nach dem
   Entfernen des frühen Entwurfs (Entscheidung 59).
 - Im Spiel wählbar sind die Knoten in `src/module.mjs`: Zahlen darstellen und ordnen, Zerlegen und Ergänzen, Plus
   und Minus im Kopf, Tausch-, Umkehr-, Nachbaraufgaben, Gleichungen mit Platzhaltern, Verdoppeln und Halbieren, Kleines Einmaleins, Geteilt und Rest, Zehner- und großes
-  Einmaleins, Halbschriftlich rechnen, Rechengesetze und geschickt rechnen, Runden und Überschlagen, Gerade, ungerade, Teiler sowie Schriftlich addieren, subtrahieren, multiplizieren und dividieren, der Zahlenstrahl, die Zahlenmauern, Muster und Folgen sowie Längen, Gewichte, Hohlmaße, Größen mit Komma, Zeitspannen und Brüche bei Größen, Geld und Uhr, Daten erfassen und darstellen sowie Alle Möglichkeiten finden.
+  Einmaleins, Halbschriftlich rechnen, Rechengesetze und geschickt rechnen, Runden und Überschlagen, Gerade, ungerade, Teiler sowie Schriftlich addieren, subtrahieren, multiplizieren und dividieren, der Zahlenstrahl, die Zahlenmauern, Muster und Folgen sowie Längen, Gewichte, Hohlmaße, Größen mit Komma, Zeitspannen und Brüche bei Größen, Geld und Uhr, Daten erfassen und darstellen, Alle Möglichkeiten finden sowie Sachaufgaben.
   Ein fertiger Knoten kommt dort hinein und seine Datei in die Liste in `sw.js`, dann steht er in der Stufenwahl
   und hat auf der Karte den Knopf „Spielen“.
