@@ -86,6 +86,7 @@ export const ZUORDNUNG = {
   rechengesetze: {
     '*': { falsche_richtung: 'ausgleich_richtung' },
   },
+  // Runden und Überschlagen (Entscheidung 96): alle Denkfehler nur in dieser Art, darum kein Eintrag.
 };
 
 // Die Ursache eines erkannten Denkfehlers. Ohne Eintrag ist es 'art.fehler', eine Ursache nur für diese Art.

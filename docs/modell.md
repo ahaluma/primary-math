@@ -568,6 +568,20 @@ und S3 das Zehner-Einmaleins. Anweisung immer „Rechne geschickt.“, kein Bild
 | S3 (K4) geschickt rechnen | konstanz | 402 − 198, 8625 − 3997 | 404 − 200 | 403 − 198 |
 | | gegensinnig | 5 · 48, 25 · 36, 50 · 14 | 10 · 24 | 5 · 14 |
 
+### Zwölfter Knoten: Runden und Überschlagen
+
+Gebaut in `src/knoten/runden.mjs` (Entscheidung 96). Braucht Zahlen S4, für S2 Plus und Minus S6, für S3 Zahlen S6 und
+das Zehner-Einmaleins S3. Die Zeile endet mit ≈ ☐, kein Bild.
+
+| Stufe (Klasse) | Variante | Aufgaben | Rechenweg | Beispiel |
+| --- | --- | --- | --- | --- |
+| S1 (K3) auf Zehner und Hunderter | zehner | 101 bis 999 | 347 liegt zwischen 340 und 350, Einer 7 | 127 ≈ 130 |
+| | hunderter | 101 bis 999 | zwischen 300 und 400, Zehner 4 | 270 ≈ 300 |
+| S2 (K3) Überschlag Plus und Minus | plus, minus | dreistellig | 387 ≈ 400, 412 ≈ 400, 400 + 400 | 198 + 304, 512 − 196 |
+| S3 (K4) große Zahlen, Mal, Geteilt | gross | 1001 bis 99 999 auf Tausender | wie S1 | 4600 ≈ 5000 |
+| | mal | 3 bis 9 mal dreistellig | 7 · 400 | 3 · 198 |
+| | geteilt | in der Nähe eines Vielfachen von d · 100 | 2800 : 7 | 610 : 3 |
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.

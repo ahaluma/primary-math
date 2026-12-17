@@ -77,3 +77,27 @@ test('Rechengesetze: Verbinden, Verteilen, Malkreuz, Konstanz, gegensinnig', () 
     if (a.variante === 'verbinden_plus') assert.equal((a.a + a.c) % 10, 0, rg.text(a));
   }
 });
+
+// Runden und Überschlagen (Entscheidung 96)
+import { rundenModul as ru, runde } from '../src/knoten/runden.mjs';
+
+test('Runden: Zehner, Hunderter, Tausender, Überschlag bei allen vier Rechenarten', () => {
+  assert(SPIELBAR.includes('runden'));
+  assert.deepEqual([runde(345, 10), runde(344, 10), runde(350, 100), runde(349, 100), runde(45678, 1000)], [350, 340, 400, 300, 46000]);
+  const n = (stufe, variante, z) => ({ art: 'runden', stufe, variante, n: z, loesung: runde(z, { zehner: 10, hunderter: 100, gross: 1000 }[variante]) });
+  const weg = (x) => ru.rechenweg(x).map((m) => sage(m));
+  assert.deepEqual(weg(n(1, 'zehner', 347)), ['Schau auf die Einer: Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf.',
+    '347 liegt zwischen 340 und 350. Bei den Einern steht 7. Also ?', '347 ≈ 350']);
+  const f = (x) => Object.fromEntries(ru.fehler(x).map((y) => [y.art, y.wert]));
+  assert.deepEqual(f(n(1, 'zehner', 347)), { falsche_richtung: 340 });
+  assert.deepEqual(f(n(1, 'hunderter', 347)), { falsche_richtung: 400, falsche_stelle: 350 });
+  const plus = { art: 'runden', stufe: 2, variante: 'plus', a: 387, b: 412, op: '+', loesung: 800 };
+  assert.equal(weg(plus).at(2), '387 + 412 ≈ 400 + 400 = 800');
+  assert.deepEqual(f(plus), { genau_gerechnet: 799 });
+  assert(ru.istRichtig(plus, '800') && !ru.istRichtig(plus, '799'));
+  const geteilt = { art: 'runden', stufe: 3, variante: 'geteilt', a: 2830, b: 7, op: ':', loesung: 400 };
+  assert.equal(weg(geteilt).at(2), '2830 : 7 ≈ 2800 : 7 = 400');
+  // Ein Überschlag ist nie zufällig das genaue Ergebnis
+  for (let seed = 1; seed <= 30; seed++) for (const st of [2, 3]) for (const a of station(ru, zufall(seed), st))
+    if (a.a !== undefined && a.op !== ':') assert.notEqual(a.loesung, a.op === '+' ? a.a + a.b : a.op === '−' ? a.a - a.b : a.a * a.b, ru.text(a));
+});

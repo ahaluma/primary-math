@@ -51,7 +51,7 @@ function vorlesen(text) {
     .replace(/(\d)(HT|ZT|T|H|Z|E)(?![A-Za-zÄÖÜäöüß])/g, (_, d, k) => `${d} ${NAME[k]}`)
     .replace(/=\s*\?/g, 'gleich wie viel?')
     .replace(/\s\?$/, ' wie viel?')
-    .replace(/ \+ /g, ' plus ').replace(/ [−-] /g, ' minus ').replace(/ · /g, ' mal ').replace(/ : /g, ' geteilt durch ').replace(/ R /g, ' Rest ')
+    .replace(/ \+ /g, ' plus ').replace(/ [−-] /g, ' minus ').replace(/ · /g, ' mal ').replace(/ : /g, ' geteilt durch ').replace(/ R /g, ' Rest ').replace(/ ≈ /g, ' ungefähr ')
     .replace(/ = /g, ' gleich ').replace(/ < /g, ' kleiner als ').replace(/ → /g, ', ')
     .replace(/ \| /g, ', ').replace(/ … /g, ' ');
 }
@@ -71,6 +71,7 @@ export const de = {
     'zeichen.mal': () => '·',
     'zeichen.geteilt': () => ':',
     'zeichen.rest': () => 'R',
+    'zeichen.ungefaehr': () => '≈',
     // Namen der Aufgabenarten und Stufen aus dem Hamburger Wald (src/hamburg.mjs ist deutsch geschrieben)
     'wald.art': ({ art }) => arten[art].name,
     'wald.stufe': ({ art, stufe }) => arten[art].stufen.at(stufe - 1).text,
@@ -485,6 +486,27 @@ export const de = {
     'rechengesetze.fehler.teile_vergessen': () => 'Es fehlen Teile. Nimm jeden Teil mit jedem mal: vier Ergebnisse.',
     'rechengesetze.fehler.falsche_richtung': () => 'Verändere beide Zahlen in dieselbe Richtung, sonst ändert sich der Unterschied.',
     'rechengesetze.fehler.gleichsinnig': () => 'Wird eine Zahl größer, muss die andere kleiner werden.',
+
+    // Runden und Überschlagen (Entscheidung 96)
+    'runden.anweisung.zehner': () => 'Runde auf Zehner.',
+    'runden.anweisung.hunderter': () => 'Runde auf Hunderter.',
+    'runden.anweisung.gross': () => 'Runde auf Tausender.',
+    'runden.anweisung.ueberschlag': () => 'Überschlage mit Hunderterzahlen.',
+    'runden.anweisung.geteilt': () => 'Überschlage.',
+    'runden.weg.runden.1': ({ p }) => `Schau auf die ${({ 10: 'Einer', 100: 'Zehner', 1000: 'Hunderter' })[p]}: Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf.`,
+    'runden.weg.runden.2': ({ n, unten, oben, ziffer, p }) => `${zahl(n)} liegt zwischen ${zahl(unten)} und ${zahl(oben)}. Bei den ${({ 10: 'Einern', 100: 'Zehnern', 1000: 'Hundertern' })[p]} steht ${ziffer}. Also ?`,
+    'runden.weg.runden.3': ({ n, l }) => `${zahl(n)} ≈ ${zahl(l)}`,
+    'runden.weg.ueberschlag.1': ({ variante }) => (variante === 'mal' ? 'Runde die große Zahl auf Hunderter. Rechne dann mit der runden Zahl.'
+      : 'Runde beide Zahlen auf Hunderter. Rechne dann mit den runden Zahlen.'),
+    'runden.weg.ueberschlag.2': ({ a, b, op, ra, rb, variante }) => (variante === 'mal' ? `${zahl(b)} ≈ ${zahl(rb)}. ${zahl(ra)} · ${zahl(rb)} = ?`
+      : `${zahl(a)} ≈ ${zahl(ra)}, ${zahl(b)} ≈ ${zahl(rb)}. ${zahl(ra)} ${op} ${zahl(rb)} = ?`),
+    'runden.weg.ueberschlag.3': ({ a, b, op, ra, rb, l }) => `${zahl(a)} ${op} ${zahl(b)} ≈ ${zahl(ra)} ${op} ${zahl(rb)} = ${zahl(l)}`,
+    'runden.weg.geteilt.1': ({ b }) => `Suche in der Nähe eine Zahl, die sich leicht durch ${zahl(b)} teilen lässt.`,
+    'runden.weg.geteilt.2': ({ a, b, ra }) => `${zahl(a)} ≈ ${zahl(ra)}. ${zahl(ra)} : ${zahl(b)} = ?`,
+    'runden.weg.geteilt.3': ({ a, b, ra, l }) => `${zahl(a)} : ${zahl(b)} ≈ ${zahl(ra)} : ${zahl(b)} = ${zahl(l)}`,
+    'runden.fehler.falsche_richtung': () => 'Schau noch einmal auf die Ziffer rechts davon: auf- oder abrunden?',
+    'runden.fehler.falsche_stelle': () => 'Prüfe die Stelle: Auf welche Stelle sollst du runden?',
+    'runden.fehler.genau_gerechnet': () => 'Das ist genau gerechnet. Beim Überschlag rechnest du mit runden Zahlen.',
 
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',

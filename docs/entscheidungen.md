@@ -792,6 +792,20 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
       vergessen (13 · 14 → 112), bei der Konstanz gegensinnig verändert (Ursache `ausgleich_richtung`), beim Mal
       gleichsinnig verändert.
 
+96. **Runden und Überschlagen ist der zwölfte Knoten** (17. Dezember 2026). → [modell.md](modell.md),
+    [leitfaden.md](leitfaden.md)
+    - S1 (K3): 347 auf Zehner (350) und auf Hunderter (300). Hilfe 1 nennt die Regel (0 bis 4 ab, 5 bis 9 auf), Hilfe 2
+      die beiden Nachbarn und die entscheidende Ziffer.
+    - S2 (K3): Überschlag bei Plus und Minus, beide Zahlen auf Hunderter: 387 + 412 ≈ 400 + 400 = 800. Die Anweisung
+      sagt „mit Hunderterzahlen“, damit genau eine Antwort richtig ist. Nie eine Aufgabe, bei der der Überschlag das
+      genaue Ergebnis ist.
+    - S3 (K4): große Zahlen auf Tausender, Überschlag bei Mal (7 · 389 ≈ 7 · 400) und Geteilt (2830 : 7 ≈ 2800 : 7).
+      „Kann das stimmen?“ braucht eine Eingabe für Ja und Nein, die es noch nicht gibt. Bis dahin übt es die gezeigte
+      falsche Antwort der Fallen (Entscheidung 85).
+    - Neu: das Zeichen ≈ (`zeichen.ungefaehr`, vorgelesen „ungefähr“) und die Verben „Runde“ und „Überschlage“.
+    - Denkfehler: in die falsche Richtung gerundet, auf die falsche Stelle gerundet, genau gerechnet statt
+      überschlagen. Alle drei nur in dieser Art.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
