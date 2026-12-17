@@ -12,10 +12,10 @@ import { sage } from '../src/sprache/index.mjs';
 
 const aufgabe = (variante, teil, ganz, stufe = 3) => ({ art: 'zerlegen', stufe, variante, teil, ganz, loesung: ganz - teil });
 
-test('Zerlegen: Stufen passen zum Wald, Vorgänger ist Zahlen auf derselben Stufe', () => {
+test('Zerlegen: Stufen passen zum Wald, Vorgänger ist Zahlen auf derselben Stufe (S5 braucht Zahlen bis 1 000 000)', () => {
   assert.equal(ZERLEGEN.length, arten.zerlegen.stufen.length);
   ZERLEGEN.forEach((e, i) => assert.equal(e.klasse, arten.zerlegen.stufen[i].klasse, `Klasse von Stufe ${i + 1}`));
-  for (let st = 1; st <= 5; st++) assert(kanten.some(([a, r, b, s]) => a === 'zahlen' && r === st && b === 'zerlegen' && s === st));
+  for (let st = 1; st <= 5; st++) assert(kanten.some(([a, r, b, s]) => a === 'zahlen' && r === (st === 5 ? 6 : st) && b === 'zerlegen' && s === st));
 });
 
 test('Zerlegen: 200 Stapel je Stufe, verschieden, im Zahlenraum der Stufe', () => {

@@ -45,7 +45,7 @@ test('Neues Kind in Klasse 1: Zahlen offen und bereit, Zahlenstrahl zu mit dem, 
   const kind = neuesKind('Mia', 1, { id: 'kind_mia', tag: '2026-12-01' });
   const k = karte(kind, [], { spielbar: ['zahlen'] }), x = (a) => k.knoten.find((y) => y.art === a);
   assert.equal(k.knoten.length, 41);
-  assert.deepEqual(x('zahlen'), { ...x('zahlen'), zustand: 'offen', gekonnt: 0, stufen: 5, spielbar: true, fehlt: [], abKlasse: null });
+  assert.deepEqual(x('zahlen'), { ...x('zahlen'), zustand: 'offen', gekonnt: 0, stufen: 6, spielbar: true, fehlt: [], abKlasse: null });
   assert.deepEqual(x('zahlen').naechste, { stufe: 1, text: arten.zahlen.stufen[0].text, klasse: 1, bereit: true });
   assert.equal(x('zahlenstrahl').zustand, 'zu');
   assert.equal(x('zahlenstrahl').spielbar, false);
@@ -59,9 +59,10 @@ test('Neues Kind in Klasse 1: Zahlen offen und bereit, Zahlenstrahl zu mit dem, 
 
 test('Alle Stufen einer Art gekonnt: gekonnt, ihre Linien sind frei, Nachfolger gehen auf', () => {
   const kind = neuesKind('Ben', 4, { id: 'kind_ben', tag: '2026-12-01' });
-  const k = karte(kind, gekonnt(kind, 'zahlen', 5)), x = (a) => k.knoten.find((y) => y.art === a);
+  const spaeter = ['2026-12-03', '2026-12-04'].map((tag) => neuesEreignis(kind, 'station', { art: 'zahlen', stufe: 6, seed: 1, fragen }, { id: `ev_${++n}`, tag }));
+  const k = karte(kind, [...gekonnt(kind, 'zahlen', 5), ...spaeter]), x = (a) => k.knoten.find((y) => y.art === a);
   assert.equal(x('zahlen').zustand, 'gekonnt');
-  assert.equal(x('zahlen').gekonnt, 5);
+  assert.equal(x('zahlen').gekonnt, 6);
   assert.equal(x('zahlen').naechste, null);
   assert.ok(k.linien.filter((l) => l.von === 'zahlen').every((l) => l.frei));
   assert.equal(x('zahlenstrahl').zustand, 'offen', 'Zahlenstrahl hat schon Stufen und geht weiter');

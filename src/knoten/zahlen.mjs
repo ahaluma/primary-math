@@ -1,6 +1,6 @@
 // Knoten „Zahlen darstellen und ordnen“ (Art `zahlen`): der erste vollständig umgesetzte Knoten.
 //
-// Wurzel des Walds, braucht nichts. Fünf Stufen von „bis 10“ (Klasse 1) bis „bis 1 000 000“ (Klasse 4).
+// Wurzel des Walds, braucht nichts. Sechs Stufen von „bis 10“ (Klasse 1) bis „bis 1 000 000“ (Klasse 4).
 // Wie jedes Modul liefert er loesungen, aufgabe, istRichtig, rechenweg, fehler, fallen, vormachen, einfachste, text und
 // darstellung (siehe src/stationen.mjs). Die Stufen sind nur Einstellungen: Zahlenraum und Varianten.
 //
@@ -26,7 +26,9 @@ export const ZAHLEN = [
   { klasse: 1, min: 10, max: 20, varianten: ['stellenwert', 'vorgaenger_nachfolger', 'ordnen'], stellen: 2 },
   { klasse: 2, min: 21, max: 100, varianten: ['hunderterfeld', 'stellenwert', 'nachbarzehner', 'ordnen'], stellen: 2 },
   { klasse: 3, min: 100, max: 1000, varianten: ['stellenwert', 'stelle', 'nachbarhunderter', 'buendeln', 'ordnen'], stellen: 3 },
-  { klasse: 4, min: 1000, max: 1000000, varianten: ['stellenwert', 'stelle', 'zahlwort', 'ordnen'], stellen: 6 },
+  // Zwischenstufe bis 10 000 (Entscheidung 91): Der Sprung von 1000 auf 1 000 000 war in einer Stufe zu groß.
+  { klasse: 4, min: 1000, max: 10000, varianten: ['stellenwert', 'stelle', 'zahlwort', 'ordnen'], stellen: 4 },
+  { klasse: 4, min: 10000, max: 1000000, varianten: ['stellenwert', 'stelle', 'zahlwort', 'ordnen'], stellen: 6 },
 ];
 
 // ---------- Hilfen für Zahlen ----------
@@ -87,15 +89,15 @@ export const zahlenModul = {
       menge: () => z.zahl(2, 10),   // ab 2, damit die Plättchen in zwei Reihen liegen können
       zahlbild: () => z.zahl(1, 10),
       zahlenreihe: () => z.zahl(0, 10),
-      stellenwert: () => mitNullen(z, e.min, e.max - (stufe === 5 ? 1 : 0)),
+      stellenwert: () => mitNullen(z, e.min, e.max - (stufe >= 5 ? 1 : 0)),
       vorgaenger_nachfolger: () => { const m = z.zahl(11, 19); return [m - 1, m + 1]; },
-      ordnen: () => dreiAehnliche(z, e.min, stufe === 5 ? 999999 : e.max),
+      ordnen: () => dreiAehnliche(z, e.min, stufe >= 5 ? e.max - 1 : e.max),
       hunderterfeld: () => z.zahl(e.min, e.max),
       nachbarzehner: () => { const p = z.zahl(2, 9) * 10; return [p, p + 10]; },
       nachbarhunderter: () => { const p = z.zahl(1, 9) * 100; return [p, p + 100]; },
       buendeln: () => z.zahl(10, 100) * 10,   // 100 bis 1000, wie der Zahlenraum der Stufe
       stelle: () => z.zahl(0, 9),
-      zahlwort: () => mitNullen(z, 1001, 999999),
+      zahlwort: () => mitNullen(z, e.min + 1, e.max - 1),
     }[variante];
     if (!ziehe) throw new Error(`Unbekannte Variante ${variante}`);
     return verschiedene(z, n, ziehe);
@@ -137,7 +139,7 @@ export const zahlenModul = {
         return { ...basis, anzahl: l / (einheit === 'H' ? 100 : 10), einheit };
       }
       case 'stelle': {   // eine Zahl bauen, in der die Lösungsziffer genau einmal vorkommt
-        const laenge = stufe === 4 ? 3 : z.zahl(5, 6);
+        const laenge = stufe === 4 ? 3 : stufe === 5 ? 4 : z.zahl(5, 6);
         for (let i = 0; i < 50; i++) {
           const pos = z.zahl(0, laenge - 1);   // 0 = höchste Stelle
           if (pos === 0 && l === 0) continue;
@@ -280,23 +282,23 @@ export const zahlenModul = {
       case 'zahlbild': return { ...basis, loesung: 6, n: 6 };   // Kraft der Fünf: 5 und 1
       case 'zahlenreihe': return { ...basis, loesung: 3, reihe: [1, 2, 3, 4], luecke: 2 };
       case 'stellenwert': {
-        const l = [null, 12, 23, 205, 30040].at(stufe - 1);
+        const l = [null, 12, 23, 205, 3040, 30040].at(stufe - 1);
         return { ...basis, loesung: l, stellen: stellenVon(l, 2) };
       }
       case 'vorgaenger_nachfolger': return { ...basis, loesung: [11, 13], n: 12 };
       case 'ordnen': {
         // im Zahlenraum der Stufe; ab Stufe 3 mit Zahlendreher (23 und 32)
-        const l = [null, [12, 13, 14], [23, 32, 33], [123, 132, 213], [12000, 12100, 21000]].at(stufe - 1);
+        const l = [null, [12, 13, 14], [23, 32, 33], [123, 132, 213], [1200, 1210, 2100], [12000, 12100, 21000]].at(stufe - 1);
         return { ...basis, loesung: l, gegeben: [l.at(1), l.at(2), l.at(0)] };
       }
       case 'hunderterfeld': return { ...basis, loesung: 23, n: 23 };
       case 'nachbarzehner': return { ...basis, loesung: [20, 30], n: 25, w: 10 };
       case 'nachbarhunderter': return { ...basis, loesung: [200, 300], n: 250, w: 100 };
       case 'buendeln': return { ...basis, loesung: 120, anzahl: 12, einheit: 'Z' };
-      case 'stelle': return stufe === 4
-        ? { ...basis, loesung: 2, n: 123, frage: 'Z' }
+      case 'stelle': return stufe === 4 ? { ...basis, loesung: 2, n: 123, frage: 'Z' }
+        : stufe === 5 ? { ...basis, loesung: 2, n: 1234, frage: 'H' }
         : { ...basis, loesung: 2, n: 12345, frage: 'T' };
-      case 'zahlwort': return { ...basis, loesung: 2000 };
+      case 'zahlwort': return { ...basis, loesung: stufe === 5 ? 2000 : 20000 };
       default: return null;
     }
   },
@@ -367,7 +369,7 @@ export const zahlenModul = {
         eingabe: ein(['ziffer']) };
       case 'zahlwort': return { anweisung: anw('zahl'),
         zeile: [{ wort: meldung('zahlwort', { n: a.loesung }) }, GLEICH, { feld: 'zahl' }],
-        bildAlsHilfe: leereTafel(['HT', 'ZT', 'T', 'H', 'Z', 'E']), eingabe: ein(['zahl']) };
+        bildAlsHilfe: leereTafel(a.stufe === 5 ? ['T', 'H', 'Z', 'E'] : ['HT', 'ZT', 'T', 'H', 'Z', 'E']), eingabe: ein(['zahl']) };
       default: return null;
     }
   },

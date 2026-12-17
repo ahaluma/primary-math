@@ -11,10 +11,10 @@ test('der Wald hat keine Kreise und keine Kanten auf fehlende Stufen', () => {
   assert.deepEqual(pruefen().fehler, []);
 });
 
-test('Größe des Hamburger Walds: 41 Arten, 145 Stufen, 133 Kanten, jede sperrt', () => {
+test('Größe des Hamburger Walds: 41 Arten, 147 Stufen, 134 Kanten, jede sperrt', () => {
   assert.equal(Object.keys(arten).length, 41);
-  assert.equal(Object.values(arten).reduce((n, a) => n + a.stufen.length, 0), 145);
-  assert.equal(kanten.length, 133);
+  assert.equal(Object.values(arten).reduce((n, a) => n + a.stufen.length, 0), 147);
+  assert.equal(kanten.length, 134);
   assert(kanten.every((k) => k.length === 4), 'keine empfohlenen Kanten mehr (Entscheidung 59)');
 });
 
@@ -66,7 +66,7 @@ test('Rückschritt: gezielt zurückstufen, die schwere Stufe wartet', () => {
 test('Klassenstand zählt gekonnte Stufen je Klasse', () => {
   const ks = klassenstand(hochstufen(new Map(), 'einmaleins', 2));
   for (const k of [1, 2, 3, 4]) assert(ks[k].gekonnt <= ks[k].gesamt);
-  assert.equal(ks[1].gesamt + ks[2].gesamt + ks[3].gesamt + ks[4].gesamt, 145);
+  assert.equal(ks[1].gesamt + ks[2].gesamt + ks[3].gesamt + ks[4].gesamt, 147);
 });
 
 test('Station bewerten: 8 ohne Hilfe und 9 insgesamt', () => {

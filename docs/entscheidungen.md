@@ -730,6 +730,23 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
       groß (Falle auf S3), Nullen (Falle auf S4, Ursache `null_platzhalter`).
     - Jetzt 41 Arten, 145 Stufen, 133 Kanten. Im Browser noch nicht durchgespielt.
 
+### Zwischenstufe im Zahlenraum (17. Dezember 2026)
+
+91. **Zahlen darstellen und ordnen und der Zahlenstrahl bekommen eine Stufe „bis 10 000“.** Der Sprung von 1000 auf
+    1 000 000 in einer Stufe war zu groß; Schulbücher der Klasse 4 gehen erst bis 10 000. → [modell.md](modell.md),
+    [datenmodell.md](datenmodell.md)
+    - Zahlen S5 (K4) bis 10 000 mit denselben Varianten wie bis 1 000 000 (Stellenwert bis T, Stelle ablesen, Zahlwort,
+      Ordnen), die alte S5 ist jetzt S6. Zahlenstrahl S4 bis 10 000, die alte S4 ist S5.
+    - Alle Kanten, die Zahlen S5 brauchten, brauchen jetzt Zahlen S6 (bis 1 000 000), weil sie große Zahlen meinen
+      (Plus und Minus S7, Zerlegen S5, Runden S3 …). Neu: Zahlen S5 → Zahlenstrahl S4.
+    - **Speicherstand Version 3.** Ältere Stationen auf Zahlen 5 werden beim Laden zu Stationen auf Zahlen 6 mit
+      `uebernimmt: 5`. Eine bestandene Station dieser Art macht die neue Stufe 5 gekonnt, damit kein Kind verliert, was
+      es schon kann. Eine nicht bestandene schenkt nichts.
+    - **Plus und Minus S5 bleibt eine Stufe.** Im Review hieß es, S5 fasse ZE ± E und ZE ± ZE zusammen. Das stimmt
+      nicht: S5 übt nur ZE ± E mit Übergang (47 + 8). ZE ± ZE (47 + 38) gehört zu Halbschriftlich S1 und kommt mit
+      diesem Knoten.
+    - Jetzt 41 Arten, 147 Stufen, 134 Kanten.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
