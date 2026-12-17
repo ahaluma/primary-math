@@ -273,7 +273,8 @@ export function baue(art, def = ARTEN[art], ns = 'groessen') {
     darstellung(a) {
       const anweisung = { rechnen: 'rechnen', dauer: 'dauer', bruch: 'bruch', fuellen: 'fuellen', waage: 'waage', vergleich: 'vergleich', zaehlen: 'geld', eurocent: 'geld', wechseln: 'wechseln', rueckgeld: 'rueckgeld', voll: 'uhr', spaeter: 'spaeter', fuenf: 'uhr', minute: 'uhr' }[a.form] ?? 'umrechnen';
       const eingabe = a.auswahl
-        ? { art: 'auswahl', felder: ['wahl'], optionen: ['<', '>'].map((w) => ({ wert: w, text: meldung(`zeichen.${w === '<' ? 'kleiner' : 'groesser'}`) })) }
+        ? { art: 'auswahl', felder: ['wahl'], optionen: a.optionen ? a.optionen.map((w) => ({ wert: w, text: meldung(`${ns}.wahl.${w}`) }))
+          : ['<', '>'].map((w) => ({ wert: w, text: meldung(`zeichen.${w === '<' ? 'kleiner' : 'groesser'}`) })) }
         : { art: 'ziffern', felder: a.felder ?? ['zahl'] };
       return { anweisung: meldung(`${ns}.anweisung.${a.anweisung ?? anweisung}`), zeile: a.zeile, bild: a.bild ?? null, bildAlsHilfe: null, eingabe };
     },

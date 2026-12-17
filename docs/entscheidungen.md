@@ -1010,6 +1010,28 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
      - Offen: Plausibilität (S5) kommt über „Kann das stimmen?“ bei Runden (Entscheidung 107); Rechengeschichten zu
        eigenen Bildern statt des Zwanzigerfelds.
 
+110. **Geometrie, erster Teil: Ebene Figuren sowie Umfang und Fläche** (17. Dezember 2026). Das sind der
+     zweiunddreißigste und dreiunddreißigste Knoten. → [modell.md](modell.md), [leitfaden.md](leitfaden.md)
+     - Gebaut in `src/knoten/geometrie.mjs` mit der Maschine der Größen. Drei neue Bilder: `figuren` (Vielecke und
+       Kreise, die Punkte rechnet das Modul aus, gedreht und in vier Farben), `kaestchen` (Raster mit farbigen
+       Einheitsquadraten) und `rechteck` (Rechteck mit Seitenlängen in cm).
+     - Ebene Figuren. S1 (K1): Dreiecke, Vierecke oder Kreise zwischen anderen Figuren zählen. S2 (K2): Ecken eines
+       Vielecks zählen, Quadrate zwischen Rechtecken zählen, auch gedreht. S3 (K3): rechte Winkel zählen und Paare
+       paralleler Seiten zählen. S4 (K4): Quadrat, Rechteck, Raute oder Parallelogramm benennen. Nur das Benennen hat
+       keine Zahl als Antwort und nutzt deshalb die Auswahlknöpfe (Entscheidung 104). Die Maschine nimmt dafür eigene
+       Optionen an (`a.optionen`, Texte `geo.wahl.*`).
+     - Umfang und Fläche. S1 (K2): Kästchen einer Figur zählen, Kästchenseiten am Rand zählen. S2 (K3): zwei
+       Figuren durch Auslegen vergleichen (Rot minus Blau), größere Figuren auszählen. S3 (K4): Umfang und
+       Flächeninhalt von Rechtecken mit Seitenlängen bis 12 cm.
+     - Die Figuren aus Kästchen wachsen aus festem Zufall: dieselbe Aufgabe sieht immer gleich aus.
+     - Beim Zählen gibt es keine Hilfe 2, wie bei den Daten. Hilfe 1 sagt, woran man die Figur oder den Winkel
+       erkennt, ohne die Lösung zu nennen. Denkfehler: alle Figuren gezählt, Rechtecke als Quadrate gezählt, alle
+       Ecken statt der rechten Winkel, Fläche statt Umfang und umgekehrt, nur zwei Seiten addiert, nur die rote
+       Figur, beim Benennen nur die Seiten oder nur die Winkel geprüft.
+     - Lange Wörter auf den Auswahlknöpfen (Parallelogramm) stehen zu zweit in einer Reihe und kleiner.
+     - Offen: genau zeichnen (S4) braucht ein Zeichenfeld und bleibt draußen. Körper, Würfelbauwerke, Symmetrie,
+       Lage und Vergrößern folgen als zweiter Teil.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

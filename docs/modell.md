@@ -727,6 +727,20 @@ Gebaut in `src/knoten/sach.mjs` (Entscheidung 109). Die Geschichte steht in der 
 | S4 (K3) zwei Schritte, mit Größen | einkauf, seil | 5 Hefte zu je 5 €, bezahlt mit 50 €; 20 m Seil, 3 Stücke zu je 4 m |
 | S5 (K4) mehrere Schritte, überflüssige Angaben | ausflug, ueberfluessig | 24 Kinder, 8 € Eintritt, Bus 120 €; Bus 5 Jahre alt, 40 Plätze |
 
+### Zweiunddreißigster und dreiunddreißigster Knoten: Ebene Figuren, Umfang und Fläche
+
+Gebaut in `src/knoten/geometrie.mjs` (Entscheidung 110), mit den Bildern `figuren`, `kaestchen` und `rechteck`.
+
+| Knoten, Stufe (Klasse) | Varianten | Aufgaben |
+| --- | --- | --- |
+| Figuren S1 (K1) erkennen | dreiecke, vierecke, kreise | 6 bis 8 Figuren, eine Art zählen |
+| Figuren S2 (K2) Ecken und Seiten | ecken, quadrate | Ecken eines Vielecks (3 bis 8); Quadrate zwischen Rechtecken |
+| Figuren S3 (K3) Eigenschaften | rechte, parallel | rechte Winkel und Paare paralleler Seiten an gedrehten Figuren |
+| Figuren S4 (K4) klassifizieren | benennen | Quadrat, Rechteck, Raute, Parallelogramm (Auswahl) |
+| Fläche S1 (K2) Einheitsquadrate | flaeche, umfang | 4 bis 12 Kästchen zählen; Kästchenseiten am Rand |
+| Fläche S2 (K3) vergleichen | vergleich, flaeche | Rot minus Blau; 10 bis 18 Kästchen |
+| Fläche S3 (K4) Rechtecke | umfang, flaeche | 2 bis 12 cm mal 2 bis 9 cm: 2 · (a + b) und a · b |
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.

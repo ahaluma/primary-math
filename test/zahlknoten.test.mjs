@@ -414,3 +414,27 @@ test('Sachaufgaben: Geschichte in der Zeile, erst die Rechenart, dann rechnen', 
   for (let seed = 1; seed <= 10; seed++) for (let st = 1; st <= 5; st++)
     for (const a of station(sach, zufall(seed), st)) assert(a.loesung >= 1 && a.loesung <= sach.stufen[st - 1].max, sach.text(a));
 });
+
+// Geometrie: Ebene Figuren, Umfang und Fläche (Entscheidung 110)
+import { figurenModul as figuren, flaecheModul as flaeche } from '../src/knoten/geometrie.mjs';
+
+test('Geometrie: Figuren zählen und benennen, Umfang und Fläche', () => {
+  for (const art of ['figuren', 'flaeche']) assert(SPIELBAR.includes(art));
+  const f = (m, a) => Object.fromEntries(m.fehler(a).map((y) => [y.art, y.wert]));
+  // Klasse 1: wer alle Figuren zählt, hat nicht nur die Dreiecke
+  const d = figuren.einfachste(1, 'dreiecke');
+  assert.deepEqual([d.loesung, f(figuren, d), figuren.darstellung(d).bild.typ], [2, { alle_gezaehlt: 7 }, 'figuren']);
+  // Klasse 4: Benennen hat keine Zahl als Antwort und nutzt die Auswahl (Entscheidung 104)
+  const b = figuren.einfachste(4, 'benennen'), e = figuren.darstellung(b).eingabe;
+  assert.deepEqual([e.art, e.optionen.map((o) => o.wert)], ['auswahl', ['Quadrat', 'Rechteck', 'Raute', 'Parallelogramm']]);
+  assert(figuren.istRichtig(b, 'Quadrat') && !figuren.istRichtig(b, 'Rechteck'));
+  // Umfang im Kästchenraster: wer Kästchen zählt, hat die Fläche
+  const u = flaeche.einfachste(1, 'umfang');
+  assert.deepEqual([u.loesung, f(flaeche, u)], [8, { flaeche_statt_umfang: 3 }]);
+  // Rechteck 2 cm × 3 cm: Umfang 10, Fläche 6
+  const r = flaeche.einfachste(3, 'umfang'), q = flaeche.einfachste(3, 'flaeche');
+  assert.deepEqual([r.loesung, f(flaeche, r)], [10, { flaeche_statt_umfang: 6, nur_zwei_seiten: 5 }]);
+  assert.deepEqual([q.loesung, f(flaeche, q)], [6, { umfang_statt_flaeche: 10 }]);
+  for (const m of [figuren, flaeche]) for (let seed = 1; seed <= 10; seed++) for (let st = 1; st <= m.stufen.length; st++)
+    for (const a of station(m, zufall(seed), st)) assert(a.auswahl || (a.loesung >= 1 && a.loesung <= m.stufen[st - 1].max), m.text(a));
+});

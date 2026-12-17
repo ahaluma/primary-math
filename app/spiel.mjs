@@ -152,6 +152,32 @@ function bild(b, a, { antippen = false } = {}) {
       });
       return svg;
     }
+    // Geometrie (Entscheidung 110): Figuren als Punkte oder Kreise, Kästchen im Raster, Rechteck mit Seitenlängen
+    case 'figuren': case 'kaestchen': case 'rechteck': {
+      const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+      const neu = (name, attr) => { const e = document.createElementNS(ns, name); Object.entries(attr).forEach(([p, v]) => e.setAttribute(p, v)); svg.append(e); return e; };
+      if (b.typ === 'figuren') {
+        svg.setAttribute('viewBox', '0 0 320 200');
+        for (const f of b.formen) {
+          if (f.kreis) neu('circle', { cx: f.kreis[0], cy: f.kreis[1], r: f.kreis[2], class: `fig c${f.farbe}` });
+          else neu('polygon', { points: f.punkte.map((p) => p.join(',')).join(' '), class: `fig c${f.farbe}` });
+        }
+      } else if (b.typ === 'kaestchen') {
+        const k = 30;
+        svg.setAttribute('viewBox', `0 0 ${b.breite * k + 2} ${b.hoehe * k + 2}`);
+        for (let x = 0; x < b.breite; x++) for (let y = 0; y < b.hoehe; y++) neu('rect', { x: 1 + x * k, y: 1 + y * k, width: k, height: k, class: 'raster' });
+        for (const [x, y, f] of b.zellen) neu('rect', { x: 1 + x * k, y: 1 + y * k, width: k, height: k, class: `zelle k${f}` });
+      } else {
+        // Möglichst groß, die Seiten im richtigen Verhältnis
+        const k = Math.min(36, 240 / b.a, 170 / b.b), w = b.a * k, h = b.b * k, x0 = (320 - w - 50) / 2, y0 = (220 - h - 30) / 2;
+        svg.setAttribute('viewBox', '0 0 320 220');
+        neu('rect', { x: x0, y: y0, width: w, height: h, class: 'fig c1' });
+        neu('text', { x: x0 + w / 2, y: y0 + h + 22, 'text-anchor': 'middle', class: 'mass' }).textContent = `${katalog.zahl(b.a)} cm`;
+        neu('text', { x: x0 + w + 8, y: y0 + h / 2 + 5, class: 'mass' }).textContent = `${katalog.zahl(b.b)} cm`;
+      }
+      svg.setAttribute('class', `geo ${b.typ}`);
+      return svg;
+    }
     // Formenmuster (Entscheidung 107): jede Form groß in ihrer Farbe
     case 'formen': return el('div', { class: 'formen' }, b.formen.map((f) => el('span', { class: `form f${'●▲■★'.indexOf(f)}` }, f)));
     // Geld (Entscheidung 106): Münzen rund, Scheine eckig, jedes Stück mit seinem Wert
@@ -448,7 +474,9 @@ function hilfenListe(eintraege, hilfebild = null) {
 
 // Auswahl statt Ziffernblock (Entscheidung 104): ein Knopf je Möglichkeit, dann ✓ wie beim Tippen.
 function auswahl(d) {
-  return el('div', { class: 'auswahl' },
+  // Lange Wörter (Figurennamen) stehen zu zweit in einer Reihe und kleiner
+  const lang = d.eingabe.optionen.some((o) => String(sage(o.text, SPRACHE)).length > 6);
+  return el('div', { class: `auswahl${lang ? ' lang' : ''}` },
     d.eingabe.optionen.map((o) => el('button', { class: `taste${werte[0] === o.wert ? ' gewaehlt' : ''}`, disabled: gesperrt,
       onclick: () => { werte[0] = o.wert; meldungText = null; frage(); } }, sage(o.text, SPRACHE))),
     el('button', { class: 'taste fertig', onclick: abgeben, disabled: gesperrt || !vollstaendig(werte), 'aria-label': t('app.fertig') }, '✓'));
