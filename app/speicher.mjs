@@ -7,18 +7,37 @@ import { arten } from '../src/hamburg.mjs';
 
 export const SCHLUESSEL = 'primary-math';
 
-// Liest den Speicherstand. Fehlt er oder ist er kaputt, beginnt das Spiel leer; ein kaputter Stand wird unter
-// einem zweiten Schlüssel aufgehoben, damit nichts verloren geht.
+// Liest den Speicherstand. Fehlt er, beginnt das Spiel leer. Einzelne ungültige Einträge werden übersprungen
+// (laden in src/datenmodell.mjs, Entscheidung 83); ist der Stand als Ganzes nicht lesbar, beginnt das Spiel leer.
+// In beiden Fällen wird der alte Text unter einem zweiten Schlüssel aufgehoben, damit nichts verloren geht, und der
+// Stand trägt einen Hinweis für die Elternseite: verworfen (Anzahl übersprungener Einträge) oder kaputt.
+// Diese Hinweise und ungespeichert (unten) gehören zur laufenden Sitzung und werden nie gespeichert.
+export const KAPUTT = `${SCHLUESSEL}-kaputt`;
+const hebeAuf = (ablage, json) => { try { ablage.setItem(KAPUTT, json); } catch { /* voll: Dann bleibt nur der Hinweis. */ } };
 export function oeffne(ablage) {
   const json = ablage.getItem(SCHLUESSEL);
   if (json === null) return { kinder: [], ereignisse: [] };
   const s = laden(json);
-  if (s.ok) return { kinder: s.kinder, ereignisse: s.ereignisse };
-  ablage.setItem(`${SCHLUESSEL}-kaputt`, json);
-  return { kinder: [], ereignisse: [] };
+  if (s.ok && !s.verworfen) return { kinder: s.kinder, ereignisse: s.ereignisse };
+  hebeAuf(ablage, json);
+  if (s.ok) return { kinder: s.kinder, ereignisse: s.ereignisse, verworfen: s.verworfen };
+  return { kinder: [], ereignisse: [], kaputt: true };
 }
 
-const sichere = (ablage, s) => ablage.setItem(SCHLUESSEL, speichern(s.kinder, s.ereignisse));
+// Schreibt den Stand auf das Gerät. Liefert, ob es geklappt hat. Ist der Speicher voll oder gesperrt, wirft der
+// Browser; das Spiel läuft dann weiter, und s.ungespeichert sagt Spiel und Elternseite, dass der Stand nur noch
+// im Arbeitsspeicher liegt (Entscheidung 82). Der nächste Versuch, der klappt, nimmt den Hinweis wieder weg.
+function sichere(ablage, s) {
+  try {
+    ablage.setItem(SCHLUESSEL, speichern(s.kinder, s.ereignisse));
+    s.ungespeichert = false;
+  } catch {
+    s.ungespeichert = true;
+  }
+  return !s.ungespeichert;
+}
+// Was die Ablage daneben festhält (gewähltes Kind, letzte Sicherung), ist nie wichtiger als das Spiel.
+const merke = (ablage, schluessel, wert) => { try { ablage.setItem(schluessel, wert); } catch { /* voll oder gesperrt */ } };
 
 // Mehrere Kinder je Gerät (Entscheidung 66). Welches gerade spielt, steht unter einem eigenen Schlüssel: Es gehört
 // zum Gerät, nicht zum Speicherstand, und kommt deshalb nicht in die Sicherung.
@@ -29,7 +48,7 @@ export function kindVon(s, ablage) {
   const id = ablage?.getItem(AKTIV);
   return s.kinder.find((k) => k.id === id) ?? (s.kinder.length === 1 ? s.kinder.at(0) : null);
 }
-export const waehleKind = (ablage, id) => ablage.setItem(AKTIV, id);
+export const waehleKind = (ablage, id) => merke(ablage, AKTIV, id);
 
 // Ein Kind anlegen: Name, Klasse und Start (leicht, mittel, stark). Es spielt danach gleich.
 export function legeKindAn(ablage, s, { name, klasse, start = 'mittel' }, tag) {
@@ -60,7 +79,7 @@ export function loescheKind(ablage, s, id) {
   s.kinder = s.kinder.filter((k) => k.id !== id);
   s.ereignisse = s.ereignisse.filter((e) => e.kind !== id);
   sichere(ablage, s);
-  if (ablage.getItem(AKTIV) === id) ablage.setItem(AKTIV, '');
+  if (ablage.getItem(AKTIV) === id) merke(ablage, AKTIV, '');
 }
 
 // Sicherung als Datei: der Speicherstand als Text. Laden prüft alles, bevor etwas übernommen wird; bei einem
@@ -74,7 +93,7 @@ export const SICHERUNG = `${SCHLUESSEL}-sicherung`;
 export const ERINNERN = { stationen: 10, tage: 7 };
 const stationenIn = (s) => s.ereignisse.filter((e) => e.typ === 'station').length;
 export function merkeSicherung(ablage, s, tag = heute()) {
-  ablage.setItem(SICHERUNG, JSON.stringify({ tag, stationen: stationenIn(s) }));
+  merke(ablage, SICHERUNG, JSON.stringify({ tag, stationen: stationenIn(s) }));
 }
 export function sicherungFaellig(ablage, s, tag = heute()) {
   let zuletzt = null;
@@ -84,21 +103,30 @@ export function sicherungFaellig(ablage, s, tag = heute()) {
   return { faellig: neu >= ERINNERN.stationen && tage >= ERINNERN.tage, neu, zuletzt: zuletzt?.tag ?? null };
 }
 export const dateiname = (tag = heute()) => `primary-math-${tag}.json`;
+// Was in einer Sicherungsdatei steckt, ohne etwas zu ändern: für die Rückfrage vor dem Laden (Entscheidung 83).
+// Liefert { ok: false } oder { ok: true, namen, ereignisse, verworfen }. Eine Datei ohne ein gültiges Kind passt nicht.
+export function leseSicherung(text) {
+  const neu = laden(text);
+  if (!neu.ok || !neu.kinder.length) return { ok: false, fehler: neu.fehler ?? [] };
+  return { ok: true, namen: neu.kinder.map((k) => k.name), ereignisse: neu.ereignisse.length, verworfen: neu.verworfen };
+}
 export function ladeSicherung(ablage, s, text) {
   const neu = laden(text);
-  if (!neu.ok) return neu;
+  if (!neu.ok || !neu.kinder.length) return { ok: false, fehler: neu.fehler ?? [] };
   s.kinder = neu.kinder;
   s.ereignisse = neu.ereignisse;
+  delete s.verworfen; delete s.kaputt;
   sichere(ablage, s);
-  if (!s.kinder.some((k) => k.id === ablage.getItem(AKTIV))) ablage.setItem(AKTIV, '');
+  if (!s.kinder.some((k) => k.id === ablage.getItem(AKTIV))) merke(ablage, AKTIV, '');
   merkeSicherung(ablage, s);
-  return { ok: true, kinder: s.kinder.length, ereignisse: s.ereignisse.length };
+  return { ok: true, kinder: s.kinder.length, ereignisse: s.ereignisse.length, verworfen: neu.verworfen };
 }
 
 // Eine fertige Station (alsStation in app/ablauf.mjs) wird als Ereignis angehängt und sofort gespeichert.
+// Liefert, ob sie auf dem Gerät liegt; sonst zählt sie nur, bis die Seite geschlossen wird (s.ungespeichert).
 export function merkeStation(ablage, s, kind, daten) {
   s.ereignisse.push(neuesEreignis(kind, 'station', daten));
-  sichere(ablage, s);
+  return sichere(ablage, s);
 }
 
 // Was das Spiel aus dem Gespeicherten liest: die höchste gekonnte Stufe der Art und die Anpassung je Stufe.

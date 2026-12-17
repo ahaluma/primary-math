@@ -588,6 +588,64 @@ an das Kind“) beschreiben jetzt die Anpassung aus 61 bis 63.
     - Im Browser geprüft (Chromium, 390 × 844): Karte mit allen drei Farben und mit offenem Fenster.
     → [modell.md](modell.md#karte)
 
+### Fünf Verbesserungen nach der Durchsicht (17. Dezember 2026)
+
+Eine Durchsicht des ganzen Projekts fand sechs Fehler. Die Entscheidungen 82 bis 86 beheben sie.
+
+82. **Eine fertige Station wird sofort gespeichert, und ein voller Speicher hält das Spiel nicht an.**
+    - Beobachtet: Gespeichert wurde erst auf dem Bildschirm mit dem Ergebnis. Ging das Kind nach der zehnten Antwort
+      in den 0,9 Sekunden „Richtig!“ zurück oder schloss es die App auf dem Bildschirm mit der Lösung, fehlte die
+      Station. Jetzt speichert `abgeben` in `app/spiel.mjs`, sobald die Runde fertig ist.
+    - Beobachtet: `localStorage.setItem` wirft, wenn der Speicher des Browsers voll ist. Die rund 5 MB teilen sich
+      alle Seiten unter `ahaluma.github.io`. Das Spiel blieb dann auf der letzten Frage mit gesperrtem Ziffernblock
+      stehen. Jetzt fängt `sichere` in `app/speicher.mjs` das ab: Das Spiel läuft weiter, `merkeStation` liefert
+      `false`, und der Stand trägt `ungespeichert`, bis ein Speichern wieder klappt.
+    - Das Kind sieht auf dem Ergebnis „Diese Station ließ sich nicht speichern. Bitte hole deine Eltern.“, der Link
+      zur Elternseite heißt „Für Eltern: bitte ansehen“, und dort steht, dass jetzt eine Sicherung als Datei nötig
+      ist. Die Sicherung enthält alles, auch was nicht auf dem Gerät liegt.
+    - Im Browser geprüft (Chrome, 400 × 800): zurück direkt nach der zehnten Antwort, letzte Frage falsch, voller
+      Speicher.
+    → [datenmodell.md](datenmodell.md#speicherstand)
+
+83. **Laden ist nachsichtig, und „Aus Datei laden“ fragt vorher nach.**
+    - Beobachtet: Ein einziger ungültiger Eintrag verwarf den ganzen Stand, das Spiel begann leer und ohne Hinweis.
+      Das träfe jedes Kind, sobald eine Art umbenannt wird oder eine Stufe entfällt. Jetzt überspringt `laden` in
+      `src/datenmodell.mjs` ein ungültiges Kind oder Ereignis, ein Ereignis ohne sein Kind und eine doppelte id,
+      und zählt sie in `verworfen`. Abgelehnt wird nur, was als Ganzes kein Speicherstand ist (kein JSON, falsche
+      Version, `kinder` oder `ereignisse` fehlen). `pruefeSpeicherstand` bleibt streng und nennt jeden Fehler.
+    - Wird beim Öffnen etwas übersprungen oder ist der Stand gar nicht lesbar, bleibt der alte Text unter
+      `primary-math-kaputt`, und die Elternseite sagt es („Beim Öffnen war 1 Eintrag nicht lesbar …“, „Der
+      gespeicherte Stand auf diesem Gerät war nicht lesbar …“). Ohne lesbaren Stand führt der Start dorthin.
+    - Beobachtet: Die Wahl einer Datei ersetzte sofort alle Kinder. Jetzt zeigt die Elternseite erst, was in der
+      Datei steckt und wer ersetzt wird, mit „Ja, ersetzen“ und „Abbrechen“ (`leseSicherung` in
+      `app/speicher.mjs`). Auf einem Gerät ohne Kinder lädt sie gleich. Eine Datei ohne gültiges Kind passt nicht.
+    - Im Browser geprüft (Chrome, 400 × 800).
+    → [datenmodell.md](datenmodell.md#speicherstand)
+
+84. **Der Service Worker räumt nur seine eigenen Vorräte weg und wartet höchstens drei Sekunden auf das Netz.**
+    Ergänzt 65.
+    - Beobachtet: Beim Aktivieren löschte er jeden Vorrat außer dem eigenen. Unter `ahaluma.github.io` liegen noch
+      andere Seiten, deren Vorrat für offline war dann nach jeder neuen Fassung dieses Spiels weg. Jetzt löscht er
+      nur Vorräte mit dem Vorsatz `primary-math-` und liest nur aus dem eigenen.
+    - Bei sehr schlechtem Netz hing die Seite, bis der Browser aufgab. Jetzt kommt eine Datei nach 3 Sekunden aus
+      dem Vorrat, und danach 30 Sekunden lang alles sofort: Die Module laden in mehreren Runden, jede Runde neu zu
+      warten dauerte 15 Sekunden. Im Hintergrund wird der Vorrat weiter erneuert.
+    - Im Browser geprüft (Chrome): ein fremder Vorrat bleibt, der alte eigene geht; offline; ein Server, der erst
+      nach 8 Sekunden antwortet (Seite da nach 3 Sekunden).
+    → [anforderungen.md](anforderungen.md)
+
+85. **Ein Kontrastpartner ist die Aufgabe, die geprüft wurde.** Fehler in 63: `station` in `src/stationen.mjs`
+    suchte eine Aufgabe ohne Falle, baute sie nach der Prüfung aber ein zweites Mal aus derselben Lösung. Weil der
+    Zufall weiterläuft, kam dabei manchmal eine andere Aufgabe heraus, ungeprüft: das Beispiel der Stufe (bei Plus
+    und Minus Stufe 1 in 7 von 100 Stationen mit Kontrast) oder selbst eine Falle. Jetzt bleibt die geprüfte Aufgabe.
+    Ein Test baut für jeden Knoten und jede Stufe 150 Stationen mit Fallen, Kontrast, Fehler finden und Auffrischen
+    und prüft: 10 verschiedene Fragen, jede Variante dabei, nie das Beispiel. Bisher wurde das nur ohne Anpassung
+    geprüft.
+    → [leitfaden.md](leitfaden.md)
+
+86. **Die Tests laufen bei jedem Pull Request und auf `main`** (`.github/workflows/test.yml`, Node.js 20 und 22).
+    Jeder Stand auf `main` wird sofort veröffentlicht, bisher lief `npm test` nur von Hand.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

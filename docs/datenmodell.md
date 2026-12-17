@@ -173,18 +173,26 @@ Null beim Bündeln dieselbe Ursache hat.
 { "version": 2, "kinder": [ ... ], "ereignisse": [ ... ] }
 ```
 
-`speichern(kinder, ereignisse)` erzeugt den JSON-Text, `laden(text)` liest ihn wieder ein. Beim Laden prüft
-`pruefeSpeicherstand` alles, bevor etwas übernommen wird: Version, Felder und Typen, ob es jede Art und Stufe
-gibt, ob jedes Ereignis zu einem Kind gehört, keine doppelten ids. Kaputte Daten werden abgelehnt, ohne dass etwas wirft.
+`speichern(kinder, ereignisse)` erzeugt den JSON-Text, `laden(text)` liest ihn wieder ein. Geprüft wird jeder
+Eintrag: Felder und Typen, ob es jede Art und Stufe gibt, ob jedes Ereignis zu einem Kind gehört, keine doppelten
+ids. `laden` ist nachsichtig (Entscheidung 83): Ein Eintrag, der die Prüfung nicht besteht, wird übersprungen und
+in `verworfen` gezählt, der Rest bleibt. So kostet ein beschädigter Eintrag oder eine umbenannte Art nicht den
+ganzen Stand. Abgelehnt wird nur, was als Ganzes kein Speicherstand ist: kein JSON, eine unbekannte Version,
+`kinder` oder `ereignisse` fehlen. `pruefeSpeicherstand` nennt weiter jeden Fehler eines Stands. Nichts davon wirft.
 
-Das Spiel speichert im `localStorage` des Browsers unter `primary-math` (`app/speicher.mjs`), nach jeder fertigen
-Station. Eine abgebrochene Station wird nicht gespeichert. Ist der Stand kaputt, beginnt das Spiel leer und hebt
-den alten Text unter `primary-math-kaputt` auf. Das Kind, das gerade spielt, steht unter `primary-math-kind`, die letzte Sicherung als Datei (Tag und Anzahl
+Das Spiel speichert im `localStorage` des Browsers unter `primary-math` (`app/speicher.mjs`), sofort mit der
+zehnten Antwort einer Station (Entscheidung 82). Eine abgebrochene Station wird nicht gespeichert. Lässt sich
+nicht speichern, etwa weil der Speicher des Browsers voll ist, läuft das Spiel weiter und sagt es dem Kind und den
+Eltern; die Sicherung als Datei enthält dann auch, was nicht auf dem Gerät liegt. Wird beim Öffnen ein Eintrag
+übersprungen oder ist der Stand als Ganzes nicht lesbar (dann beginnt das Spiel leer), bleibt der alte Text unter
+`primary-math-kaputt`, und die Elternseite weist darauf hin. Das Kind, das gerade spielt, steht unter `primary-math-kind`, die letzte Sicherung als Datei (Tag und Anzahl
 Stationen, für die Erinnerung, Entscheidung 67) unter `primary-math-sicherung`. Beides gehört zum Gerät und kommt
 nicht in die Sicherung.
 
 Auf der Elternseite lässt sich der Speicherstand als Datei sichern und wieder laden (Entscheidung 66). Beim Laden
-wird die Datei mit `laden` ganz geprüft, erst dann ersetzt sie alles auf dem Gerät.
+wird die Datei mit `laden` geprüft. Gibt es auf dem Gerät schon Kinder, zeigt die Elternseite erst, was in der
+Datei steckt und wer ersetzt wird, und fragt nach (Entscheidung 83). Erst dann ersetzt sie alles auf dem Gerät.
+Eine Datei ohne ein gültiges Kind wird abgelehnt.
 
 ## Offen
 

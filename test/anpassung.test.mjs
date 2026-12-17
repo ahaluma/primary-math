@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { zufall, station, plan } from '../src/stationen.mjs';
 import { zahlenModul } from '../src/knoten/zahlen.mjs';
+import { MODULE } from '../src/module.mjs';
 import { neuesKind, neuesEreignis, anpassung, denkfehler, geraten, heuteDran, pruefeEreignis, laden, speichern, VERSION } from '../src/datenmodell.mjs';
 import { ursacheVon, fehlerZu, URSACHEN, ZUORDNUNG } from '../src/ursachen.mjs';
 import { neueRunde, aktuelleFrage, antworte, frageGezeigt, alsStation } from '../app/ablauf.mjs';
@@ -233,6 +234,27 @@ test('Fehler finden: eine vorgemachte falsche Antwort zählt nicht für das Übe
   const evs = [fehlt('2026-12-01'), fehlt('2026-12-02'), st('2026-12-03', vor), st('2026-12-04', vor)];
   assert.equal(denkfehler(kind, evs).get('null_platzhalter').zustand, 'erkannt');
   assert.equal(pruefeEreignis(evs.at(-1)).length, 0);
+});
+
+// Die Regeln eines Stapels gelten auch mit Anpassung, in jedem Knoten und auf jeder Stufe: 10 verschiedene Fragen,
+// jede Variante dabei, nie das Beispiel. Ohne Anpassung prüft das test/knoten.test.mjs; mit Kontrast kam das
+// Beispiel durch, weil die Aufgabe nach der Prüfung ein zweites Mal gebaut wurde (Entscheidung 85).
+test('Station mit Fallen, Kontrast und Fehler finden: nie das Beispiel, keine Frage doppelt, in jedem Knoten', () => {
+  for (const modul of Object.values(MODULE)) modul.stufen.forEach(({ varianten }, i) => {
+    const stufe = i + 1, wo = `${modul.art} Stufe ${stufe}`;
+    const beispiele = new Set(varianten.map((v) => modul.text(modul.einfachste(stufe, v))));
+    // Jeder Denkfehler, den die Stufe kennt, gilt als hartnäckig: So kommen so viele Fallen und Paare wie möglich
+    const alle = new Set();
+    for (let seed = 1; seed <= 20; seed++) for (const a of station(modul, zufall(seed), stufe)) for (const f of modul.fehler?.(a) ?? []) alle.add(f.art);
+    const fehler = [...alle];
+    for (let seed = 1; seed <= 150; seed++) {
+      const f = station(modul, zufall(seed), stufe, 10, { fallen: fehler, kontrast: fehler, vormachen: fehler, auffrischen: fehler });
+      const texte = f.map((a) => modul.text(a));
+      assert.equal(new Set(texte).size, 10, `${wo}, seed ${seed}: eine Frage doppelt`);
+      assert.deepEqual(texte.filter((t) => beispiele.has(t)), [], `${wo}, seed ${seed}: das Beispiel ist dabei`);
+      for (const v of varianten) assert(f.some((a) => a.variante === v), `${wo}, seed ${seed}: Variante ${v} fehlt`);
+    }
+  });
 });
 
 test('Station mit Kontrast und Fehler finden', () => {

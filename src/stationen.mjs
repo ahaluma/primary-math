@@ -100,8 +100,12 @@ export function station(modul, z, stufe, anzahl = 10, { gewichte, fallen = [], a
     let a = null;
     // Braucht eine Falle dieser Variante noch ihren Kontrast, kommt zuerst eine Aufgabe ohne Falle
     if ((partnerFehlt.get(v) ?? 0) > 0) {
-      const i = liste.findIndex((x) => { const k = modul.aufgabe(z, x, stufe, v); return neu(k) && !lockt(modul, k, kontrast); });
-      if (i >= 0) { a = modul.aufgabe(z, liste.splice(i, 1)[0], stufe, v); partnerFehlt.set(v, partnerFehlt.get(v) - 1); }
+      // Die geprüfte Aufgabe bleibt: Ein zweiter Bau aus derselben Lösung kann anders ausfallen (der Zufall läuft
+      // weiter) und wäre dann ungeprüft, etwa das Beispiel der Stufe oder selbst eine Falle (Entscheidung 85).
+      for (let i = 0; i < liste.length && !a; i++) {
+        const k = modul.aufgabe(z, liste[i], stufe, v);
+        if (neu(k) && !lockt(modul, k, kontrast)) { a = k; liste.splice(i, 1); partnerFehlt.set(v, partnerFehlt.get(v) - 1); }
+      }
     }
     // Sonst eine Aufgabe mit Falle, solange das Kind einen erkannten Fehler hat, oder eine zum Auffrischen
     if (!a && modul.fallen && fallen.length && mitFalle < anzahl / 2 && (a = falle(liste, v, fallen))) {

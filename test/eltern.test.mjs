@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { oeffne, kindVon, kinderVon, waehleKind, legeKindAn, aendereKind, loescheKind, merkeStation, sicherung, ladeSicherung, dateiname, AKTIV, SCHLUESSEL } from '../app/speicher.mjs';
+import { oeffne, kindVon, kinderVon, waehleKind, legeKindAn, aendereKind, loescheKind, merkeStation, sicherung, ladeSicherung, leseSicherung, dateiname, AKTIV, SCHLUESSEL, KAPUTT } from '../app/speicher.mjs';
 import { lernstand, neuesEreignis } from '../src/datenmodell.mjs';
 import { bericht } from '../src/bericht.mjs';
 import { URSACHEN } from '../src/ursachen.mjs';
@@ -49,13 +49,64 @@ test('Sicherung: speichern und laden, eine kaputte Datei ändert nichts', () => 
   assert.equal(text.includes(AKTIV), false, 'das gewählte Kind gehört zum Gerät, nicht in die Sicherung');
   const ziel = neueAblage(), t = oeffne(ziel);
   legeKindAn(ziel, t, { name: 'Alt', klasse: 4 });
-  assert.deepEqual(ladeSicherung(ziel, t, text), { ok: true, kinder: 1, ereignisse: 1 });
+  // Vor dem Laden: was in der Datei steckt, ohne etwas zu ändern (für die Rückfrage, Entscheidung 83)
+  assert.deepEqual(leseSicherung(text), { ok: true, namen: ['Mia'], ereignisse: 1, verworfen: 0 });
+  assert.deepEqual(oeffne(ziel).kinder.map((k) => k.name), ['Alt'], 'noch nichts geändert');
+  assert.deepEqual(ladeSicherung(ziel, t, text), { ok: true, kinder: 1, ereignisse: 1, verworfen: 0 });
   assert.deepEqual(oeffne(ziel).kinder.map((k) => k.name), ['Mia'], 'ersetzt alles');
   assert.equal(kindVon(t, ziel).name, 'Mia');
   const vorher = ziel.m.get(SCHLUESSEL);
   assert.equal(ladeSicherung(ziel, t, '{"version":2,"kinder":5}').ok, false);
   assert.equal(ladeSicherung(ziel, t, 'kein json').ok, false);
+  // Eine Datei ohne ein gültiges Kind passt nicht: Sie würde das Gerät leeren
+  const leer = JSON.stringify({ version: 2, kinder: [], ereignisse: [] });
+  assert.equal(leseSicherung(leer).ok, false);
+  assert.equal(ladeSicherung(ziel, t, leer).ok, false);
   assert.equal(ziel.m.get(SCHLUESSEL), vorher, 'nichts geändert');
+  // Eine Sicherung mit einem unlesbaren Eintrag wird geladen, der Eintrag übersprungen und gezählt
+  const mitFehler = JSON.parse(text);
+  mitFehler.ereignisse.push({ ...mitFehler.ereignisse[0], id: 'ev_alt', art: 'gibt_es_nicht_mehr' });
+  assert.equal(leseSicherung(JSON.stringify(mitFehler)).verworfen, 1);
+  assert.deepEqual(ladeSicherung(ziel, t, JSON.stringify(mitFehler)), { ok: true, kinder: 1, ereignisse: 1, verworfen: 1 });
+});
+
+test('Öffnen: Ein unlesbarer Eintrag kostet nicht den ganzen Stand (Entscheidung 83)', () => {
+  const ablage = neueAblage(), s = oeffne(ablage);
+  const mia = legeKindAn(ablage, s, { name: 'Mia', klasse: 1 });
+  for (let i = 0; i < 3; i++) merkeStation(ablage, s, mia, { art: 'zahlen', stufe: 1, seed: i + 1, fragen: fragen(10, 0) });
+  assert.deepEqual([oeffne(ablage).verworfen, oeffne(ablage).kaputt], [undefined, undefined], 'ein heiler Stand trägt keinen Hinweis');
+  assert.equal(ablage.m.has(KAPUTT), false);
+  const stand = JSON.parse(ablage.m.get(SCHLUESSEL));
+  stand.ereignisse[1].art = 'gibt_es_nicht_mehr';
+  const alt = JSON.stringify(stand);
+  ablage.m.set(SCHLUESSEL, alt);
+  const wieder = oeffne(ablage);
+  assert.deepEqual([wieder.kinder.length, wieder.ereignisse.length, wieder.verworfen], [1, 2, 1]);
+  assert.equal(ablage.m.get(KAPUTT), alt, 'der alte Text ist aufgehoben');
+  // Als Ganzes nicht lesbar: leer, mit Hinweis
+  ablage.m.set(SCHLUESSEL, JSON.stringify({ version: 99, kinder: [], ereignisse: [] }));
+  assert.deepEqual(oeffne(ablage), { kinder: [], ereignisse: [], kaputt: true });
+});
+
+test('Voller Speicher: Das Spiel läuft weiter und merkt sich, dass nichts gespeichert ist (Entscheidung 82)', () => {
+  const ablage = neueAblage(), s = oeffne(ablage);
+  const mia = legeKindAn(ablage, s, { name: 'Mia', klasse: 1 });
+  const station = { art: 'zahlen', stufe: 1, seed: 1, fragen: fragen(10, 0) };
+  assert.equal(merkeStation(ablage, s, mia, station), true);
+  assert.equal(s.ungespeichert, false);
+  const vorher = ablage.m.get(SCHLUESSEL), setze = ablage.setItem;
+  ablage.setItem = () => { throw new DOMException('voll', 'QuotaExceededError'); };
+  assert.equal(merkeStation(ablage, s, mia, { ...station, seed: 2 }), false, 'wirft nicht');
+  assert.equal(s.ungespeichert, true);
+  assert.equal(s.ereignisse.length, 2, 'die Station zählt in dieser Sitzung trotzdem');
+  assert.equal(ablage.m.get(SCHLUESSEL), vorher);
+  assert.doesNotThrow(() => { waehleKind(ablage, mia.id); aendereKind(ablage, s, mia.id, { name: 'Mia S' }); });
+  assert.equal(sicherung(s).includes('Mia S'), true, 'die Sicherung als Datei enthält alles');
+  assert.equal(sicherung(s).includes('ungespeichert'), false, 'der Hinweis wird nie gespeichert');
+  // Sobald wieder Platz ist, liegt alles auf dem Gerät und der Hinweis ist weg
+  ablage.setItem = setze;
+  assert.equal(merkeStation(ablage, s, mia, { ...station, seed: 3 }), true);
+  assert.deepEqual([s.ungespeichert, oeffne(ablage).ereignisse.length], [false, 3]);
 });
 
 test('Bericht: Überblick, als Nächstes, Denkfehler nach Ursache, was hakt', () => {
@@ -103,6 +154,11 @@ test('Installierbar und offline: Manifest, Symbole und jede Datei im Service Wor
   assert.match(html, /rel="manifest" href="manifest.webmanifest"/);
   const spiel = await readFile(new URL('app/spiel.mjs', wurzel), 'utf8');
   assert.match(spiel, /serviceWorker\.register\('sw\.js'\)/);
+  // Auf derselben Domain liegen andere Seiten: Gelöscht werden nur Vorräte mit dem eigenen Vorsatz (Entscheidung 84)
+  assert.match(sw, /const VORSATZ = 'primary-math-';/);
+  assert.match(sw, /const SPEICHER = `\$\{VORSATZ\}\d+`;/);
+  assert.match(sw, /alle\.filter\(\(k\) => k\.startsWith\(VORSATZ\) && k !== SPEICHER\)/);
+  assert.doesNotMatch(sw, /caches\.match\(/, 'gelesen wird nur aus dem eigenen Vorrat');
 });
 
 test('Erinnerung an die Sicherung: nach 10 neuen Stationen und 7 Tagen (Entscheidung 67)', async () => {

@@ -2,7 +2,7 @@
 // Bericht je Kind. Getrennt von der Ansicht des Kindes, hinter einer kleinen Rechenaufgabe.
 // Gezeichnet wird mit den Helfern aus app/spiel.mjs (u: { el, zeige, t, ablage, speicher, zumSpiel }).
 // Was gespeichert wird, entscheidet app/speicher.mjs; was der Bericht zeigt, src/bericht.mjs.
-import { kinderVon, legeKindAn, aendereKind, loescheKind, sicherung, dateiname, ladeSicherung, merkeSicherung, sicherungFaellig } from './speicher.mjs';
+import { kinderVon, legeKindAn, aendereKind, loescheKind, sicherung, dateiname, ladeSicherung, leseSicherung, merkeSicherung, sicherungFaellig } from './speicher.mjs';
 import { lernstand, STARTS } from '../src/datenmodell.mjs';
 import { bericht } from '../src/bericht.mjs';
 
@@ -59,6 +59,11 @@ export function elternseite(u, meldungText = null) {
   zeige(el('main', { class: 'start eltern' },
     kopf(u, t('eltern.titel')),
     meldungText ? el('p', { class: `meldung ${meldungText.art}` }, meldungText.text) : null,
+    // Was die Eltern wissen müssen (Entscheidungen 82 und 83): Der Stand ließ sich nicht speichern, beim Öffnen
+    // wurden Einträge übersprungen, oder der gespeicherte Stand war gar nicht lesbar.
+    speicher.ungespeichert ? el('p', { class: 'meldung schlecht' }, t('eltern.ungespeichert')) : null,
+    speicher.verworfen ? el('p', { class: 'meldung schlecht' }, t('eltern.verworfen', { n: speicher.verworfen })) : null,
+    speicher.kaputt ? el('p', { class: 'meldung schlecht' }, t('eltern.stand_kaputt')) : null,
     faellig.faellig && !meldungText ? el('div', { class: 'meldung erinnerung' },
       el('p', {}, t('eltern.sicherung_faellig', faellig)),
       el('button', { class: 'gross', onclick: () => herunterladen(u) }, t('eltern.sicherung_speichern'))) : null,
@@ -131,10 +136,24 @@ function herunterladen(u) {
   elternseite(u, { art: 'gut', text: u.t('eltern.sicherung_gespeichert') });
 }
 
+// Laden ersetzt alles auf dem Gerät. Gibt es dort schon Kinder, fragt die Elternseite vorher einmal nach und nennt,
+// was in der Datei steckt und wer ersetzt wird (Entscheidung 83). Auf einem leeren Gerät gibt es nichts zu verlieren.
 async function hochladen(u, datei) {
   if (!datei) return;
-  const r = ladeSicherung(u.ablage, u.speicher, await datei.text());
-  elternseite(u, r.ok ? { art: 'gut', text: u.t('eltern.sicherung_geladen', r) } : { art: 'schlecht', text: u.t('eltern.sicherung_kaputt') });
+  const { el, zeige, t, speicher } = u, text = await datei.text(), inhalt = leseSicherung(text);
+  if (!inhalt.ok) return elternseite(u, { art: 'schlecht', text: t('eltern.sicherung_kaputt') });
+  const laden = () => {
+    const r = ladeSicherung(u.ablage, speicher, text);
+    elternseite(u, r.ok ? { art: 'gut', text: t('eltern.sicherung_geladen', r) } : { art: 'schlecht', text: t('eltern.sicherung_kaputt') });
+  };
+  const bisher = kinderVon(speicher).map((k) => k.name);
+  if (!bisher.length) return laden();
+  return zeige(el('main', { class: 'start eltern' },
+    kopf(u, t('eltern.sicherung_laden')),
+    el('p', {}, t('eltern.sicherung_inhalt', inhalt)),
+    el('p', { class: 'meldung schlecht' }, t('eltern.sicherung_fragen', { namen: bisher })),
+    el('button', { class: 'gross rot', onclick: laden }, t('eltern.ja_laden')),
+    el('button', { class: 'gross zweit', onclick: () => elternseite(u) }, t('eltern.abbrechen'))));
 }
 
 function zeigeBericht(u, kind) {
