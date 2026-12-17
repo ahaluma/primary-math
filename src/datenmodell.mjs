@@ -168,11 +168,37 @@ export function speichern(kinder, ereignisse) {
   return JSON.stringify({ version: VERSION, kinder, ereignisse });
 }
 
+// Liest einen Speicherstand. Nachsichtig (Entscheidung 83): Ein einzelner ungültiger Eintrag verwirft nicht den
+// ganzen Stand. Ein Kind oder Ereignis, das die Prüfung nicht besteht, wird übersprungen, ebenso ein Ereignis ohne
+// sein Kind und ein Eintrag mit einer id, die es schon gibt. verworfen zählt sie, fehler nennt die Gründe.
+// Abgelehnt wird nur, was als Ganzes kein Speicherstand ist: kein JSON, falsche Version, kinder oder ereignisse fehlen.
+// So bleibt der Stand eines Kindes lesbar, wenn sich der Lehrplan ändert (eine Art wird umbenannt, eine Stufe
+// entfällt) oder ein Eintrag beschädigt ist.
 export function laden(json) {
   let s;
   try { s = JSON.parse(json); } catch { return { ok: false, fehler: ['kein gültiges JSON'] }; }
-  const fehler = pruefeSpeicherstand(s);
-  return fehler.length ? { ok: false, fehler } : { ok: true, kinder: s.kinder, ereignisse: s.ereignisse };
+  if (!s || typeof s !== 'object' || Array.isArray(s)) return { ok: false, fehler: ['Speicherstand ist kein Objekt'] };
+  const kopf = [];
+  if (!VERSIONEN.includes(s.version)) kopf.push(`Version ${String(s.version).slice(0, 10)} wird nicht unterstützt`);
+  if (!Array.isArray(s.kinder)) kopf.push('kinder fehlt');
+  if (!Array.isArray(s.ereignisse)) kopf.push('ereignisse fehlt');
+  if (kopf.length) return { ok: false, fehler: kopf };
+  const fehler = [], kinder = [], ereignisse = [], ids = new Set(), evIds = new Set();
+  for (const k of s.kinder) {
+    const f = pruefeKind(k);
+    if (!f.length && ids.has(k.id)) f.push('zwei Kinder mit derselben id');
+    if (f.length) { fehler.push(...f); continue; }
+    ids.add(k.id); kinder.push(k);
+  }
+  for (const e of s.ereignisse) {
+    const f = pruefeEreignis(e);
+    if (!f.length && !ids.has(e.kind)) f.push(`Ereignis ${e.id}: Kind gibt es nicht`);
+    if (!f.length && evIds.has(e.id)) f.push(`Ereignis ${e.id} ist doppelt`);
+    if (f.length) { fehler.push(...f); continue; }
+    evIds.add(e.id); ereignisse.push(e);
+  }
+  const verworfen = s.kinder.length - kinder.length + s.ereignisse.length - ereignisse.length;
+  return { ok: true, kinder, ereignisse, verworfen, fehler: fehler.slice(0, 50) };
 }
 
 // ---------- Lernstand: aus den Ereignissen nachgerechnet ----------

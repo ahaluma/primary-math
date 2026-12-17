@@ -376,6 +376,8 @@ export const de = {
     'app.wechseln': () => 'Wechseln',
     'app.eltern': () => 'Für Eltern',
     'app.eltern_sicherung': () => 'Für Eltern: Sicherung fällig',
+    'app.eltern_hinweis': () => 'Für Eltern: bitte ansehen',
+    'app.nicht_gespeichert': () => 'Diese Station ließ sich nicht speichern. Bitte hole deine Eltern.',
     'app.karte': () => 'Meine Karte',
 
     // Karte (Entscheidung 68). Das Kind liest sie, deshalb kurze Sätze.
@@ -429,7 +431,13 @@ export const de = {
     'eltern.sicherung_speichern': () => 'Als Datei speichern',
     'eltern.sicherung_laden': () => 'Aus Datei laden',
     'eltern.sicherung_ersetzt': () => 'Laden ersetzt alle Kinder und Stationen auf diesem Gerät durch die aus der Datei.',
-    'eltern.sicherung_geladen': ({ kinder, ereignisse }) => `Geladen: ${kinder} ${kinder === 1 ? 'Kind' : 'Kinder'}, ${ereignisse} Einträge.`,
+    'eltern.sicherung_geladen': ({ kinder, ereignisse, verworfen }) => `Geladen: ${kinder} ${kinder === 1 ? 'Kind' : 'Kinder'}, ${ereignisse} Einträge.${verworfen ? ` ${verworfen} ${verworfen === 1 ? 'Eintrag war' : 'Einträge waren'} nicht lesbar und ${verworfen === 1 ? 'fehlt' : 'fehlen'}.` : ''}`,
+    'eltern.sicherung_inhalt': ({ namen, ereignisse, verworfen }) => `In der Datei: ${namen.join(', ')}, ${ereignisse} Einträge.${verworfen ? ` ${verworfen} ${verworfen === 1 ? 'Eintrag ist' : 'Einträge sind'} nicht lesbar und ${verworfen === 1 ? 'wird' : 'werden'} übersprungen.` : ''}`,
+    'eltern.sicherung_fragen': ({ namen }) => `Laden ersetzt alles auf diesem Gerät: ${namen.join(', ')} mit allen Stationen. Das lässt sich nicht rückgängig machen, außer mit einer Sicherung von jetzt.`,
+    'eltern.ja_laden': () => 'Ja, ersetzen',
+    'eltern.ungespeichert': () => 'Der Stand ließ sich nicht auf dem Gerät speichern, vermutlich ist der Speicher des Browsers voll. Bitte jetzt eine Sicherung als Datei speichern: Sonst gehen die letzten Stationen verloren, wenn die Seite geschlossen wird.',
+    'eltern.verworfen': ({ n }) => `Beim Öffnen ${n === 1 ? 'war 1 Eintrag' : `waren ${n} Einträge`} nicht lesbar und ${n === 1 ? 'wurde' : 'wurden'} übersprungen. Alles andere ist da.`,
+    'eltern.stand_kaputt': () => 'Der gespeicherte Stand auf diesem Gerät war nicht lesbar. Das Spiel beginnt leer. Wer eine Sicherung als Datei hat, kann sie unten laden.',
     'eltern.sicherung_gespeichert': () => 'Die Sicherung ist gespeichert. Am besten an einem zweiten Ort ablegen, etwa in einer Cloud oder per Mail an sich selbst.',
     'eltern.sicherung_faellig': ({ neu, zuletzt }) => `${neu} neue Stationen ${zuletzt ? `seit der letzten Sicherung am ${zuletzt.split('-').reverse().join('.')}` : 'und noch keine Sicherung'}. Jetzt sichern?`,
     'eltern.installieren': () => 'Auf den Startbildschirm',

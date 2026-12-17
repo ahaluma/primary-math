@@ -142,11 +142,35 @@ test('Speicherstand: kaputte oder fremde Daten werden abgelehnt, ohne zu werfen'
   assert.equal(laden('null').ok, false);
   assert.equal(laden('[]').ok, false);
   assert.equal(laden(JSON.stringify({ version: 99, kinder: [], ereignisse: [] })).ok, false);
-  assert.equal(laden(JSON.stringify({ version: VERSION, kinder: [{ ...kind, name: '<img src=x onerror=alert(1)>'.repeat(5) }], ereignisse: [] })).ok, false);
+  assert.equal(laden(JSON.stringify({ version: VERSION, kinder: 5, ereignisse: [] })).ok, false);
+  // Ein ungültiges Kind kommt nicht hinein, auch wenn der Rest gelesen wird (Entscheidung 83)
+  const boese = laden(JSON.stringify({ version: VERSION, kinder: [{ ...kind, name: '<img src=x onerror=alert(1)>'.repeat(5) }], ereignisse: [] }));
+  assert.deepEqual([boese.ok, boese.kinder, boese.verworfen], [true, [], 1]);
   const fremd = { id: 'ev_x', kind: 'kind_unbekannt', tag: '2026-12-01', typ: 'klasse', klasse: 2 };
   assert.deepEqual(pruefeSpeicherstand({ version: VERSION, kinder: [kind], ereignisse: [fremd] }), ['Ereignis ev_x: Kind gibt es nicht']);
   assert.deepEqual(pruefeSpeicherstand({ version: VERSION, kinder: [kind, kind], ereignisse: [] }), ['zwei Kinder mit derselben id']);
   assert(pruefeSpeicherstand({ version: VERSION, kinder: [kind], ereignisse: [null, 5, 'x'] }).length >= 3);
+});
+
+test('Laden ist nachsichtig: Ein ungültiger Eintrag wird übersprungen, der Rest bleibt (Entscheidung 83)', () => {
+  const gut = [ev('station', { art: 'zahlen', stufe: 1, seed: 1, fragen: fragen(10) }, '2026-12-01'), ev('klasse', { klasse: 2 }, '2026-12-02')];
+  const ben = neuesKind('Ben', 2, { id: 'kind_ben', tag: '2026-12-01' });
+  const schlecht = [
+    { ...gut[0], id: 'ev_a', art: 'gibt_es_nicht_mehr' },            // Art umbenannt oder entfernt
+    { ...gut[0], id: 'ev_b', stufe: 99 },                            // Stufe entfallen
+    { ...gut[0], id: 'ev_c', fragen: gut[0].fragen.slice(0, 9) },    // beschädigt
+    { ...gut[1], id: 'ev_d', kind: 'kind_weg' },                     // sein Kind fehlt
+    { ...gut[0] },                                                   // dieselbe id noch einmal
+    null,
+  ];
+  const r = laden(JSON.stringify({ version: VERSION, kinder: [kind, { ...ben, klasse: 9 }, kind], ereignisse: [...gut, ...schlecht] }));
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.kinder, [kind], 'das ungültige Kind und das doppelte fehlen');
+  assert.deepEqual(r.ereignisse, gut, 'die gültigen Ereignisse in ihrer Reihenfolge');
+  assert.equal(r.verworfen, 2 + schlecht.length);
+  assert(r.fehler.length >= r.verworfen && r.fehler.every((f) => typeof f === 'string'));
+  // Ein Stand ohne Fehler: nichts verworfen
+  assert.equal(laden(speichern([kind], gut)).verworfen, 0);
 });
 
 test('Start im Profil: leicht, mittel, stark', async () => {

@@ -24,7 +24,11 @@ und die Erinnerung an die Sicherung (67).
   Der Lernstand wird daraus nachgerechnet. Je Frage auch Form, erkannter Denkfehler, Zeit und die
   falschen Eingaben, damit das Spiel die Stationen an das Kind anpassen kann (Entscheidungen 61 und 62).
 - **Sicherung und Gerätewechsel** über Export und Import als Datei im Format des Speicherstands. Beim Import wird
-  alles geprüft, bevor etwas übernommen wird.
+  alles geprüft, und die Elternseite fragt nach, bevor etwas ersetzt wird (Entscheidung 83).
+- **Nichts geht still verloren:** Eine Station ist mit der zehnten Antwort gespeichert. Ist der Speicher voll oder
+  ein Eintrag nicht lesbar, läuft das Spiel weiter und sagt es den Eltern (Entscheidungen 82 und 83).
+- **Andere Seiten derselben Domain bleiben unberührt:** Der Service Worker räumt nur eigene Vorräte weg. Bei
+  schlechtem Netz kommt das Spiel nach drei Sekunden aus dem Vorrat (Entscheidung 84).
 
 ## Elternseite
 

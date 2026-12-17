@@ -9,7 +9,7 @@ import { MODULE, SPIELBAR } from '../src/module.mjs';
 import { sage, kataloge, meldung } from '../src/sprache/index.mjs';
 import { neueRunde, aktuelleFrage, antworte, hilfebildZeigen, beispiel, vollstaendig, zaehle, frageGezeigt, alsStation } from './ablauf.mjs';
 import { oeffne, sicherungFaellig, kindVon, kinderVon, waehleKind, merkeStation, stufenwahl as wahlFuer, anpassungFuer } from './speicher.mjs';
-import { sperre, kindFormular } from './eltern.mjs';
+import { sperre, kindFormular, elternseite } from './eltern.mjs';
 import { zeigeKarte } from './karte.mjs';
 
 const SPRACHE = 'de';
@@ -195,8 +195,10 @@ addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); angebot = e
 addEventListener('appinstalled', () => { angebot = null; });
 const umgebung = { el, zeige, t, ablage, speicher, zumSpiel: () => stufenwahl(), angebot: () => angebot };
 // Der Link zur Elternseite sagt dazu, wenn eine Sicherung fällig ist (Entscheidung 67).
+// Ebenso, wenn die Eltern etwas tun müssen: Der Speicher ist voll, oder beim Laden wurde etwas übersprungen (82, 83).
 const elternLink = () => el('button', { class: 'klein eltern-link', onclick: () => sperre(umgebung) },
-  t(sicherungFaellig(ablage, speicher).faellig ? 'app.eltern_sicherung' : 'app.eltern'));
+  t(speicher.ungespeichert || speicher.verworfen || speicher.kaputt ? 'app.eltern_hinweis'
+    : sicherungFaellig(ablage, speicher).faellig ? 'app.eltern_sicherung' : 'app.eltern'));
 const aktivesKind = () => kindVon(speicher, ablage);
 
 // Arten, die schon ein Modul haben und sich spielen lassen (src/module.mjs, Entscheidung 69). Die Karte zeigt nur bei
@@ -222,7 +224,8 @@ function werSpielt() {
 // Beim ersten Start wird das erste Kind angelegt (Name, Klasse, Start), ohne Sperre: Es gibt noch nichts zu schützen.
 function stufenwahl() {
   runde = null;
-  if (!kinderVon(speicher).length) return kindFormular(umgebung, null, stufenwahl);
+  // Ist der gespeicherte Stand nicht lesbar, führt der erste Weg zur Elternseite: Dort steht, was passiert ist.
+  if (!kinderVon(speicher).length) return speicher.kaputt ? elternseite(umgebung) : kindFormular(umgebung, null, stufenwahl);
   const kind = aktivesKind();
   if (!kind) return werSpielt();
   const w = wahlFuer(speicher, kind, SPIELBAR, art);
@@ -361,11 +364,15 @@ function loesche() {
 function abgeben() {
   if (gesperrt) return;
   if (!vollstaendig(werte)) { aktiv = werte.findIndex((w) => w === ''); return frage(); }
-  const a = aktuelleFrage(runde), r = antworte(runde, werte);
+  const a = aktuelleFrage(runde), r = antworte(runde, werte), dieseRunde = runde;
+  // Mit der zehnten Antwort ist die Station fertig und wird sofort gespeichert, nicht erst auf dem Bildschirm mit
+  // dem Ergebnis: Sonst ginge sie verloren, wenn das Kind vorher zurückgeht oder die App schließt (Entscheidung 82).
+  if (runde.fertig) merkeStation(ablage, speicher, aktivesKind(), alsStation(runde));
   if (r.richtig) {
     gesperrt = true; meldungText = { art: 'gut', text: t('app.richtig') };
     frage();
-    setTimeout(neueFrage, 900);
+    // Nur weiter, wenn das Kind in der Zwischenzeit nicht zurückgegangen ist oder eine andere Station begonnen hat.
+    setTimeout(() => { if (runde === dieseRunde) neueFrage(); }, 900);
   } else if (r.ergebnis === 'falsch') {
     gesperrt = true;
     if (klasse1()) vorlesen([r.gezielt, r.loesungText].filter(Boolean).join(' '));
@@ -414,12 +421,14 @@ function zeigeBeispiel(weiter = frage) {
 }
 
 function ergebnis() {
+  // Gespeichert ist die Station schon seit der zehnten Antwort (abgeben). Hat das nicht geklappt, etwa weil der
+  // Speicher des Geräts voll ist, steht es hier, und die Elternseite sagt, was zu tun ist (Entscheidung 82).
   const z = zaehle(runde), stufe = runde.stufe;
-  merkeStation(ablage, speicher, aktivesKind(), alsStation(runde));
   zeige(el('main', { class: 'ende' },
     el('h1', {}, t(`app.bewertung.${runde.bewertung}`)),
     el('div', { class: 'fortschritt gross' }, runde.ergebnisse.map((e) => el('span', { class: `schritt ${e}` }))),
     el('p', {}, t('app.ergebnis', z)),
+    speicher.ungespeichert ? el('p', { class: 'meldung schlecht' }, t('app.nicht_gespeichert')) : null,
     el('button', { class: 'gross', onclick: () => starte(stufe) }, t('app.nochmal')),
     el('button', { class: 'gross zweit', onclick: stufenwahl }, t('app.andere_stufe'))));
 }

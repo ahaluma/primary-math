@@ -77,7 +77,7 @@ Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 131 Kanten.
 Node.js 20 oder neuer, sonst nichts.
 
 ```sh
-npm test            # alle Tests
+npm test            # alle Tests, laufen auch bei jedem Pull Request (GitHub Actions)
 npm start           # Spiel lokal unter http://localhost:8080
 npm run wald        # Wurzeln, Wald und Front am Start
 npm run kinder      # Beispielkinder: Rückschritt, Vorgreifen, Klassenstand
