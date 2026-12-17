@@ -161,6 +161,7 @@ export const arten = {
     s(4, 'Längen und Gewichte: 2,05 m, 1,5 kg'),
   ] },
   brueche: { name: 'Brüche bei Größen', leitidee: 'groessen', stufen: [
+    s(3, 'Alltagsbrüche: Hälfte, Viertel, Dreiviertel von Mengen und Streifen'),
     s(4, 'Hälfte, Viertel, Dreiviertel von 1 h, 1 kg, 1 m'),
     s(4, 'Zehntel und Bruchteile vergleichen'),
   ] },
@@ -174,7 +175,7 @@ export const arten = {
     s(4, 'große Zahlenfolgen, Gleichheit von Termen'),
   ] },
   mauern: { name: 'Zahlenmauern und Rechendreiecke', leitidee: 'muster', stufen: [
-    s(2, 'drei Steine bis 20'),
+    s(1, 'drei Steine bis 20'),
     s(2, 'drei Steine bis 100'),
     s(2, 'Lücken unten und in der Mitte'),
     s(3, 'vier Steine bis 1000, forschen'),
@@ -267,7 +268,7 @@ export const kanten = [
   ['beziehungen', 1, 'platzhalter', 1], ['plusminus', 5, 'platzhalter', 2], ['beziehungen', 2, 'platzhalter', 2], ['teilen', 1, 'platzhalter', 3], ['einmaleins', 4, 'platzhalter', 3],
   ['plusminus', 3, 'einmaleins', 1], ['zahlen', 3, 'einmaleins', 1],
   ['einmaleins', 2, 'teilen', 1], ['einmaleins', 4, 'teilen', 2], ['grosseseins', 3, 'teilen', 3],
-  ['einmaleins', 4, 'grosseseins', 1], ['zahlen', 4, 'grosseseins', 1], ['halbschriftlich', 3, 'grosseseins', 2], ['zahlen', 5, 'grosseseins', 3],
+  ['einmaleins', 4, 'grosseseins', 1], ['zahlen', 4, 'grosseseins', 1], ['halbschriftlich', 3, 'grosseseins', 2], ['zahlen', 5, 'grosseseins', 3], ['teilen', 1, 'grosseseins', 1],
   ['einmaleins', 4, 'rechengesetze', 1], ['plusminus', 5, 'rechengesetze', 1], ['grosseseins', 1, 'rechengesetze', 2], ['grosseseins', 3, 'rechengesetze', 3],
   ['plusminus', 4, 'halbschriftlich', 1], ['plusminus', 6, 'halbschriftlich', 2], ['einmaleins', 4, 'halbschriftlich', 3], ['grosseseins', 1, 'halbschriftlich', 3], ['zahlen', 5, 'halbschriftlich', 4],
   ['zahlen', 4, 'runden', 1], ['plusminus', 6, 'runden', 2], ['zahlen', 5, 'runden', 3], ['grosseseins', 3, 'runden', 3],
@@ -283,12 +284,12 @@ export const kanten = [
   ['uhr', 1, 'zeitspannen', 1], ['plusminus', 2, 'zeitspannen', 1], ['uhr', 3, 'zeitspannen', 2], ['plusminus', 5, 'zeitspannen', 2], ['einmaleins', 4, 'zeitspannen', 3],
   ['zahlen', 3, 'laengen', 2], ['zahlen', 4, 'laengen', 3], ['grosseseins', 1, 'laengen', 3],
   ['zahlen', 4, 'massen', 2], ['grosseseins', 1, 'massen', 2], ['zahlen', 5, 'massen', 3],
-  ['massen', 2, 'hohlmasse', 1], ['brueche', 1, 'hohlmasse', 2],
+  ['grosseseins', 1, 'hohlmasse', 1], ['brueche', 2, 'hohlmasse', 2],
   ['geld', 4, 'komma', 1], ['laengen', 3, 'komma', 2], ['massen', 2, 'komma', 2],
-  ['teilen', 2, 'brueche', 1], ['massen', 2, 'brueche', 1],
+  ['teilen', 1, 'brueche', 1], ['teilen', 2, 'brueche', 2], ['massen', 2, 'brueche', 2],
   // Muster und Strukturen
   ['plusminus', 2, 'muster', 2], ['zahlen', 3, 'muster', 3], ['zahlen', 4, 'muster', 4], ['zahlen', 5, 'muster', 5],
-  ['plusminus', 3, 'mauern', 1], ['plusminus', 5, 'mauern', 2], ['platzhalter', 2, 'mauern', 3], ['plusminus', 6, 'mauern', 4],
+  ['plusminus', 2, 'mauern', 1], ['plusminus', 5, 'mauern', 2], ['platzhalter', 2, 'mauern', 3], ['plusminus', 6, 'mauern', 4],
   ['einmaleins', 2, 'zuordnungen', 2], ['einmaleins', 4, 'zuordnungen', 3], ['grosseseins', 3, 'zuordnungen', 4],
   // Raum und Form
   ['lage', 1, 'wuerfelbau', 1], ['zahlen', 1, 'wuerfelbau', 2], ['lage', 2, 'wuerfelbau', 3], ['lage', 3, 'wuerfelbau', 4],

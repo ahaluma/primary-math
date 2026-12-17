@@ -46,7 +46,7 @@ Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen ste
   Fehler zählen nach Ursache über alle Stufen und Arten, bis das Kind sie viermal in Folge an zwei Tagen vermeidet.
   Hält sich ein Fehler, kommen Kontrastpaare, „Fehler finden“ und die Stufe, auf der er am einfachsten zu üben ist.
 
-Der Hamburger Wald hat 41 Aufgabenarten, 143 Stufen und 131 Kanten.
+Der Hamburger Wald hat 41 Aufgabenarten, 144 Stufen und 133 Kanten.
 
 ## Aufbau
 
