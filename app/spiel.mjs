@@ -120,6 +120,22 @@ function bild(b, a, { antippen = false } = {}) {
       el('span', { class: 'zahl' }, katalog.zahl(b.a)), el('span', { class: 'zeichen' }, t(b.minus ? 'zeichen.minus' : 'zeichen.plus')),
       el('span', { class: 'zahl' }, katalog.zahl(b.b)), el('span', { class: 'zeichen' }, t('zeichen.gleich')),
       el('span', { class: 'zahl' }, katalog.zahl(b.c)));
+    // Zahlenstrahl (Entscheidung 100): ein Ausschnitt mit Teilstrichen. Beschriftete Striche sind lang, jeder halbe Weg
+    // dazwischen halb lang; ein Pfeil von oben zeigt auf den gesuchten Strich.
+    case 'zahlenstrahl': {
+      const breite = 320, x = (i) => 14 + (i / b.anzahl) * (breite - 28), L = Math.round((b.beschriftet[1] - b.start) / b.schritt);
+      const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', `0 0 ${breite} 76`); svg.setAttribute('class', 'strich zahlenstrahl');
+      const neu = (name, attr) => { const e = document.createElementNS(ns, name); Object.entries(attr).forEach(([p, v]) => e.setAttribute(p, v)); svg.append(e); return e; };
+      neu('line', { x1: x(0), y1: 40, x2: x(b.anzahl), y2: 40 });
+      for (let i = 0; i <= b.anzahl; i++) {
+        const lang = i % L === 0, halb = L % 2 === 0 && i % (L / 2) === 0;
+        neu('line', { x1: x(i), y1: lang ? 28 : halb ? 32 : 35, x2: x(i), y2: lang ? 52 : halb ? 48 : 45 });
+      }
+      for (const n of b.beschriftet) neu('text', { x: x((n - b.start) / b.schritt), y: 70, 'text-anchor': 'middle' }).textContent = katalog.zahl(n);
+      neu('path', { d: `M ${x(b.pfeil) - 7} 8 L ${x(b.pfeil) + 7} 8 L ${x(b.pfeil)} 24 Z`, class: 'pfeil' });
+      return svg;
+    }
     case 'rechenstrich': {
       // Strich mit Einerstrichen von start bis start + Schritte. Beschriftet sind nur die Zahlen in b.beschriftet,
       // die Zahlen der Aufgabe; pruefeDarstellung meldet eine Zahl der Lösung dort.

@@ -571,6 +571,17 @@ export const de = {
     'schriftlichGeteilt.fehler.null_vergessen': () => 'Passt die Zahl an einer Stelle nicht hinein, schreibst du dort eine 0.',
     'schriftlichGeteilt.fehler.rest_zu_gross': () => 'Der Rest ist zu groß. Die Zahl passt noch einmal hinein.',
 
+    // Zahlenstrahl (Entscheidung 100)
+    'zahlenstrahl.anweisung': () => 'Welche Zahl zeigt der Pfeil?',
+    'zahlenstrahl.weg.einer.1': () => 'Jeder Strich ist eins mehr. Zähle vom nächsten beschrifteten Strich aus.',
+    'zahlenstrahl.weg.einer.2': ({ label, m, weiter }) => `Von ${zahl(label)} aus ${m} ${m === 1 ? 'Strich' : 'Striche'} ${weiter ? 'weiter' : 'zurück'}: ${zahl(label)} ${weiter ? '+' : '−'} ${m} = ?`,
+    'zahlenstrahl.weg.einer.3': ({ label, m, weiter, l }) => `${zahl(label)} ${weiter ? '+' : '−'} ${m} = ${zahl(l)}`,
+    'zahlenstrahl.weg.schritt.1': () => 'Finde heraus, wie viel ein Schritt von Strich zu Strich ist.',
+    'zahlenstrahl.weg.schritt.2': ({ s, label, m, weiter, ms }) => `Ein Schritt ist ${zahl(s)}. Von ${zahl(label)} aus ${m} ${m === 1 ? 'Schritt' : 'Schritte'}${weiter ? '' : ' zurück'}: ${zahl(label)} ${weiter ? '+' : '−'} ${zahl(ms)} = ?`,
+    'zahlenstrahl.weg.schritt.3': ({ label, weiter, ms, l }) => `${zahl(label)} ${weiter ? '+' : '−'} ${zahl(ms)} = ${zahl(l)}`,
+    'zahlenstrahl.fehler.strich_als_eins': () => 'Ein Strich ist hier nicht eins. Schau, wie viel ein Schritt ist.',
+    'zahlenstrahl.fehler.um_eins': () => 'Fast: Zähle die Striche noch einmal genau.',
+
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',
     'app.waehle_stufe': () => 'Wähle eine Stufe.',

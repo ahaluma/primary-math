@@ -201,8 +201,8 @@ export const DARSTELLUNG = {
   fragewoerter: ['Welche'],
   maxZeilenTeile: 7,      // Rechenzeile passt hochkant in eine Zeile
   maxHilfe: 90,           // Zeichen je Hilfe und je gezieltem Satz: ein bis zwei kurze Sätze
-  bilder: { zehnerfeld: 10, zwanzigerfeld: 20, hunderterfeld: 100, rechenstrich: 100, sprungstrich: 100000, stellenwerttafel: 1000000, stellenmaterial: 999, zahlkarten: 1000000, plaettchen: 20, rechenkarte: 1000000, punktefeld: 100, schriftlich: 1000000 },
-  // schriftlich: Zahlen untereinander (Entscheidung 98). Geplant (Leitfaden Abschnitt 5): zahlenstrahl, uhr, muenzen. Ein neuer Typ braucht seine Grenze
+  bilder: { zehnerfeld: 10, zwanzigerfeld: 20, hunderterfeld: 100, rechenstrich: 100, sprungstrich: 100000, stellenwerttafel: 1000000, stellenmaterial: 999, zahlkarten: 1000000, plaettchen: 20, rechenkarte: 1000000, punktefeld: 100, schriftlich: 1000000, zahlenstrahl: 1000000 },
+  // schriftlich: Zahlen untereinander (Entscheidung 98), zahlenstrahl (Entscheidung 100). Geplant: uhr, muenzen. Ein neuer Typ braucht seine Grenze
   // hier, seine größte Zahl in groessteZahl und seine Zeichnung in app/spiel.mjs.
 };
 
@@ -223,6 +223,7 @@ export function groessteZahl(b) {
     case 'stellenwerttafel': return Math.max(10 ** b.stellen.length - 1, ...(b.zahlen ?? []));   // so viel passt hinein
     case 'zahlkarten': return Math.max(...b.zahlen);
     case 'schriftlich': return Math.max(...b.zahlen);   // untereinander wie im Heft (Entscheidung 98)
+    case 'zahlenstrahl': return b.start + b.anzahl * b.schritt;   // Ausschnitt mit Teilstrichen (Entscheidung 100)
     case 'rechenkarte': return Math.max(b.a, b.b, b.c);
     case 'punktefeld': return b.reihen * b.spalten;   // Mal und Geteilt: Reihen zu je gleich vielen Punkten (Entscheidung 76)   // die bekannte Aufgabe (Tausch-, Umkehr-, Nachbaraufgaben)
     default: return undefined;

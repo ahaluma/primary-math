@@ -176,3 +176,19 @@ test('Schriftlich Mal und Geteilt: Schritte, Übertrag, Verschieben, Null im Erg
   assert(sget.istRichtig(rest, ['213', '1']) && !sget.istRichtig(rest, ['212', '5']));
   assert.equal(weg(sget, rest).at(2), '853 : 4 = 213 R 1');
 });
+
+// Zahlenstrahl (Entscheidung 100)
+import { zahlenstrahlModul as zs, aufgaben as zsAufgaben } from '../src/knoten/zahlenstrahl.mjs';
+
+test('Zahlenstrahl: Pfeil nie auf einem beschrifteten Strich, Schritt erkennen, Zahlenraum je Stufe', () => {
+  assert(SPIELBAR.includes('zahlenstrahl'));
+  for (let st = 1; st <= 5; st++) for (const v of zs.stufen[st - 1].varianten) for (const a of zsAufgaben(st, v)) {
+    const b = zs.darstellung(a).bild;
+    assert(!b.beschriftet.includes(a.loesung), `${zs.text(a)}: Lösung steht nicht am Strich`);
+    assert(b.start + b.anzahl * b.schritt <= zs.stufen[st - 1].max, zs.text(a));
+  }
+  const x = { art: 'zahlenstrahl', stufe: 3, variante: 'zehner', start: 300, schritt: 10, anzahl: 20, L: 10, i: 6, loesung: 360 };
+  assert.deepEqual(zs.rechenweg(x).map((m) => sage(m)).slice(1), ['Ein Schritt ist 10. Von 400 aus 4 Schritte zurück: 400 − 40 = ?', '400 − 40 = 360']);
+  assert.deepEqual(Object.fromEntries(zs.fehler(x).map((y) => [y.art, y.wert])), { strich_als_eins: 396, um_eins: 350 });
+  assert.equal(ursacheVon('zahlenstrahl', 'zehner', 'um_eins'), 'um_eins');
+});
