@@ -101,6 +101,7 @@ gezeichnet. Ein neuer Typ braucht alle drei.
 | `sprungstrich` | Ergänzen und Rechnen in Schritten ab 100 | Rechenstrich ohne Einteilung, ein Bogen je Schritt, nicht maßstabsgetreu. Beschriftet nur die Zahlen der Aufgabe, die Bögen tragen keine Zahl (Entscheidung 70). Schritte unter 0 (Minus) gehen von rechts nach links (Entscheidung 71). Jeder Schritt springt in seine eigene Richtung: 47 + 20 − 1 erst nach rechts, dann 1 zurück (Entscheidung 73). Jeder Bogen hat eine Pfeilspitze, ein Schritt zurück springt unter dem Strich, ein Schritt von 1 ist schmal und flach (Entscheidung 74) |
 | `zahlkarten` | Ordnen | Karten mit den Zahlen |
 | `rechenkarte` | Tausch-, Umkehr-, Nachbaraufgaben: die bekannte Aufgabe | eine Karte wie in der Einspluseins-Tafel, mit Ergebnis: 8 + 5 = 13. Steht in der Frage über der Rechenzeile (Entscheidung 73) |
+| `schriftlich` | Schriftlich addieren und subtrahieren | die Zahlen untereinander, Stelle unter Stelle mit den Kürzeln darüber, das Rechenzeichen vor der letzten Zahl, darunter der Strich (Entscheidung 98) |
 | `punktefeld` | Mal und Geteilt, zuerst als Hilfebild für Gleichungen mit Platzhaltern (Stufen 3 und 4); die Doppelreihe beim Verdoppeln und Halbieren bis 20 (2 Reihen zu 7, Entscheidung 77) | `reihen` Reihen zu je `spalten` Punkten, nach 5 Spalten und 5 Reihen eine Lücke (Kraft der Fünf), bis 100. Zeigt die Mal-Aufgabe, mit der man rechnet (Entscheidung 76) |
 | geplant: `zahlenstrahl`, `uhr`, `muenzen` | Zahlenstrahl, Zeit, Geld | wie im Übungsheft |
 
@@ -214,11 +215,13 @@ Werten, der Katalog schreibt sie. Gespeichert werden nie Texte. Einzelheiten in 
   Umkehr-, Nachbaraufgaben** (Entscheidung 73), **Gleichungen mit Platzhaltern** (Entscheidungen 75 und 76), **Verdoppeln
   und Halbieren** (Entscheidung 77), **Kleines Einmaleins** und **Geteilt und Rest** (Entscheidung 90), **Zehner- und großes
   Einmaleins** (Entscheidung 92) und **Halbschriftlich rechnen** (Entscheidung 93) **Rechengesetze** (Entscheidung 95) und **Runden und
-  Überschlagen** (Entscheidung 96) und **Gerade, ungerade, Teiler** (Entscheidung 97) sind nach
+  Überschlagen** (Entscheidung 96) **Gerade, ungerade, Teiler** (Entscheidung 97) und
+  **Schriftlich addieren und subtrahieren** (Entscheidung 98) sowie **Schriftlich multiplizieren und dividieren**
+  (Entscheidung 99) sind nach
   diesem Leitfaden neu gebaut, Plus und Minus nach dem
   Entfernen des frühen Entwurfs (Entscheidung 59).
 - Im Spiel wählbar sind die Knoten in `src/module.mjs`: Zahlen darstellen und ordnen, Zerlegen und Ergänzen, Plus
   und Minus im Kopf, Tausch-, Umkehr-, Nachbaraufgaben, Gleichungen mit Platzhaltern, Verdoppeln und Halbieren, Kleines Einmaleins, Geteilt und Rest, Zehner- und großes
-  Einmaleins, Halbschriftlich rechnen, Rechengesetze und geschickt rechnen, Runden und Überschlagen sowie Gerade, ungerade, Teiler.
+  Einmaleins, Halbschriftlich rechnen, Rechengesetze und geschickt rechnen, Runden und Überschlagen, Gerade, ungerade, Teiler sowie Schriftlich addieren, subtrahieren, multiplizieren und dividieren.
   Ein fertiger Knoten kommt dort hinein und seine Datei in die Liste in `sw.js`, dann steht er in der Stufenwahl
   und hat auf der Karte den Knopf „Spielen“.

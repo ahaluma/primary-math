@@ -1,4 +1,4 @@
-// Zeigt den Knoten „Zehner- und großes Einmaleins“: je Stufe das Beispiel jeder Variante, einen Stapel mit
+// Zeigt den Knoten „Gerade, ungerade, Teiler“: je Stufe das Beispiel jeder Variante, einen Stapel mit
 // 10 Fragen und für eine Frage die Hilfen. Aufruf: npm run teilbarkeit [Startwert]
 import { teilbarkeitModul as m, TEILBARKEIT as STUFEN } from '../src/knoten/teilbarkeit.mjs';
 import { zufall, station, hilfe, beispiel } from '../src/stationen.mjs';

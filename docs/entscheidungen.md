@@ -819,6 +819,33 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
       `um_eins`), beim Quadrat verdoppelt (6 → 12), eine Ziffer der Quersumme vergessen, 1 oder die Zahl selbst
       nicht als Teiler gezählt.
 
+98. **Schriftlich addieren und subtrahieren sind der vierzehnte und fünfzehnte Knoten** (17. Dezember 2026).
+    → [modell.md](modell.md)
+    - Neuer Bildtyp `schriftlich`: die Zahlen untereinander, Stelle unter Stelle mit den Kürzeln darüber, das
+      Rechenzeichen vor der letzten Zahl, darunter ein Strich. Das Kind tippt das ganze Ergebnis ins Feld der
+      Rechenzeile; Ziffer für Ziffer unter dem Strich zu schreiben, wäre eine eigene Eingabe.
+    - Plus: S1 (K3) ohne Übertrag, S2 (K3) mit Übertrag, S3 (K4) drei Zahlen bis zur Million. Bei drei Zahlen ist die
+      Rechenzeile nur „= ☐“, die Zahlen stehen im Bild.
+    - Minus mit **Abziehen und Entbündeln**: S1 (K3) ohne, S2 (K3) mit Entbündeln, S3 (K4) über Nullen bis zur Million
+      (4003 − 1251). Ob Hamburger Schulen eher das Ergänzungsverfahren lehren, sollte eine Lehrkraft bestätigen; die
+      Hilfen sind dann leicht umzuschreiben. Die Probe aus dem Text von S3 bleibt offen.
+    - Hilfe 1 das Verfahren, Hilfe 2 die Einer ganz und die Zehner bis zum Gleichheitszeichen, die Lösung die Aufgabe
+      mit Ergebnis. Beispiel bei jeder Stufe: Das Verfahren ist neu.
+    - Denkfehler: Übertrag vergessen (Ursache `uebertrag`), an jeder Stelle die kleinere von der größeren Ziffer
+      (`kleiner_von_groesser`), nach dem Entbündeln die nächste Stelle nicht verringert (nur hier).
+
+99. **Schriftlich multiplizieren und dividieren sind der sechzehnte und siebzehnte Knoten** (17. Dezember 2026).
+    → [modell.md](modell.md)
+    - Die Aufgabe steht in einer Zeile wie im Heft (347 · 6 = ☐, 852 : 4 = ☐), ohne Bild: Beim Mal und Geteilt
+      schreibt man nicht untereinander.
+    - Mal S1 (K4): drei- oder vierstellig mal einstellig, mit mindestens zwei Überträgen. S2 (K4): dreistellig mal
+      zweistellig (21 bis 99), erst mal die Zehner, dann mal die Einer, dann zusammen.
+    - Geteilt S1 (K4): drei- oder vierstellig durch 3 bis 9 ohne Rest, mit mindestens einem Rest unterwegs. S2 (K4):
+      mit Rest, zwei Felder wie bei Geteilt und Rest. Die Probe mit Mal aus dem Text von S2 bleibt offen.
+    - Hilfe 2 rechnet den ersten Schritt und fragt nach dem zweiten. Beispiel bei jeder Stufe: Das Verfahren ist neu.
+    - Denkfehler: Übertrag vergessen (347 · 6 → 1842, Ursache `uebertrag`), Zehnerprodukt nicht verschoben
+      (347 · 26 → 2776), Null im Ergebnis vergessen (824 : 4 → 26, Ursache `null_platzhalter`), Rest zu groß.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

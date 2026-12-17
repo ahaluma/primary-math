@@ -91,6 +91,21 @@ export const ZUORDNUNG = {
   teilbarkeit: {
     '*': { um_eins: 'um_eins' },
   },
+  // Schriftlich (Entscheidung 98): Übertrag vergessen und kleinere von größerer Ziffer sind dieselben Fehler wie im
+  // Kopf und beim halbschriftlichen Rechnen. Nicht verringert nach dem Entbündeln gibt es nur hier.
+  schriftlichPlus: {
+    '*': { ohne_uebertrag: 'uebertrag' },
+  },
+  schriftlichMinus: {
+    '*': { kleiner_von_groesser: 'kleiner_von_groesser' },
+  },
+  // Schriftlich multiplizieren und dividieren (Entscheidung 99): Übertrag und vergessene Null wie überall.
+  schriftlichMal: {
+    '*': { ohne_uebertrag: 'uebertrag' },
+  },
+  schriftlichGeteilt: {
+    '*': { null_vergessen: 'null_platzhalter' },
+  },
 };
 
 // Die Ursache eines erkannten Denkfehlers. Ohne Eintrag ist es 'art.fehler', eine Ursache nur für diese Art.

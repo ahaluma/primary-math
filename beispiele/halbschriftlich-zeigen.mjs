@@ -1,4 +1,4 @@
-// Zeigt den Knoten „Zehner- und großes Einmaleins“: je Stufe das Beispiel jeder Variante, einen Stapel mit
+// Zeigt den Knoten „Halbschriftlich rechnen“: je Stufe das Beispiel jeder Variante, einen Stapel mit
 // 10 Fragen und für eine Frage die Hilfen. Aufruf: npm run halbschriftlich [Startwert]
 import { halbschriftlichModul as m, HALBSCHRIFTLICH as STUFEN } from '../src/knoten/halbschriftlich.mjs';
 import { zufall, station, hilfe, beispiel } from '../src/stationen.mjs';

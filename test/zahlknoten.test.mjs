@@ -126,3 +126,53 @@ test('Teilbarkeit: gerade, ungerade, Zweierschritte, Quadratzahlen, Vielfache, Q
   // Klasse 1 bleibt bis 20
   for (const v of ['gerade', 'ungerade', 'zweier']) assert(tbAufgaben(1, v).every((x) => x.loesung <= 20), v);
 });
+
+// Schriftlich addieren und subtrahieren (Entscheidung 98)
+import { schriftlichPlusModul as sp, schriftlichMinusModul as sm, spalten } from '../src/knoten/schriftlich.mjs';
+
+test('Schriftlich: Spalten von rechts, Übertrag, Entbündeln, über Nullen', () => {
+  assert(SPIELBAR.includes('schriftlichPlus') && SPIELBAR.includes('schriftlichMinus'));
+  assert.deepEqual(spalten([347, 285], false).map((s) => [s.schreibe, s.neu]), [[2, 1], [3, 1], [6, 0]]);
+  assert.deepEqual(spalten([632, 285], true).map((s) => [s.schreibe, s.entbuendelt]), [[7, true], [4, true], [3, false]]);
+  assert.deepEqual(spalten([4003, 1257], true).map((s) => s.schreibe), [6, 4, 7, 2], '4003 − 1257 = 2746');
+  const auf = (m, stufe, variante, zahlen) => ({ art: m.art, stufe, variante, zahlen,
+    loesung: m === sm ? zahlen[0] - zahlen[1] : zahlen.reduce((s, z) => s + z, 0) });
+  const weg = (x, m) => m.rechenweg(x).map((y) => sage(y));
+  assert.equal(weg(auf(sp, 2, 'mit', [347, 285]), sp).at(1), 'Einer: 7 + 5 = 12. Schreibe 2, merke 1. Zehner: 4 + 8 + 1 = ?');
+  assert.equal(weg(auf(sm, 2, 'mit', [632, 285]), sm).at(1), 'Einer: 1 Zehner entbündeln, 12 − 5 = 7. Zehner: 1 Hunderter entbündeln, 12 − 8 = ?');
+  const f = (x, m) => Object.fromEntries(m.fehler(x).map((y) => [y.art, y.wert]));
+  assert.deepEqual(f(auf(sp, 2, 'mit', [347, 285]), sp), { ohne_uebertrag: 522 });
+  assert.deepEqual(f(auf(sm, 2, 'mit', [632, 285]), sm), { kleiner_von_groesser: 453, nicht_verringert: 457 });
+  assert.equal(ursacheVon('schriftlichPlus', 'mit', 'ohne_uebertrag'), 'uebertrag');
+  // Jede Stufe zeigt ihr Verfahren: ohne Übertrag wirklich ohne, mit wirklich mit, über Nullen wirklich über eine Null
+  for (let seed = 1; seed <= 20; seed++) {
+    for (const a of station(sp, zufall(seed), 1)) assert(spalten(a.zahlen, false).every((s) => s.neu === 0), sp.text(a));
+    for (const a of station(sp, zufall(seed), 2)) assert(spalten(a.zahlen, false).some((s) => s.neu > 0), sp.text(a));
+    for (const a of station(sm, zufall(seed), 2)) assert(spalten(a.zahlen, true).some((s) => s.entbuendelt), sm.text(a));
+    for (const a of station(sm, zufall(seed), 3)) assert(String(a.zahlen[0]).slice(1).includes('0'), sm.text(a));
+  }
+});
+
+// Schriftlich multiplizieren und dividieren (Entscheidung 99)
+import { schriftlichMalModul as smal, schriftlichGeteiltModul as sget, malSchritte, teilSchritte } from '../src/knoten/schriftlichmal.mjs';
+
+test('Schriftlich Mal und Geteilt: Schritte, Übertrag, Verschieben, Null im Ergebnis, Rest', () => {
+  assert(SPIELBAR.includes('schriftlichMal') && SPIELBAR.includes('schriftlichGeteilt'));
+  assert.deepEqual(malSchritte(347, 6).map((s) => [s.schreibe, s.neu]), [[2, 4], [8, 2], [0, 2]], '347 · 6 = 2082');
+  assert.deepEqual(teilSchritte(852, 4).map((s) => [s.teil, s.q, s.rest]), [[8, 2, 0], [5, 1, 1], [12, 3, 0]]);
+  assert.deepEqual(teilSchritte(824, 4).map((s) => s.q), [2, 0, 6], 'die Null im Ergebnis');
+  assert.deepEqual(teilSchritte(1188, 7).map((s) => s.q), [1, 6, 9]);
+  const mal = (variante, a, b) => ({ art: 'schriftlichMal', stufe: variante === 'einstellig' ? 1 : 2, variante, a, b, loesung: a * b });
+  const weg = (m, x) => m.rechenweg(x).map((y) => sage(y));
+  assert.equal(weg(smal, mal('einstellig', 347, 6)).at(1), '6 · 7 = 42. Schreibe 2, merke 4. 6 · 4 + 4 = ?');
+  assert.equal(weg(smal, mal('zweistellig', 347, 26)).at(2), '347 · 26 = 6940 + 2082 = 9022');
+  const f = (m, x) => Object.fromEntries(m.fehler(x).map((y) => [y.art, y.wert]));
+  assert.deepEqual(f(smal, mal('einstellig', 347, 6)), { ohne_uebertrag: 1842 });
+  assert.deepEqual(f(smal, mal('zweistellig', 347, 26)), { nicht_verschoben: 2776 });
+  const get = { art: 'schriftlichGeteilt', stufe: 1, variante: 'ohne_rest', n: 824, d: 4, loesung: 206 };
+  assert.deepEqual(f(sget, get), { null_vergessen: 26 });
+  assert.equal(ursacheVon('schriftlichGeteilt', 'ohne_rest', 'null_vergessen'), 'null_platzhalter');
+  const rest = { art: 'schriftlichGeteilt', stufe: 2, variante: 'mit_rest', n: 853, d: 4, loesung: [213, 1] };
+  assert(sget.istRichtig(rest, ['213', '1']) && !sget.istRichtig(rest, ['212', '5']));
+  assert.equal(weg(sget, rest).at(2), '853 : 4 = 213 R 1');
+});

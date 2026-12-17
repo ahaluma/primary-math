@@ -542,6 +542,35 @@ export const de = {
     'teilbarkeit.fehler.ziffer_vergessen': () => 'Eine Ziffer fehlt. Zähle alle Ziffern zusammen.',
     'teilbarkeit.fehler.randteiler_vergessen': () => 'Denk auch an die 1 und an die Zahl selbst.',
 
+    // Schriftlich addieren und subtrahieren (Entscheidung 98)
+    'schriftlich.anweisung': () => 'Rechne schriftlich.',
+    'schriftlichPlus.weg.1': ({ mit }) => (mit ? 'Rechne Stelle für Stelle von rechts. Ab 10 schreibst du die Einer, den Rest merkst du.'
+      : 'Rechne Stelle für Stelle von rechts: erst die Einer, dann die Zehner, dann die Hunderter.'),
+    'schriftlichPlus.weg.2': ({ e, z }) => `Einer: ${e.ziffern.join(' + ')} = ${e.summe}.${e.neu ? ` Schreibe ${e.schreibe}, merke ${e.neu}.` : ''} Zehner: ${[...z.ziffern, ...(z.merke ? [z.merke] : [])].join(' + ')} = ?`,
+    'schriftlichPlus.weg.3': ({ zahlen, l }) => `${zahlen.map(zahl).join(' + ')} = ${zahl(l)}`,
+    'schriftlichPlus.fehler.ohne_uebertrag': () => 'Du hast den Übertrag vergessen. Schreib die gemerkte Zahl klein über die nächste Stelle.',
+    'schriftlichMinus.weg.1': ({ mit }) => (mit ? 'Rechne Stelle für Stelle von rechts. Ist oben zu wenig, entbündle von der nächsten Stelle.'
+      : 'Rechne Stelle für Stelle von rechts: oben minus unten.'),
+    'schriftlichMinus.weg.2': ({ e, z }) => `Einer: ${e.entbuendelt ? `1 Zehner entbündeln, ${e.oben + 10}` : e.oben} − ${e.unten} = ${e.schreibe}. Zehner: ${z.entbuendelt ? `1 Hunderter entbündeln, ${z.oben + 10}` : z.oben} − ${z.unten} = ?`,
+    'schriftlichMinus.weg.3': ({ zahlen, l }) => `${zahl(zahlen[0])} − ${zahl(zahlen[1])} = ${zahl(l)}`,
+    'schriftlichMinus.fehler.kleiner_von_groesser': () => 'Rechne immer oben minus unten. Ist oben zu wenig, entbündle.',
+    'schriftlichMinus.fehler.nicht_verringert': () => 'Nach dem Entbündeln hat die nächste Stelle oben eins weniger.',
+
+    // Schriftlich multiplizieren und dividieren (Entscheidung 99)
+    'schriftlichMal.weg.einstellig.1': () => 'Rechne von rechts jede Ziffer mal. Ab 10 schreibst du die Einer, den Rest merkst du.',
+    'schriftlichMal.weg.einstellig.2': ({ b, e, z }) => `${zahl(b)} · ${e.ziffer} = ${e.p}.${e.neu ? ` Schreibe ${e.schreibe}, merke ${e.neu}.` : ''} ${zahl(b)} · ${z.ziffer}${z.merke ? ` + ${z.merke}` : ''} = ?`,
+    'schriftlichMal.weg.einstellig.3': ({ a, b, l }) => `${zahl(a)} · ${zahl(b)} = ${zahl(l)}`,
+    'schriftlichMal.weg.zweistellig.1': () => 'Rechne erst mal die Zehner, dann mal die Einer. Zähle beide Ergebnisse zusammen.',
+    'schriftlichMal.weg.zweistellig.2': ({ a, zz, ee, pz, pe }) => `${zahl(a)} · ${zahl(zz)} = ${zahl(pz)}. ${zahl(a)} · ${zahl(ee)} = ${zahl(pe)}. ${zahl(pz)} + ${zahl(pe)} = ?`,
+    'schriftlichMal.weg.zweistellig.3': ({ a, b, pz, pe, l }) => `${zahl(a)} · ${zahl(b)} = ${zahl(pz)} + ${zahl(pe)} = ${zahl(l)}`,
+    'schriftlichMal.fehler.ohne_uebertrag': () => 'Du hast den Übertrag vergessen. Zähle die gemerkte Zahl zum nächsten Produkt.',
+    'schriftlichMal.fehler.nicht_verschoben': () => 'Mal die Zehner heißt mal 20, 30 …: Das Ergebnis rückt eine Stelle nach links.',
+    'schriftlichGeteilt.weg.1': () => 'Teile von links Stelle für Stelle. Was übrig bleibt, nimmst du zur nächsten Ziffer mit.',
+    'schriftlichGeteilt.weg.2': ({ d, s }) => `${zahl(s[0].teil)} : ${zahl(d)} = ${s[0].q}${s[0].rest ? `, Rest ${s[0].rest}` : ''}. Weiter: ${zahl(s[1].teil)} : ${zahl(d)} = ?`,
+    'schriftlichGeteilt.weg.3': ({ n, d, q, r, mitRest }) => `${zahl(n)} : ${zahl(d)} = ${zahl(q)}${mitRest ? ` R ${zahl(r)}` : ''}`,
+    'schriftlichGeteilt.fehler.null_vergessen': () => 'Passt die Zahl an einer Stelle nicht hinein, schreibst du dort eine 0.',
+    'schriftlichGeteilt.fehler.rest_zu_gross': () => 'Der Rest ist zu groß. Die Zahl passt noch einmal hinein.',
+
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',
     'app.waehle_stufe': () => 'Wähle eine Stufe.',

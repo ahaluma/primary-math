@@ -88,6 +88,8 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
 .tafel { border-collapse: collapse; background: #fff; font-size: 1.5rem; font-weight: 700; }
 .tafel th, .tafel td { border: 2px solid var(--rand); min-width: 48px; height: 48px; text-align: center; }
 .tafel th { background: #e8efe9; color: var(--gruen); font-size: 1.1rem; }
+.tafel.schriftlich td.op { border: none; color: var(--text); min-width: 28px; }
+.tafel.schriftlich tr:last-child td:not(.op) { border-bottom: 4px solid var(--text); }
 .karten { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .rechenkarte { align-self: center; display: flex; gap: 8px; align-items: baseline; padding: 10px 18px; background: #fffbe6; border: 2px solid var(--rand); border-radius: 10px; font-size: 1.6rem; font-weight: 700; box-shadow: 0 2px 0 var(--rand); }
 .karte { padding: 12px 16px; background: #fff; border: 2px solid var(--rand); border-radius: 10px; font-size: 1.6rem; font-weight: 700; box-shadow: 0 2px 0 var(--rand); }
