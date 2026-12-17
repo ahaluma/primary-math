@@ -34,6 +34,10 @@ export const URSACHEN = {
     wurzel: { art: 'beziehungen', stufe: 1 } },
   ausgleich_richtung: { text: 'Bei einer Nachbar- oder Hilfsaufgabe in die falsche Richtung ausgeglichen (15 − 9: 5 − 1 statt 5 + 1)',
     wurzel: { art: 'beziehungen', stufe: 1 } },
+  // Größen (Entscheidung 103): mit der falschen Umrechnungszahl gerechnet. Kommt bei Längen, Gewichten, Hohlmaßen,
+  // Zeit und Kommazahlen vor, am einfachsten zu üben bei Meter und Zentimeter.
+  umrechnung: { text: 'Mit der falschen Umrechnungszahl gerechnet (1 h = 100 min, 1,25 kg = 125 g)',
+    wurzel: { art: 'laengen', stufe: 2 } },
 };
 
 // Welcher erkannte Denkfehler zu welcher Ursache gehört, je Art und Variante. '*' gilt für alle Varianten der Art.
@@ -110,6 +114,12 @@ export const ZUORDNUNG = {
   zahlenstrahl: {
     '*': { um_eins: 'um_eins' },
   },
+  // Größen (Entscheidung 103): falsche Umrechnungszahl, auch die Stellen nach dem Komma nicht beachtet.
+  laengen: { '*': { falscher_faktor: 'umrechnung' } },
+  massen: { '*': { falscher_faktor: 'umrechnung' } },
+  hohlmasse: { '*': { falscher_faktor: 'umrechnung' } },
+  zeitspannen: { '*': { als_hundert: 'umrechnung', falscher_faktor: 'umrechnung' } },
+  komma: { '*': { nur_ziffern: 'umrechnung' } },
 };
 
 // Die Ursache eines erkannten Denkfehlers. Ohne Eintrag ist es 'art.fehler', eine Ursache nur für diese Art.

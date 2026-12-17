@@ -106,6 +106,7 @@ gezeichnet. Ein neuer Typ braucht alle drei.
 | `zahlenstrahl` | Zahlenstrahl | ein Ausschnitt mit Teilstrichen, einige beschriftet, ein Pfeil von oben auf den gesuchten Strich (Entscheidung 100) |
 | `mauer` | Zahlenmauern | Steine Reihe über Reihe, die Lücke mit Fragezeichen, versteckte Steine leer (Entscheidung 101) |
 | `paeckchen` | Muster und Folgen: strukturierte Päckchen | die ersten Aufgaben ausgerechnet untereinander, die nächste in der Rechenzeile (Entscheidung 102) |
+| `waage` | Gewichte: Balkenwaage | zwei Schalen mit Gewichten, das gesuchte mit Fragezeichen (Entscheidung 103) |
 | geplant: `uhr`, `muenzen` | Zeit, Geld | wie im Übungsheft |
 
 Regeln:
@@ -221,11 +222,11 @@ Werten, der Katalog schreibt sie. Gespeichert werden nie Texte. Einzelheiten in 
   Überschlagen** (Entscheidung 96) **Gerade, ungerade, Teiler** (Entscheidung 97) und
   **Schriftlich addieren und subtrahieren** (Entscheidung 98) , **Schriftlich multiplizieren und dividieren**
   (Entscheidung 99) **Zahlenstrahl** (Entscheidung 100) , **Zahlenmauern**
-  (Entscheidung 101) und **Muster und Folgen** (Entscheidung 102) sind nach
+  (Entscheidung 101), **Muster und Folgen** (Entscheidung 102) und die sechs **Größen** (Entscheidung 103) sind nach
   diesem Leitfaden neu gebaut, Plus und Minus nach dem
   Entfernen des frühen Entwurfs (Entscheidung 59).
 - Im Spiel wählbar sind die Knoten in `src/module.mjs`: Zahlen darstellen und ordnen, Zerlegen und Ergänzen, Plus
   und Minus im Kopf, Tausch-, Umkehr-, Nachbaraufgaben, Gleichungen mit Platzhaltern, Verdoppeln und Halbieren, Kleines Einmaleins, Geteilt und Rest, Zehner- und großes
-  Einmaleins, Halbschriftlich rechnen, Rechengesetze und geschickt rechnen, Runden und Überschlagen, Gerade, ungerade, Teiler sowie Schriftlich addieren, subtrahieren, multiplizieren und dividieren, der Zahlenstrahl, die Zahlenmauern sowie Muster und Folgen.
+  Einmaleins, Halbschriftlich rechnen, Rechengesetze und geschickt rechnen, Runden und Überschlagen, Gerade, ungerade, Teiler sowie Schriftlich addieren, subtrahieren, multiplizieren und dividieren, der Zahlenstrahl, die Zahlenmauern, Muster und Folgen sowie Längen, Gewichte, Hohlmaße, Größen mit Komma, Zeitspannen und Brüche bei Größen.
   Ein fertiger Knoten kommt dort hinein und seine Datei in die Liste in `sw.js`, dann steht er in der Stufenwahl
   und hat auf der Karte den Knopf „Spielen“.

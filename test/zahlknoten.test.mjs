@@ -232,3 +232,57 @@ test('Muster und Folgen: Wiederholung, Päckchen, gleiche, abwechselnde, wachsen
   for (let seed = 1; seed <= 20; seed++) for (let st = 1; st <= 5; st++) for (const a of station(mu, zufall(seed), st))
     assert(a.loesung >= 0 && a.loesung <= mu.stufen[st - 1].max, mu.text(a));
 });
+
+// Größen (Entscheidung 103): sechs Knoten mit einer gemeinsamen Maschine
+import { laengenModul as lae, massenModul as mas, hohlmasseModul as hm, kommaModul as ko, zeitspannenModul as zsp, bruecheModul as br } from '../src/knoten/groessen.mjs';
+
+test('Größen: umrechnen, Komma, Dauer über Mitternacht, Bruchteile, Balkenwaage', () => {
+  for (const art of ['laengen', 'massen', 'hohlmasse', 'komma', 'zeitspannen', 'brueche']) assert(SPIELBAR.includes(art), art);
+  const zeile = (m, a) => m.darstellung(a).zeile.map((t) => (t.feld ? '☐' : t.zahl !== undefined ? String(t.zahl) : sage(t.zeichen))).join(' ');
+  const weg = (m, a) => m.rechenweg(a).map((x) => (x ? sage(x) : null));
+  const f = (m, a) => Object.fromEntries(m.fehler(a).map((y) => [y.art, y.wert]));
+  // Ein Beispiel gibt es nur, wo es etwas zeigt: Rechnen mit gleichen Einheiten (Klasse 1) hat keins
+  assert.equal(lae.einfachste(1, 'plus'), null);
+  const gem = lae.einfachste(2, 'gemischt');
+  assert.equal(zeile(lae, gem), '1 m 5 cm = ☐ cm');
+  assert.deepEqual(weg(lae, gem), ['1 m = 100 cm. Rechne um und zähle dazu.', '100 + 5 = ?', '1 m = 100 cm. 100 + 5 = 105']);
+  assert.deepEqual(f(lae, gem), { rest_vergessen: 100, falscher_faktor: 15 });
+  // Klasse 1 rechnet nur mit Metern bis 20, ohne Hilfe 2
+  for (let seed = 1; seed <= 10; seed++) for (const a of station(lae, zufall(seed), 1)) {
+    assert(a.loesung <= 20 && a.form === 'rechnen', lae.text(a));
+    assert.equal(lae.rechenweg(a)[1], null);
+  }
+  // Komma: 1,25 kg = 1250 g; wer nur die Ziffern abschreibt, kommt auf 125
+  const kg = ko.aufgabe(zufall(1), 1250, 2, 'kilogramm');
+  assert.equal(zeile(ko, kg), '1.25 kg = ☐ g');
+  assert.deepEqual(f(ko, kg), { nur_ziffern: 125 });
+  assert.equal(ursacheVon('komma', 'kilogramm', 'nur_ziffern'), 'umrechnung');
+  const ct = ko.aufgabe(zufall(1), [3, 45], 1, 'in_euro');
+  assert.equal(zeile(ko, ct), '345 ct = ☐ , ☐ €');
+  assert(ko.istRichtig(ct, ['3', '45']) && !ko.istRichtig(ct, ['34', '5']));
+  assert.equal(weg(ko, ct)[2], '345 ct = 3 € 45 ct, also 3,45');
+  // Zeit: 90 min = 1 h 30 min, nicht 0 h 90 min; über Mitternacht in zwei Teilen
+  const z = zsp.aufgabe(zufall(1), [1, 30], 2, 'zerlegen');
+  assert.equal(zeile(zsp, z), '90 min = ☐ h ☐ min');
+  assert.equal(zsp.fehler(z)[0].art, 'als_hundert');
+  assert.equal(zsp.fehler(z)[0].trifft(['0', '90']), true);
+  const nacht = zsp.einfachste(3, 'mitternacht');
+  assert.equal(zeile(zsp, nacht), 'von 18 Uhr bis 1 Uhr = ☐ h');
+  assert.deepEqual([nacht.loesung, f(zsp, nacht)], [7, { falsch_herum: 17 }]);
+  // Brüche: ¾ von 1 h = 45 min über 60 : 4
+  const dv = br.aufgabe(zufall(1), 45, 2, 'groessen');
+  assert.equal(zeile(br, dv), '¾ von 1 h = ☐ min');
+  assert.deepEqual(weg(br, dv), ['1 h = 60 min. Teile in 4 gleiche Teile, nimm 3 davon.', '60 : 4 = ?', '60 : 4 = 15, 15 · 3 = 45']);
+  assert.deepEqual(f(br, dv), { nur_ein_teil: 15 });
+  assert.equal(sage(br.darstellung(br.einfachste(3, 'zehntel')).zeile[0].zeichen), '¹⁄₁₀ von');
+  // Hohlmaße: Gläser füllen
+  const gl = hm.einfachste(1, 'fuellen');
+  assert.deepEqual([zeile(hm, gl), gl.loesung], ['1 l : 100 ml = ☐', 10]);
+  // Balkenwaage: links und rechts gleich viel
+  const w = mas.einfachste(1, 'waage');
+  assert.deepEqual(mas.darstellung(w).bild, { typ: 'waage', links: [5, 3], rechts: [2, '?'] });
+  assert.deepEqual([w.loesung, f(mas, w)], [6, { nur_eine_seite: 8 }]);
+  // Jede Aufgabe bleibt im Zahlenraum ihrer Stufe
+  for (const m of [lae, mas, hm, ko, zsp, br]) for (let seed = 1; seed <= 5; seed++) for (let st = 1; st <= m.stufen.length; st++)
+    for (const a of station(m, zufall(seed), st)) for (const n of [a.loesung].flat()) assert(n >= 0 && n <= m.stufen[st - 1].max, `${m.art} ${m.text(a)}`);
+});

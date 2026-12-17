@@ -660,6 +660,31 @@ Gebaut in `src/knoten/muster.mjs` (Entscheidung 102). Die Folge steht auf Zahlka
 | S4 (K3) Folgen bis 1000 | abwechselnd, wachsend | + 6, + 42 …; + 2, + 4, + 6 … | 10, 11, 21, 22, 32; 1, 2, 4, 7, 11 |
 | S5 (K4) große Folgen | mal, gross | mal 2 oder 10; Schritt 250 bis 25 000 | 1, 10, 100 …; 1000, 1500 … |
 
+### Einundzwanzigster bis sechsundzwanzigster Knoten: Größen
+
+Gebaut in `src/knoten/groessen.mjs` (Entscheidung 103), alle sechs mit einer Maschine. Die Einheit steht in der
+Rechenzeile, die Gewichte der Balkenwaage im Bild `waage`.
+
+| Art | Stufe (Klasse) | Varianten | Aufgaben |
+| --- | --- | --- | --- |
+| Längen | S1 (K1) | plus, minus | 7 m − 4 m = ☐, bis 20, ohne Beispiel |
+| | S2 (K2) | in_cm, gemischt, in_m | 3 m = ☐ cm; 1 m 25 cm = ☐ cm; 300 cm = ☐ m |
+| | S3 (K3) | dm, km | 4 m = ☐ dm; 2 km 350 m = ☐ m |
+| | S4 (K4) | mm, alle | 3 cm 4 mm = ☐ mm; 2 m = ☐ mm; 4000 m = ☐ km |
+| Gewichte | S1 (K2) | waage | Balkenwaage: 5 + 3 = 2 + ☐ |
+| | S2 (K3) | in_g, gemischt, in_kg | 2 kg = ☐ g; 1 kg 50 g = ☐ g |
+| | S3 (K4) | in_kg, gemischt | 3 t = ☐ kg; 1 t 300 kg = ☐ kg |
+| Hohlmaße | S1 (K4) | in_ml, fuellen | 2 l 500 ml = ☐ ml; 1 l : 250 ml = ☐ Gläser |
+| | S2 (K4) | in_ml, bruch | 2 l 750 ml = ☐ ml; ¾ von 1 l = ☐ ml |
+| Größen mit Komma | S1 (K4) | in_ct, in_euro | 3,45 € = ☐ ct; 345 ct = ☐ , ☐ € |
+| | S2 (K4) | meter, kilogramm | 2,05 m = ☐ cm; 1,25 kg = ☐ g |
+| Zeitspannen | S1 (K2) | dauer | von 8 Uhr bis 11 Uhr = ☐ h |
+| | S2 (K3) | in_min, zerlegen | 1 h 20 min = ☐ min; 90 min = ☐ h ☐ min |
+| | S3 (K4) | einheiten, mitternacht | 3 Tage = ☐ h; von 22 Uhr bis 3 Uhr = ☐ h |
+| Brüche bei Größen | S1 (K3) | haelfte, viertel | ½ von 18 = ☐; ¾ von 20 = ☐ |
+| | S2 (K4) | groessen | ¾ von 1 h = ☐ min, ebenso 1 kg, 1 m, 1 l |
+| | S3 (K4) | zehntel, von_zahl | ³⁄₁₀ von 1 m = ☐ cm; ³⁄₁₀ von 50 = ☐ |
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.

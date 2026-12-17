@@ -124,6 +124,13 @@ function bild(b, a, { antippen = false } = {}) {
     case 'paeckchen': return el('div', { class: 'paeckchen' }, b.zeilen.map(([a, op, c, e]) => el('div', { class: 'zeile' },
       el('span', { class: 'zahl' }, katalog.zahl(a)), el('span', { class: 'zeichen' }, op), el('span', { class: 'zahl' }, katalog.zahl(c)),
       el('span', { class: 'zeichen' }, t('zeichen.gleich')), el('span', { class: 'zahl' }, katalog.zahl(e)))));
+    // Balkenwaage (Entscheidung 103): ein gerader Balken auf einem Ständer, links und rechts eine Schale mit Gewichten.
+    // Das gesuchte Gewicht ist ein Stein mit Fragezeichen.
+    case 'waage': {
+      const schale = (seite) => el('div', { class: 'schale' }, seite.map((w) => el('span', { class: `gewicht${w === '?' ? ' luecke' : ''}` }, w === '?' ? '?' : katalog.zahl(w))));
+      return el('div', { class: 'waage' }, el('div', { class: 'schalen' }, schale(b.links), schale(b.rechts)),
+        el('div', { class: 'balken' }), el('div', { class: 'staender' }));
+    }
     // Zahlenmauer (Entscheidung 101): Reihe für Reihe von oben nach unten, jede Reihe mittig über der darunter. Ein
     // versteckter Stein ist leer, die Lücke trägt ein Fragezeichen.
     case 'mauer': return el('div', { class: 'mauer' }, [...b.reihen].reverse().map((reihe) => el('div', { class: 'reihe' },

@@ -201,8 +201,9 @@ export const DARSTELLUNG = {
   fragewoerter: ['Welche'],
   maxZeilenTeile: 7,      // Rechenzeile passt hochkant in eine Zeile
   maxHilfe: 90,           // Zeichen je Hilfe und je gezieltem Satz: ein bis zwei kurze Sätze
-  bilder: { zehnerfeld: 10, zwanzigerfeld: 20, hunderterfeld: 100, rechenstrich: 100, sprungstrich: 100000, stellenwerttafel: 1000000, stellenmaterial: 999, zahlkarten: 1000000, plaettchen: 20, rechenkarte: 1000000, punktefeld: 100, schriftlich: 1000000, zahlenstrahl: 1000000, mauer: 1000, paeckchen: 100 },
-  // schriftlich: Zahlen untereinander (Entscheidung 98), zahlenstrahl (Entscheidung 100), mauer (Entscheidung 101), paeckchen (Entscheidung 102).
+  bilder: { zehnerfeld: 10, zwanzigerfeld: 20, hunderterfeld: 100, rechenstrich: 100, sprungstrich: 100000, stellenwerttafel: 1000000, stellenmaterial: 999, zahlkarten: 1000000, plaettchen: 20, rechenkarte: 1000000, punktefeld: 100, schriftlich: 1000000, zahlenstrahl: 1000000, mauer: 1000, paeckchen: 100, waage: 100 },
+  // schriftlich: Zahlen untereinander (Entscheidung 98), zahlenstrahl (Entscheidung 100), mauer (Entscheidung 101), paeckchen (Entscheidung 102),
+  // waage: Balkenwaage (Entscheidung 103).
   // Geplant: uhr, muenzen. Ein neuer Typ braucht seine Grenze
   // hier, seine größte Zahl in groessteZahl und seine Zeichnung in app/spiel.mjs.
 };
@@ -227,6 +228,7 @@ export function groessteZahl(b) {
     case 'zahlenstrahl': return b.start + b.anzahl * b.schritt;   // Ausschnitt mit Teilstrichen (Entscheidung 100)
     case 'mauer': return Math.max(0, ...b.reihen.flat().filter(Number.isInteger));   // Zahlenmauer (Entscheidung 101)
     case 'paeckchen': return Math.max(...b.zeilen.flat().filter(Number.isInteger));   // Päckchen (Entscheidung 102)
+    case 'waage': return Math.max(...[...b.links, ...b.rechts].filter(Number.isInteger));   // Balkenwaage (Entscheidung 103)
     case 'rechenkarte': return Math.max(b.a, b.b, b.c);
     case 'punktefeld': return b.reihen * b.spalten;   // Mal und Geteilt: Reihen zu je gleich vielen Punkten (Entscheidung 76)   // die bekannte Aufgabe (Tausch-, Umkehr-, Nachbaraufgaben)
     default: return undefined;
