@@ -221,3 +221,24 @@ test('Etwa jede fünfte Station frischt eine gekonnte Stufe auf', () => {
   // Eine Station auf der gekonnten Stufe setzt die Zählung zurück
   assert.deepEqual(heuteDran(k, [...vier, st(w.art, w.stufe, '2026-12-05')], '2026-12-06').wiederholen, []);
 });
+
+// Entscheidung 91: Zahlen hat eine Zwischenstufe 5 „bis 10 000“ bekommen. Ein Stand der Version 2 wird umgestellt.
+test('Umstellen: Zahlen 5 von früher wird Zahlen 6, was das Kind kann, bleibt', async () => {
+  const { laden: lade, umstellen: stelle } = await import('../src/datenmodell.mjs');
+  const lea = neuesKind('Lea', 4, { id: 'kind_lea', tag: '2026-11-01' });
+  const fr = (ohne) => Array.from({ length: 10 }, (_, i) => (i < ohne ? { ergebnis: 'ohne', hilfen: 0, variante: 'ordnen' } : { ergebnis: 'falsch', hilfen: 3, variante: 'ordnen' }));
+  const alt = (id, tag, ohne, stufe = 5) => ({ id, kind: lea.id, tag, typ: 'station', art: 'zahlen', stufe, seed: 1, fragen: fr(ohne) });
+  const evs = [alt('ev_a', '2026-11-02', 10), alt('ev_b', '2026-11-03', 10)];
+  assert.deepEqual(stelle(evs, 2).map((e) => [e.stufe, e.uebernimmt]), [[6, 5], [6, 5]]);
+  assert.deepEqual(stelle(evs, 3), evs, 'ein Stand der Version 3 bleibt, wie er ist');
+  const r = lade(JSON.stringify({ version: 2, kinder: [lea], ereignisse: [...evs, alt('ev_c', '2026-11-04', 10, 3)] }));
+  assert.equal(r.ok, true);
+  assert.equal(r.verworfen, 0);
+  assert.equal(r.ereignisse.find((e) => e.id === 'ev_c').stufe, 3, 'andere Stufen bleiben');
+  // Lea startet in Klasse 4 mit Zahlen 4 gekonnt. Die alte Stufe 5 hat sie an zwei Tagen bestanden: Jetzt sitzen 5 und 6.
+  assert.equal(lernstand(lea, r.ereignisse).stand.get('zahlen'), 6);
+  // Eine nicht bestandene alte Station schenkt die neue Stufe nicht
+  const schwach = lade(JSON.stringify({ version: 2, kinder: [lea], ereignisse: [alt('ev_d', '2026-11-02', 3)] }));
+  assert.equal(lernstand(lea, schwach.ereignisse).stand.get('zahlen'), 4);
+  assert.equal(pruefeEreignis({ ...alt('ev_e', '2026-11-02', 10, 6), uebernimmt: 4 }).length, 1, 'uebernimmt nur die Stufe darunter');
+});
