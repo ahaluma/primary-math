@@ -108,6 +108,17 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
 .paeckchen { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 1.4rem; font-weight: 700; color: #555; }
 .paeckchen .zeile { gap: 8px; }
 .zahlenstrahl path.pfeil { fill: var(--rot); }
+.strichliste { display: flex; flex-direction: column; gap: 8px; margin: 0 auto; font-size: 1.15rem; }
+.strichliste .zeile { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; }
+.strichliste .name { font-weight: 700; }
+.strichliste .striche { display: flex; gap: 12px; font-weight: 700; letter-spacing: 3px; font-size: 1.6rem; }
+.strichliste .buendel.voll { position: relative; }
+.strichliste .buendel.voll::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; border-top: 3px solid var(--rot); transform: rotate(-20deg); }
+.saeulen { width: 320px; display: block; margin: 0 auto; }
+.saeulen .linie { stroke: #ddd; stroke-width: 1; }
+.saeulen .skala { font-size: 12px; fill: #555; }
+.saeulen .name { font-size: 13px; font-weight: 700; fill: #333; }
+.saeulen .s0 { fill: #d9534f; } .saeulen .s1 { fill: #2f7bd1; } .saeulen .s2 { fill: #2e8b57; } .saeulen .s3 { fill: #e0a800; }
 .formen { display: flex; justify-content: center; gap: 14px; font-size: 2.6rem; }
 .form.f0 { color: #d9534f; } .form.f1 { color: #2f7bd1; } .form.f2 { color: #2e8b57; } .form.f3 { color: #e0a800; }
 .auswahl .taste { font-size: 1.9rem; }

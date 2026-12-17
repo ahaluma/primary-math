@@ -365,3 +365,31 @@ test('Formenmuster und „Kann das stimmen?“: Auswahl, Hilfen, Denkfehler', ()
     assert.deepEqual(pruefeDarstellung(ru, a), []);
   }
 });
+
+// Daten und Kombinatorik (Entscheidung 108)
+import { datenModul as dat, kombinatorikModul as kom } from '../src/knoten/daten.mjs';
+
+test('Daten: Strichliste und Säulen lesen; Kombinatorik: Möglichkeiten zählen', () => {
+  assert(SPIELBAR.includes('daten') && SPIELBAR.includes('kombinatorik'));
+  const f = (m, a) => Object.fromEntries(m.fehler(a).map((y) => [y.art, y.wert]));
+  // Strichliste: 13 sind zwei Bündel und drei Striche; wer Bündel als einen zählt, hat 5
+  const s = dat.aufgabe(zufall(1), 13, 1, 'ablesen');
+  assert.equal(s.bild.typ, 'strichliste');
+  assert.equal(sage(dat.rechenweg(s)[1]), '5 + 5 + 3 = ?');
+  assert.deepEqual(f(dat, s), { buendel_als_eins: 5 });
+  // Säule genau auf einer Linie: keine Hilfe 2; zwischen zwei Linien: die Mitte
+  const linie = dat.aufgabe(zufall(1), 40, 2, 'ablesen');
+  assert.equal(dat.rechenweg(linie)[1], null);
+  const mitte = dat.aufgabe(zufall(1), 45, 3, 'ablesen');
+  assert.equal(sage(dat.rechenweg(mitte)[1]), 'Die Säule endet zwischen 40 und 50, genau in der Mitte: ?');
+  assert.equal(mitte.bild.schritt, 10);
+  // Kombinatorik: jedes mit jedem, nicht plus
+  const p = kom.aufgabe(zufall(1), 12, 2, 'paare');
+  assert.deepEqual(f(kom, p), { addiert: p.p.a + p.p.b });
+  const h = kom.aufgabe(zufall(1), 10, 4, 'haende');
+  assert.equal(h.p.n, 5);
+  assert.deepEqual(f(kom, h), { doppelt_gezaehlt: 20 });
+  assert.equal(sage(kom.rechenweg(h)[2]), '20 : 2 = 10');
+  // Jede Stufe hat genug Aufgaben für Stationen mit Fallen
+  for (const m of [dat, kom]) for (let seed = 1; seed <= 10; seed++) for (let st = 1; st <= m.stufen.length; st++) assert.equal(station(m, zufall(seed), st).length, 10);
+});

@@ -28,6 +28,7 @@
     "zahlenstrahl": "node beispiele/zahlenstrahl-zeigen.mjs",
     "mauern": "node beispiele/mauern-zeigen.mjs",
     "muster": "node beispiele/muster-zeigen.mjs",
-    "groessen": "node beispiele/groessen-zeigen.mjs"
+    "groessen": "node beispiele/groessen-zeigen.mjs",
+    "daten": "node beispiele/daten-zeigen.mjs"
   }
 }

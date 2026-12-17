@@ -127,6 +127,31 @@ function bild(b, a, { antippen = false } = {}) {
     case 'paeckchen': return el('div', { class: 'paeckchen' }, b.zeilen.map(([a, op, c, e]) => el('div', { class: 'zeile' },
       el('span', { class: 'zahl' }, katalog.zahl(a)), el('span', { class: 'zeichen' }, op), el('span', { class: 'zahl' }, katalog.zahl(c)),
       el('span', { class: 'zeichen' }, t('zeichen.gleich')), el('span', { class: 'zahl' }, katalog.zahl(e)))));
+    // Strichliste (Entscheidung 108): je Zeile der Name und die Striche, fünf als Bündel mit Querstrich
+    case 'strichliste': return el('div', { class: 'strichliste' }, b.zeilen.map((z) => el('div', { class: 'zeile' },
+      el('span', { class: 'name' }, sage(z.name, SPRACHE)),
+      el('span', { class: 'striche' }, Array.from({ length: Math.ceil(z.n / 5) }, (_, k) => {
+        const n = Math.min(5, z.n - k * 5);
+        return el('span', { class: `buendel${n === 5 ? ' voll' : ''}` }, '|'.repeat(Math.min(n, 4)));
+      })))));
+    // Säulendiagramm (Entscheidung 108): Skala links mit Linien im Abstand schritt, Säulen mit Namen darunter
+    case 'saeulen': {
+      const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+      const B = 320, H = 230, links = 44, unten = 30, oben = 10, hoehe = H - unten - oben, y = (w) => H - unten - (w / b.oben) * hoehe;
+      svg.setAttribute('viewBox', `0 0 ${B} ${H}`); svg.setAttribute('class', 'saeulen');
+      const neu = (name, attr) => { const e = document.createElementNS(ns, name); Object.entries(attr).forEach(([p, v]) => e.setAttribute(p, v)); svg.append(e); return e; };
+      for (let w = 0; w <= b.oben; w += b.schritt) {
+        neu('line', { x1: links, y1: y(w), x2: B - 6, y2: y(w), class: 'linie' });
+        neu('text', { x: links - 6, y: y(w) + 5, 'text-anchor': 'end', class: 'skala' }).textContent = katalog.zahl(w);
+      }
+      const breite = (B - links - 10) / b.saeulen.length;
+      b.saeulen.forEach((s, i) => {
+        const x = links + 8 + i * breite;
+        neu('rect', { x, y: y(s.n), width: breite - 16, height: y(0) - y(s.n), class: `saeule s${i}` });
+        neu('text', { x: x + (breite - 16) / 2, y: H - 8, 'text-anchor': 'middle', class: 'name' }).textContent = sage(s.name, SPRACHE);
+      });
+      return svg;
+    }
     // Formenmuster (Entscheidung 107): jede Form groß in ihrer Farbe
     case 'formen': return el('div', { class: 'formen' }, b.formen.map((f) => el('span', { class: `form f${'●▲■★'.indexOf(f)}` }, f)));
     // Geld (Entscheidung 106): Münzen rund, Scheine eckig, jedes Stück mit seinem Wert
