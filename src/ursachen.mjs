@@ -65,6 +65,14 @@ export const ZUORDNUNG = {
   verdoppeln: {
     '*': { um_eins: 'um_eins', ohne_uebertrag: 'uebertrag' },
   },
+  // Kleines Einmaleins und Geteilt und Rest (Entscheidung 90): Verzählt ist derselbe Fehler wie überall, die
+  // vergessene Null bei großen Zahlen (3500 : 7 = 50) dieselbe wie beim Schreiben von Zahlen.
+  einmaleins: {
+    '*': { um_eins: 'um_eins' },
+  },
+  teilen: {
+    '*': { nullen: 'null_platzhalter' },
+  },
 };
 
 // Die Ursache eines erkannten Denkfehlers. Ohne Eintrag ist es 'art.fehler', eine Ursache nur für diese Art.

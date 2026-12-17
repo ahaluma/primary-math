@@ -74,6 +74,7 @@ export const arten = {
   ] },
   teilen: { name: 'Geteilt und Rest', leitidee: 'zahl', stufen: [
     s(2, 'Aufteilen und Verteilen, Umkehraufgabe'),
+    s(3, 'Umkehraufgaben des Einmaleins auswendig'),
     s(3, 'Division mit Rest'),
     s(4, 'große Zahlen durch einstellige Zahlen im Kopf'),
   ] },
@@ -267,7 +268,7 @@ export const kanten = [
   ['plusminus', 2, 'beziehungen', 1], ['plusminus', 4, 'beziehungen', 2],
   ['beziehungen', 1, 'platzhalter', 1], ['plusminus', 5, 'platzhalter', 2], ['beziehungen', 2, 'platzhalter', 2], ['teilen', 1, 'platzhalter', 3], ['einmaleins', 4, 'platzhalter', 3],
   ['plusminus', 3, 'einmaleins', 1], ['zahlen', 3, 'einmaleins', 1],
-  ['einmaleins', 2, 'teilen', 1], ['einmaleins', 4, 'teilen', 2], ['grosseseins', 3, 'teilen', 3],
+  ['einmaleins', 2, 'teilen', 1], ['einmaleins', 4, 'teilen', 2], ['grosseseins', 3, 'teilen', 4],
   ['einmaleins', 4, 'grosseseins', 1], ['zahlen', 4, 'grosseseins', 1], ['halbschriftlich', 3, 'grosseseins', 2], ['zahlen', 5, 'grosseseins', 3], ['teilen', 1, 'grosseseins', 1],
   ['einmaleins', 4, 'rechengesetze', 1], ['plusminus', 5, 'rechengesetze', 1], ['grosseseins', 1, 'rechengesetze', 2], ['grosseseins', 3, 'rechengesetze', 3],
   ['plusminus', 4, 'halbschriftlich', 1], ['plusminus', 6, 'halbschriftlich', 2], ['einmaleins', 4, 'halbschriftlich', 3], ['grosseseins', 1, 'halbschriftlich', 3], ['zahlen', 5, 'halbschriftlich', 4],
@@ -275,7 +276,7 @@ export const kanten = [
   ['halbschriftlich', 2, 'schriftlichPlus', 1], ['zahlen', 4, 'schriftlichPlus', 1], ['zahlen', 5, 'schriftlichPlus', 3],
   ['schriftlichPlus', 1, 'schriftlichMinus', 1], ['schriftlichPlus', 2, 'schriftlichMinus', 2], ['zahlen', 5, 'schriftlichMinus', 3],
   ['grosseseins', 2, 'schriftlichMal', 1], ['schriftlichPlus', 2, 'schriftlichMal', 1],
-  ['schriftlichMal', 1, 'schriftlichGeteilt', 1], ['teilen', 2, 'schriftlichGeteilt', 1], ['schriftlichMinus', 2, 'schriftlichGeteilt', 1],
+  ['schriftlichMal', 1, 'schriftlichGeteilt', 1], ['teilen', 3, 'schriftlichGeteilt', 1], ['schriftlichMinus', 2, 'schriftlichGeteilt', 1],
   ['plusminus', 1, 'sach', 1], ['plusminus', 4, 'sach', 2], ['einmaleins', 4, 'sach', 3], ['teilen', 1, 'sach', 3],
   ['geld', 4, 'sach', 4], ['laengen', 3, 'sach', 4], ['halbschriftlich', 2, 'sach', 4], ['runden', 2, 'sach', 5], ['komma', 1, 'sach', 5],
   // Größen und Messen

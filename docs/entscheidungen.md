@@ -706,6 +706,30 @@ Nach einem Review des Aufgabenwalds: Kreise, Klassen und jede Kante gegen den Ha
     - Jetzt 41 Arten, 144 Stufen, 133 Kanten. Die Karte hat weiter 41 Linien.
     → [modell.md](modell.md)
 
+### Einmaleins und Teilen spielbar (17. Dezember 2026)
+
+Nach dem Review: Nur 6 von 41 Arten waren spielbar, und jedes Kind blieb bei Gleichungen mit Platzhaltern S3 stehen,
+weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
+
+90. **Kleines Einmaleins und Geteilt und Rest sind der siebte und achte Knoten, gebaut nach dem Leitfaden und im Spiel
+    wählbar.** → [modell.md](modell.md)
+    - Zeile a · b = ☐ und n : d = ☐; a ist die Anzahl der Reihen (3 · 4 = dreimal die 4, 3 Reihen zu 4 im Punktefeld).
+    - Einmaleins: S1 Grundvorstellung (Punktefeld zählen, Plus mit gleichen Zahlen), S2 Kernaufgaben mal 1, 2, 5, 10
+      und ihre Tauschaufgaben, S3 abgeleitete Reihen über die Kernaufgaben (6 · 7 = 5 · 7 + 7, 8 · 7 = 70 − 14),
+      S4 gemischt und die Quadratzahlen. Ab S3 rechnet die Hilfe über die Kernaufgaben, das Punktefeld zeigt mit der
+      Lücke nach 5 Reihen den Weg.
+    - **Neue Stufe bei Geteilt und Rest:** S2 „Umkehraufgaben des Einmaleins auswendig“ (Klasse 3, Bildungsplan
+      „Grundaufgaben Einmaleins und Umkehrungen“). Bisher gab es keine Stufe, auf der 56 : 8 sitzen muss. Division mit
+      Rest und große Zahlen rücken zu S3 und S4, ihre Kanten mit ihnen (Großes Einmaleins S3 → Teilen S4, Teilen S3 →
+      Schriftlich dividieren S1). Brüche S2 braucht jetzt Teilen S2, die Umkehraufgaben. Kein gespeicherter Lernstand
+      verschiebt sich, weil Teilen bisher nicht spielbar war.
+    - Geteilt wird über die Umkehraufgabe gerechnet: „Welche Zahl mal 5 ergibt 20?“. S1 nur durch 2, 5 und 10, wie die
+      Kernaufgaben, auf die S1 aufbaut. Mit Rest zwei Felder, das neue Zeichen `rest` (R, vorgelesen „Rest“). S4 im Kopf:
+      ohne Nullen rechnen und anhängen (3500 : 7) oder in Tausender und Hunderter zerlegen (4800 : 4).
+    - Denkfehler: plus statt mal, eine Reihe daneben (Falle ab Einmaleins S3), mal oder minus statt geteilt, Rest zu
+      groß (Falle auf S3), Nullen (Falle auf S4, Ursache `null_platzhalter`).
+    - Jetzt 41 Arten, 145 Stufen, 133 Kanten. Im Browser noch nicht durchgespielt.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

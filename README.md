@@ -7,8 +7,8 @@ Das Projekt startet neu mit dem **Aufgabenwald**: einem Modell, das festlegt, we
 gerade üben kann, was parallel laufen darf und wohin es beim Scheitern zurückgeht. Das Modell ist reiner
 JavaScript-Code ohne Abhängigkeiten, mit Tests.
 
-**Spielen:** <https://ahaluma.github.io/primary-math/>. Zum Ausprobieren gibt es sechs Knoten:
-Zahlen darstellen und ordnen sowie Zerlegen und Ergänzen mit je fünf Stufen (Entscheidung 69), Plus und Minus im Kopf mit sieben Stufen (Entscheidung 71), Tausch-, Umkehr-, Nachbaraufgaben mit zwei Stufen (Entscheidung 73), Gleichungen mit Platzhaltern mit vier Stufen (Entscheidung 75) sowie Verdoppeln und Halbieren mit drei Stufen (Entscheidung 77), wählbar oben in der Stufenwahl, sobald ihr Knoten offen ist. Spielen lassen sich nur gekonnte Stufen und die, die gerade dran sind; die anderen sind gesperrt (Entscheidung 80). Das Spiel merkt sich jede Antwort auf dem Gerät, zeigt, welche
+**Spielen:** <https://ahaluma.github.io/primary-math/>. Zum Ausprobieren gibt es acht Knoten:
+Zahlen darstellen und ordnen sowie Zerlegen und Ergänzen mit je fünf Stufen (Entscheidung 69), Plus und Minus im Kopf mit sieben Stufen (Entscheidung 71), Tausch-, Umkehr-, Nachbaraufgaben mit zwei Stufen (Entscheidung 73), Gleichungen mit Platzhaltern mit vier Stufen (Entscheidung 75) Verdoppeln und Halbieren mit drei Stufen (Entscheidung 77) sowie Kleines Einmaleins und Geteilt und Rest mit je vier Stufen (Entscheidung 90), wählbar oben in der Stufenwahl, sobald ihr Knoten offen ist. Spielen lassen sich nur gekonnte Stufen und die, die gerade dran sind; die anderen sind gesperrt (Entscheidung 80). Das Spiel merkt sich jede Antwort auf dem Gerät, zeigt, welche
 Stufen gekonnt sind, und bringt in der nächsten Station mehr von dem, was beim Kind hakt (Entscheidungen 61 bis 63).
 Es lässt sich auf dem Startbildschirm installieren und läuft offline. Unter „Für Eltern“ gibt es Profile für
 mehrere Kinder, eine Sicherung als Datei und einen Bericht je Kind (Entscheidungen 64 bis 66).
@@ -46,7 +46,7 @@ Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen ste
   Fehler zählen nach Ursache über alle Stufen und Arten, bis das Kind sie viermal in Folge an zwei Tagen vermeidet.
   Hält sich ein Fehler, kommen Kontrastpaare, „Fehler finden“ und die Stufe, auf der er am einfachsten zu üben ist.
 
-Der Hamburger Wald hat 41 Aufgabenarten, 144 Stufen und 133 Kanten.
+Der Hamburger Wald hat 41 Aufgabenarten, 145 Stufen und 133 Kanten.
 
 ## Aufbau
 
@@ -58,7 +58,7 @@ Der Hamburger Wald hat 41 Aufgabenarten, 144 Stufen und 133 Kanten.
 | `src/karte.mjs` | Karte: Lage der Punkte und Linien, je Art gekonnt, offen oder zu, nächste Stufe und was fehlt |
 | `src/bericht.mjs` | Bericht für Eltern: Klassenstand, Richtklasse, was dran ist, wo es hängt, Denkfehler |
 | `src/stationen.mjs` | Stationen: Stapel, Prüfer, Helfer, Beispiel und Darstellung, gleich für alle Arten |
-| `src/knoten/` | Ein Modul je Aufgabenart. Vollständig: `zahlen.mjs`, Zahlen darstellen und ordnen, und `zerlegen.mjs`, Zerlegen und Ergänzen, je alle 5 Stufen, sowie `plusminus.mjs`, Plus und Minus im Kopf, alle 7 Stufen, `beziehungen.mjs`, Tausch-, Umkehr-, Nachbaraufgaben, beide Stufen, `platzhalter.mjs`, Gleichungen mit Platzhaltern, alle 4 Stufen, und `verdoppeln.mjs`, Verdoppeln und Halbieren, alle 3 Stufen |
+| `src/knoten/` | Ein Modul je Aufgabenart. Vollständig: `zahlen.mjs`, Zahlen darstellen und ordnen, und `zerlegen.mjs`, Zerlegen und Ergänzen, je alle 5 Stufen, sowie `plusminus.mjs`, Plus und Minus im Kopf, alle 7 Stufen, `beziehungen.mjs`, Tausch-, Umkehr-, Nachbaraufgaben, beide Stufen, `platzhalter.mjs`, Gleichungen mit Platzhaltern, alle 4 Stufen, `verdoppeln.mjs`, Verdoppeln und Halbieren, alle 3 Stufen, sowie `einmaleins.mjs`, Kleines Einmaleins, und `teilen.mjs`, Geteilt und Rest, je alle 4 Stufen |
 | `src/module.mjs` | Die Arten, die sich im Spiel spielen lassen |
 | `src/sprache/` | Mehrsprachigkeit: Meldungen, `sage` und der deutsche Katalog `de.mjs` |
 | `index.html`, `app/` | Das Spiel im Browser: `app/spiel.mjs` zeichnet, `app/ablauf.mjs` steuert eine Station, `app/speicher.mjs` speichert auf dem Gerät mit Profilen und Sicherung, `app/eltern.mjs` die Elternseite, `app/karte.mjs` die Karte, `app/stil.css`. Dazu `manifest.webmanifest` und `sw.js` für Installation und offline |
@@ -87,6 +87,8 @@ npm run plusminus   # dritter Knoten, Plus und Minus im Kopf, ebenso
 npm run beziehungen # vierter Knoten, Tausch-, Umkehr-, Nachbaraufgaben, ebenso
 npm run platzhalter # fünfter Knoten, Gleichungen mit Platzhaltern, ebenso
 npm run verdoppeln  # sechster Knoten, Verdoppeln und Halbieren, ebenso
+npm run einmaleins  # siebter Knoten, Kleines Einmaleins, ebenso
+npm run teilen      # achter Knoten, Geteilt und Rest, ebenso
 npm run tabellen    # Tabellen der Arten in docs/modell.md aus dem Code neu schreiben
 ```
 

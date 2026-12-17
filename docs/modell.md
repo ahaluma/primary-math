@@ -4,7 +4,7 @@ Stand: 16. Dezember 2026, nach Entscheidung 76. Dies ist die eine vollständige 
 
 ## Kurzfassung
 
-- **Der Hamburger Wald** deckt Klasse 1 bis 4 ab: 41 Aufgabenarten mit 144 Stufen und 133 Kanten, gegliedert nach den fünf Leitideen des Bildungsplans.
+- **Der Hamburger Wald** deckt Klasse 1 bis 4 ab: 41 Aufgabenarten mit 145 Stufen und 133 Kanten, gegliedert nach den fünf Leitideen des Bildungsplans.
 - **Ein Knoten ist eine Aufgabenart, die über die Klassen gleich bleibt und nur schwerer wird.** Ein Beispiel ist Plus und Minus im Kopf: sieben Stufen, von „bis 10“ in Klasse 1 bis zu „Tausender“ in Klasse 4. Jede Stufe nennt die Klasse, in die der Bildungsplan sie legt. Neue Knoten öffnen nach Lernstand, höchstens eine Klasse voraus. Innerhalb eines Knotens wählt nur der Lernstand die Stufe. Wer scheitert, geht zu den Vorgängern zurück. Wer schnell ist, darf in höhere Klassen vorgreifen.
 - **12 Arten starten sofort und parallel**, das sind die Wurzeln des Walds: Zahlen darstellen und ordnen, Uhr, Längen, Gewichte (ab Klasse 2), Muster, Zuordnungen, Lage und Wege, Ebene Figuren, Körper, Spiegeln, Alle Möglichkeiten finden, Zufall. Vier davon brauchen auch auf keiner höheren Stufe etwas anderes: Zahlen darstellen und ordnen, Lage und Wege, Ebene Figuren, Spiegeln und Symmetrie.
 - **Danach entscheidet die Front:** Sie enthält alles, dessen Voraussetzungen gerade erfüllt sind. Am ersten Schultag in Klasse 1 sind das 12 Arten, mit Gewichte aus Klasse 2, weil neue Knoten eine Klasse vorausgreifen dürfen. Wer alles Erreichbare parallel lernt, braucht mindestens 15 Lernrunden, so lang ist die längste Kette.
@@ -63,7 +63,7 @@ Grundlage sind die Inhalte je Klasse und die Anforderungen am Ende von Klasse 4 
 | **Tausch-, Umkehr-, Nachbaraufgaben** | S1 K1: bis 20 · S2 K2: bis 100 | S1: Plus und Minus im Kopf S2 · S2: Plus und Minus im Kopf S4 |
 | **Gleichungen mit Platzhaltern** | S1 K1: 3 + ? = 8 bis 20 · S2 K2: ? − 7 = 25 bis 100 · S3 K3: mit Mal und Geteilt · S4 K4: zwei Rechenschritte: 3 · ? + 5 = 26 | S1: Tausch-, Umkehr-, Nachbaraufgaben S1 · S2: Plus und Minus im Kopf S5, Tausch-, Umkehr-, Nachbaraufgaben S2 · S3: Geteilt und Rest S1, Kleines Einmaleins S4 |
 | **Kleines Einmaleins** | S1 K2: Grundvorstellung: Punktefelder, gleiche Summanden · S2 K2: Kernaufgaben: mal 1, 2, 5, 10 · S3 K2: abgeleitete Reihen: 3, 4, 6 bis 9 · S4 K2: alle Reihen gemischt, auswendig | S1: Plus und Minus im Kopf S3, Zahlen darstellen und ordnen S3 |
-| **Geteilt und Rest** | S1 K2: Aufteilen und Verteilen, Umkehraufgabe · S2 K3: Division mit Rest · S3 K4: große Zahlen durch einstellige Zahlen im Kopf | S1: Kleines Einmaleins S2 · S2: Kleines Einmaleins S4 · S3: Zehner- und großes Einmaleins S3 |
+| **Geteilt und Rest** | S1 K2: Aufteilen und Verteilen, Umkehraufgabe · S2 K3: Umkehraufgaben des Einmaleins auswendig · S3 K3: Division mit Rest · S4 K4: große Zahlen durch einstellige Zahlen im Kopf | S1: Kleines Einmaleins S2 · S2: Kleines Einmaleins S4 · S4: Zehner- und großes Einmaleins S3 |
 | **Zehner- und großes Einmaleins** | S1 K3: mal und durch 10 und 100, Zehner-Einmaleins (3 · 40) · S2 K3: großes Einmaleins herleiten (13 · 7) · S3 K4: mit Nullen bis zur Million (40 · 300, 24 000 : 6) | S1: Kleines Einmaleins S4, Zahlen darstellen und ordnen S4, Geteilt und Rest S1 · S2: Halbschriftlich rechnen S3 · S3: Zahlen darstellen und ordnen S5 |
 | **Rechengesetze und geschickt rechnen** | S1 K3: Vertauschen und Verbinden · S2 K3: Verteilen, Malkreuz · S3 K4: geschickt rechnen, Rechenwege vergleichen | S1: Kleines Einmaleins S4, Plus und Minus im Kopf S5 · S2: Zehner- und großes Einmaleins S1 · S3: Zehner- und großes Einmaleins S3 |
 | **Halbschriftlich rechnen** | S1 K2: Plus und Minus bis 100: schrittweise, Hilfsaufgabe · S2 K3: Plus und Minus bis 1000 · S3 K3: Mal und Geteilt bis 1000 (7 · 34, 96 : 4) · S4 K4: flexibel mit großen Zahlen, Fehler finden | S1: Plus und Minus im Kopf S4 · S2: Plus und Minus im Kopf S6 · S3: Kleines Einmaleins S4, Zehner- und großes Einmaleins S1 · S4: Zahlen darstellen und ordnen S5 |
@@ -71,7 +71,7 @@ Grundlage sind die Inhalte je Klasse und die Anforderungen am Ende von Klasse 4 
 | **Schriftlich addieren** | S1 K3: ohne Übertrag · S2 K3: mit Übertrag · S3 K4: mehrere Zahlen, bis zur Million | S1: Halbschriftlich rechnen S2, Zahlen darstellen und ordnen S4 · S3: Zahlen darstellen und ordnen S5 |
 | **Schriftlich subtrahieren** | S1 K3: ohne Übertrag · S2 K3: mit Übertrag · S3 K4: über Nullen, bis zur Million, Probe | S1: Schriftlich addieren S1 · S2: Schriftlich addieren S2 · S3: Zahlen darstellen und ordnen S5 |
 | **Schriftlich multiplizieren** | S1 K4: mal einstellige Zahl · S2 K4: mal zweistellige Zahl | S1: Zehner- und großes Einmaleins S2, Schriftlich addieren S2 |
-| **Schriftlich dividieren** | S1 K4: durch einstellige Zahl, ohne Rest · S2 K4: mit Rest, Probe mit Mal | S1: Schriftlich multiplizieren S1, Geteilt und Rest S2, Schriftlich subtrahieren S2 |
+| **Schriftlich dividieren** | S1 K4: durch einstellige Zahl, ohne Rest · S2 K4: mit Rest, Probe mit Mal | S1: Schriftlich multiplizieren S1, Geteilt und Rest S3, Schriftlich subtrahieren S2 |
 | **Sachaufgaben** | S1 K1: Rechengeschichten zu Bildern · S2 K2: ein Schritt bis 100 · S3 K2: mit Mal und Geteilt · S4 K3: zwei Schritte, mit Größen · S5 K4: mehrere Schritte, überflüssige Angaben, Plausibilität | S1: Plus und Minus im Kopf S1 · S2: Plus und Minus im Kopf S4 · S3: Kleines Einmaleins S4, Geteilt und Rest S1 · S4: Geld S4, Längen S3, Halbschriftlich rechnen S2 · S5: Runden und Überschlagen S2, Größen mit Komma S1 |
 
 ### Größen und Messen
@@ -473,6 +473,41 @@ in zwei gleich lange Reihen. Wie viele sind in einer Reihe?“, „4 + 4 = 8. Di
 
 `test/verdoppeln.test.mjs` prüft die Einzelfälle, `npm run verdoppeln` zeigt je Stufe Beispiele, einen Stapel und
 die Hilfen.
+
+### Siebter und achter Knoten: Kleines Einmaleins, Geteilt und Rest
+
+Beide Knoten sind in `src/knoten/einmaleins.mjs` und `src/knoten/teilen.mjs` gebaut (Entscheidung 90). Das Einmaleins
+braucht Plus und Minus S3 und Zahlen S3, Geteilt und Rest baut auf dem Einmaleins auf (S2 für S1, S4 für S2). Die Zeile
+ist immer a · b = ☐ oder n : d = ☐, mit Rest n : d = ☐ R ☐ (zwei Felder, Zeichen `zeichen.rest`). Wie im Schulbuch
+heißt 3 · 4 dreimal die 4: im Punktefeld 3 Reihen zu je 4 Punkten.
+
+| Art | Stufe (Klasse) | Variante | Aufgaben | Rechenweg | Bild | Beispiel |
+| --- | --- | --- | --- | --- | --- | --- |
+| Einmaleins | S1 (K2) Grundvorstellung | punktefeld | 2 bis 5 Reihen zu 2 bis 9 | in Schritten zählen: 3, 6, 9, 12 | Punktefeld in der Frage | 2 · 3 |
+| | | plus | ebenso | 4 · 3 = 3 + 3 + 3 + 3 | Punktefeld als Hilfe | 3 · 2 |
+| | S2 (K2) Kernaufgaben | kern | mal 1, 2, 5, 10, Kernzahl vorn | 2 · 7 = 7 + 7 · 5 · 7 die Hälfte von 70 · 10 · 7 = 7Z | Punktefeld als Hilfe | 2 · 3 |
+| | | tausch | 3, 4, 6 bis 9 mal 2, 5, 10 | 7 · 5 = 5 · 7 | Punktefeld als Hilfe | 3 · 2 |
+| | S3 (K2) abgeleitete Reihen | nachbar | mal 3, 6, 9 | 6 · 7 = 5 · 7 + 7 · 9 · 7 = 10 · 7 − 7 | Punktefeld, Lücke nach 5 Reihen | 3 · 3 |
+| | | zwei | mal 4, 7, 8 | 4 · 6 = 12 + 12 · 7 · 8 = 40 + 16 · 8 · 7 = 70 − 14 | Punktefeld | 4 · 3 |
+| | S4 (K2) auswendig | mal | beide Zahlen 3 bis 9, verschieden | wie S3 | Punktefeld | 3 · 4 |
+| | | quadrat | 2 · 2 bis 10 · 10 | wie S3 | Punktefeld | 3 · 3 |
+| Geteilt und Rest | S1 (K2) Aufteilen, Umkehraufgabe | aufteilen | durch 2, 5, 10 | Reihen zu je d zählen | Punktefeld in der Frage | 10 : 5 |
+| | | umkehr | durch 2, 5, 10 | Welche Zahl mal 5 ergibt 20? | Punktefeld als Hilfe | 6 : 2 |
+| | S2 (K3) Umkehraufgaben auswendig | kern, abgeleitet | durch 2, 5, 10 und durch 3, 4, 6 bis 9 | über die Malaufgabe | Punktefeld als Hilfe | 15 : 5, 12 : 3 |
+| | S3 (K3) Division mit Rest | rest | durch 3 bis 9, Rest 1 bis d − 1 | 6 · 7 = 42 passt, 7 · 7 = 49 zu viel, 45 − 42 = 3 | keins | 7 : 3 |
+| | S4 (K4) große Zahlen im Kopf | nullen | 3500 : 7, 45 000 : 9 | 35 : 7 = 5, Nullen anhängen | keins | 1200 : 3 |
+| | | zerlegen | 4800 : 4 | 4000 : 4 + 800 : 4 | keins | 2400 : 2 |
+
+Nie die Aufgabe, deren Ergebnis schon in Hilfe 1 stünde: kein 25 : 5 und kein 7 · 7 mit 7 im Weg. Ab Einmaleins S3
+liegt keine 2, 5 oder 10 in der Aufgabe, sonst wäre es durch Tauschen eine Kernaufgabe.
+
+**Denkfehler:** beim Einmaleins plus statt mal (3 · 4 → 7), eine Reihe daneben (6 · 7 → 35 oder 49, Falle ab S3) und auf
+S1 eins daneben (`um_eins`); beim Teilen mal oder minus statt geteilt (20 : 5 → 100 oder 15), der Rest zu groß
+(45 : 7 → 5 R 10, Falle auf S3) und eine Null vergessen oder zu viel (3500 : 7 → 50, Ursache `null_platzhalter`, Falle
+auf S4).
+
+`test/einmaleins.test.mjs` prüft die Einzelfälle beider Knoten, `npm run einmaleins` und `npm run teilen` zeigen je
+Stufe Beispiele, einen Stapel und die Hilfen.
 
 ## Datenformat und Algorithmen
 
