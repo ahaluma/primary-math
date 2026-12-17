@@ -11,6 +11,7 @@ import { neueRunde, aktuelleFrage, antworte, hilfebildZeigen, beispiel, vollstae
 import { oeffne, sicherungFaellig, kindVon, kinderVon, waehleKind, merkeStation, stufenwahl as wahlFuer, anpassungFuer } from './speicher.mjs';
 import { sperre, kindFormular, elternseite } from './eltern.mjs';
 import { zeigeKarte } from './karte.mjs';
+import { zellenAus, umschalten } from '../src/raster.mjs';
 
 const SPRACHE = 'de';
 const katalog = kataloge[SPRACHE];
@@ -63,7 +64,7 @@ function raster(spalten, zellen, klasse = '') {
 }
 // antippen: Plättchen lassen sich beim Zählen antippen und sind dann als gezählt markiert (Hilfe 1 bei der Menge:
 // „Tippe jedes Plättchen einmal an“). Nochmal Tippen nimmt die Markierung zurück. Nur in der Frage, nicht im Beispiel.
-function bild(b, a, { antippen = false } = {}) {
+function bild(b, a, { antippen = false, tippen = null, fest = [] } = {}) {
   if (!b) return null;
   switch (b.typ) {
     case 'plaettchen': {
@@ -175,6 +176,11 @@ function bild(b, a, { antippen = false } = {}) {
           svg.setAttribute('viewBox', `0 -22 ${b.breite * k + 2} ${b.hoehe * k + 24}`);
           for (let x = 0; x < b.breite; x++) neu('text', { x: 1 + x * k + k / 2, y: -6, 'text-anchor': 'middle', class: 'nummer' }).textContent = katalog.zahl(x + 1);
         } else if (b.achse) svg.setAttribute('viewBox', `0 -6 ${b.breite * k + 2} ${b.hoehe * k + 14}`);
+        // Zeichenfeld (Entscheidung 112): jedes freie Kästchen lässt sich antippen, die Kästchen der Aufgabe nicht
+        if (tippen) for (let x = 0; x < b.breite; x++) for (let y = 0; y < b.hoehe; y++) {
+          if (fest.some(([a, c]) => a === x && c === y)) continue;
+          neu('rect', { x: 1 + x * k, y: 1 + y * k, width: k, height: k, class: 'tippfeld' }).addEventListener('click', () => tippen(x, y));
+        }
       } else if (b.typ === 'wuerfel') {
         // Würfelbauwerk schräg von vorne: hinten zuerst, in jeder Reihe von links nach rechts, jeder Turm von unten
         const s = 34, t = s / 2, D = b.hoehen.length, C = b.hoehen[0].length, H = Math.max(...b.hoehen.flat());
@@ -331,7 +337,8 @@ function zeile(d, felder, { aktivesFeld = -1, beimTippen } = {}) {
     if (teil.feld) {
       const k = ++i, w = felder.at(k) ?? '';
       return el('button', { class: `feld${k === aktivesFeld ? ' aktiv' : ''}${w === '' ? ' frei' : ''}`, 'aria-label': teil.feld,
-        onclick: beimTippen ? () => beimTippen(k) : null }, w === '' ? '' : d.eingabe.art === 'auswahl' ? wahlText(d, w) : katalog.zahl(Number(w)));
+        onclick: beimTippen ? () => beimTippen(k) : null }, w === '' ? '' : d.eingabe.art === 'auswahl' ? wahlText(d, w)
+        : d.eingabe.art === 'raster' ? katalog.zahl(zellenAus(w).length) : katalog.zahl(Number(w)));
     }
     if (teil.zahl !== undefined) return el('span', { class: 'zahl' }, katalog.zahl(teil.zahl));
     if (teil.wort) return el('span', { class: 'wort' }, umbruchMoeglich(sage(teil.wort, SPRACHE)));
@@ -473,14 +480,15 @@ function frage() {
     el('p', { class: 'anweisung' }, anweisung),
     vorgemacht ? el('p', { class: 'vorgemacht' }, vorgemacht) : null,
     el('section', { class: 'aufgabe' },
-      bild(d.bild, a, { antippen: !gesperrt }),
+      d.eingabe.art === 'raster' ? bild(gezeichnet(d.bild, werte[0]), a, { tippen: gesperrt ? null : (x, y) => { werte[0] = umschalten(werte[0], x, y); meldungText = null; frage(); }, fest: d.bild.zellen })
+        : bild(d.bild, a, { antippen: !gesperrt }),
       meldungText ? el('p', { class: `meldung ${meldungText.art}` }, meldungText.text) : null,
       hilfen.length || hilfebild ? hilfenListe(hilfen, hilfebild) : null),
     zeile(d, werte, { aktivesFeld: aktiv, beimTippen: (k) => { aktiv = k; frage(); } }),
     el('div', { class: 'werkzeuge' },
       beispiel(runde) ? el('button', { onclick: () => zeigeBeispiel(frage), disabled: gesperrt }, '👀 ', t('app.beispiel')) : null,
       el('button', { onclick: () => vorlesen([vorleseText(d), vorgemacht].filter(Boolean).join(' ')), 'aria-label': t('app.vorlesen') }, '🔊')),
-    d.eingabe.art === 'auswahl' ? auswahl(d) : ziffernblock()));
+    d.eingabe.art === 'auswahl' ? auswahl(d) : d.eingabe.art === 'raster' ? rasterKnoepfe() : ziffernblock()));
   // Neue Hilfen stehen unten: nach unten scrollen, damit die neueste Hilfe samt Hilfebild zu sehen ist, aber nie
   // weiter, als dass sie oben beginnt. So bleibt vom Bild der Aufgabe so viel wie möglich stehen.
   if (hilfen.length) {
@@ -511,6 +519,15 @@ function hilfenListe(eintraege, hilfebild = null) {
 }
 
 // Auswahl statt Ziffernblock (Entscheidung 104): ein Knopf je Möglichkeit, dann ✓ wie beim Tippen.
+// Zeichenfeld (Entscheidung 112): unter dem Bild nur „Alles löschen“ und Fertig
+function rasterKnoepfe() {
+  return el('div', { class: 'auswahl lang' },
+    el('button', { class: 'taste', disabled: gesperrt || !werte[0], onclick: () => { werte[0] = ''; frage(); } }, '⌫ ', t('app.loeschen')),
+    el('button', { class: 'taste fertig', onclick: abgeben, disabled: gesperrt || !vollstaendig(werte), 'aria-label': t('app.fertig') }, '✓'));
+}
+// Das Kästchenbild mit einer Zeichnung darin: gezeichnet blau, die Lösung grün
+const gezeichnet = (b, text, farbe = 1) => ({ ...b, zellen: [...b.zellen, ...zellenAus(text).map(([x, y]) => [x, y, farbe])] });
+
 function auswahl(d) {
   // Lange Wörter (Figurennamen) stehen zu zweit in einer Reihe und kleiner
   const lang = d.eingabe.optionen.some((o) => String(sage(o.text, SPRACHE)).length > 5);
@@ -581,8 +598,9 @@ function abgeben() {
     gesperrt = true;
     if (klasse1()) vorlesen([r.gezielt, r.loesungText].filter(Boolean).join(' '));
     zeige(el('main', { class: 'frage' }, el('section', { class: 'aufgabe' },
-      el('p', { class: 'meldung schlecht' }, t('app.loesung_war', { l: antwortText(runde.modul.darstellung(a), a.loesung) })),
-      bild(runde.modul.darstellung(a).bild, a),
+      el('p', { class: 'meldung schlecht' }, runde.modul.darstellung(a).eingabe.art === 'raster' ? t('app.loesung_bild')
+        : t('app.loesung_war', { l: antwortText(runde.modul.darstellung(a), a.loesung) })),
+      bild(runde.modul.darstellung(a).eingabe.art === 'raster' ? gezeichnet(runde.modul.darstellung(a).bild, a.loesung, 4) : runde.modul.darstellung(a).bild, a),
       bild(runde.modul.darstellung(a).bildAlsHilfe, a),
       zeile(runde.modul.darstellung(a), [a.loesung].flat().map(String)),
       hilfenListe([...(r.gezielt ? [{ art: 'gezielt', text: r.gezielt }] : []), { art: 'loesung', text: r.loesungText }]),
@@ -613,7 +631,7 @@ function zeigeBeispiel(weiter = frage) {
     el('section', { class: 'aufgabe' },
       el('p', { class: 'kopf' }, t('app.so_geht_das')),
       el('p', { class: 'anweisung' }, anweisung),
-      bild(d.bild, b.aufgabe),
+      bild(d.eingabe.art === 'raster' ? gezeichnet(d.bild, b.loesung, 4) : d.bild, b.aufgabe),
       zeile(d, [b.loesung].flat().map(String)),
       el('div', { class: 'hilfen' },
         erster ? el('p', { class: 'hilfe' }, el('strong', {}, ueber, ' '), zusammen(erster)) : null,

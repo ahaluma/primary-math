@@ -59,7 +59,7 @@ Hochkant, eine Frage je Bildschirm, wenig Text. Oben steht fest die Anweisung, u
 Dazwischen scrollen Bild und Hilfen. `pruefeDarstellung` prüft:
 
 - **Anweisung:** Verb zuerst, höchstens 6 Wörter, eindeutig. Das erste Wort steht in `DARSTELLUNG.verben`
-  (Zähle, Schreibe, Ergänze, Ordne, Rechne, Zerlege, Verdopple, Halbiere, Nutze, Runde, Überschlage, Vergleiche, Gehe, Drehe, Spiegle); ein neues Verb kommt
+  (Zähle, Schreibe, Ergänze, Ordne, Rechne, Zerlege, Verdopple, Halbiere, Nutze, Runde, Überschlage, Vergleiche, Gehe, Drehe, Spiegle, Zeichne); ein neues Verb kommt
   bewusst dorthin.
   Statt des Verbs geht auch eine kurze Frage wie im Schulheft, die mit einem Wort aus `DARSTELLUNG.fragewoerter`
   beginnt (Welche, Kann, Wo, Wie) und mit „?“ endet („Welche Zahl fehlt?“, Entscheidung 88, „Wo liegt die Form?“, Entscheidung 111). Wörter wie im Schulheft haben Vorrang. In Klasse 1 liest das Spiel sie von selbst vor, wenn die
@@ -71,7 +71,8 @@ Dazwischen scrollen Bild und Hilfen. `pruefeDarstellung` prüft:
 - **Zahlenraum der Bilder:** Die größte Zahl eines Bildes (`groessteZahl`) liegt unter der Grenze seines Typs.
 - **Eingabe:** unten, mit dem Daumen erreichbar: der Ziffernblock. Jede Zahl wird getippt (Entscheidung 60). Knöpfe zum
   Auswählen (zwei bis vier) gibt es nur, wo die Antwort keine Zahl ist, etwa < oder > beim Vergleichen von Bruchteilen
-  (Entscheidung 104). Die Begründung steht dort.
+  (Entscheidung 104). Die Begründung steht dort. Wird eine Antwort gezeichnet, ist das Kästchenbild selbst das
+  Zeichenfeld (`raster`, Entscheidung 112): Kästchen antippen, unten nur „Löschen“ und Fertig.
   Am Laptop geht dasselbe über die Tastatur: Ziffern, Rücktaste, Enter, Pfeile für das Feld (Entscheidung 87).
 
 ## 4. Schreibweise wie im Schulbuch

@@ -436,7 +436,7 @@ test('Geometrie: Figuren zählen und benennen, Umfang und Fläche', () => {
   assert.deepEqual([r.loesung, f(flaeche, r)], [10, { flaeche_statt_umfang: 6, nur_zwei_seiten: 5 }]);
   assert.deepEqual([q.loesung, f(flaeche, q)], [6, { umfang_statt_flaeche: 10 }]);
   for (const m of [figuren, flaeche]) for (let seed = 1; seed <= 10; seed++) for (let st = 1; st <= m.stufen.length; st++)
-    for (const a of station(m, zufall(seed), st)) assert(a.auswahl || (a.loesung >= 1 && a.loesung <= m.stufen[st - 1].max), m.text(a));
+    for (const a of station(m, zufall(seed), st)) assert(a.auswahl || a.raster || (a.loesung >= 1 && a.loesung <= m.stufen[st - 1].max), m.text(a));
 });
 
 // Geometrie, zweiter Teil (Entscheidung 111)
@@ -474,5 +474,31 @@ test('Raum und Form: Lage, Würfelbauwerke, Körper, Symmetrie, Vergrößern', (
   const m = vergroessern.einfachste(2, 'echt');
   assert.deepEqual([m.loesung, f(vergroessern, m)], [20, { null_vergessen: 200 }]);
   for (const mod of [lage, wuerfelbau, koerper, symmetrie, vergroessern]) for (let seed = 1; seed <= 10; seed++) for (let st = 1; st <= mod.stufen.length; st++)
-    for (const a of station(mod, zufall(seed), st)) assert(a.auswahl || [a.loesung].flat().every((n) => n >= 0 && n <= mod.stufen[st - 1].max), mod.text(a));
+    for (const a of station(mod, zufall(seed), st)) assert(a.auswahl || a.raster || [a.loesung].flat().every((n) => n >= 0 && n <= mod.stufen[st - 1].max), mod.text(a));
+});
+
+// Zeichenfeld (Entscheidung 112)
+import { kanon, umschalten, gleich } from '../src/raster.mjs';
+
+test('Zeichenfeld: Kästchen antippen, Form vergleichen, Zeichenaufgaben', () => {
+  // Antippen schaltet ein Kästchen an und wieder aus; die Reihenfolge spielt keine Rolle
+  let z = umschalten('', 2, 1); z = umschalten(z, 0, 0); z = umschalten(z, 1, 0);
+  assert.equal(z, '0,0 1,0 2,1');
+  assert.equal(umschalten(z, 1, 0), '0,0 2,1');
+  // Frei: nur die Form zählt, nicht die Stelle
+  assert(gleich('0,0 1,0', '5,3 6,3', true) && !gleich('0,0 1,0', '5,3 6,3', false));
+  // Rechteck 2 lang, 3 hoch: überall richtig, hochkant falsch
+  const r = figuren._alle(4, 'zeichnen').liste.concat(figuren.einfachste(4, 'zeichnen')).find((a) => a.p.a === 2 && a.p.b === 3);
+  assert.equal(figuren.darstellung(r).eingabe.art, 'raster');
+  assert(figuren.istRichtig(r, kanon([[4, 2], [5, 2], [4, 3], [5, 3], [4, 4], [5, 4]])));
+  assert(!figuren.istRichtig(r, kanon([[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]])));
+  assert.deepEqual(figuren.fehler(r).map((f) => f.art), ['vertauscht']);
+  // Spiegelbild: verschoben statt gespiegelt ist ein Denkfehler, die Stelle zählt
+  const s = symmetrie.einfachste(3, 'zeichnen');
+  assert(symmetrie.istRichtig(s, s.loesung) && symmetrie.fehler(s).every((f) => f.art === 'verschoben'));
+  // Vergrößern: aus jedem Kästchen werden vier, gleich groß ist ein Denkfehler
+  const v = vergroessern.einfachste(1, 'raster');
+  assert.equal(v.loesung.split(' ').length, 4 * v.bild.zellen.length);
+  assert(vergroessern.fehler(v).some((f) => f.art === 'gleich_gross'));
+  assert.equal(vergroessern.vormachen(v, 'gleich_gross'), undefined);
 });

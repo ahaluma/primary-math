@@ -9,6 +9,7 @@
 import { meldung } from '../sprache/index.mjs';
 import { baue } from './groessen.mjs';
 import { zufall, vieleck, drehe, polyomino } from './geometrie.mjs';
+import { kanon } from '../raster.mjs';
 
 const zeichen = (k) => ({ zeichen: meldung(`zeichen.${k}`) });
 const GL = zeichen('gleich'), PFEIL = zeichen('pfeil');
@@ -209,6 +210,14 @@ function ergaenzen(seed) {
     bild: { typ: 'kaestchen', breite: 8, hoehe: 5, zellen: [...halb.map(([x, y]) => [x, y, 0]), ...schon.map(([x, y]) => [7 - x, y, 0])], achse: { x: 4 } },
     p: { n: halb.length, schon: schon.length }, fehler: [['alle_gezaehlt', halb.length]] };
 }
+// S3: Das Spiegelbild selbst einzeichnen (Zeichenfeld, Entscheidung 112)
+const RASTER = { raster: true, felder: ['raster'] };
+function spiegelZeichnen(seed) {
+  const r = zufall(seed), halb = polyomino(seed, 3 + r(4), 2, 2, 4, 5);
+  return { form: 'zeichnen', zeile: [Z('kaestchen'), GL, F('raster')], loesung: kanon(halb.map(([x, y]) => [7 - x, y])), ...RASTER, anweisung: 'zeichnen',
+    bild: { typ: 'kaestchen', breite: 8, hoehe: 5, zellen: halb.map(([x, y]) => [x, y, 0]), achse: { x: 4 } }, ohneHilfe2: true, p: {},
+    fehler: [['verschoben', kanon(halb.map(([x, y]) => [x + 4, y]))]] };
+}
 // S4: Ein Kästchen an der Achse spiegeln, die Spalten sind nummeriert
 function spalte(a, c) {
   const l = 2 * a + 1 - c, d = Math.abs(a + 0.5 - c) - 0.5;
@@ -220,12 +229,20 @@ function spalte(a, c) {
 export const SYMMETRIE = [
   { klasse: 1, max: 1, varianten: { falten: () => seeds(200).map(falten).filter(Boolean) } },
   { klasse: 2, max: 6, varianten: { achsen: () => Object.keys(ACHSEN).flatMap((art) => [0, 20, 45, 70].map((g, i) => achsen(art, g, i))) } },
-  { klasse: 3, max: 10, varianten: { ergaenzen: () => seeds(120, 50).map(ergaenzen) } },
+  { klasse: 3, max: 10, varianten: { ergaenzen: () => seeds(120, 50).map(ergaenzen), zeichnen: () => seeds(120, 700).map(spiegelZeichnen) } },
   { klasse: 4, max: 10, varianten: { spalte: () => von(2, 8).flatMap((a) => von(1, 10).filter((c) => c !== a && c !== a + 1).map((c) => spalte(a, c))
     .filter((x) => x.loesung >= 1 && x.loesung <= 10)) } },
 ];
 
 // ---------- Vergrößern und Verkleinern ----------
+// Im Raster doppelt so groß zeichnen: aus jedem Kästchen werden vier (Zeichenfeld, Entscheidung 112)
+function doppeltZeichnen(seed) {
+  const r = zufall(seed), klein = polyomino(seed, 3 + r(2), 1, 1, 3, 3);
+  const doppelt = klein.flatMap(([x, y]) => [[0, 0], [1, 0], [0, 1], [1, 1]].map(([i, j]) => [4 + 2 * x + i, 2 * y + j]));
+  return { form: 'vergroessern', zeile: [Z('kaestchen'), GL, F('raster')], loesung: kanon(doppelt), ...RASTER, frei: true, anweisung: 'vergroessern',
+    bild: { typ: 'kaestchen', breite: 10, hoehe: 6, zellen: klein.map(([x, y]) => [x, y, 0]) }, ohneHilfe2: true, p: { n: klein.length, l4: 4 * klein.length },
+    fehler: [['gleich_gross', kanon(klein)], ['nur_breiter', kanon(klein.flatMap(([x, y]) => [[2 * x, y], [2 * x + 1, y]]))]] };
+}
 const seiten = (a, b, f) => {
   const l = [a * f, b * f].map((x) => Math.round(x)), was = f > 1 ? 'doppelt' : 'halb';
   return { form: was, zeile: [F(), E('cm'), Z('mal'), F('rest'), E('cm')], loesung: l, felder: ['zahl', 'rest'], bild: { typ: 'rechteck', a, b }, anweisung: was,
@@ -247,7 +264,8 @@ export const VERGROESSERN = [
   { klasse: 4, max: 1000, varianten: {
     doppelt: () => von(1, 6).flatMap((a) => von(1, 4).filter((b) => b !== a).map((b) => seiten(a, b, 2))),
     halb: () => von(2, 12, 2).flatMap((a) => von(2, 8, 2).filter((b) => b !== a).map((b) => seiten(a, b, 0.5))),
-    flaeche4: () => von(1, 6).flatMap((a) => von(1, 4).filter((b) => b !== a).map((b) => flaecheDoppelt(a, b))) } },
+    flaeche4: () => von(1, 6).flatMap((a) => von(1, 4).filter((b) => b !== a).map((b) => flaecheDoppelt(a, b))),
+    raster: () => seeds(150, 900).map(doppeltZeichnen) } },
   { klasse: 4, max: 1000, varianten: {
     echt: () => [10, 100].flatMap((m) => von(2, 30).map((p) => massstab(m, p, 'echt'))),
     plan: () => [10, 100].flatMap((m) => von(2, 30).map((p) => massstab(m, p, 'plan'))) } },

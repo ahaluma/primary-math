@@ -65,7 +65,7 @@ Dazu je Frage (Entscheidung 61):
 | `fehler` | die erkannten Denkfehler der Fehlversuche, etwa `["nullen"]`. Fehlt, wenn keiner erkannt wurde |
 | `sekunden` | Zeit vom Erscheinen der Frage bis zur letzten Antwort. Weniger als 2 Sekunden je Versuch gilt als geraten |
 | `falle` | die Denkfehler, in die die Aufgabe locken konnte (`fallen` im Modul), etwa `["nullen"]`. Fehlt, wenn keiner (Entscheidung 62) |
-| `antworten` | die falschen Eingaben der Fehlversuche als Text, mehrere Felder mit Komma, je höchstens 40 Zeichen. Fehlt ohne Fehlversuch (Entscheidung 62) |
+| `antworten` | die falschen Eingaben der Fehlversuche als Text, mehrere Felder mit Komma, je höchstens 40 Zeichen. Eine Zeichnung steht als Kästchen „x,y x,y …“ darin (Entscheidung 112). Fehlt ohne Fehlversuch (Entscheidung 62) |
 | `vorgemacht` | `true`, wenn die Frage eine falsche Antwort zum Verbessern zeigte („Fehler finden“). Fehlt sonst (Entscheidung 63) |
 
 Die Aufgaben selbst werden nicht gespeichert. `seed` stellt den Stapel zusammen mit der Anpassung nach, zum Suchen

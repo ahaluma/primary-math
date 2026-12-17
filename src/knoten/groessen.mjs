@@ -18,6 +18,7 @@
 
 import { zahl } from '../stationen.mjs';
 import { meldung, sage } from '../sprache/index.mjs';
+import { gleich } from '../raster.mjs';
 
 const zeichen = (k) => ({ zeichen: meldung(`zeichen.${k}`) });
 const GL = zeichen('gleich'), KOMMA = zeichen('komma'), GETEILT = zeichen('geteilt'), OP = { '+': zeichen('plus'), '−': zeichen('minus') };
@@ -226,7 +227,7 @@ export function baue(art, def = ARTEN[art], ns = 'groessen') {
       const k = `${stufe} ${variante}`;
       if (!cache.has(k)) {
         const liste = def[stufe - 1].varianten[variante]().map((a) => ({ ...a, art, stufe, variante }))
-          .filter((a) => a.auswahl || ([a.loesung].flat().every((n) => Number.isInteger(n) && n >= 0) && [a.loesung].flat()[0] >= 1));
+          .filter((a) => a.auswahl || a.raster || ([a.loesung].flat().every((n) => Number.isInteger(n) && n >= 0) && [a.loesung].flat()[0] >= 1));
         const gut = liste.filter((a) => hilfe1Ok(modul, a));
         // Beispiel nur, wo es etwas zeigt (Entscheidung 94): Rechnen mit gleichen Einheiten braucht keins.
         const b = gut[0].form === 'rechnen' ? null : gut[0];
@@ -247,6 +248,7 @@ export function baue(art, def = ARTEN[art], ns = 'groessen') {
     },
     istRichtig(a, antwort) {
       if (a.auswahl) return antwort === a.loesung;
+      if (a.raster) return gleich(antwort, a.loesung, a.frei);   // Zeichenfeld (Entscheidung 112)
       // Uhr mit Zeigern: 3 und 15 Uhr sind dieselbe Stellung
       if (a.uhr) { const w = [antwort].flat().map(zahl), l = [a.loesung].flat();
         return w.length === l.length && w[0] >= 1 && w[0] <= 24 && w[0] % 12 === l[0] % 12 && w.slice(1).every((x, i) => x === l[i + 1]); }
@@ -263,16 +265,18 @@ export function baue(art, def = ARTEN[art], ns = 'groessen') {
     fehler(a) {
       const h = (id) => meldung(`${ns}.fehler.${id}`), l = schluessel(a.loesung);
       if (a.auswahl) return a.fehler.filter(([, w]) => w !== a.loesung).map(([fa, w]) => ({ art: fa, wert: w, trifft: (y) => y === w, hinweis: h(fa) }));
+      if (a.raster) return a.fehler.filter(([, w]) => !gleich(w, a.loesung, a.frei)).map(([fa, w]) => ({ art: fa, wert: w, trifft: (y) => gleich(y, w, a.frei), hinweis: h(fa) }));
       return a.fehler.filter(([, w]) => [w].flat().every((n) => Number.isInteger(n) && n >= 0) && schluessel(w) !== l)
         .map(([fa, w]) => ({ art: fa, wert: w, trifft: (y) => schluessel([y].flat().map(zahl)) === schluessel(w), hinweis: h(fa) }));
     },
     fallen(a) { return this.fehler(a).map((y) => y.art); },
-    vormachen(a, fehler) { return this.fehler(a).find((y) => y.art === fehler)?.wert; },
+    // Eine falsche Zeichnung lässt sich nicht als Zahl vormachen (Entscheidung 63 gilt nur für getippte Antworten)
+    vormachen(a, fehler) { if (a.raster) return undefined; return this.fehler(a).find((y) => y.art === fehler)?.wert; },
     einfachste(stufe, variante) { return this._alle(stufe, variante).beispiel ?? null; },
     text(a) { return kennung(a); },
     darstellung(a) {
       const anweisung = { rechnen: 'rechnen', dauer: 'dauer', bruch: 'bruch', fuellen: 'fuellen', waage: 'waage', vergleich: 'vergleich', zaehlen: 'geld', eurocent: 'geld', wechseln: 'wechseln', rueckgeld: 'rueckgeld', voll: 'uhr', spaeter: 'spaeter', fuenf: 'uhr', minute: 'uhr' }[a.form] ?? 'umrechnen';
-      const eingabe = a.auswahl
+      const eingabe = a.raster ? { art: 'raster', felder: ['raster'] } : a.auswahl
         ? { art: 'auswahl', felder: ['wahl'], optionen: a.optionen ? a.optionen.map((w) => ({ wert: w, text: meldung(`${ns}.wahl.${w}`) }))
           : ['<', '>'].map((w) => ({ wert: w, text: meldung(`zeichen.${w === '<' ? 'kleiner' : 'groesser'}`) })) }
         : { art: 'ziffern', felder: a.felder ?? ['zahl'] };

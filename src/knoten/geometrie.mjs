@@ -7,6 +7,7 @@
 
 import { meldung } from '../sprache/index.mjs';
 import { baue } from './groessen.mjs';
+import { kanon } from '../raster.mjs';
 
 const zeichen = (k) => ({ zeichen: meldung(`zeichen.${k}`) });
 const GL = zeichen('gleich'), MINUS = zeichen('minus'), PFEIL = zeichen('pfeil');
@@ -75,6 +76,13 @@ const benennen = (name, grad, farbe) => ({ form: 'benennen', zeile: [PFEIL, { fe
   anweisung: 'benennen', auswahl: true, felder: ['wahl'], optionen: NAMEN, p: { name },
   fehler: { Raute: [['nur_seiten_geprueft', 'Quadrat']], Rechteck: [['nur_winkel_geprueft', 'Quadrat']], Parallelogramm: [['winkel_nicht_geprueft', 'Rechteck']], Quadrat: [['seiten_nicht_geprueft', 'Rechteck']] }[name] });
 
+// Genau zeichnen: ein Rechteck mit gegebener Länge und Höhe ins Raster malen, an beliebiger Stelle (Entscheidung 112)
+const rechteckZellen = (a, b, x0 = 1, y0 = 1) => von(0, b - 1).flatMap((y) => von(0, a - 1).map((x) => [x0 + x, y0 + y]));
+const zeichnen = (a, b) => ({ form: 'zeichnen', zeile: [{ zahl: a }, { zeichen: meldung('geo.lang') }, { zahl: b }, { zeichen: meldung('geo.hoch') }, PFEIL, { feld: 'raster' }],
+  loesung: kanon(rechteckZellen(a, b)), raster: true, frei: true, felder: ['raster'], anweisung: 'zeichnen', ohneHilfe2: true, p: { a, b, n: a * b },
+  bild: { typ: 'kaestchen', breite: 8, hoehe: 6, zellen: [] },
+  fehler: [['vertauscht', kanon(rechteckZellen(b, a))], ...(a > 2 && b > 2 ? [['nur_rand', kanon(rechteckZellen(a, b).filter(([x, y]) => x === 1 || y === 1 || x === a || y === b))]] : [])] });
+
 // ---------- Kästchen ----------
 // Eine zusammenhängende Figur aus k Kästchen im Raster 7 × 5, aus festem Zufall gewachsen
 export function polyomino(seed, k, x0 = 3, y0 = 2, b = 7, h = 5) {
@@ -111,7 +119,8 @@ export const FIGUREN = [
     rechte: () => ['q', 'r', 'rt', 'dr', 'l'].flatMap((art) => [0, 15, 30, 45, 90].map((g, i) => eigenschaft('rechte', art, g, i % 4))),
     parallel: () => ['q', 'r', 'rt', 'p', 't', 'ra', 'l'].flatMap((art) => [0, 20, 45, 90].map((g, i) => eigenschaft('parallel', art, g, i % 4))) } },
   { klasse: 4, max: 1, varianten: {
-    benennen: () => NAMEN.flatMap((name) => [0, 10, 25, 45, 60, 90].map((g, i) => benennen(name, g, i % 4))) } },
+    benennen: () => NAMEN.flatMap((name) => [0, 10, 25, 45, 60, 90].map((g, i) => benennen(name, g, i % 4))),
+    zeichnen: () => von(2, 6).flatMap((a) => von(2, 5).filter((b) => b !== a).map((b) => zeichnen(a, b))) } },
 ];
 export const FLAECHE = [
   { klasse: 2, max: 30, varianten: {
