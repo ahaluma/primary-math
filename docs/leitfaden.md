@@ -72,7 +72,8 @@ Dazwischen scrollen Bild und Hilfen. `pruefeDarstellung` prüft:
 - **Eingabe:** unten, mit dem Daumen erreichbar: der Ziffernblock. Jede Zahl wird getippt (Entscheidung 60). Knöpfe zum
   Auswählen (zwei bis vier) gibt es nur, wo die Antwort keine Zahl ist, etwa < oder > beim Vergleichen von Bruchteilen
   (Entscheidung 104). Die Begründung steht dort. Wird eine Antwort gezeichnet, ist das Kästchenbild selbst das
-  Zeichenfeld (`raster`, Entscheidung 112): Kästchen antippen, unten nur „Löschen“ und Fertig.
+  Zeichenfeld (`raster`, Entscheidung 112): Kästchen antippen, unten nur „Löschen“ und Fertig. Mit `modus: 'linien'`
+  werden Rasterlinien angetippt (Symmetrieachsen, Entscheidung 113); `vorlage` zeigt ein Bild über dem Zeichenfeld.
   Am Laptop geht dasselbe über die Tastatur: Ziffern, Rücktaste, Enter, Pfeile für das Feld (Entscheidung 87).
 
 ## 4. Schreibweise wie im Schulbuch

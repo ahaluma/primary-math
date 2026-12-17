@@ -502,3 +502,39 @@ test('Zeichenfeld: Kästchen antippen, Form vergleichen, Zeichenaufgaben', () =>
   assert(vergroessern.fehler(v).some((f) => f.art === 'gleich_gross'));
   assert.equal(vergroessern.vormachen(v, 'gleich_gross'), undefined);
 });
+
+// Zeichnen, zweiter Teil (Entscheidung 113)
+import { istWuerfelnetz as netzOk } from '../src/raster.mjs';
+
+test('Zeichnen: Würfelnetze, Symmetrieachsen als Linie, Ansichten, Netz ergänzen', () => {
+  // Von den 35 Hexominos sind genau 11 Würfelnetze, egal in welcher Reihenfolge die Kästchen stehen
+  const norm = (z) => { const mx = Math.min(...z.map((p) => p[0])), my = Math.min(...z.map((p) => p[1]));
+    return z.map(([x, y]) => [x - mx, y - my]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((p) => p.join()).join(' '); };
+  const frei = (z) => { let best = null, c = z;
+    for (let r = 0; r < 4; r++) { c = c.map(([x, y]) => [y, -x]); for (const s of [c, c.map(([x, y]) => [-x, y])]) { const k = norm(s); if (best === null || k < best) best = k; } }
+    return best; };
+  let alle = new Map([['0,0', [[0, 0]]]]);
+  for (let n = 1; n < 6; n++) { const neu = new Map();
+    for (const z of alle.values()) for (const [x, y] of z) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const p = [x + dx, y + dy]; if (!z.some((q) => q[0] === p[0] && q[1] === p[1])) neu.set(norm([...z, p]), [...z, p]); }
+    alle = neu; }
+  const formen = new Map([...alle.values()].map((z) => [frei(z), z]));
+  assert.equal(formen.size, 35);
+  assert.equal([...formen.values()].filter((z) => netzOk(z)).length, 11);
+  for (const z of alle.values()) assert.equal(netzOk(z), netzOk([...z].reverse()));
+  // Symmetrieachsen: Linien als Menge, die Reihenfolge der Antwort zählt nicht
+  const s = symmetrie._alle(2, 'einzeichnen').liste.find((a) => a.loesung.split(' ').length === 2);
+  assert.equal(symmetrie.darstellung(s).eingabe.modus, 'linien');
+  assert(symmetrie.istRichtig(s, s.loesung.split(' ').reverse().join(' ')));
+  assert.deepEqual(symmetrie.fehler(s).map((f) => f.art), ['nur_eine_achse']);
+  // Körper skizzieren: Ansicht von vorne eines Quaders 3 breit, 2 hoch, 1 tief
+  const k = koerper._alle(3, 'skizze').liste.find((a) => a.form === 'skizze_vorne' && a.p.w === 3 && a.p.h === 2);
+  assert(koerper.istRichtig(k, kanon([[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]])));
+  // Netz ergänzen: jedes Kästchen, mit dem sich ein Würfel faltet, ist richtig
+  for (const a of koerper._alle(4, 'netz_ergaenzen').liste) {
+    assert(koerper.istRichtig(a, a.loesung));
+    const besetzt = new Set(a.fest.map((p) => p.join()));
+    for (let x = -1; x <= 5; x++) for (let y = -1; y <= 4; y++) if (!besetzt.has(`${x},${y}`))
+      assert.equal(koerper.istRichtig(a, `${x},${y}`), netzOk([...a.fest, [x, y]]));
+  }
+});
