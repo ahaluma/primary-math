@@ -7,8 +7,7 @@
 //   Stufe 3 (K4)  gross               45 678 ≈ ☐              auf Tausender 46 000
 //                 mal, geteilt        7 · 389 ≈ ☐, 2830 : 7   7 · 400 = 2800, 2800 : 7 = 400
 // Die Regel: Ist die Ziffer rechts von der Rundungsstelle 0 bis 4, wird abgerundet, bei 5 bis 9 aufgerundet.
-// „Kann das stimmen?“ aus dem Text von S3 kommt über die gezeigte falsche Antwort der Fallen (Entscheidung 85), weil
-// es noch keine Eingabe für Ja und Nein gibt.
+//                 stimmt              7 · 389 = 27 230 → ja/nein  „Kann das stimmen?“ mit Auswahl (Entscheidung 107)
 
 import { zahl } from '../stationen.mjs';
 import { meldung } from '../sprache/index.mjs';
@@ -16,11 +15,11 @@ import { meldung } from '../sprache/index.mjs';
 export const RUNDEN = [
   { klasse: 3, max: 1000, varianten: ['zehner', 'hunderter'] },
   { klasse: 3, max: 2000, varianten: ['plus', 'minus'] },
-  { klasse: 4, max: 100000, varianten: ['gross', 'mal', 'geteilt'] },
+  { klasse: 4, max: 100000, varianten: ['gross', 'mal', 'geteilt', 'stimmt'] },
 ];
 
 const zeichen = (kennung) => ({ zeichen: meldung(`zeichen.${kennung}`) });
-const Z = { '+': zeichen('plus'), '−': zeichen('minus'), '·': zeichen('mal'), ':': zeichen('geteilt') }, UNGEFAEHR = zeichen('ungefaehr');
+const Z = { '+': zeichen('plus'), '−': zeichen('minus'), '·': zeichen('mal'), ':': zeichen('geteilt') }, UNGEFAEHR = zeichen('ungefaehr'), GLEICH = zeichen('gleich'), PFEIL = zeichen('pfeil');
 
 export const runde = (n, p) => Math.round(n / p) * p;   // 345 auf Zehner: 350 (5 rundet auf)
 const STELLE = { zehner: 10, hunderter: 100, gross: 1000 };
@@ -28,7 +27,7 @@ const STELLE = { zehner: 10, hunderter: 100, gross: 1000 };
 const BEISPIELE = {
   1: { zehner: { n: 127 }, hunderter: { n: 270 } },
   2: { plus: { a: 198, b: 304, op: '+' }, minus: { a: 512, b: 196, op: '−' } },
-  3: { gross: { n: 4600 }, mal: { a: 3, b: 198, op: '·' }, geteilt: { a: 610, b: 3, op: ':' } },
+  3: { gross: { n: 4600 }, mal: { a: 3, b: 198, op: '·' }, geteilt: { a: 610, b: 3, op: ':' }, stimmt: { a: 3, b: 198, op: '·', gezeigt: 5940 } },
 };
 
 // Die runden Zahlen und das Ergebnis des Überschlags
@@ -36,7 +35,7 @@ function ueberschlag(x) {
   const { variante: v, a, b, n } = x;
   if (STELLE[v]) return { p: STELLE[v], l: runde(n, STELLE[v]) };
   if (v === 'plus' || v === 'minus') { const ra = runde(a, 100), rb = runde(b, 100); return { ra, rb, l: v === 'plus' ? ra + rb : ra - rb, genau: v === 'plus' ? a + b : a - b }; }
-  if (v === 'mal') { const rb = runde(b, 100); return { ra: a, rb, l: a * rb, genau: a * b }; }
+  if (v === 'mal' || v === 'stimmt') { const rb = runde(b, 100); return { ra: a, rb, l: a * rb, genau: a * b }; }
   const ra = runde(a, b * 100); return { ra, rb: b, l: ra / b };
 }
 
@@ -50,6 +49,10 @@ function gut(x) {
   if (v === 'gross') return n >= 1001 && n <= 99999 && n % 1000 !== 0 && n % 100 !== 0;
   if (v === 'plus' || v === 'minus') return a >= 120 && a <= 899 && b >= 120 && b <= 899 && a % 100 && b % 100 && a % 10 && b % 10 && (v === 'plus' || runde(a, 100) > runde(b, 100));
   if (v === 'mal') return a >= 3 && a <= 9 && b >= 120 && b <= 899 && b % 100 && b % 10;
+  // Kann das stimmen? Gezeigt ist das genaue Ergebnis oder eins mit einer Null zu viel oder zu wenig. Ein falsches
+  // liegt so weit vom Überschlag weg, dass man es sicher erkennt.
+  if (v === 'stimmt') return a >= 3 && a <= 9 && b >= 120 && b <= 899 && b % 100 && b % 10 && Number.isInteger(x.gezeigt)
+    && (x.gezeigt === a * b || Math.abs(x.gezeigt - l) > l / 2);
   if (v === 'geteilt') return b >= 3 && b <= 9 && a % b !== 0 && a > b * 100 && a % 10 !== 0 && runde(a, b * 100) > 0 && a < b * 1000;
   return false;
 }
@@ -63,11 +66,16 @@ function ziehe(z, stufe, variante) {
   if (variante === 'minus' && x.a < x.b) x = { ...x, a: x.b, b: x.a };
   if (variante === 'mal') x = { a: r(3, 9), b: r(120, 899), op: '·' };
   if (variante === 'geteilt') { const b = r(3, 9); x = { a: b * r(1, 9) * 100 + r(-b * 40, b * 40), b, op: ':' }; }
+  if (variante === 'stimmt') { const a = r(3, 9), b = r(120, 899), g = a * b; x = { a, b, op: '·', gezeigt: [g, g, g * 10, Math.floor(g / 10)][r(0, 3)] }; }
   x = { stufe, variante, ...x };
-  return gut(x) ? { ...x, loesung: ueberschlag(x).l } : null;
+  return gut(x) ? { ...x, loesung: loesungVon(x) } : null;
 }
 
+// Die Lösung: beim Überschlag die runde Zahl, bei „Kann das stimmen?“ ja oder nein
+const loesungVon = (x) => (x.variante === 'stimmt' ? (x.gezeigt === x.a * x.b ? 'ja' : 'nein') : ueberschlag(x).l);
+
 function zuLoesung(z, l, stufe, variante) {
+  if (variante === 'stimmt') { for (let i = 0; i < 400; i++) { const x = ziehe(z, stufe, variante); if (x && x.loesung === l) return x; } return null; }
   const r = (a, b) => z.zahl(a, b);
   for (let i = 0; i < 400; i++) {
     let x;
@@ -101,6 +109,7 @@ export const rundenModul = {
   },
 
   istRichtig(x, antwort) {
+    if (x.variante === 'stimmt') return antwort === loesungVon(x);
     const n = zahl(antwort);
     return Number.isFinite(n) && n === ueberschlag(x).l;
   },
@@ -108,8 +117,8 @@ export const rundenModul = {
   rechenweg(x) {
     const u = ueberschlag(x), v = x.variante, p = u.p;
     const werte = { ...x, ...u, unten: p ? Math.floor(x.n / p) * p : 0, oben: p ? Math.floor(x.n / p) * p + p : 0,
-      ziffer: p ? Math.floor(x.n / (p / 10)) % 10 : 0, l: x.loesung };
-    const form = STELLE[v] ? 'runden' : v === 'geteilt' ? 'geteilt' : 'ueberschlag';
+      ziffer: p ? Math.floor(x.n / (p / 10)) % 10 : 0, l: x.loesung, ueber: u.l };
+    const form = STELLE[v] ? 'runden' : v === 'geteilt' || v === 'stimmt' ? v : 'ueberschlag';
     return [1, 2, 3].map((i) => meldung(`runden.weg.${form}.${i}`, werte));
   },
 
@@ -124,6 +133,8 @@ export const rundenModul = {
       liste.push(f('falsche_richtung', l === unten ? unten + u.p : unten));
       if (v !== 'zehner') liste.push(f('falsche_stelle', runde(x.n, u.p / 10)));
     }
+    // Kann das stimmen? Wer nicht überschlägt, glaubt das gezeigte Ergebnis.
+    if (v === 'stimmt') return l === 'nein' ? [{ art: 'nicht_geprueft', wert: 'ja', trifft: (y) => y === 'ja', hinweis: h('nicht_geprueft') }] : [];
     if (u.genau !== undefined) liste.push(f('genau_gerechnet', u.genau));
     const gesehen = new Set([l]);
     return liste.filter((y) => Number.isInteger(y.wert) && y.wert >= 1 && !gesehen.has(y.wert) && gesehen.add(y.wert));
@@ -141,14 +152,21 @@ export const rundenModul = {
     const p = BEISPIELE[stufe]?.[variante];
     if (!p) return null;
     const x = { stufe, variante, ...p };
-    return { art: 'runden', ...x, loesung: ueberschlag(x).l };
+    return { art: 'runden', ...x, loesung: loesungVon(x) };
   },
 
   text(x) {
+    if (x.variante === 'stimmt') return `${x.a} · ${x.b} = ${x.gezeigt} ?`;
     return x.n !== undefined ? `${x.n} ~ ${STELLE[x.variante]}` : `${x.a} ${x.op} ${x.b} ~`;
   },
 
   darstellung(x) {
+    if (x.variante === 'stimmt') return {
+      anweisung: meldung('runden.anweisung.stimmt'),
+      zeile: [{ zahl: x.a }, Z['·'], { zahl: x.b }, GLEICH, { zahl: x.gezeigt }, PFEIL, { feld: 'wahl' }],
+      bild: null, bildAlsHilfe: null,
+      eingabe: { art: 'auswahl', felder: ['wahl'], optionen: ['ja', 'nein'].map((w) => ({ wert: w, text: meldung(`wahl.${w}`) })) },
+    };
     const links = x.n !== undefined ? [{ zahl: x.n }] : [{ zahl: x.a }, Z[x.op], { zahl: x.b }];
     return {
       anweisung: meldung(`runden.anweisung.${STELLE[x.variante] || x.variante === 'geteilt' ? x.variante : 'ueberschlag'}`),

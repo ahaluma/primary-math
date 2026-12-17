@@ -581,6 +581,7 @@ das Zehner-Einmaleins S3. Die Zeile endet mit ≈ ☐, kein Bild.
 | S3 (K4) große Zahlen, Mal, Geteilt | gross | 1001 bis 99 999 auf Tausender | wie S1 | 4600 ≈ 5000 |
 | | mal | 3 bis 9 mal dreistellig | 7 · 400 | 3 · 198 |
 | | geteilt | in der Nähe eines Vielfachen von d · 100 | 2800 : 7 | 610 : 3 |
+| | stimmt | „Kann das stimmen?“ mit Ja und Nein (Entscheidung 107) | Überschlag wie bei mal | 3 · 198 = 5940: nein |
 
 ### Dreizehnter Knoten: Gerade, ungerade, Teiler
 
@@ -654,7 +655,7 @@ Gebaut in `src/knoten/muster.mjs` (Entscheidung 102). Die Folge steht auf Zahlka
 
 | Stufe (Klasse) | Varianten | Aufgaben | Beispiel |
 | --- | --- | --- | --- |
-| S1 (K1) Muster fortsetzen | ab, abc | 2, 5, 2, 5, 2 → 5 | 1, 2, 1, 2, 1 |
+| S1 (K1) Muster fortsetzen | ab, abc, formen | 2, 5, 2, 5, 2 → 5; ● ▲ ● ▲ ● → ▲ mit Auswahl (Entscheidung 107) | 1, 2, 1, 2, 1 |
 | S2 (K1) Päckchen bis 20 | plus, minus | a oder b ändert sich je Zeile um 1 oder 2 | 1 + 5, 2 + 5, 3 + 5, 4 + 5 |
 | S3 (K2) Folgen bis 100 | plus, minus | Schritt 2 bis 10 | 2, 4, 6, 8, 10 |
 | S4 (K3) Folgen bis 1000 | abwechselnd, wachsend | + 6, + 42 …; + 2, + 4, + 6 … | 10, 11, 21, 22, 32; 1, 2, 4, 7, 11 |
@@ -684,6 +685,20 @@ Rechenzeile, die Gewichte der Balkenwaage im Bild `waage`.
 | Brüche bei Größen | S1 (K3) | haelfte, viertel | ½ von 18 = ☐; ¾ von 20 = ☐ |
 | | S2 (K4) | groessen | ¾ von 1 h = ☐ min, ebenso 1 kg, 1 m, 1 l |
 | | S3 (K4) | vergleichen, zehntel, von_zahl | ¾ ☐ ⁷⁄₁₀ mit Auswahl < oder > (Entscheidung 104); ³⁄₁₀ von 1 m = ☐ cm; ³⁄₁₀ von 50 = ☐ |
+
+### Siebenundzwanzigster und achtundzwanzigster Knoten: Geld und Uhr
+
+Gebaut in `src/knoten/groessen.mjs` (Entscheidung 106), mit den Bildern `muenzen` und `uhr`.
+
+| Art | Stufe (Klasse) | Varianten | Aufgaben |
+| --- | --- | --- | --- |
+| Geld | S1 (K1) | zaehlen, wechseln | Scheine und Münzen bis 20 € zählen; 10 = 5 + ☐ |
+| | S2 (K2) | cent, euro_cent | Cent bis 100 zählen; ☐ € ☐ ct |
+| | S3 (K2) | euro, cent | 20 € − 13 € = ☐; 100 ct − 65 ct = ☐ |
+| | S4 (K3) | in_ct, gemischt, in_euro | 4 € = ☐ ct; 3 € 45 ct = ☐ ct; 700 ct = ☐ € |
+| Uhr und Zeitpunkte | S1 (K1) | voll, spaeter | ☐ Uhr; 2 Stunden später: ☐ Uhr |
+| | S2 (K2) | halb, viertel | ☐ : ☐ bei 3:30, 3:15, 3:45 |
+| | S3 (K2) | fuenf, minute | ☐ : ☐ bei 7:20, 7:23 |
 
 ## Datenformat und Algorithmen
 

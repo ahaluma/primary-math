@@ -33,7 +33,7 @@ const umbruchTeile = (wort) => wort.split(/(?<=tausend|hundert|(?<!h)und)(?!$)/)
 // Einheiten: Einzahl und Mehrzahl (1 Tag, 3 Tage). Kurzzeichen bleiben gleich.
 const EINHEIT = { mm: ['mm', 'mm'], cm: ['cm', 'cm'], dm: ['dm', 'dm'], m: ['m', 'm'], km: ['km', 'km'], g: ['g', 'g'], kg: ['kg', 'kg'],
   t: ['t', 't'], ml: ['ml', 'ml'], l: ['l', 'l'], s: ['s', 's'], min: ['min', 'min'], h: ['h', 'h'], tag: ['Tag', 'Tage'],
-  woche: ['Woche', 'Wochen'], monat: ['Monat', 'Monate'], jahr: ['Jahr', 'Jahre'], ct: ['ct', 'ct'], '€': ['€', '€'] };
+  woche: ['Woche', 'Wochen'], uhr: ['Uhr', 'Uhr'], monat: ['Monat', 'Monate'], jahr: ['Jahr', 'Jahre'], ct: ['ct', 'ct'], '€': ['€', '€'] };
 const ein = (e, n = 2) => EINHEIT[e][n === 1 ? 0 : 1];
 // Brüche wie im Heft: ½, ¼, ¾, sonst hochgestellter Zähler und tiefgestellter Nenner (³⁄₁₀)
 const HOCH = '⁰¹²³⁴⁵⁶⁷⁸⁹', TIEF = '₀₁₂₃₄₅₆₇₈₉';
@@ -63,7 +63,8 @@ function vorlesen(text) {
     .replace(/\s\?$/, ' wie viel?')
     .replace(/ \+ /g, ' plus ').replace(/ [−-] /g, ' minus ').replace(/ · /g, ' mal ').replace(/ : /g, ' geteilt durch ').replace(/ R /g, ' Rest ').replace(/ ≈ /g, ' ungefähr ')
     .replace(/ = /g, ' gleich ').replace(/ < /g, ' kleiner als ').replace(/ > /g, ' größer als ').replace(/ → /g, ', ')
-    .replace(/ \| /g, ', ').replace(/ … /g, ' ');
+    .replace(/ \| /g, ', ').replace(/ … /g, ' ')
+    .replace(/●/g, 'Kreis').replace(/▲/g, 'Dreieck').replace(/■/g, 'Quadrat').replace(/★/g, 'Stern');
 }
 
 export const de = {
@@ -74,6 +75,7 @@ export const de = {
     // Rechenzeichen: Die Module liefern nur die Kennung, das Zeichen schreibt der Katalog.
     'zeichen.gleich': () => '=',
     'zeichen.kleiner': () => '<',
+    'zeichen.doppelpunkt': () => ':',
     'zeichen.groesser': () => '>',
     'zeichen.komma': () => ',',
     'zeichen.pfeil': () => '→',
@@ -504,6 +506,13 @@ export const de = {
     'runden.anweisung.gross': () => 'Runde auf Tausender.',
     'runden.anweisung.ueberschlag': () => 'Überschlage mit Hunderterzahlen.',
     'runden.anweisung.geteilt': () => 'Überschlage.',
+    'runden.anweisung.stimmt': () => 'Kann das stimmen?',
+    'wahl.ja': () => 'Ja',
+    'wahl.nein': () => 'Nein',
+    'runden.weg.stimmt.1': () => 'Überschlage: Runde die große Zahl auf Hunderter und rechne.',
+    'runden.weg.stimmt.2': ({ b, rb, a }) => `${zahl(b)} ≈ ${zahl(rb)}. ${zahl(a)} · ${zahl(rb)} = ?`,
+    'runden.weg.stimmt.3': ({ ueber, gezeigt, l }) => `Ungefähr ${zahl(ueber)}. ${zahl(gezeigt)} ist ${l === 'ja' ? 'nahe dabei' : 'weit weg'}, also ${l}`,
+    'runden.fehler.nicht_geprueft': () => 'Überschlage erst und vergleiche dann.',
     'runden.weg.runden.1': ({ p }) => `Schau auf die ${({ 10: 'Einer', 100: 'Zehner', 1000: 'Hunderter' })[p]}: Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf.`,
     'runden.weg.runden.2': ({ n, unten, oben, ziffer, p }) => `${zahl(n)} liegt zwischen ${zahl(unten)} und ${zahl(oben)}. Bei den ${({ 10: 'Einern', 100: 'Zehnern', 1000: 'Hundertern' })[p]} steht ${ziffer}. Also ?`,
     'runden.weg.runden.3': ({ n, l }) => `${zahl(n)} ≈ ${zahl(l)}`,
@@ -609,6 +618,8 @@ export const de = {
 
     // Muster und Folgen (Entscheidung 102)
     'muster.anweisung.folge': () => 'Ergänze die nächste Zahl.',
+    'muster.anweisung.formen': () => 'Welche Form kommt als Nächstes?',
+    'muster.fehler.letzte_wiederholt': () => 'Das war die letzte Form. Was kommt danach?',
     'muster.anweisung.paeckchen': () => 'Rechne das Päckchen weiter.',
     'muster.weg.wiederholen.1': () => 'Suche den Teil, der sich immer wiederholt.',
     'muster.weg.wiederholen.2': ({ teil, letzte }) => `Es wiederholt sich: ${teil.join(', ')}. Was kommt nach ${letzte}?`,
@@ -680,6 +691,42 @@ export const de = {
     'groessen.weg.waage.1': () => 'Auf beiden Seiten muss gleich viel liegen.',
     'groessen.weg.waage.2': ({ a, b, s, c }) => `${zahl(a)} + ${zahl(b)} = ${zahl(s)}. ${zahl(s)} − ${zahl(c)} = ?`,
     'groessen.weg.waage.3': ({ a, b, s, c, l }) => `${zahl(a)} + ${zahl(b)} = ${zahl(s)}, ${zahl(s)} − ${zahl(c)} = ${zahl(l)}`,
+    // Geld und Uhr (Entscheidung 106)
+    'groessen.spaeter': ({ d }) => `${zahl(d)} ${d === 1 ? 'Stunde' : 'Stunden'} später:`,
+    'groessen.anweisung.geld': () => 'Zähle das Geld.',
+    'groessen.anweisung.wechseln': () => 'Ergänze bis zum ganzen Betrag.',
+    'groessen.anweisung.rueckgeld': () => 'Rechne das Rückgeld aus.',
+    'groessen.anweisung.uhr': () => 'Schreibe die Uhrzeit.',
+    'groessen.anweisung.spaeter': () => 'Rechne mit der Uhrzeit weiter.',
+    'groessen.weg.zaehlen.1': ({ e }) => (e === '€' ? 'Beginne mit dem größten Schein und zähle dazu.' : 'Beginne mit der größten Münze und zähle dazu.'),
+    'groessen.weg.zaehlen.2': ({ werte }) => `${werte.map(zahl).join(' + ')} = ?`,
+    'groessen.weg.zaehlen.3': ({ werte, l }) => `${werte.map(zahl).join(' + ')} = ${zahl(l)}`,
+    'groessen.weg.eurocent.1': () => 'Zähle erst die Euro, dann die Cent.',
+    'groessen.weg.eurocent.2': ({ euro, e, cent }) => `Euro: ${euro.length > 1 ? `${euro.map(zahl).join(' + ')} = ` : ''}${zahl(e)}. Cent: ${cent.map(zahl).join(' + ')} = ?`,
+    'groessen.weg.eurocent.3': ({ e, c }) => `${zahl(e)} € ${zahl(c)} ct, also ${zahl(e)} und ${zahl(c)}`,
+    'groessen.weg.wechseln.1': () => 'Zähle die Teile zusammen. Was fehlt noch?',
+    'groessen.weg.wechseln.2': ({ teile, summe, ganz }) => `${teile.length > 1 ? `${teile.map(zahl).join(' + ')} = ${zahl(summe)}. ` : ''}${zahl(ganz)} − ${zahl(summe)} = ?`,
+    'groessen.weg.wechseln.3': ({ ganz, summe, l }) => `${zahl(ganz)} − ${zahl(summe)} = ${zahl(l)}`,
+    'groessen.weg.rueckgeld.1': () => 'Ziehe den Preis vom bezahlten Betrag ab.',
+    'groessen.weg.rueckgeld.2': ({ preis, bezahlt }) => `${zahl(bezahlt)} − ${zahl(preis)} = ?`,
+    'groessen.weg.rueckgeld.3': ({ preis, bezahlt, l }) => `${zahl(bezahlt)} − ${zahl(preis)} = ${zahl(l)}. Probe: ${zahl(preis)} + ${zahl(l)} = ${zahl(bezahlt)}, also ${zahl(l)}`,
+    'groessen.weg.voll.1': () => 'Der kurze Zeiger zeigt die Stunde.',
+    'groessen.weg.voll.3': ({ h }) => `Der kurze Zeiger zeigt auf die ${zahl(h)}, also ${zahl(h)}`,
+    'groessen.weg.spaeter.1': () => 'Lies erst die Uhrzeit ab, dann zähle weiter.',
+    'groessen.weg.spaeter.2': ({ h, d }) => `Es ist ${zahl(h)} Uhr. Noch ${zahl(d)} ${d === 1 ? 'Stunde' : 'Stunden'} weiter: ?`,
+    'groessen.weg.spaeter.3': ({ h, d, l }) => `${zahl(h)} Uhr und ${zahl(d)} ${d === 1 ? 'Stunde' : 'Stunden'} später: ${zahl(l)}`,
+    'groessen.weg.fuenf.1': () => 'Der kurze Zeiger zeigt die Stunde, der lange die Minuten.',
+    'groessen.weg.fuenf.2': ({ k }) => `Der lange Zeiger zeigt auf die ${zahl(k)}. ${zahl(k)} · 5 = ?`,
+    'groessen.weg.fuenf.3': ({ h, m }) => `${zahl(h)} Uhr und ${zahl(m)} ${m === 1 ? 'Minute' : 'Minuten'}, also ${zahl(h)} und ${zahl(m)}`,
+    'groessen.weg.minute.1': () => 'Der kurze Zeiger zeigt die Stunde, der lange die Minuten.',
+    'groessen.weg.minute.2': ({ k, r }) => `Der lange Zeiger steht ${zahl(r)} ${r === 1 ? 'Strich' : 'Striche'} nach der ${zahl(k || 12)}. ${zahl(k)} · 5 + ${zahl(r)} = ?`,
+    'groessen.weg.minute.3': ({ h, m }) => `${zahl(h)} Uhr und ${zahl(m)} ${m === 1 ? 'Minute' : 'Minuten'}, also ${zahl(h)} und ${zahl(m)}`,
+    'groessen.fehler.stuecke_gezaehlt': () => 'Zähle nicht die Stücke, sondern ihren Wert.',
+    'groessen.fehler.preis_statt_rueckgeld': () => 'Gefragt ist, was du zurückbekommst.',
+    'groessen.fehler.zeiger_vertauscht': () => 'Der lange Zeiger zeigt die Minuten, nicht die Stunde.',
+    'groessen.fehler.stunde_zu_weit': () => 'Der kurze Zeiger ist noch nicht bei der nächsten Zahl.',
+    'groessen.fehler.nur_zahl_abgelesen': () => 'Die Zahl am langen Zeiger mal 5 ergibt die Minuten.',
+    'groessen.fehler.frueher_statt_spaeter': () => 'Später heißt: Die Zeiger laufen weiter.',
     'groessen.fehler.rest_vergessen': () => 'Die kleinen Einheiten gehören noch dazu.',
     'groessen.fehler.falscher_faktor': () => 'Schau genau: Wie viele kleine Einheiten sind eine große?',
     'groessen.fehler.als_hundert': () => '1 Stunde hat 60 Minuten, nicht 100.',
