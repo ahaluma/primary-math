@@ -993,6 +993,23 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
      - Offen: „Diagramme kritisch lesen“ (S4) braucht Diagramme, die täuschen, und die Auswahl; Baumdiagramme als Bild.
        Zufall und Strategiespiele kommen später.
 
+109. **Sachaufgaben sind der einunddreißigste Knoten** (17. Dezember 2026). → [modell.md](modell.md),
+     [leitfaden.md](leitfaden.md)
+     - Gebaut in `src/knoten/sach.mjs` mit der Maschine der Größen. Eine kurze Geschichte steht in der Zeile, die
+       Antwort wird getippt. In Klasse 1 wird die Geschichte zusammen mit der Anweisung vorgelesen, der Knopf 🔊
+       liest sie in jeder Klasse vor.
+     - S1 (K1): dazu und weg bis 20, ein Zwanzigerfeld zeigt die Geschichte. S2 (K2): dazu, weg, mehr, weniger bis
+       100. S3 (K2): je gleich viele (mal) und gerecht teilen (geteilt). S4 (K3): zwei Schritte mit Geld (Rückgeld
+       nach einem Einkauf) und Längen (Rest eines Seils). S5 (K4): mehrere Schritte (Ausflug mit Eintritt und Bus)
+       und eine überflüssige Angabe (das Alter des Busses).
+     - Hilfe 1 sagt, welche Rechenart passt und warum („Es gehen welche weg. Rechne minus.“), ohne Zahlen. Hilfe 2
+       stellt die Rechnung auf, bei zwei Schritten mit dem ersten Schritt schon gerechnet.
+     - Denkfehler: falsche Rechenart, plus statt mal, minus statt geteilt, nach dem ersten Schritt aufgehört, nur ein
+       Stück gerechnet, die überflüssige Zahl mitgerechnet.
+     - Zwischen Zahl und Einheit steht ein geschütztes Leerzeichen, damit „8 €“ nicht umbricht.
+     - Offen: Plausibilität (S5) kommt über „Kann das stimmen?“ bei Runden (Entscheidung 107); Rechengeschichten zu
+       eigenen Bildern statt des Zwanzigerfelds.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

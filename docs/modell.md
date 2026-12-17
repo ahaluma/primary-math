@@ -715,6 +715,18 @@ Gebaut in `src/knoten/daten.mjs` (Entscheidung 108), mit den Bildern `strichlist
 | | S3 (K3) | zahlen, drei, paare | Zahlen aus 1, 3, 5 mit und ohne Wiederholung; Hosen, Pullis und Mützen |
 | | S4 (K4) | haende, sieger, reihe | 5 Kinder geben sich die Hand; Platz 1 und 2 |
 
+### Einunddreißigster Knoten: Sachaufgaben
+
+Gebaut in `src/knoten/sach.mjs` (Entscheidung 109). Die Geschichte steht in der Zeile, in Klasse 1 mit Zwanzigerfeld.
+
+| Stufe (Klasse) | Varianten | Aufgaben |
+| --- | --- | --- |
+| S1 (K1) Rechengeschichten zu Bildern | dazu, weg | 5 Vögel sitzen im Baum. 2 fliegen weg. |
+| S2 (K2) ein Schritt bis 100 | dazu, weg, mehr, weniger | Lea hat 41 Murmeln. Tom hat 11 weniger. |
+| S3 (K2) mit Mal und Geteilt | mal, geteilt | 8 Teams mit je 9 Kindern; 4 Kinder teilen 20 Murmeln |
+| S4 (K3) zwei Schritte, mit Größen | einkauf, seil | 5 Hefte zu je 5 €, bezahlt mit 50 €; 20 m Seil, 3 Stücke zu je 4 m |
+| S5 (K4) mehrere Schritte, überflüssige Angaben | ausflug, ueberfluessig | 24 Kinder, 8 € Eintritt, Bus 120 €; Bus 5 Jahre alt, 40 Plätze |
+
 ## Datenformat und Algorithmen
 
 Der ganze Wald sind zwei Listen in `src/hamburg.mjs`. Die Arten tragen nur, was sie selbst sind; alle Abhängigkeiten stehen in den Kanten.

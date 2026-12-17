@@ -1,6 +1,7 @@
-// Zeigt die Knoten Daten erfassen und darstellen und Alle Möglichkeiten finden: je Stufe das Beispiel
+// Zeigt die Knoten Daten erfassen und darstellen, Alle Möglichkeiten finden und Sachaufgaben: je Stufe das Beispiel
 // jeder Variante, einen Stapel mit 10 Fragen und für eine Frage die Hilfen. Aufruf: npm run daten [Startwert]
 import { datenModul, kombinatorikModul } from '../src/knoten/daten.mjs';
+import { sachModul } from '../src/knoten/sach.mjs';
 import { zufall, station, hilfe, beispiel } from '../src/stationen.mjs';
 import { arten } from '../src/hamburg.mjs';
 import { sage } from '../src/sprache/index.mjs';
@@ -8,7 +9,7 @@ import { de } from '../src/sprache/de.mjs';
 
 const seed = Number(process.argv[2] ?? 7);
 const bildKurz = (b) => (!b ? '' : b.typ === 'strichliste' ? `[Striche ${b.zeilen.map((z) => z.n).join(' | ')}]` : b.typ === 'saeulen' ? `[Säulen ${b.saeulen.map((s) => s.n).join(' | ')}, Skala ${b.schritt}]` : b.typ === 'waage' ? `[Waage ${b.links.join(' + ')} | ${b.rechts.join(' + ')}]` : b.typ === 'muenzen' ? `[Geld ${b.stuecke.join(' ')} ct]` : b.typ === 'uhr' ? `[Uhr ${b.stunde}:${String(b.minute).padStart(2, '0')}]` : `[${b.typ}]`);
-for (const m of [datenModul, kombinatorikModul]) {
+for (const m of [datenModul, kombinatorikModul, sachModul]) {
   const zeile = (a) => {
     const d = m.darstellung(a);
     const z = d.zeile.map((t) => (t.feld ? '☐' : t.zahl !== undefined ? de.zahl(t.zahl) : sage(t.zeichen ?? t.wort))).join(' ');

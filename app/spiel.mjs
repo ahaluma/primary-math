@@ -374,8 +374,11 @@ function neueFrage() {
   // Die Frage kommt sofort, auch bei einer neuen Variante. Das Beispiel gibt es nur über den Knopf (Entscheidung 78).
   frageGezeigt(runde);
   frage();
-  if (klasse1()) vorlesen(sage(runde.modul.darstellung(runde.fragen.at(gezeigt)).anweisung, SPRACHE));
+  if (klasse1()) vorlesen(vorleseText(runde.modul.darstellung(runde.fragen.at(gezeigt))));
 }
+
+// Anweisung und Geschichte (Sachaufgaben, Kombinatorik): beides wird vorgelesen (Entscheidung 109)
+const vorleseText = (d) => [sage(d.anweisung, SPRACHE), ...d.zeile.filter((t) => t.wort).map((t) => sage(t.wort, SPRACHE))].join(' ');
 
 const klasse1 = () => runde.modul.stufen.at(runde.stufe - 1).klasse === 1;
 
@@ -412,7 +415,7 @@ function frage() {
     zeile(d, werte, { aktivesFeld: aktiv, beimTippen: (k) => { aktiv = k; frage(); } }),
     el('div', { class: 'werkzeuge' },
       beispiel(runde) ? el('button', { onclick: () => zeigeBeispiel(frage), disabled: gesperrt }, '👀 ', t('app.beispiel')) : null,
-      el('button', { onclick: () => vorlesen([anweisung, vorgemacht].filter(Boolean).join(' ')), 'aria-label': t('app.vorlesen') }, '🔊')),
+      el('button', { onclick: () => vorlesen([vorleseText(d), vorgemacht].filter(Boolean).join(' ')), 'aria-label': t('app.vorlesen') }, '🔊')),
     d.eingabe.art === 'auswahl' ? auswahl(d) : ziffernblock()));
   // Neue Hilfen stehen unten: nach unten scrollen, damit die neueste Hilfe samt Hilfebild zu sehen ist, aber nie
   // weiter, als dass sie oben beginnt. So bleibt vom Bild der Aufgabe so viel wie möglich stehen.
