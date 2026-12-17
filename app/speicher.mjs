@@ -3,7 +3,7 @@
 // ablage ist im Browser window.localStorage, im Test ein einfaches Objekt mit getItem und setItem.
 import { speichern, laden, neuesKind, neuesEreignis, pruefeKind, lernstand, anpassung, heute, waehlbar } from '../src/datenmodell.mjs';
 import { karte } from '../src/karte.mjs';
-import { arten } from '../src/hamburg.mjs';
+import { arten, sterne } from '../src/hamburg.mjs';
 
 export const SCHLUESSEL = 'primary-math';
 
@@ -148,7 +148,7 @@ export function stufenwahl(s, kind, spielbar, gewuenscht) {
   const gekonnt = Math.min(ls.stand.get(art) ?? 0, arten[art].stufen.length), x = k.knoten.find((n) => n.art === art);
   const stufen = arten[art].stufen.map((e, i) => {
     const stufe = i + 1, frei = waehlbar(ls.stand, ls.klasse, art, stufe), naechste = stufe === gekonnt + 1;
-    return { stufe, klasse: e.klasse, gekonnt: stufe <= gekonnt, waehlbar: frei, naechste,
+    return { stufe, klasse: e.klasse, sterne: sterne(e.klasse, ls.klasse), gekonnt: stufe <= gekonnt, waehlbar: frei, naechste,
       fehlt: naechste && !frei ? x.fehlt : [], abKlasse: naechste && !frei ? x.abKlasse : null };
   });
   return { arten: liste, art, stufen };

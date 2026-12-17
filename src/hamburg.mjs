@@ -364,6 +364,9 @@ const gekonntIn = (stand) => (n) => { const [a, st] = n.split(':'); return (stan
 // auch über mehrere Ebenen. Wird eine Vorgängerstufe zurückgestuft, wartet so alles, was darauf aufbaut.
 export const VORGRIFF = 1;
 export const startklasse = (art) => arten[art].stufen[0].klasse;
+// Sterne (Entscheidung 105): Eine Stufe aus einer höheren Klasse ist erlaubt, das Kind sieht aber, dass sie
+// darüber liegt. Eine Klasse höher ein Stern, zwei Klassen zwei, drei Klassen drei. Ohne Klasse keine Sterne.
+export const sterne = (stufenklasse, klasse) => (klasse === undefined ? 0 : Math.max(0, Math.min(3, stufenklasse - klasse)));
 export function knotenOffen(art, klasse) {
   return klasse === undefined || startklasse(art) <= klasse + VORGRIFF;
 }

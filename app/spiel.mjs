@@ -292,12 +292,14 @@ function stufenwahl() {
     el('div', { class: 'stufen' }, w.stufen.map((x) => el('button', {
       class: `stufe${x.gekonnt ? ' gekonnt' : ''}${x.naechste && x.waehlbar ? ' naechste' : ''}${x.waehlbar ? '' : ' gesperrt'}`,
       disabled: !x.waehlbar, onclick: () => starte(x.stufe) },
-    el('strong', {}, t('app.stufe', { n: x.stufe })), el('span', {}, t('app.klasse', { k: x.klasse })),
+    el('strong', {}, t('app.stufe', { n: x.stufe })),
+    el('span', {}, t('app.klasse', { k: x.klasse }), x.sterne ? [' ', el('b', { class: 'sterne', title: t('app.sterne', { n: x.sterne }), 'aria-label': t('app.sterne', { n: x.sterne }) }, '★'.repeat(x.sterne))] : null),
     el('small', {}, t('wald.stufe', { art, stufe: x.stufe })),
     x.gekonnt ? el('em', {}, '✓ ', t('app.gekonnt'))
       : x.waehlbar ? (x.naechste ? el('em', {}, t('app.weiter_hier')) : null)
         : el('em', {}, '🔒 ', x.fehlt.length ? [t('karte.fehlt'), ' ', x.fehlt.map((f) => t('karte.fehlt_stufe', f)).join(', ')]
           : x.abKlasse ? t('karte.ab_klasse', { k: x.abKlasse }) : t('app.gesperrt'))))),
+    w.stufen.some((x) => x.sterne) ? el('p', { class: 'klein-text' }, el('b', { class: 'sterne' }, '★'), ' ', t('app.sterne_erklaert')) : null,
     elternLink()));
 }
 

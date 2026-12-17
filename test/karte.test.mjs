@@ -46,7 +46,7 @@ test('Neues Kind in Klasse 1: Zahlen offen und bereit, Zahlenstrahl zu mit dem, 
   const k = karte(kind, [], { spielbar: ['zahlen'] }), x = (a) => k.knoten.find((y) => y.art === a);
   assert.equal(k.knoten.length, 41);
   assert.deepEqual(x('zahlen'), { ...x('zahlen'), zustand: 'offen', gekonnt: 0, stufen: 6, spielbar: true, fehlt: [], abKlasse: null });
-  assert.deepEqual(x('zahlen').naechste, { stufe: 1, text: arten.zahlen.stufen[0].text, klasse: 1, bereit: true });
+  assert.deepEqual(x('zahlen').naechste, { stufe: 1, text: arten.zahlen.stufen[0].text, klasse: 1, sterne: 0, bereit: true });
   assert.equal(x('zahlenstrahl').zustand, 'zu');
   assert.equal(x('zahlenstrahl').spielbar, false);
   assert.deepEqual(x('zahlenstrahl').fehlt, [{ art: 'zahlen', stufe: 2 }]);

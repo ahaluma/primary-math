@@ -700,6 +700,8 @@ export const de = {
     'app.gesperrt': () => 'Noch zu',
     'app.stufe': ({ n }) => `Stufe ${n}`,
     'app.klasse': ({ k }) => `Klasse ${k}`,
+    'app.sterne_erklaert': () => 'Aufgaben aus einer höheren Klasse. Ein Stern je Klasse über deiner.',
+    'app.sterne': ({ n }) => (n === 1 ? 'Eine Klasse über deiner' : `${n} Klassen über deiner`),
     'app.frage_von': ({ nr, von }) => `Frage ${nr} von ${von}`,
     'app.hilfe_nr': ({ n }) => `Hilfe ${n}`,
     'app.loesung': () => 'Lösung',

@@ -926,6 +926,16 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
      - Erste Anwendung: Brüche bei Größen S3 bekommt die Variante `vergleichen` (¾ ☐ ⁷⁄₁₀ mit < oder >). Beide
        Bruchteile werden als Teil von 1 m = 100 cm gerechnet. Denkfehler: nur die Nenner verglichen.
 
+105. **Sterne für Stufen aus einer höheren Klasse** (17. Dezember 2026). Ergänzt 60 und 80. → [modell.md](modell.md)
+     - Warum: Innerhalb eines offenen Knotens bremst die Klasse nicht (Regel 5). Ein schnelles Kind in Klasse 1
+       kann so bis in den Stoff von Klasse 4 kommen. Das bleibt erlaubt, aber das Kind soll wissen, dass die
+       Aufgabe zu einer höheren Klasse gehört.
+     - Regel: Liegt die Klasse einer Stufe über der Klasse des Kindes, bekommt sie Sterne: eine Klasse höher ★,
+       zwei Klassen ★★, drei Klassen ★★★. Stufen der eigenen oder einer früheren Klasse haben keine Sterne, Kinder
+       ohne Klasse auch nicht. Die Sterne sperren nichts.
+     - Zu sehen in der Stufenwahl neben „Klasse k“, mit einem Satz unter der Liste, was die Sterne bedeuten, und auf
+       der Karte bei „Als Nächstes“. Gerechnet von `sterne(stufenklasse, klasse)` in `src/hamburg.mjs`.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

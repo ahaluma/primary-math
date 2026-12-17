@@ -318,7 +318,7 @@ test('Stufenwahl: nur offene Knoten als Reiter, nur gekonnte und fällige Stufen
   s.ereignisse.push({ ...st('2026-12-03'), id: 'ev_z1', art: 'zerlegen' }, { ...st('2026-12-04'), id: 'ev_z2', art: 'zerlegen' });
   w = stufenwahl(s, kind, spielbar, 'zerlegen');
   assert.equal(w.art, 'zerlegen');
-  assert.deepEqual(w.stufen.at(1), { stufe: 2, klasse: 1, gekonnt: false, waehlbar: false, naechste: true,
+  assert.deepEqual(w.stufen.at(1), { stufe: 2, klasse: 1, sterne: 0, gekonnt: false, waehlbar: false, naechste: true,
     fehlt: [{ art: 'zahlen', stufe: 2 }], abKlasse: null });
 });
 
@@ -326,4 +326,15 @@ test('Die Stufenwahl im Spiel lässt gesperrte Stufen nicht starten', async () =
   const quelle = await readFile(new URL('../app/spiel.mjs', import.meta.url), 'utf8');
   assert.match(quelle, /disabled: !x\.waehlbar/);
   assert.match(quelle, /function starte\(stufe\) \{\n  if \(!wahlFuer/);
+});
+
+test('Stufenwahl: Stufen aus höheren Klassen tragen Sterne (Entscheidung 105)', async () => {
+  const m = new Map(), ablage = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
+  const s = oeffne(ablage);
+  const kind = legeKindAn(ablage, s, { name: 'Max', klasse: 1, start: 'leicht' });
+  const w = stufenwahl(s, kind, ['zahlen'], 'zahlen');
+  assert.deepEqual(w.stufen.map((x) => x.sterne), w.stufen.map((x) => Math.max(0, x.klasse - 1)));
+  assert.ok(w.stufen.some((x) => x.sterne === 3), 'Zahlen reicht bis Klasse 4');
+  const quelle = await readFile(new URL('../app/spiel.mjs', import.meta.url), 'utf8');
+  assert.match(quelle, /'★'\.repeat\(x\.sterne\)/);
 });
