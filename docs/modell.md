@@ -66,7 +66,7 @@ Grundlage sind die Inhalte je Klasse und die Anforderungen am Ende von Klasse 4 
 | **Geteilt und Rest** | S1 K2: Aufteilen und Verteilen, Umkehraufgabe · S2 K3: Umkehraufgaben des Einmaleins auswendig · S3 K3: Division mit Rest · S4 K4: große Zahlen durch einstellige Zahlen im Kopf | S1: Kleines Einmaleins S2 · S2: Kleines Einmaleins S4 · S4: Zehner- und großes Einmaleins S3 |
 | **Zehner- und großes Einmaleins** | S1 K3: mal und durch 10 und 100, Zehner-Einmaleins (3 · 40) · S2 K3: großes Einmaleins herleiten (13 · 7) · S3 K4: mit Nullen bis zur Million (40 · 300, 24 000 : 6) | S1: Kleines Einmaleins S4, Zahlen darstellen und ordnen S4, Geteilt und Rest S1 · S2: Halbschriftlich rechnen S3 · S3: Zahlen darstellen und ordnen S6 |
 | **Rechengesetze und geschickt rechnen** | S1 K3: Vertauschen und Verbinden · S2 K3: Verteilen, Malkreuz · S3 K4: geschickt rechnen, Rechenwege vergleichen | S1: Kleines Einmaleins S4, Plus und Minus im Kopf S5 · S2: Zehner- und großes Einmaleins S1 · S3: Zehner- und großes Einmaleins S3 |
-| **Halbschriftlich rechnen** | S1 K2: Plus und Minus bis 100: schrittweise, Hilfsaufgabe · S2 K3: Plus und Minus bis 1000 · S3 K3: Mal und Geteilt bis 1000 (7 · 34, 96 : 4) · S4 K4: flexibel mit großen Zahlen, Fehler finden | S1: Plus und Minus im Kopf S4 · S2: Plus und Minus im Kopf S6 · S3: Kleines Einmaleins S4, Zehner- und großes Einmaleins S1 · S4: Zahlen darstellen und ordnen S6 |
+| **Halbschriftlich rechnen** | S1 K2: Plus und Minus bis 100: schrittweise, Hilfsaufgabe · S2 K3: Plus und Minus bis 1000 · S3 K3: Mal und Geteilt bis 1000 (7 · 34, 96 : 4) · S4 K4: flexibel mit großen Zahlen, Fehler finden | S1: Plus und Minus im Kopf S5 · S2: Plus und Minus im Kopf S6 · S3: Kleines Einmaleins S4, Zehner- und großes Einmaleins S1 · S4: Zahlen darstellen und ordnen S6 |
 | **Runden und Überschlagen** | S1 K3: auf Zehner und Hunderter runden · S2 K3: Überschlag bei Plus und Minus · S3 K4: große Zahlen, Überschlag bei Mal und Geteilt, „Kann das stimmen?“ | S1: Zahlen darstellen und ordnen S4 · S2: Plus und Minus im Kopf S6 · S3: Zahlen darstellen und ordnen S6, Zehner- und großes Einmaleins S3 |
 | **Schriftlich addieren** | S1 K3: ohne Übertrag · S2 K3: mit Übertrag · S3 K4: mehrere Zahlen, bis zur Million | S1: Halbschriftlich rechnen S2, Zahlen darstellen und ordnen S4 · S3: Zahlen darstellen und ordnen S6 |
 | **Schriftlich subtrahieren** | S1 K3: ohne Übertrag · S2 K3: mit Übertrag · S3 K4: über Nullen, bis zur Million, Probe | S1: Schriftlich addieren S1 · S2: Schriftlich addieren S2 · S3: Zahlen darstellen und ordnen S6 |
@@ -490,11 +490,11 @@ heißt 3 · 4 dreimal die 4: im Punktefeld 3 Reihen zu je 4 Punkten.
 | | | tausch | 3, 4, 6 bis 9 mal 2, 5, 10 | 7 · 5 = 5 · 7 | Punktefeld als Hilfe | 3 · 2 |
 | | S3 (K2) abgeleitete Reihen | nachbar | mal 3, 6, 9 | 6 · 7 = 5 · 7 + 7 · 9 · 7 = 10 · 7 − 7 | Punktefeld, Lücke nach 5 Reihen | 3 · 3 |
 | | | zwei | mal 4, 7, 8 | 4 · 6 = 12 + 12 · 7 · 8 = 40 + 16 · 8 · 7 = 70 − 14 | Punktefeld | 4 · 3 |
-| | S4 (K2) auswendig | mal | beide Zahlen 3 bis 9, verschieden | wie S3 | Punktefeld | 3 · 4 |
-| | | quadrat | 2 · 2 bis 10 · 10 | wie S3 | Punktefeld | 3 · 3 |
+| | S4 (K2) auswendig | mal | beide Zahlen 3 bis 9, verschieden | wie S3 | Punktefeld | keins (auswendig) |
+| | | quadrat | 2 · 2 bis 10 · 10 | wie S3 | Punktefeld | keins (auswendig) |
 | Geteilt und Rest | S1 (K2) Aufteilen, Umkehraufgabe | aufteilen | durch 2, 5, 10 | Reihen zu je d zählen | Punktefeld in der Frage | 10 : 5 |
 | | | umkehr | durch 2, 5, 10 | Welche Zahl mal 5 ergibt 20? | Punktefeld als Hilfe | 6 : 2 |
-| | S2 (K3) Umkehraufgaben auswendig | kern, abgeleitet | durch 2, 5, 10 und durch 3, 4, 6 bis 9 | über die Malaufgabe | Punktefeld als Hilfe | 15 : 5, 12 : 3 |
+| | S2 (K3) Umkehraufgaben auswendig | kern, abgeleitet | durch 2, 5, 10 und durch 3, 4, 6 bis 9 | über die Malaufgabe, ohne Hilfe 1 | Punktefeld als Hilfe | keins (auswendig) |
 | | S3 (K3) Division mit Rest | rest | durch 3 bis 9, Rest 1 bis d − 1 | 6 · 7 = 42 passt, 7 · 7 = 49 zu viel, 45 − 42 = 3 | keins | 7 : 3 |
 | | S4 (K4) große Zahlen im Kopf | nullen | 3500 : 7, 45 000 : 9 | 35 : 7 = 5, Nullen anhängen | keins | 1200 : 3 |
 | | | zerlegen | 4800 : 4 | 4000 : 4 + 800 : 4 | keins | 2400 : 2 |
@@ -509,6 +509,50 @@ auf S4).
 
 `test/einmaleins.test.mjs` prüft die Einzelfälle beider Knoten, `npm run einmaleins` und `npm run teilen` zeigen je
 Stufe Beispiele, einen Stapel und die Hilfen.
+
+Kein Beispiel bei Einmaleins S4 und Geteilt S2 (beide „auswendig“, Entscheidung 94).
+
+### Neunter Knoten: Zehner- und großes Einmaleins
+
+Gebaut in `src/knoten/grosseseins.mjs` (Entscheidung 92). Braucht Kleines Einmaleins S4, Zahlen S4 und Geteilt S1.
+
+| Stufe (Klasse) | Variante | Aufgaben | Rechenweg | Bild | Beispiel |
+| --- | --- | --- | --- | --- | --- |
+| S1 (K3) mal und durch 10, 100, Zehnerzahlen | mal_zehn | 34 · 10, 7 · 100 | jede Ziffer rückt nach links | leere Tafel T H Z E als Hilfe | 12 · 10 |
+| | durch_zehn | 340 : 10, 700 : 100 | jede Ziffer rückt nach rechts | leere Tafel als Hilfe | 120 : 10 |
+| | zehner | 3 · 40, 40 · 3 | 3 · 4 = 12, mal 10 | keins | 2 · 30 |
+| S2 (K3) bis 200 | zerlegen | 13 · 7 | 10 · 7 + 3 · 7 | keins | 12 · 3 |
+| | tausch | 7 · 13 | tauschen, dann zerlegen | keins | 3 · 12 |
+| S3 (K4) große Zahlen | mal | 40 · 300 | ohne Nullen rechnen, Nullen anhängen | keins | 20 · 300 |
+| | geteilt | 2400 : 40 | gleich viele Nullen streichen | keins | 600 : 20 |
+
+**Denkfehler:** eine Null zu viel oder zu wenig (Ursache `null_platzhalter`), auf S2 Einer oder Zehner nicht mal
+genommen (13 · 7 → 73 oder 31).
+
+### Zehnter Knoten: Halbschriftlich rechnen
+
+Gebaut in `src/knoten/halbschriftlich.mjs` (Entscheidung 93). Braucht Plus und Minus S5 und S6, Kleines Einmaleins S4,
+Zehner-Einmaleins S1 und Zahlen S6. Die Zeile ist a ± b = ☐, a · b = ☐ oder a : b = ☐; die Hilfen schreiben die Schritte.
+
+| Stufe (Klasse) | Variante | Aufgaben | Rechenweg | Bild | Beispiel |
+| --- | --- | --- | --- | --- | --- |
+| S1 (K2) bis 100 | plus, minus | ZE ± ZE mit Übergang | 47 + 30 = 77, 77 + 8 = 85 | Sprungstrich als Hilfe | 25 + 17, 42 − 15 |
+| | hilfsaufgabe | b endet auf 8 oder 9 | 47 + 29 = 47 + 30 − 1 | Sprungstrich als Hilfe | 35 + 19 |
+| S2 (K3) bis 1000 | plus, minus | HZE ± HZE mit Übergang | erst H, dann Z, dann E | Sprungstrich als Hilfe | 245 + 127, 432 − 115 |
+| | hilfsaufgabe | b = 99, 98, 199 … | 345 + 199 = 345 + 200 − 1 | Sprungstrich als Hilfe | 345 + 199 |
+| S3 (K3) Mal und Geteilt | mal | 7 · 34 | 7 · 30 + 7 · 4 | keins | 3 · 24 |
+| | geteilt | 96 : 4 | 80 : 4 + 16 : 4 | keins | 48 : 4 |
+| S4 (K4) große Zahlen | plus, minus | 3450 + 2780 | erst die Tausender, dann der Rest | keins | 2500 + 1700, 4200 − 1500 |
+| | mal | 6 · 1300 | 6 · 1000 + 6 · 300 | keins | 3 · 1200 |
+
+Nie eine Aufgabe, deren Ergebnis schon in Hilfe 1 stünde (12 · 6 = 72 mit 72 = 60 + 12 im Weg).
+
+**Denkfehler:** Übertrag vergessen (47 + 38 → 75, Ursache `uebertrag`), kleinere von größerer Ziffer (83 − 47 → 44,
+`kleiner_von_groesser`), falsche Richtung beim Ausgleichen (47 + 29 → 78, `ausgleich_richtung`), beim Mal die Einer
+nicht mal genommen (7 · 34 → 214), beim Geteilt einen Teil vergessen (96 : 4 → 20).
+
+`test/zahlknoten.test.mjs` prüft die Einzelfälle beider Knoten, `npm run grosseseins` und `npm run halbschriftlich`
+zeigen je Stufe Beispiele, einen Stapel und die Hilfen.
 
 ## Datenformat und Algorithmen
 

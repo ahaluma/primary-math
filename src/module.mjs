@@ -10,6 +10,7 @@ import { verdoppelnModul } from './knoten/verdoppeln.mjs';
 import { einmaleinsModul } from './knoten/einmaleins.mjs';
 import { teilenModul } from './knoten/teilen.mjs';
 import { grosseseinsModul } from './knoten/grosseseins.mjs';
+import { halbschriftlichModul } from './knoten/halbschriftlich.mjs';
 
-export const MODULE = { zahlen: zahlenModul, zerlegen: zerlegenModul, plusminus: plusminusModul, beziehungen: beziehungenModul, platzhalter: platzhalterModul, verdoppeln: verdoppelnModul, einmaleins: einmaleinsModul, teilen: teilenModul, grosseseins: grosseseinsModul };
+export const MODULE = { zahlen: zahlenModul, zerlegen: zerlegenModul, plusminus: plusminusModul, beziehungen: beziehungenModul, platzhalter: platzhalterModul, verdoppeln: verdoppelnModul, einmaleins: einmaleinsModul, teilen: teilenModul, grosseseins: grosseseinsModul, halbschriftlich: halbschriftlichModul };
 export const SPIELBAR = Object.keys(MODULE);

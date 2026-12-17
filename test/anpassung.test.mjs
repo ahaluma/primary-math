@@ -242,7 +242,7 @@ test('Fehler finden: eine vorgemachte falsche Antwort zählt nicht für das Übe
 test('Station mit Fallen, Kontrast und Fehler finden: nie das Beispiel, keine Frage doppelt, in jedem Knoten', () => {
   for (const modul of Object.values(MODULE)) modul.stufen.forEach(({ varianten }, i) => {
     const stufe = i + 1, wo = `${modul.art} Stufe ${stufe}`;
-    const beispiele = new Set(varianten.map((v) => modul.text(modul.einfachste(stufe, v))));
+    const beispiele = new Set(varianten.map((v) => modul.einfachste(stufe, v)).filter(Boolean).map((a) => modul.text(a)));
     // Jeder Denkfehler, den die Stufe kennt, gilt als hartnäckig: So kommen so viele Fallen und Paare wie möglich
     const alle = new Set();
     for (let seed = 1; seed <= 20; seed++) for (const a of station(modul, zufall(seed), stufe)) for (const f of modul.fehler?.(a) ?? []) alle.add(f.art);

@@ -25,7 +25,8 @@ import { sage } from './sprache/index.mjs';
 //                                         gezielt (Entscheidung 61).
 //   vormachen(aufgabe, fehler)            freiwillig: die falsche Antwort, die dieser Fehler hier ergibt, etwa 47
 //                                         bei 407, für „Fehler finden“ (Entscheidung 63)
-//   einfachste(stufe, variante)           die einfachste Aufgabe, für das Beispiel
+//   einfachste(stufe, variante)           die einfachste Aufgabe, für das Beispiel, oder null: dann gibt es kein
+//                                         Beispiel (Entscheidung 94)
 //   text(aufgabe)                         sprachneutrale Kennung, an der der Stapel doppelte Fragen erkennt
 
 export function zufall(seed) {
@@ -83,7 +84,7 @@ export function station(modul, z, stufe, anzahl = 10, { gewichte, fallen = [], a
   const { varianten } = modul.stufen.at(stufe - 1);
   const reihe = z.mische(plan(varianten, anzahl, gewichte));
   const vorrat = new Map(varianten.map((v) => [v, modul.loesungen(z, stufe, v, anzahl * 3)]));
-  const texte = new Set(varianten.map((v) => modul.text(modul.einfachste(stufe, v)))), fragen = [];
+  const texte = new Set(varianten.map((v) => modul.einfachste(stufe, v)).filter(Boolean).map((a) => modul.text(a))), fragen = [];
   const neu = (k) => k && !texte.has(modul.text(k));
   let mitFalle = 0, aufgefrischt = 0;
   const partnerFehlt = new Map();   // Variante → Fallen, die noch eine Aufgabe ohne Falle als Kontrast brauchen
@@ -186,6 +187,7 @@ export function hilfe(modul, aufgabe, n, fehlerart, sprache) {
 // Beispiel: die einfachste Aufgabe der Stufe und Variante, vollständig vorgerechnet. Zählt nie.
 export function beispiel(modul, stufe, variante, sprache) {
   const a = modul.einfachste(stufe, variante ?? modul.stufen.at(stufe - 1).varianten.at(0));
+  if (!a) return null;   // Kein Beispiel, wo Vormachen nichts zeigt, was die Aufgabe nicht schon sagt (Entscheidung 94)
   return { frage: modul.text(a), aufgabe: a, schritte: modul.rechenweg(a).map((x) => sage(x, sprache)), loesung: a.loesung };
 }
 

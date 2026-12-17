@@ -104,7 +104,7 @@ test('Beziehungen: Schreibweise der Zeile, Rechenkarte in der Frage, Hilfebild e
 test('Beziehungen: Hilfen in drei Stufen mit den Zahlen der Aufgabe', () => {
   const h = (a) => [1, 2, 3].map((i) => hilfe(m, a, i));
   assert.deepEqual(h(tausch(2, 9)), ['Bei Plus darfst du die Zahlen tauschen. Das Ergebnis bleibt gleich.',
-    'Beide Seiten sind 11: 2 + 9 = 9 + ?', '2 + 9 = 9 + 2']);
+    null, '2 + 9 = 9 + 2'], 'Hilfe 2 bleibt leer: Sie wiederholte nur die Aufgabe (Entscheidung 94)');
   assert.deepEqual(h(karte('umkehr', 1, [13, '-', 5], [8, '+', 5])), ['Schau auf die Karte: Minus macht das Plus rückgängig.',
     '8 + 5 = 13. Nimm die 5 wieder weg: 13 − 5 = ?', '8 + 5 = 13, also 13 − 5 = 8']);
   assert.deepEqual(h(karte('umkehr', 1, [8, '+', 5], [13, '-', 5])).slice(1), ['13 − 5 = 8. Leg die 5 wieder dazu: 8 + 5 = ?',
@@ -166,6 +166,7 @@ test('Beziehungen: Beispiele zeigen den Kniff der Stufe', () => {
   assert.equal(b(2, 'umkehr').schritte.at(2), '27 + 25 = 52, also 52 − 25 = 27');
   for (let st = 1; st <= 2; st++) for (const v of BEZIEHUNGEN[st - 1].varianten) {
     const a = m.einfachste(st, v);
+    if (st === 2 && v === 'tausch') { assert.equal(a, null, 'Tauschen kennt Klasse 2: kein Beispiel (Entscheidung 94)'); continue; }
     assert(a && pruefe(m, a, a.loesung).richtig, `${st} ${v}`);
   }
 });

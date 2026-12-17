@@ -243,7 +243,6 @@ export const de = {
     'beziehungen.anweisung.umkehr': () => 'Nutze die Umkehraufgabe.',
     'beziehungen.anweisung.nachbar': () => 'Nutze die Hilfsaufgabe.',
     'beziehungen.weg.tausch.1': () => 'Bei Plus darfst du die Zahlen tauschen. Das Ergebnis bleibt gleich.',
-    'beziehungen.weg.tausch.2': ({ a, b, summe }) => `Beide Seiten sind ${summe}: ${a} + ${b} = ${b} + ?`,
     'beziehungen.weg.tausch.3': ({ a, b }) => `${a} + ${b} = ${b} + ${a}`,
     'beziehungen.weg.umkehr.1': ({ minus }) => (minus ? 'Schau auf die Karte: Minus macht das Plus rückgängig.'
       : 'Schau auf die Karte: Plus macht das Minus rückgängig.'),
@@ -391,8 +390,7 @@ export const de = {
     'teilen.weg.aufteilen.1': ({ d }) => `Jede Reihe hat ${zahl(d)} Punkte. Zähle die Reihen.`,
     'teilen.weg.aufteilen.2': ({ n, d }) => `Zähle in Schritten von ${zahl(d)} bis ${zahl(n)}. Wie viele Schritte?`,
     'teilen.weg.aufteilen.3': ({ n, d, q }) => `${zahl(q)} · ${zahl(d)} = ${zahl(n)}, also ${zahl(n)} : ${zahl(d)} = ${zahl(q)}`,
-    'teilen.weg.umkehr.1': ({ d, auswendig }) => (auswendig ? `Denk an die Malaufgaben mit ${zahl(d)}. Mal macht Geteilt rückgängig.`
-      : 'Rechne mit der Umkehraufgabe. Mal macht Geteilt rückgängig.'),
+    'teilen.weg.umkehr.1': () => 'Rechne mit der Umkehraufgabe. Mal macht Geteilt rückgängig.',
     'teilen.weg.umkehr.2': ({ n, d }) => `Welche Zahl mal ${zahl(d)} ergibt ${zahl(n)}?`,
     'teilen.weg.umkehr.3': ({ n, d, q }) => `${zahl(q)} · ${zahl(d)} = ${zahl(n)}, also ${zahl(n)} : ${zahl(d)} = ${zahl(q)}`,
     'teilen.weg.rest.1': ({ n, d }) => `Welche Malaufgabe mit ${zahl(d)} passt gerade noch in ${zahl(n)}?`,
@@ -436,6 +434,30 @@ export const de = {
     'grosseseins.fehler.nullen': () => 'Prüfe die Nullen: Zähle sie in der Aufgabe und im Ergebnis.',
     'grosseseins.fehler.einer_vergessen': () => 'Du hast nur den Zehner mal genommen. Nimm die Einer auch mal.',
     'grosseseins.fehler.zehner_vergessen': () => 'Du hast nur die Einer mal genommen. Nimm den Zehner auch mal.',
+
+    // Halbschriftlich rechnen (Entscheidung 93)
+    'halbschriftlich.anweisung.schritte': () => 'Rechne in Schritten.',
+    'halbschriftlich.anweisung.hilfsaufgabe': () => 'Nutze eine Hilfsaufgabe.',
+    'halbschriftlich.weg.schritte.1': ({ b, zw }) => `Zerlege ${zahl(b)} in ${zw.map((y) => zahl(y.v)).join(' und ')}. Rechne Schritt für Schritt.`,
+    'halbschriftlich.weg.schritte.2': ({ zw }) => [...zw.slice(0, -1).map((y) => `${zahl(y.von)} ${y.op} ${zahl(y.v)} = ${zahl(y.nach)}.`),
+      `${zahl(zw.at(-1).von)} ${zw.at(-1).op} ${zahl(zw.at(-1).v)} = ?`].join(' '),
+    'halbschriftlich.weg.schritte.3': ({ a, op, zw, l }) => `${zahl(a)} ${op} ${zw.map((y) => zahl(y.v)).join(` ${op} `)} = ${zahl(l)}`,
+    'halbschriftlich.weg.hilfsaufgabe.1': ({ op, rund, k }) => (op === '+'
+      ? `Rechne erst plus ${zahl(rund)}. Nimm dann ${k === 1 ? 'eins' : 'zwei'} wieder weg.`
+      : `Rechne erst minus ${zahl(rund)}. Gib dann ${k === 1 ? 'eins' : 'zwei'} wieder dazu.`),
+    'halbschriftlich.weg.hilfsaufgabe.2': ({ a, op, rund, k, zw }) => `${zahl(a)} ${op} ${zahl(rund)} = ${zahl(zw[0].nach)}. ${zahl(zw[0].nach)} ${zw[1].op} ${k} = ?`,
+    'halbschriftlich.weg.hilfsaufgabe.3': ({ a, b, op, rund, k, zw, l }) => `${zahl(a)} ${op} ${zahl(b)} = ${zahl(a)} ${op} ${zahl(rund)} ${zw[1].op} ${k} = ${zahl(l)}`,
+    'halbschriftlich.weg.mal.1': ({ a, b, t, e }) => `Zerlege ${zahl(b)} in ${zahl(t)} und ${zahl(e)}. Rechne beide mal ${zahl(a)}.`,
+    'halbschriftlich.weg.mal.2': ({ a, t, e, pt, pe }) => `${zahl(a)} · ${zahl(t)} = ${zahl(pt)}, ${zahl(a)} · ${zahl(e)} = ${zahl(pe)}. Zusammen?`,
+    'halbschriftlich.weg.mal.3': ({ a, b, pt, pe, l }) => `${zahl(a)} · ${zahl(b)} = ${zahl(pt)} + ${zahl(pe)} = ${zahl(l)}`,
+    'halbschriftlich.weg.geteilt.1': ({ a, b, n1, n2 }) => `Zerlege ${zahl(a)} in ${zahl(n1)} und ${zahl(n2)}. Teile beide durch ${zahl(b)}.`,
+    'halbschriftlich.weg.geteilt.2': ({ b, n1, n2, q1, q2 }) => `${zahl(n1)} : ${zahl(b)} = ${zahl(q1)}, ${zahl(n2)} : ${zahl(b)} = ${zahl(q2)}. Zusammen?`,
+    'halbschriftlich.weg.geteilt.3': ({ a, b, q1, q2, l }) => `${zahl(a)} : ${zahl(b)} = ${zahl(q1)} + ${zahl(q2)} = ${zahl(l)}`,
+    'halbschriftlich.fehler.ohne_uebertrag': () => 'Aus zehn Einern wird ein neuer Zehner. Den musst du mitnehmen.',
+    'halbschriftlich.fehler.kleiner_von_groesser': () => 'Nicht die kleinere Ziffer von der größeren abziehen. Rechne in Schritten.',
+    'halbschriftlich.fehler.falsche_richtung': () => 'Prüfe die Richtung: Was du zu viel gerechnet hast, gleichst du wieder aus.',
+    'halbschriftlich.fehler.einer_vergessen': () => 'Nimm beide Teile mal, nicht nur den ersten.',
+    'halbschriftlich.fehler.teil_vergessen': () => 'Teile beide Teile und zähle die Ergebnisse zusammen.',
 
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',

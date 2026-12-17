@@ -76,6 +76,11 @@ export const ZUORDNUNG = {
   grosseseins: {
     '*': { nullen: 'null_platzhalter' },
   },
+  // Halbschriftlich rechnen (Entscheidung 93): Übertrag, Ziffern vertauscht und falsche Richtung beim Ausgleichen
+  // sind dieselben Fehler wie im Kopf. Einer vergessen und Teil vergessen gibt es nur hier.
+  halbschriftlich: {
+    '*': { ohne_uebertrag: 'uebertrag', kleiner_von_groesser: 'kleiner_von_groesser', falsche_richtung: 'ausgleich_richtung' },
+  },
 };
 
 // Die Ursache eines erkannten Denkfehlers. Ohne Eintrag ist es 'art.fehler', eine Ursache nur für diese Art.
