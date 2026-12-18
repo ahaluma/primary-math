@@ -105,7 +105,7 @@ button.punkt { padding: 0; }   /* antippbare Plättchen */
 .mauer .reihe { display: flex; }
 .mauer .stein { width: 64px; height: 44px; display: grid; place-items: center; background: #fff; border: 2px solid var(--rand); margin: -1px; font-size: 1.4rem; font-weight: 700; }
 .mauer .stein.luecke { background: #fff4d6; color: var(--rot); }
-.paeckchen { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 1.4rem; font-weight: 700; color: #555; }
+.paeckchen { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 1.4rem; font-weight: 700; color: #5b645f; }
 .paeckchen .zeile { gap: 8px; }
 .zahlenstrahl path.pfeil { fill: var(--rot); }
 .strichliste { display: flex; flex-direction: column; gap: 8px; margin: 0 auto; font-size: 1.15rem; }
@@ -221,6 +221,12 @@ main > .anweisung, main > .zeile { flex: none; }
 .eltern-link { align-self: center; margin-top: auto; }
 .liste { display: flex; flex-direction: column; gap: 10px; }
 .liste > .gross { max-width: none; }
+/* Startseite (Entscheidung 116): je Kind der große Knopf mit dem Namen, daneben klein „Selbst aussuchen“ */
+.profil { display: flex; gap: 8px; align-items: stretch; }
+.profil > .gross { flex: 1; max-width: none; }
+.profil > .klein { flex: none; padding: 6px 10px; }
+/* Über dem Fortschritt: welche Station gerade läuft, weil das Spiel sie ausgesucht hat */
+.stationsname { margin: 0; text-align: center; font-size: .9rem; color: #5b645f; }
 .karte-kind { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: #fff; border: 2px solid var(--rand); border-radius: 14px; }
 .karte-kind strong { font-size: 1.2rem; color: var(--gruen); }
 .karte-kind .knoepfe { display: flex; gap: 8px; margin-top: 6px; }

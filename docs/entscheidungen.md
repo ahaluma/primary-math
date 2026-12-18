@@ -1129,6 +1129,29 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
        Zahl der Stationen auf der Elternseite, im Bericht und für die Erinnerung an die Sicherung zählt die
        ersetzten mit. Speicherformat Version 4.
 
+### Profil antippen startet die passende Station (18. Dezember 2026)
+
+116. **Das Kind tippt auf sein Profil, das Spiel startet die passende Station.** Bisher musste das Kind erst die
+     Art (Reiter) und dann die Stufe wählen. Das ist für Kinder in Klasse 1 und 2 zu viel, und die Auswahl aus
+     Regel 4 (`heuteDran`, Entscheidung 64) kam im Spiel gar nicht an. → [modell.md](modell.md),
+     [datenmodell.md](datenmodell.md), README
+     - Das Spiel beginnt immer auf der Startseite „Wer spielt?“, auch bei nur einem Kind. Ein Tipp auf den Namen
+       startet sofort eine Station. Neben jedem Namen führt „Selbst aussuchen“ zur bisherigen Stufenwahl.
+     - Welche Station (`naechsteStation` in `app/speicher.mjs`): aus `heuteDran`, nur spielbare Arten und wählbare
+       Stufen. Zuerst eine fällige Wiederholung (Rückschritt, Ursache, Nachprüfung, Auffrischen). Sonst eine Stufe
+       der Front: was wackelt, dann Stufen der eigenen Klasse oder darunter vor Stufen aus höheren Klassen (weniger
+       Sterne zuerst), dann was am längsten nicht dran war. Bei Gleichstand, etwa bei einem neuen Kind: Stoff früherer
+       Klassen zuerst, dann nach Leitidee (Zahl und Operation zuerst), dann in der Reihenfolge der Arten. Ein neues
+       Kind beginnt so mit Zahlen darstellen und ordnen, nicht nach dem Alphabet mit Ebene Figuren.
+     - Die Klasse wirkt zweimal: Die Front öffnet keinen Knoten mehr als eine Klasse über der des Kindes
+       (Entscheidung 60), und unter dem Rest kommt der Stoff der eigenen Klasse vor dem Vorgriff.
+     - Dieselbe Stufe kommt nicht zweimal hintereinander, wenn es etwas anderes gibt. Eine Stufe, die wackelt, kommt
+       mit der übernächsten Station wieder. Ist nichts Spielbares dran, öffnet sich die Stufenwahl.
+     - Über dem Fortschritt steht jetzt, welche Station läuft („Zahlen darstellen und ordnen · Stufe 3“), weil das
+       Kind sie nicht selbst gewählt hat. Am Ende der Station startet „Weiter üben“ die nächste passende Station;
+       „Noch einmal“ und „Andere Stufe“ bleiben. „Zurück“ führt dorthin, woher das Kind kam.
+     - Am Lernstand ändert sich nichts: Ob eine Stufe sitzt, entscheidet weiter die Bewertung der Station.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

@@ -13,7 +13,9 @@ Stufen gekonnt sind, und bringt in der nächsten Station mehr von dem, was beim 
 Es lässt sich auf dem Startbildschirm installieren und läuft offline. Unter „Für Eltern“ gibt es Profile für
 mehrere Kinder, eine Sicherung als Datei und einen Bericht je Kind (Entscheidungen 64 bis 66). Je Kind lassen
 sich dort Noten nach jeder Station einschalten (Standard aus), und es werden höchstens 1 000 Stationen je Kind
-gespeichert; was gekonnt war, bleibt dabei erhalten (Entscheidung 115).
+gespeichert; was gekonnt war, bleibt dabei erhalten (Entscheidung 115). Zum Spielen tippt das Kind auf seinen
+Namen, und das Spiel startet gleich die Station, die nach Lernstand und Klasse passt; selbst aussuchen geht weiter
+über „Selbst aussuchen“ (Entscheidung 116).
 „Meine Karte“ zeigt alle 41 Aufgabenarten als Punkte: gekonnt (grün), offen (blau)
 oder noch zu (schwarz), mit Linien für das, was wohin führt. Ein Tipp auf einen Punkt zeigt, was darin steckt (Entscheidung 68).
 Mit `?seed=123` hinter der Adresse kommt immer derselbe Stapel, etwa um einen Fehler nachzustellen.
