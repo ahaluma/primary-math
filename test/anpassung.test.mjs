@@ -10,6 +10,9 @@ import { ursacheVon, fehlerZu, URSACHEN, ZUORDNUNG } from '../src/ursachen.mjs';
 import { neueRunde, aktuelleFrage, antworte, frageGezeigt, alsStation } from '../app/ablauf.mjs';
 import { oeffne, kindVon, legeKindAn, merkeStation, gekonnteStufe, anpassungFuer, stufenwahl, SCHLUESSEL } from '../app/speicher.mjs';
 
+// Die Prüfung über alle Stufen mit vielen Seeds dauert über eine Minute. Bei jedem Pull Request laufen 30 Seeds,
+// mit GRUENDLICH=1 (npm run test:gruendlich) alle 150 (Entscheidung 114).
+const SEEDS = process.env.GRUENDLICH ? 150 : 30;
 const zaehle = (xs) => xs.reduce((m, x) => ({ ...m, [x]: (m[x] ?? 0) + 1 }), {});
 const loesungAls = (a) => [a.loesung].flat().map(String);
 
@@ -247,7 +250,7 @@ test('Station mit Fallen, Kontrast und Fehler finden: nie das Beispiel, keine Fr
     const alle = new Set();
     for (let seed = 1; seed <= 20; seed++) for (const a of station(modul, zufall(seed), stufe)) for (const f of modul.fehler?.(a) ?? []) alle.add(f.art);
     const fehler = [...alle];
-    for (let seed = 1; seed <= 150; seed++) {
+    for (let seed = 1; seed <= SEEDS; seed++) {
       const f = station(modul, zufall(seed), stufe, 10, { fallen: fehler, kontrast: fehler, vormachen: fehler, auffrischen: fehler });
       const texte = f.map((a) => modul.text(a));
       assert.equal(new Set(texte).size, 10, `${wo}, seed ${seed}: eine Frage doppelt`);

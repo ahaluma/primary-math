@@ -82,7 +82,11 @@ export const EREIGNISTYPEN = ['station', 'klasse'];
 
 let zaehler = 0;
 const neueId = (praefix) => `${praefix}_${Date.now().toString(36)}${(zaehler++).toString(36)}`;
-export const heute = (jetzt = new Date()) => jetzt.toISOString().slice(0, 10);
+// Der Tag nach der Uhr des Geräts, nicht nach UTC (Entscheidung 114): Sonst zählte Spielen nach Mitternacht in
+// Hamburg noch bis 1 oder 2 Uhr zum Vortag, in Nepal bis 5:45 Uhr, und „an zwei verschiedenen Tagen“ stimmte nicht.
+const zwei = (n) => String(n).padStart(2, '0');
+export const heute = (jetzt = new Date()) =>
+  `${String(jetzt.getFullYear()).padStart(4, '0')}-${zwei(jetzt.getMonth() + 1)}-${zwei(jetzt.getDate())}`;
 
 export function neuesKind(name, klasse, { id = neueId('kind'), tag = heute(), start = 'mittel' } = {}) {
   const kind = { id, name: String(name).trim(), klasse, start, angelegt: tag };

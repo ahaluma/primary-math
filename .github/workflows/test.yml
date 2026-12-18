@@ -1,5 +1,5 @@
 # Die Tests laufen bei jedem Pull Request und auf main (Entscheidung 86): Jeder Stand auf main wird sofort
-# veröffentlicht, darum soll kein roter Stand dorthin kommen.
+# veröffentlicht, darum soll kein roter Stand dorthin kommen. Auf main laufen sie gründlich, bei Pull Requests schnell.
 name: Tests
 on:
   pull_request:
@@ -19,3 +19,6 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+        env:
+          # Bei Pull Requests die schnelle Fassung, auf main gründlich (Entscheidung 114)
+          GRUENDLICH: ${{ github.event_name == 'push' && '1' || '' }}

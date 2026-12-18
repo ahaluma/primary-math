@@ -1102,6 +1102,17 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
        jetzt in `src/raster.mjs`.
      - Damit sind alle Stufen der Leitidee Raum und Form spielbar. Was weiter fehlt: freihändiges Zeichnen.
 
+114. **Tag nach der Uhr des Geräts; schnellere Tests bei Pull Requests** (18. Dezember 2026).
+     → [datenmodell.md](datenmodell.md), README
+     - `heute()` lieferte das Datum in UTC. In Hamburg zählte Spielen nach Mitternacht bis 1 Uhr (Sommer 2 Uhr)
+       noch zum Vortag, in Nepal bis 5:45 Uhr. Das verfälschte „an zwei verschiedenen Tagen bestanden“ und die
+       Nachprüfung nach 30 Tagen. Jetzt gilt das Datum nach der Uhr des Geräts. Gespeicherte Tage bleiben, wie sie
+       sind; höchstens eine Station kurz nach Mitternacht steht dort einen Tag zu früh.
+     - Die Prüfung „nie das Beispiel, keine Frage doppelt“ über alle Stufen lief mit 150 Seeds und brauchte fast die
+       ganze Testzeit. Bei Pull Requests laufen jetzt 30 Seeds (alle Tests in etwa 30 statt 80 Sekunden), auf `main`
+       und mit `npm run test:gruendlich` weiter alle 150.
+     - README: Der Abschnitt „Offen“ nannte Geometrie noch als offen; offen sind Zuordnungen, Zufall und NIM.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
