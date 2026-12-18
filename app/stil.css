@@ -231,6 +231,10 @@ main > .anweisung, main > .zeile { flex: none; }
 .gross.rot { background: var(--rot); }
 .datei { display: block; text-align: center; }
 .datei input { display: none; }
+.formular label.haken { flex-direction: row; align-items: center; gap: 10px; }
+.formular label.haken input { width: 1.4rem; height: 1.4rem; }
+.ende .note { font-size: 1.3rem; }
+.ende .note strong { font-size: 2rem; }
 .klein-text { margin: 0; font-size: .9rem; color: #5b645f; }
 .eltern h2 { margin: 8px 0 0; font-size: 1.15rem; color: var(--gruen); }
 .bericht ul { margin: 0; padding-left: 20px; line-height: 1.45; }

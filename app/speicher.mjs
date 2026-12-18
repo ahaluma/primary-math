@@ -1,7 +1,7 @@
 // Speichern auf dem Gerät (Entscheidungen 61 und 66): die Kinder und ihre Ereignisse als Speicherstand im localStorage.
 // Nichts verlässt das Gerät. Das Format und die Prüfung beim Laden kommen aus src/datenmodell.mjs.
 // ablage ist im Browser window.localStorage, im Test ein einfaches Objekt mit getItem und setItem.
-import { speichern, laden, neuesKind, neuesEreignis, pruefeKind, lernstand, anpassung, heute, waehlbar } from '../src/datenmodell.mjs';
+import { speichern, laden, neuesKind, neuesEreignis, pruefeKind, lernstand, anpassung, heute, waehlbar, kuerzen } from '../src/datenmodell.mjs';
 import { karte } from '../src/karte.mjs';
 import { arten, sterne } from '../src/hamburg.mjs';
 
@@ -50,21 +50,24 @@ export function kindVon(s, ablage) {
 }
 export const waehleKind = (ablage, id) => merke(ablage, AKTIV, id);
 
-// Ein Kind anlegen: Name, Klasse und Start (leicht, mittel, stark). Es spielt danach gleich.
-export function legeKindAn(ablage, s, { name, klasse, start = 'mittel' }, tag) {
-  const kind = neuesKind(name, klasse, { start, ...(tag ? { tag } : {}) });
+// Ein Kind anlegen: Name, Klasse, Start (leicht, mittel, stark) und ob es Noten bekommt (Standard: nein,
+// Entscheidung 115). Es spielt danach gleich.
+export function legeKindAn(ablage, s, { name, klasse, start = 'mittel', noten = false }, tag) {
+  const kind = { ...neuesKind(name, klasse, { start, ...(tag ? { tag } : {}) }), ...(noten ? { noten: true } : {}) };
   s.kinder.push(kind);
   sichere(ablage, s);
   waehleKind(ablage, kind.id);
   return kind;
 }
 
-// Ein Profil bearbeiten. Name und Start ändern nur das Profil; der Lernstand wird mit dem neuen Start
+// Ein Profil bearbeiten. Name, Start und Noten ändern nur das Profil; der Lernstand wird mit dem neuen Start
 // nachgerechnet. Eine neue Klasse wird als Ereignis 'klasse' gespeichert, damit der Lernstand nachvollziehbar bleibt.
-export function aendereKind(ablage, s, id, { name, start, klasse }, tag) {
+// Noten aus: Das Feld fällt weg, wie bei einem Kind, das nie Noten hatte.
+export function aendereKind(ablage, s, id, { name, start, klasse, noten }, tag) {
   const i = s.kinder.findIndex((k) => k.id === id);
   if (i < 0) throw new Error('Kind gibt es nicht');
-  const neu = { ...s.kinder[i], ...(name !== undefined ? { name: String(name).trim() } : {}), ...(start !== undefined ? { start } : {}) };
+  const { noten: bisher, ...rest } = s.kinder[i], mitNoten = noten === undefined ? bisher : noten || undefined;
+  const neu = { ...rest, ...(mitNoten ? { noten: true } : {}), ...(name !== undefined ? { name: String(name).trim() } : {}), ...(start !== undefined ? { start } : {}) };
   const fehler = pruefeKind(neu);
   if (fehler.length) throw new Error(fehler.join('; '));
   s.kinder[i] = neu;
@@ -91,7 +94,9 @@ export const sicherung = (s) => speichern(s.kinder, s.ereignisse);
 // ERINNERN.tage vergangen sind. Ohne jede Sicherung zählt jede Station als neu.
 export const SICHERUNG = `${SCHLUESSEL}-sicherung`;
 export const ERINNERN = { stationen: 10, tage: 7 };
-const stationenIn = (s) => s.ereignisse.filter((e) => e.typ === 'station').length;
+// Ein Zwischenstand zählt mit den Stationen, die er ersetzt (Entscheidung 115): Sonst stünde die Zahl nach 1 000
+// Stationen still, und die Erinnerung käme nie mehr.
+const stationenIn = (s) => s.ereignisse.reduce((n, e) => n + (e.typ === 'station' ? 1 : e.typ === 'stand' ? e.stationen : 0), 0);
 export function merkeSicherung(ablage, s, tag = heute()) {
   merke(ablage, SICHERUNG, JSON.stringify({ tag, stationen: stationenIn(s) }));
 }
@@ -124,8 +129,10 @@ export function ladeSicherung(ablage, s, text) {
 
 // Eine fertige Station (alsStation in app/ablauf.mjs) wird als Ereignis angehängt und sofort gespeichert.
 // Liefert, ob sie auf dem Gerät liegt; sonst zählt sie nur, bis die Seite geschlossen wird (s.ungespeichert).
+// Hat das Kind danach mehr als MAX_STATIONEN Stationen, fällt die älteste weg (kuerzen, Entscheidung 115).
 export function merkeStation(ablage, s, kind, daten) {
   s.ereignisse.push(neuesEreignis(kind, 'station', daten));
+  s.ereignisse = kuerzen(kind, s.ereignisse);
   return sichere(ablage, s);
 }
 
