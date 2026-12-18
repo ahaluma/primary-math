@@ -11,6 +11,7 @@ import { neueRunde, aktuelleFrage, antworte, hilfebildZeigen, beispiel, vollstae
 import { oeffne, sicherungFaellig, kindVon, kinderVon, waehleKind, merkeStation, stufenwahl as wahlFuer, anpassungFuer } from './speicher.mjs';
 import { sperre, kindFormular, elternseite } from './eltern.mjs';
 import { zeigeKarte } from './karte.mjs';
+import { note } from '../src/noten.mjs';
 import { zellenAus, umschalten, umschaltenLinie } from '../src/raster.mjs';
 
 const SPRACHE = 'de';
@@ -668,6 +669,8 @@ function ergebnis() {
     el('h1', {}, t(`app.bewertung.${runde.bewertung}`)),
     el('div', { class: 'fortschritt gross' }, runde.ergebnisse.map((e) => el('span', { class: `schritt ${e}` }))),
     el('p', {}, t('app.ergebnis', z)),
+    // Note nur, wenn die Eltern sie für dieses Kind eingeschaltet haben (Entscheidung 115)
+    aktivesKind()?.noten ? el('p', { class: 'note' }, el('strong', {}, t('app.note', note(runde.antworten))), el('br'), t('app.punkte', note(runde.antworten))) : null,
     speicher.ungespeichert ? el('p', { class: 'meldung schlecht' }, t('app.nicht_gespeichert')) : null,
     el('button', { class: 'gross', onclick: () => starte(stufe) }, t('app.nochmal')),
     el('button', { class: 'gross zweit', onclick: stufenwahl }, t('app.andere_stufe'))));

@@ -1113,6 +1113,22 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
        und mit `npm run test:gruendlich` weiter alle 150.
      - README: Der Abschnitt „Offen“ nannte Geometrie noch als offen; offen sind Zuordnungen, Zufall und NIM.
 
+115. **Noten nach jeder Station, freiwillig; höchstens 1 000 Stationen je Kind** (18. Dezember 2026).
+     → [datenmodell.md](datenmodell.md), README
+     - Auf Wunsch eines Kindes: Jede Station kann eine Schulnote bekommen. Punkte je Frage nach dem Versuch, mit dem
+       sie gelöst wurde: beim ersten 1, beim zweiten ½, beim dritten ¼, nach drei Fehlversuchen 0. Aus dem Anteil
+       der 10 Punkte die Note: ab 90 % eine 1, ab 80 % eine 2, ab 65 % eine 3, ab 50 % eine 4, ab 25 % eine 5,
+       darunter eine 6 (`src/noten.mjs`). Sie steht am Ende der Station unter dem Ergebnis, mit den Punkten.
+     - Manche Eltern wollen keine Noten. Deshalb ist es eine Einstellung je Kind im Profil auf der Elternseite
+       (`noten`), Standard aus. Die Note ändert nichts am Lernstand: Ob eine Stufe sitzt, entscheidet weiter
+       `bewerteStation`. Gespeichert wird dafür nichts Neues, der Versuch steht schon in `hilfen`.
+     - Höchstens 1 000 Stationen je Kind (etwa 1 MB, der `localStorage` fasst rund 5 MB). Danach fällt mit jeder
+       neuen Station die älteste weg (`kuerzen`). Weil der Lernstand aus den Ereignissen nachgerechnet wird, ersetzt
+       ein neues Ereignis `stand` die weggefallenen: die gekonnten Stufen und die Klasse zu dem Zeitpunkt. Was gekonnt
+       war, bleibt gekonnt; nur Unentschiedenes an den alten Stationen geht verloren (siehe datenmodell.md). Die
+       Zahl der Stationen auf der Elternseite, im Bericht und für die Erinnerung an die Sicherung zählt die
+       ersetzten mit. Speicherformat Version 4.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

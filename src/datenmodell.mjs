@@ -19,8 +19,10 @@ import { ursacheVon, fehlerZu, URSACHEN } from './ursachen.mjs';
 // alte Stufe 5 (bis 1 000 000) ist jetzt Stufe 6. Ein älterer Stand wird beim Laden umgestellt (umstellen): Seine
 // Stationen auf Zahlen 5 werden Stationen auf Zahlen 6 und tragen uebernimmt: 5. So bleibt erhalten, was das Kind
 // schon kann, siehe lernstand.
-export const VERSION = 3;
-const VERSIONEN = [1, 2, 3];
+// Version 4 (Entscheidung 115): Ereignis 'stand' (Zwischenstand für weggefallene alte Stationen, kuerzen) und
+// je Kind noten. Ein Stand der Version 3 ist ohne Änderung auch einer der Version 4.
+export const VERSION = 4;
+const VERSIONEN = [1, 2, 3, 4];
 
 // Stufen, die nach einer Version eingeschoben wurden: Stationen ab dieser Stufe rücken um eins nach oben.
 export const UMZUEGE = [{ bisVersion: 2, art: 'zahlen', neu: 5 }];
@@ -32,8 +34,10 @@ export function umstellen(ereignisse, version) {
 }
 
 /**
- * @typedef {{ id: string, name: string, klasse: 1|2|3|4, start?: 'leicht'|'mittel'|'stark', angelegt: string }} Kind
+ * @typedef {{ id: string, name: string, klasse: 1|2|3|4, start?: 'leicht'|'mittel'|'stark', angelegt: string,
+ *   noten?: boolean }} Kind
  *   klasse: Klasse beim Anlegen. start: wo das Kind im Wald beginnt (Standard 'mittel'), siehe startStand.
+ *   noten: Nach jeder Station steht eine Schulnote (src/noten.mjs, Entscheidung 115). Fehlt es, gibt es keine.
  * @typedef {'ohne'|'mit'|'falsch'} Ergebnis
  *   ohne = richtig ohne Hilfe, mit = richtig mit Hilfe 1 oder 2, falsch = dreimal falsch, dann steht die Lösung.
  *   hilfen: Zahl der Fehlversuche und damit der gezeigten Hilfen. 3 heißt, die Lösung wurde gezeigt (nur bei falsch).
@@ -51,9 +55,15 @@ export function umstellen(ereignisse, version) {
  *   seed stellt mit der Anpassung den Stapel nach, zum Suchen von Fehlern. Die Aufgaben werden nicht gespeichert.
  * @typedef {{ id: string, kind: string, tag: string, typ: 'klasse', klasse: 1|2|3|4 }} KlasseEreignis
  *   Das Kind kommt in eine andere Klasse.
- * @typedef {StationEreignis|KlasseEreignis} Ereignis
- *   Es gibt nur diese zwei Typen (Entscheidung 59): Auch das Wiederholen der Vorgänger nach einem Rückschritt und
+ * @typedef {{ id: string, kind: string, tag: string, typ: 'stand', klasse: 1|2|3|4, stand: Object<string, number>,
+ *   stationen: number }} StandEreignis
+ *   Zwischenstand (Entscheidung 115): steht für die ältesten Stationen eines Kindes, die kuerzen weggenommen hat.
+ *   stand: je Art die höchste gekonnte Stufe zu dem Zeitpunkt, klasse die Klasse, stationen wie viele Stationen
+ *   er ersetzt (frühere Zwischenstände eingerechnet). Es gibt höchstens einen je Kind, und er steht vor allem anderen.
+ * @typedef {StationEreignis|KlasseEreignis|StandEreignis} Ereignis
+ *   Stationen und Klassenwechsel (Entscheidung 59): Auch das Wiederholen der Vorgänger nach einem Rückschritt und
  *   die Nachprüfung nach 30 Tagen sind normale Stationen. Was eine Station bewirkt, rechnet der Lernstand aus.
+ *   Dazu der Zwischenstand, der nur beim Kürzen entsteht.
  */
 
 export const STARTS = ['leicht', 'mittel', 'stark'];
@@ -76,7 +86,7 @@ export function startStand(klasse, start = 'mittel') {
 }
 
 export const ERGEBNISSE = ['ohne', 'mit', 'falsch'];   // Entscheidung 55: kein 'loesung' mehr
-export const EREIGNISTYPEN = ['station', 'klasse'];
+export const EREIGNISTYPEN = ['station', 'klasse', 'stand'];
 
 // ---------- Anlegen ----------
 
@@ -118,6 +128,7 @@ export function pruefeKind(k) {
   if (!istKlasse(k.klasse)) f.push('Kind: Klasse muss 1 bis 4 sein');
   if (k.start !== undefined && !STARTS.includes(k.start)) f.push('Kind: start muss leicht, mittel oder stark sein');
   if (!istTag(k.angelegt)) f.push('Kind: angelegt ist kein Datum');
+  if (k.noten !== undefined && typeof k.noten !== 'boolean') f.push('Kind: noten muss ja oder nein sein');
   return f;
 }
 
@@ -150,6 +161,14 @@ export function pruefeEreignis(e) {
   if (!EREIGNISTYPEN.includes(e.typ)) return [...f, `${wo}: unbekannter Typ ${String(e.typ).slice(0, 20)}`];
   if (e.typ === 'klasse') {
     if (!istKlasse(e.klasse)) f.push(`${wo}: Klasse muss 1 bis 4 sein`);
+    return f;
+  }
+  // Zwischenstand: Arten, die es nicht mehr gibt, stören nicht, lernstand übergeht sie (wie laden, Entscheidung 83).
+  if (e.typ === 'stand') {
+    if (!istKlasse(e.klasse)) f.push(`${wo}: Klasse muss 1 bis 4 sein`);
+    if (!e.stand || typeof e.stand !== 'object' || Array.isArray(e.stand)
+      || !Object.entries(e.stand).every(([a, n]) => /^[A-Za-z_]{1,40}$/.test(a) && Number.isInteger(n) && n >= 0)) f.push(`${wo}: stand ungültig`);
+    if (!Number.isInteger(e.stationen) || e.stationen < 0) f.push(`${wo}: stationen ungültig`);
     return f;
   }
   if (!stufeGibtEs(e.art, e.stufe)) f.push(`${wo}: Stufe ${String(e.art).slice(0, 20)} ${e.stufe} gibt es nicht`);
@@ -281,6 +300,14 @@ export function lernstand(kind, ereignisse) {
 
   for (const e of eigene) {
     if (e.typ === 'klasse') { klasse = e.klasse; continue; }
+    // Zwischenstand (kuerzen): Er ersetzt alles davor, auch den Start.
+    if (e.typ === 'stand') {
+      klasse = e.klasse;
+      stand = new Map(Object.entries(e.stand).filter(([a, n]) => Object.hasOwn(arten, a) && n > 0)
+        .map(([a, n]) => [a, Math.min(n, arten[a].stufen.length)]));
+      stufen.clear(); rueckschritte.length = 0;
+      continue;
+    }
     // Eine Station von vor einer eingeschobenen Stufe (umstellen, Entscheidung 91): Damals kam nach Stufe 4 gleich
     // die schwerere Stufe. Bestand das Kind sie, gilt die eingeschobene leichtere Stufe als gekonnt.
     if (e.uebernimmt && !gekonnt(e.art, e.uebernimmt) && gekonnt(e.art, e.uebernimmt - 1)
@@ -321,6 +348,32 @@ export function lernstand(kind, ereignisse) {
   }
   return { klasse, stand, stufen, rueckschritte, zuletzt, letzteBewertung, seitWiederholung };
 }
+
+// ---------- Kürzen: höchstens MAX_STATIONEN Stationen je Kind (Entscheidung 115) ----------
+// Der localStorage fasst rund 5 MB, eine Station braucht etwa 1 KB. Hat ein Kind mehr Stationen, fallen die ältesten
+// weg. Damit das Gelernte bleibt, ersetzt sie ein Zwischenstand: die gekonnten Stufen und die Klasse nach der
+// letzten weggefallenen Station, ausgerechnet mit lernstand. Verloren geht nur, was an den alten Stationen hing und
+// noch nicht entschieden war: ein halber Weg zu „gekonnt“ (ein bestandener Tag), ein offener Rückschritt, eine noch
+// ausstehende Nachprüfung und die Geschichte der Denkfehler. Bei 1 000 Stationen liegt das viele Wochen zurück.
+// Liefert die Ereignisse aller Kinder, die des Kindes gekürzt, oder dieselbe Liste, wenn nichts wegfällt.
+export const MAX_STATIONEN = 1000;
+const ordne = (kind, ereignisse) => ereignisse.filter((e) => e.kind === kind.id)
+  .map((e, i) => [e, i]).sort(([a, i], [b, j]) => a.tag.localeCompare(b.tag) || i - j).map(([e]) => e);
+export function kuerzen(kind, ereignisse, { max = MAX_STATIONEN, id = neueId('ev') } = {}) {
+  const eigene = ordne(kind, ereignisse), stationen = eigene.filter((e) => e.typ === 'station');
+  if (stationen.length <= max) return ereignisse;
+  const letzte = stationen.at(-(max + 1)), weg = eigene.slice(0, eigene.indexOf(letzte) + 1), raus = new Set(weg);
+  const ls = lernstand(kind, weg);
+  const zwischen = { id, kind: kind.id, tag: letzte.tag, typ: 'stand', klasse: ls.klasse,
+    stand: Object.fromEntries([...ls.stand].filter(([, n]) => n > 0)), stationen: stationenZahl(kind, weg) };
+  // Vorn eingereiht: lernstand ordnet nach Tag, bei gleichem Tag nach der Reihenfolge, und keine übrige Station
+  // des Kindes ist älter als die letzte weggefallene.
+  return [zwischen, ...ereignisse.filter((e) => !raus.has(e))];
+}
+
+// Wie viele Stationen ein Kind gespielt hat, auch die, die ein Zwischenstand ersetzt.
+export const stationenZahl = (kind, ereignisse) => ereignisse.filter((e) => e.kind === kind.id)
+  .reduce((n, e) => n + (e.typ === 'station' ? 1 : e.typ === 'stand' ? e.stationen : 0), 0);
 
 // Darf das Kind diese Stufe spielen? Gekonnte Stufen zum Wiederholen und die Stufen der Front (Entscheidung 80).
 // Alles andere ist gesperrt: Die Vorgänger sitzen noch nicht, oder die Klasse des Kindes öffnet den Knoten noch nicht.

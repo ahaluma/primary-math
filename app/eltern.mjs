@@ -3,7 +3,7 @@
 // Gezeichnet wird mit den Helfern aus app/spiel.mjs (u: { el, zeige, t, ablage, speicher, zumSpiel }).
 // Was gespeichert wird, entscheidet app/speicher.mjs; was der Bericht zeigt, src/bericht.mjs.
 import { kinderVon, legeKindAn, aendereKind, loescheKind, sicherung, dateiname, ladeSicherung, leseSicherung, merkeSicherung, sicherungFaellig } from './speicher.mjs';
-import { lernstand, STARTS } from '../src/datenmodell.mjs';
+import { lernstand, STARTS, stationenZahl } from '../src/datenmodell.mjs';
 import { bericht } from '../src/bericht.mjs';
 
 // Die Sperre: eine Aufgabe aus dem Einmaleins mit Faktoren von 6 bis 9. Sie hält jüngere Kinder ab, mehr nicht.
@@ -70,10 +70,10 @@ export function elternseite(u, meldungText = null) {
     el('h2', {}, t('eltern.kinder')),
     kinder.length ? null : el('p', {}, t('eltern.keine_kinder')),
     el('div', { class: 'liste' }, kinder.map((k) => {
-      const ls = lernstand(k, speicher.ereignisse), stationen = speicher.ereignisse.filter((e) => e.kind === k.id && e.typ === 'station').length;
+      const ls = lernstand(k, speicher.ereignisse), stationen = stationenZahl(k, speicher.ereignisse);
       return el('div', { class: 'karte-kind' },
         el('strong', {}, k.name),
-        el('span', {}, t('eltern.kind_zeile', { klasse: ls.klasse, start: k.start ?? 'mittel', stationen })),
+        el('span', {}, t('eltern.kind_zeile', { klasse: ls.klasse, start: k.start ?? 'mittel', stationen, noten: !!k.noten })),
         el('div', { class: 'knoepfe' },
           el('button', { onclick: () => zeigeBericht(u, k) }, t('eltern.bericht')),
           el('button', { onclick: () => kindFormular(u, k) }, t('eltern.bearbeiten')),
@@ -97,10 +97,12 @@ export function kindFormular(u, kind = null, fertig = () => elternseite(u)) {
   const name = el('input', { type: 'text', maxlength: 40, autocomplete: 'off', class: 'eingabe', value: kind?.name ?? '' });
   const klasse = el('select', { class: 'eingabe' }, [1, 2, 3, 4].map((k) => el('option', { value: k, selected: k === (klasseJetzt ?? 1) }, t('app.klasse', { k }))));
   const start = el('select', { class: 'eingabe' }, STARTS.map((s) => el('option', { value: s, selected: s === (kind?.start ?? 'mittel') }, t(`eltern.start.${s}`))));
+  // Noten nach jeder Station (Entscheidung 115): je Kind, ohne Häkchen keine Noten.
+  const noten = el('input', { type: 'checkbox', checked: !!kind?.noten });
   const fehler = el('p', { class: 'meldung schlecht', hidden: true }, t('eltern.name_fehlt'));
   const sichern = (e) => {
     e.preventDefault();
-    const werte = { name: name.value.trim(), klasse: Number(klasse.value), start: start.value };
+    const werte = { name: name.value.trim(), klasse: Number(klasse.value), start: start.value, noten: noten.checked };
     if (!werte.name || werte.name.length > 40) { fehler.hidden = false; return; }
     if (kind) aendereKind(ablage, speicher, kind.id, werte);
     else legeKindAn(ablage, speicher, werte);
@@ -113,6 +115,8 @@ export function kindFormular(u, kind = null, fertig = () => elternseite(u)) {
       el('label', {}, t('eltern.klasse'), klasse),
       kind ? el('p', { class: 'klein-text' }, t('eltern.klasse_hinweis')) : null,
       el('label', {}, t('eltern.start'), start),
+      el('label', { class: 'haken' }, noten, t('eltern.noten')),
+      el('p', { class: 'klein-text' }, t('eltern.noten_hinweis')),
       el('button', { class: 'gross', type: 'submit' }, kind ? t('eltern.speichern') : t('eltern.kind_anlegen')),
       kinderVon(speicher).length ? el('button', { class: 'gross zweit', type: 'button', onclick: () => elternseite(u) }, t('eltern.abbrechen')) : null)));
   if (!kind) name.focus();

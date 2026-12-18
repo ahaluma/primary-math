@@ -157,12 +157,12 @@ test('Auffrischen: höchstens eine Falle mehr, weniger als bei einem erkannten F
   assert(ohne <= auf && auf <= ohne + 30 && auf < mit, `ohne ${ohne}, auffrischen ${auf}, erkannt ${mit}`);
 });
 
-test('Speicherformat: Version 1 wird gelesen, Version 3 geschrieben, falsche Eingaben geprüft', () => {
+test('Speicherformat: Version 1 wird gelesen, Version 4 geschrieben, falsche Eingaben geprüft', () => {
   const kind = neuesKind('Mia', 3, { id: 'kind_mia', tag: '2026-12-01' });
   const alt = laden(JSON.stringify({ version: 1, kinder: [kind], ereignisse: [] }));
   assert.equal(alt.ok, true);
-  assert.equal(VERSION, 3);
-  assert.equal(JSON.parse(speichern(alt.kinder, alt.ereignisse)).version, 3);
+  assert.equal(VERSION, 4);
+  assert.equal(JSON.parse(speichern(alt.kinder, alt.ereignisse)).version, 4);
   const ev = (q) => ({ id: 'ev_1', kind: kind.id, tag: '2026-12-01', typ: 'station', art: 'zahlen', stufe: 4, seed: 1,
     fragen: [q, ...Array(9).fill({ ergebnis: 'ohne', hilfen: 0, variante: 'ordnen' })] });
   const q = { ergebnis: 'mit', hilfen: 1, variante: 'stellenwert', falle: ['nullen'], antworten: ['47'] };

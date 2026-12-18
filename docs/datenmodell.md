@@ -24,6 +24,7 @@ Kinder. Eine Stufe wird im Speicherstand immer nur über ihre Art und Nummer gen
 | `klasse` | 1 bis 4 | Klasse beim Anlegen. Zusammen mit `start` legt sie fest, wo das Kind beginnt |
 | `start` | `leicht`, `mittel` oder `stark`, Standard `mittel` | wo das Kind im Wald beginnt, siehe unten |
 | `angelegt` | Datum `JJJJ-MM-TT` | |
+| `noten` | `true` oder fehlt | Nach jeder Station steht eine Schulnote (Entscheidung 115). Fehlt es, gibt es keine Noten. Die Eltern schalten es im Profil ein |
 
 ### Start
 
@@ -45,13 +46,15 @@ nachgerechnet.
 
 Jedes Ereignis hat `id`, `kind` (die id des Kindes), `tag` (`JJJJ-MM-TT`) und `typ`. Der Tag gilt nach der Uhr des Geräts, nicht nach UTC (Entscheidung 114).
 
-Es gibt nur zwei Typen (Entscheidung 59). Rückschritt und Nachprüfung brauchen keine eigenen Ereignisse, weil
-sie normale Stationen sind. Was eine Station bewirkt, rechnet der Lernstand aus.
+Das Kind erzeugt nur zwei Typen (Entscheidung 59). Rückschritt und Nachprüfung brauchen keine eigenen Ereignisse,
+weil sie normale Stationen sind. Was eine Station bewirkt, rechnet der Lernstand aus. Der dritte Typ, `stand`,
+entsteht nur beim Kürzen (unten).
 
 | Typ | Weitere Felder | Wirkung im Lernstand |
 | --- | --- | --- |
 | `station` | `art`, `stufe`, `seed`, `fragen`: 10 × `{ ergebnis, hilfen, variante, fehler?, sekunden? }` | Bewertung nach Regel 2 in [modell.md](modell.md). Noch nicht gekonnte Stufe: an zwei verschiedenen Tagen bestanden heißt gekonnt; zweimal hintereinander gescheitert heißt, die direkten Vorgänger kommen wieder dran (Regel 6). Gekonnte Stufe: zählt nur, wenn sie fällig ist (als Vorgänger in einem Rückschritt oder 30 Tage nach dem Gekonnt). Dann bleibt sie bei `gekonnt` gekonnt, sonst wird sie gezielt zurückgestuft. Gesperrte Stufe (weder gekonnt noch in der Front, als die Station gespielt wurde): zählt gar nicht (Entscheidung 80). |
 | `klasse` | `klasse` | Das Kind kommt in eine andere Klasse. |
+| `stand` | `klasse`, `stand` (`{ art: höchste gekonnte Stufe }`), `stationen` | Zwischenstand für weggefallene alte Stationen (Entscheidung 115). Ersetzt alles davor, auch den Start: Ab hier gelten diese Stufen als gekonnt und diese Klasse. Arten, die es nicht mehr gibt, werden übergangen. |
 
 `ergebnis` einer Frage ist `ohne` (richtig ohne Hilfe), `mit` (richtig mit Hilfe 1 oder 2) oder `falsch` (dreimal
 falsch, danach steht die Lösung). `hilfen` ist die Zahl der Fehlversuche und damit der gezeigten Hilfen, 0 bis 3:
@@ -70,6 +73,25 @@ Dazu je Frage (Entscheidung 61):
 
 Die Aufgaben selbst werden nicht gespeichert. `seed` stellt den Stapel zusammen mit der Anpassung nach, zum Suchen
 von Fehlern.
+
+### Höchstens 1 000 Stationen je Kind
+
+`kuerzen(kind, ereignisse)` hält die Zahl der Stationen eines Kindes bei `MAX_STATIONEN` (1 000, Entscheidung 115).
+`merkeStation` ruft es nach jeder neuen Station auf. Die ältesten Stationen und Klassenwechsel des Kindes fallen
+weg, an ihre Stelle tritt ein Ereignis `stand`: die gekonnten Stufen und die Klasse, wie `lernstand` sie nach der
+letzten weggefallenen Station ausrechnet, und wie viele Stationen er ersetzt. Ein älterer Zwischenstand geht im
+neuen auf, es gibt also höchstens einen je Kind, und er steht vorn. Was gekonnt war, bleibt gekonnt. Verloren geht
+nur, was an den alten Stationen hing und noch nicht entschieden war: ein erster bestandener Tag auf dem Weg zu
+„gekonnt“, ein offener Rückschritt, eine noch ausstehende Nachprüfung und die Geschichte der Denkfehler.
+`stationenZahl` zählt die ersetzten Stationen mit, für die Elternseite, den Bericht und die Erinnerung an die
+Sicherung.
+
+### Noten
+
+Freiwillig je Kind (`noten`, Standard aus). `note(fragen)` in `src/noten.mjs` rechnet aus den gespeicherten Fragen,
+es braucht nichts Neues: Punkte nach dem Versuch, mit dem die Frage gelöst wurde (`hilfen` 0 → 1, 1 → ½, 2 → ¼,
+`falsch` → 0), daraus der Anteil von 10 und die Schulnote: ab 90 % eine 1, ab 80 % eine 2, ab 65 % eine 3, ab 50 %
+eine 4, ab 25 % eine 5, darunter eine 6. Die Note ändert nichts am Lernstand.
 
 ## Lernstand
 
@@ -170,7 +192,7 @@ Null beim Bündeln dieselbe Ursache hat.
 ## Speicherstand
 
 ```json
-{ "version": 3, "kinder": [ ... ], "ereignisse": [ ... ] }
+{ "version": 4, "kinder": [ ... ], "ereignisse": [ ... ] }
 ```
 
 `speichern(kinder, ereignisse)` erzeugt den JSON-Text, `laden(text)` liest ihn wieder ein. Geprüft wird jeder
@@ -204,5 +226,7 @@ Eine Datei ohne ein gültiges Kind wird abgelehnt.
   und gibt ihr `uebernimmt: 5`. Bestand das Kind eine solche Station, gilt Stufe 5 als gekonnt (`lernstand`), und die
   Station zählt für Stufe 6 wie früher für Stufe 5. Eine nicht bestandene schenkt nichts. Weitere eingeschobene
   Stufen kommen in `UMZUEGE`.
+- Version 4 seit Entscheidung 115: das Ereignis `stand` und `noten` je Kind. Ein Stand der Version 3 ist ohne
+  Änderung gültig.
 - Gespeichert wird im `localStorage` (etwa 1 MB je 1 000 Stationen, erlaubt sind rund 5 MB). Wächst der Stand in
   die Nähe davon, kommt IndexedDB (Entscheidung 66).
