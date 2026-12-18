@@ -1,9 +1,9 @@
 // Speichern auf dem Gerät (Entscheidungen 61 und 66): die Kinder und ihre Ereignisse als Speicherstand im localStorage.
 // Nichts verlässt das Gerät. Das Format und die Prüfung beim Laden kommen aus src/datenmodell.mjs.
 // ablage ist im Browser window.localStorage, im Test ein einfaches Objekt mit getItem und setItem.
-import { speichern, laden, neuesKind, neuesEreignis, pruefeKind, lernstand, anpassung, heute, waehlbar, kuerzen } from '../src/datenmodell.mjs';
+import { speichern, laden, neuesKind, neuesEreignis, pruefeKind, lernstand, anpassung, heute, waehlbar, kuerzen, heuteDran } from '../src/datenmodell.mjs';
 import { karte } from '../src/karte.mjs';
-import { arten, sterne } from '../src/hamburg.mjs';
+import { arten, sterne, LEITIDEEN } from '../src/hamburg.mjs';
 
 export const SCHLUESSEL = 'primary-math';
 
@@ -159,4 +159,35 @@ export function stufenwahl(s, kind, spielbar, gewuenscht) {
       fehlt: naechste && !frei ? x.fehlt : [], abKlasse: naechste && !frei ? x.abKlasse : null };
   });
   return { arten: liste, art, stufen };
+}
+
+// Die passende Station für das Kind (Entscheidung 116): Das Kind tippt auf sein Profil, das Spiel startet sie gleich.
+// Grundlage ist, was heute dran ist (heuteDran, Regel 4), nur unter den spielbaren Arten:
+//   1. eine Wiederholung (Rückschritt, Ursache, Nachprüfung, Auffrischen), in der Reihenfolge von heuteDran
+//   2. sonst eine Stufe der Front: zuerst, was gerade wackelt, dann Stufen der eigenen Klasse oder darunter vor
+//      Stufen aus höheren Klassen (weniger Sterne zuerst), dann was am längsten nicht dran war (noch nie zuerst).
+// Die Klasse wirkt so zweimal: Die Front öffnet keinen Knoten mehr als eine Klasse über der des Kindes
+// (Entscheidung 60), und unter dem Rest kommt der Stoff der eigenen Klasse vor dem Vorgriff.
+// Die Stufe der letzten Station kommt nur, wenn sonst nichts geht: So wechseln die Stationen ab, und eine Stufe, die
+// wackelt, kommt mit der übernächsten wieder.
+// Liefert { art, stufe, grund, sterne } oder null, wenn nichts Spielbares dran ist (dann wählt das Kind selbst).
+// grund: wie in heuteDran ('rueckschritt', 'ursache', 'nachpruefen', 'auffrischen') oder 'ueben'.
+export function naechsteStation(s, kind, spielbar, tag = heute()) {
+  const ls = lernstand(kind, s.ereignisse), dran = heuteDran(kind, s.ereignisse, tag);
+  const letzte = s.ereignisse.filter((e) => e.kind === kind.id && e.typ === 'station').at(-1);
+  const istLetzte = (x) => !!letzte && x.art === letzte.art && x.stufe === letzte.stufe;
+  const sterneVon = (x) => sterne(arten[x.art].stufen[x.stufe - 1].klasse, ls.klasse);
+  const passt = (x) => spielbar.includes(x.art) && waehlbar(ls.stand, ls.klasse, x.art, x.stufe);
+  const wiederholen = dran.wiederholen.filter(passt).map(({ art, stufe, grund }) => ({ art, stufe, grund }));
+  // Bei Gleichstand (etwa bei einem neuen Kind, das noch nichts gespielt hat) wie im Bildungsplan: zuerst Stoff aus
+  // früheren Klassen, dann nach Leitidee (Zahlen und Operationen zuerst), dann in der Reihenfolge der Arten.
+  const reihe = Object.keys(arten), idee = Object.keys(LEITIDEEN);
+  const klasseVon = (x) => arten[x.art].stufen[x.stufe - 1].klasse;
+  const ueben = dran.ueben.filter(passt)
+    .sort((x, y) => Number(y.wackelt) - Number(x.wackelt) || sterneVon(x) - sterneVon(y)
+      || (x.zuletzt ?? '').localeCompare(y.zuletzt ?? '') || klasseVon(x) - klasseVon(y)
+      || idee.indexOf(arten[x.art].leitidee) - idee.indexOf(arten[y.art].leitidee) || reihe.indexOf(x.art) - reihe.indexOf(y.art))
+    .map(({ art, stufe }) => ({ art, stufe, grund: 'ueben' }));
+  const liste = [...wiederholen, ...ueben], x = liste.find((y) => !istLetzte(y)) ?? liste.at(0);
+  return x ? { ...x, sterne: sterneVon(x) } : null;
 }

@@ -117,6 +117,12 @@ Dazu gibt es:
   nicht dran war, Entscheidung 64), und `ueben`, die Front ohne wartende Stufen. Jeder Eintrag in `ueben` hat
   `art`, `stufe`, `mitHilfen`, `wackelt` (mit Hilfen oder zuletzt nicht gekonnt) und `zuletzt` (letzter Tag der
   Art). Sortiert: erst was wackelt, dann was am längsten nicht dran war.
+- `naechsteStation(speicher, kind, spielbar, tag)` in `app/speicher.mjs`: die eine Station, die das Spiel startet,
+  wenn das Kind auf sein Profil tippt (Entscheidung 116). Aus `heuteDran`, nur spielbare Arten und wählbare Stufen:
+  zuerst eine Wiederholung, sonst eine Stufe aus `ueben`, sortiert nach wackelt, Sternen (eigene Klasse vor
+  höheren), zuletzt dran (noch nie zuerst), Klasse der Stufe, Leitidee und Reihenfolge der Arten. Die Stufe der
+  letzten Station kommt nur, wenn nichts anderes geht. Liefert `{ art, stufe, grund, sterne }` (`grund` wie in
+  `heuteDran` oder `ueben`) oder `null`.
 
 - `anpassung(kind, ereignisse, art, stufe)`: was die nächste Station dieser Stufe öfter bringt, siehe unten
 

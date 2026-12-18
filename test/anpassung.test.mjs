@@ -8,7 +8,7 @@ import { MODULE } from '../src/module.mjs';
 import { neuesKind, neuesEreignis, anpassung, denkfehler, geraten, heuteDran, pruefeEreignis, laden, speichern, VERSION } from '../src/datenmodell.mjs';
 import { ursacheVon, fehlerZu, URSACHEN, ZUORDNUNG } from '../src/ursachen.mjs';
 import { neueRunde, aktuelleFrage, antworte, frageGezeigt, alsStation } from '../app/ablauf.mjs';
-import { oeffne, kindVon, legeKindAn, merkeStation, gekonnteStufe, anpassungFuer, stufenwahl, SCHLUESSEL } from '../app/speicher.mjs';
+import { oeffne, kindVon, legeKindAn, merkeStation, gekonnteStufe, anpassungFuer, stufenwahl, naechsteStation, SCHLUESSEL } from '../app/speicher.mjs';
 
 // Die Prüfung über alle Stufen mit vielen Seeds dauert über eine Minute. Bei jedem Pull Request laufen 30 Seeds,
 // mit GRUENDLICH=1 (npm run test:gruendlich) alle 150 (Entscheidung 114).
@@ -328,7 +328,7 @@ test('Stufenwahl: nur offene Knoten als Reiter, nur gekonnte und fällige Stufen
 test('Die Stufenwahl im Spiel lässt gesperrte Stufen nicht starten', async () => {
   const quelle = await readFile(new URL('../app/spiel.mjs', import.meta.url), 'utf8');
   assert.match(quelle, /disabled: !x\.waehlbar/);
-  assert.match(quelle, /function starte\(stufe\) \{\n  const gewaehlt = wahlFuer\(.*\n  if \(!gewaehlt\?\.waehlbar\)/);
+  assert.match(quelle, /function starte\(stufe, woher = stufenwahl\) \{\n  const gewaehlt = wahlFuer\(.*\n  if \(!gewaehlt\?\.waehlbar\)/);
 });
 
 test('Stufenwahl: Stufen aus höheren Klassen tragen Sterne (Entscheidung 105)', async () => {
@@ -342,4 +342,47 @@ test('Stufenwahl: Stufen aus höheren Klassen tragen Sterne (Entscheidung 105)',
   assert.match(quelle, /'★'\.repeat\(n\)/);
   assert.match(quelle, /sterneMarke\(x\.sterne\)/, 'in der Stufenwahl');
   assert.equal(quelle.match(/frage_von.*sterneMarke\(runde\.sterne\)/g)?.length, 2, 'auf jeder Frage und beim Beispiel');
+});
+
+test('Profil antippen: Die passende Station nach Lernstand und Klasse (Entscheidung 116)', () => {
+  const m = new Map(), ablage = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
+  const s = oeffne(ablage), spielbar = ['zahlen', 'zerlegen', 'plusminus'];
+  const kind = legeKindAn(ablage, s, { name: 'Mia', klasse: 1, start: 'leicht' });
+  const ergebnis = { gut: 'ohne', mittel: 'mit' };
+  const st = (art, stufe, tag, wie = 'gut') => ({ id: `ev_${art}_${stufe}_${tag}`, kind: kind.id, tag, typ: 'station', art, stufe, seed: 1,
+    fragen: Array.from({ length: 10 }, (_, i) => ({ ergebnis: wie === 'mittel' && i < 4 ? 'mit' : ergebnis.gut, hilfen: 0, variante: 'menge' })) });
+  const naechste = (tag) => naechsteStation(s, kind, spielbar, tag);
+  // Neu: Nur Zahlen 1 ist offen
+  assert.deepEqual(naechste('2026-12-01'), { art: 'zahlen', stufe: 1, grund: 'ueben', sterne: 0 });
+  // Zahlen 1 an zwei Tagen gekonnt: Zahlen 2 und Zerlegen 1 sind dran. Zerlegen war noch nie dran, kommt also zuerst.
+  s.ereignisse.push(st('zahlen', 1, '2026-12-01'), st('zahlen', 1, '2026-12-02'));
+  assert.deepEqual(naechste('2026-12-03'), { art: 'zerlegen', stufe: 1, grund: 'ueben', sterne: 0 });
+  // Zerlegen 1 nur mit Hilfen: Es wackelt, kommt aber nicht gleich noch einmal, sondern nach einer anderen Station
+  s.ereignisse.push(st('zerlegen', 1, '2026-12-03', 'mittel'));
+  assert.deepEqual(naechste('2026-12-03'), { art: 'zahlen', stufe: 2, grund: 'ueben', sterne: 0 });
+  // Vier Stationen auf Stufen, die noch nicht saßen: Eine gekonnte Stufe frischt auf (heuteDran, Entscheidung 64)
+  s.ereignisse.push(st('zahlen', 2, '2026-12-03'));
+  assert.deepEqual(naechste('2026-12-03'), { art: 'zahlen', stufe: 1, grund: 'auffrischen', sterne: 0 });
+  // Danach kommt zuerst, was wackelt
+  s.ereignisse.push(st('zahlen', 1, '2026-12-03'));
+  assert.deepEqual(naechste('2026-12-03'), { art: 'zerlegen', stufe: 1, grund: 'ueben', sterne: 0 }, 'was wackelt, zuerst');
+  // Nichts Spielbares dran: null, dann wählt das Kind selbst
+  assert.equal(naechsteStation(s, kind, [], '2026-12-03'), null);
+});
+
+test('Profil antippen: der Stoff der eigenen Klasse vor höheren Klassen, bei Gleichstand Zahlen zuerst', async () => {
+  const m = new Map(), ablage = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
+  const s = oeffne(ablage), spielbar = Object.keys(MODULE);
+  for (const klasse of [1, 2, 3, 4]) {
+    const kind = legeKindAn(ablage, s, { name: `K${klasse}`, klasse });
+    const dran = heuteDran(kind, s.ereignisse, '2026-12-18').ueben.filter((x) => spielbar.includes(x.art));
+    const n = naechsteStation(s, kind, spielbar, '2026-12-18');
+    assert.ok(dran.some((x) => x.art === n.art && x.stufe === n.stufe), `Klasse ${klasse}: eine Stufe der Front`);
+    assert.equal(n.sterne, 0, `Klasse ${klasse}: keine Stufe über der eigenen Klasse`);
+    assert.equal(n.art, 'zahlen', `Klasse ${klasse}: ein neues Kind beginnt mit Zahlen`);
+  }
+  const quelle = await readFile(new URL('../app/spiel.mjs', import.meta.url), 'utf8');
+  assert.match(quelle, /onclick: \(\) => losGehts\(k\) \}, k\.name\)/, 'ein Tipp auf den Namen startet die Station');
+  assert.match(quelle, /const n = naechsteStation\(speicher, k, SPIELBAR\);\n  if \(!n\) return stufenwahl\(\);/);
+  assert.match(quelle, /\nstartseite\(\);\n/, 'das Spiel beginnt auf der Startseite');
 });

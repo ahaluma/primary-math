@@ -1,14 +1,15 @@
 // Oberfläche des Spiels im Browser: zeigt Stufenwahl, Fragen, Hilfen und Ergebnis.
 // Was richtig ist und welche Hilfe kommt, entscheidet app/ablauf.mjs; hier wird nur gezeichnet.
 // Alle Texte kommen aus dem Sprachkatalog (src/sprache/), Zahlen schreibt der Katalog.
-// Jede fertige Station wird auf dem Gerät gespeichert (app/speicher.mjs). Daraus kommen der Stand in der
+// Start: Das Kind tippt auf sein Profil, das Spiel startet die passende Station (Entscheidung 116). Selbst wählen
+// geht weiter über die Stufenwahl. Jede fertige Station wird auf dem Gerät gespeichert (app/speicher.mjs). Daraus kommen der Stand in der
 // Stufenwahl und die Anpassung der nächsten Station (Entscheidung 61). Mehrere Kinder je Gerät; Profile, Sicherung
 // und Bericht stehen auf der Elternseite (app/eltern.mjs, Entscheidung 66). Installierbar und offline über
 // manifest.webmanifest und sw.js (Entscheidung 65).
 import { MODULE, SPIELBAR } from '../src/module.mjs';
 import { sage, kataloge, meldung } from '../src/sprache/index.mjs';
 import { neueRunde, aktuelleFrage, antworte, hilfebildZeigen, beispiel, vollstaendig, zaehle, frageGezeigt, alsStation } from './ablauf.mjs';
-import { oeffne, sicherungFaellig, kindVon, kinderVon, waehleKind, merkeStation, stufenwahl as wahlFuer, anpassungFuer } from './speicher.mjs';
+import { oeffne, sicherungFaellig, kindVon, kinderVon, waehleKind, merkeStation, stufenwahl as wahlFuer, anpassungFuer, naechsteStation } from './speicher.mjs';
 import { sperre, kindFormular, elternseite } from './eltern.mjs';
 import { zeigeKarte } from './karte.mjs';
 import { note } from '../src/noten.mjs';
@@ -375,7 +376,7 @@ function zeige(...inhalt) { wurzel.replaceChildren(...inhalt); }
 let angebot = null;
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); angebot = e; });
 addEventListener('appinstalled', () => { angebot = null; });
-const umgebung = { el, zeige, t, ablage, speicher, zumSpiel: () => stufenwahl(), angebot: () => angebot };
+const umgebung = { el, zeige, t, ablage, speicher, zumSpiel: () => startseite(), angebot: () => angebot };
 // Der Link zur Elternseite sagt dazu, wenn eine Sicherung fällig ist (Entscheidung 67).
 // Ebenso, wenn die Eltern etwas tun müssen: Der Speicher ist voll, oder beim Laden wurde etwas übersprungen (82, 83).
 const elternLink = () => el('button', { class: 'klein eltern-link', onclick: () => sperre(umgebung) },
@@ -389,13 +390,32 @@ let art = 'zahlen';
 const waehleArt = (a) => { if (MODULE[a]) art = a; stufenwahl(); };
 const zurKarte = () => zeigeKarte({ el, zeige, t, speicher, kind: aktivesKind(), zumSpiel: stufenwahl, spielbar: SPIELBAR, spielen: waehleArt });
 
-// Mehrere Kinder, keins gewählt: Wer spielt? Dazu der Weg zur Elternseite.
-function werSpielt() {
+// Startseite (Entscheidung 116): Wer spielt? Ein Knopf je Kind. Ein Tipp auf den Namen startet gleich die Station,
+// die nach Lernstand und Klasse passt (naechsteStation in app/speicher.mjs). Daneben „Selbst aussuchen“ führt zur
+// Stufenwahl dieses Kindes. Auch bei nur einem Kind kommt das Spiel hier an. Dazu der Weg zur Elternseite.
+// Beim ersten Start wird das erste Kind angelegt (Name, Klasse, Start), ohne Sperre: Es gibt noch nichts zu schützen.
+function startseite() {
+  runde = null;
+  // Ist der gespeicherte Stand nicht lesbar, führt der erste Weg zur Elternseite: Dort steht, was passiert ist.
+  if (!kinderVon(speicher).length) return speicher.kaputt ? elternseite(umgebung) : kindFormular(umgebung, null, startseite);
   zeige(el('main', { class: 'start' },
     el('h1', {}, t('app.titel')),
     el('p', {}, t('app.wer_spielt')),
-    el('div', { class: 'liste' }, kinderVon(speicher).map((k) => el('button', { class: 'gross', onclick: () => { waehleKind(ablage, k.id); stufenwahl(); } }, k.name))),
+    el('div', { class: 'liste' }, kinderVon(speicher).map((k) => el('div', { class: 'profil' },
+      el('button', { class: 'gross', onclick: () => losGehts(k) }, k.name),
+      el('button', { class: 'klein', onclick: () => { waehleKind(ablage, k.id); stufenwahl(); } }, t('app.selbst_aussuchen'))))),
+    el('p', { class: 'klein-text' }, t('app.tippe_namen')),
     elternLink()));
+}
+
+// Das Kind ist gewählt: die passende Station starten. Ist keine spielbare Station dran, wählt es selbst.
+function losGehts(k = aktivesKind()) {
+  if (!k) return startseite();
+  waehleKind(ablage, k.id);
+  const n = naechsteStation(speicher, k, SPIELBAR);
+  if (!n) return stufenwahl();
+  art = n.art;
+  starte(n.stufe, startseite);
 }
 
 // Oben führt ein Knopf zur Karte mit allen Aufgabenarten (Entscheidung 68). Darunter die spielbaren Arten als
@@ -403,22 +423,19 @@ function werSpielt() {
 // Die Abhängigkeiten aus dem Wald gelten (Entscheidung 80): Reiter gibt es nur für Arten, deren Knoten offen ist.
 // Wählen darf das Kind gekonnte Stufen (zum Wiederholen) und die Stufen, die dran sind; die anderen sind gesperrt.
 // Bei der nächsten Stufe steht, was noch fehlt. Gekonnte Stufen sind markiert, die nächste ist hervorgehoben.
-// Beim ersten Start wird das erste Kind angelegt (Name, Klasse, Start), ohne Sperre: Es gibt noch nichts zu schützen.
 // Sterne (Entscheidung 105): ★ je Klasse, die die Stufe über der des Kindes liegt. null bei keiner.
 const sterneMarke = (n) => (n ? [' ', el('b', { class: 'sterne', title: t('app.sterne', { n }), 'aria-label': t('app.sterne', { n }) }, '★'.repeat(n))] : null);
 
 function stufenwahl() {
   runde = null;
-  // Ist der gespeicherte Stand nicht lesbar, führt der erste Weg zur Elternseite: Dort steht, was passiert ist.
-  if (!kinderVon(speicher).length) return speicher.kaputt ? elternseite(umgebung) : kindFormular(umgebung, null, stufenwahl);
   const kind = aktivesKind();
-  if (!kind) return werSpielt();
+  if (!kind) return startseite();
   const w = wahlFuer(speicher, kind, SPIELBAR, art);
   art = w.art;
   zeige(el('main', { class: 'start' },
     el('header', {},
       el('strong', {}, kind.name),
-      kinderVon(speicher).length > 1 ? el('button', { class: 'klein', onclick: () => { waehleKind(ablage, ''); werSpielt(); } }, t('app.wechseln')) : null),
+      el('button', { class: 'klein', onclick: startseite }, t('app.wechseln'))),
     el('h1', {}, t('app.titel')),
     el('button', { class: 'gross zweit karte-link', onclick: zurKarte }, t('app.karte')),
     w.arten.length > 1 ? el('nav', { class: 'arten' }, w.arten.map((a) => el('button', {
@@ -440,9 +457,12 @@ function stufenwahl() {
     elternLink()));
 }
 
-function starte(stufe) {
+// zurueck: wohin „Zurück“ in der Station führt, zur Stufenwahl oder zur Startseite, je nachdem, woher das Kind kam.
+let zurueck = stufenwahl;
+function starte(stufe, woher = stufenwahl) {
   const gewaehlt = wahlFuer(speicher, aktivesKind(), SPIELBAR, art).stufen.at(stufe - 1);
   if (!gewaehlt?.waehlbar) return stufenwahl();
+  zurueck = woher;
   // ?seed=123 in der Adresse ergibt immer denselben Stapel, zum Nachstellen von Fehlern.
   const vorgabe = Number(new URLSearchParams(location.search).get('seed'));
   const seed = Number.isInteger(vorgabe) && vorgabe > 0 ? vorgabe : crypto.getRandomValues(new Uint32Array(1))[0];
@@ -489,8 +509,9 @@ function frage() {
   const hilfebild = !gesperrt && hilfebildZeigen(runde) ? bild(d.bildAlsHilfe, a) : null;
   zeige(el('main', { class: 'frage' },
     el('header', {},
-      el('button', { class: 'klein', onclick: stufenwahl }, '‹ ', t('app.zurueck')),
+      el('button', { class: 'klein', onclick: () => zurueck() }, '‹ ', t('app.zurueck')),
       el('span', {}, t('app.frage_von', { nr: gezeigt + 1, von: runde.fragen.length }), sterneMarke(runde.sterne))),
+    el('p', { class: 'stationsname' }, t('wald.art', { art: runde.modul.art }), ' · ', t('app.stufe', { n: runde.stufe })),
     fortschritt,
     el('p', { class: 'anweisung' }, anweisung),
     vorgemacht ? el('p', { class: 'vorgemacht' }, vorgemacht) : null,
@@ -645,7 +666,7 @@ function zeigeBeispiel(weiter = frage) {
   const vorlesenText = [anweisung, erster ? `${ueber} ${erster}` : null, loesung].filter(Boolean).join(' ');
   zeige(el('main', { class: 'frage beispielseite' },
     el('header', {},
-      el('button', { class: 'klein', onclick: stufenwahl }, '‹ ', t('app.zurueck')),
+      el('button', { class: 'klein', onclick: () => zurueck() }, '‹ ', t('app.zurueck')),
       el('span', {}, t('app.frage_von', { nr: gezeigt + 1, von: runde.fragen.length }), sterneMarke(runde.sterne))),
     el('section', { class: 'aufgabe' },
       el('p', { class: 'kopf' }, t('app.so_geht_das')),
@@ -672,12 +693,14 @@ function ergebnis() {
     // Note nur, wenn die Eltern sie für dieses Kind eingeschaltet haben (Entscheidung 115)
     aktivesKind()?.noten ? el('p', { class: 'note' }, el('strong', {}, t('app.note', note(runde.antworten))), el('br'), t('app.punkte', note(runde.antworten))) : null,
     speicher.ungespeichert ? el('p', { class: 'meldung schlecht' }, t('app.nicht_gespeichert')) : null,
-    el('button', { class: 'gross', onclick: () => starte(stufe) }, t('app.nochmal')),
+    // Weiter üben: die nächste passende Station (Entscheidung 116), sonst dieselbe noch einmal oder selbst wählen
+    el('button', { class: 'gross', onclick: () => losGehts() }, t('app.weiter_ueben')),
+    el('button', { class: 'gross zweit', onclick: () => starte(stufe, zurueck) }, t('app.nochmal')),
     el('button', { class: 'gross zweit', onclick: stufenwahl }, t('app.andere_stufe'))));
 }
 
 document.title = t('app.titel');
-stufenwahl();
+startseite();
 
 // Installierbar und offline (Entscheidung 65). Dazu bittet das Spiel um dauerhaften Speicher, damit der Browser
 // die Stationen nicht von sich aus löscht (Hinweis iOS in docs/anforderungen.md).
