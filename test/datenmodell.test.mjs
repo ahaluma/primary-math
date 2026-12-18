@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  neuesKind, neuesEreignis, pruefeEreignis, pruefeSpeicherstand, speichern, laden, lernstand, zustand, heuteDran, waehlbar, VERSION,
+  neuesKind, neuesEreignis, pruefeEreignis, pruefeSpeicherstand, speichern, laden, lernstand, zustand, heuteDran, waehlbar, VERSION, heute,
 } from '../src/datenmodell.mjs';
 
 const kind = neuesKind('Mia', 1, { id: 'kind_mia', tag: '2026-12-01' });
@@ -19,6 +19,12 @@ test('ein neues Kind beginnt bei den Wurzeln', () => {
   assert.equal(ls.stand.size, 0);
   assert.equal(zustand(ls, 'zahlen', 1), 'offen');
   assert.equal(zustand(ls, 'plusminus', 1), 'gesperrt');
+});
+
+test('heute: der Tag nach der Uhr des Geräts, nicht nach UTC (Entscheidung 114)', () => {
+  assert.equal(heute(new Date(2026, 11, 18, 0, 30)), '2026-12-18');
+  assert.equal(heute(new Date(2026, 11, 17, 23, 59)), '2026-12-17');
+  assert.equal(heute(new Date(2027, 0, 1, 5, 0)), '2027-01-01');
 });
 
 test('gekonnt erst nach bestandener Station an zwei verschiedenen Tagen', () => {

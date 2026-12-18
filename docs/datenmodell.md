@@ -43,7 +43,7 @@ nachgerechnet.
 
 ## Ereignisse
 
-Jedes Ereignis hat `id`, `kind` (die id des Kindes), `tag` (`JJJJ-MM-TT`) und `typ`.
+Jedes Ereignis hat `id`, `kind` (die id des Kindes), `tag` (`JJJJ-MM-TT`) und `typ`. Der Tag gilt nach der Uhr des Geräts, nicht nach UTC (Entscheidung 114).
 
 Es gibt nur zwei Typen (Entscheidung 59). Rückschritt und Nachprüfung brauchen keine eigenen Ereignisse, weil
 sie normale Stationen sind. Was eine Station bewirkt, rechnet der Lernstand aus.
