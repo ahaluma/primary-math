@@ -1152,6 +1152,15 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
        „Noch einmal“ und „Andere Stufe“ bleiben. „Zurück“ führt dorthin, woher das Kind kam.
      - Am Lernstand ändert sich nichts: Ob eine Stufe sitzt, entscheidet weiter die Bewertung der Station.
 
+### Technische Dokumentation (19. Dezember 2026)
+
+117. **Eine technische Dokumentation gibt den Überblick für Entwickler.** Bisher stand das Technische verteilt in
+     README, modell.md, datenmodell.md und leitfaden.md. → [technik.md](technik.md), README
+     - `docs/technik.md` beschreibt Architektur, Module, Datenmodell, Speicher, Tests, CI und Deployment an einer
+       Stelle, mit einem Bild der Schichten.
+     - Die Regeln bleiben, wo sie sind: technik.md fasst nur zusammen und verweist. Ändert sich eine Regel, wird
+       technik.md mit angepasst, wo sie sie nennt.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
