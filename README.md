@@ -76,6 +76,7 @@ Der Hamburger Wald hat 41 Aufgabenarten, 147 Stufen und 134 Kanten.
 | `docs/anforderungen.md` | Anforderungen an die App: installierbar, offline, lokal, Elternseite, Bericht |
 | `docs/mehrsprachigkeit.md` | Design für Mehrsprachigkeit: Meldungen, Kataloge je Sprache |
 | `docs/datenmodell.md` | Das Datenmodell: was gespeichert wird und was abgeleitet |
+| `docs/technik.md` | Technische Dokumentation: Architektur, Module, Datenmodell, Speicher, Tests, CI, Deployment und wie ein neuer Knoten dazukommt. Ein Überblick, die Regeln stehen in den Dateien oben |
 
 ## Loslegen
 
