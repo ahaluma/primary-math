@@ -4,6 +4,7 @@
 import { speichern, laden, neuesKind, neuesEreignis, pruefeKind, lernstand, anpassung, heute, waehlbar, kuerzen, heuteDran } from '../src/datenmodell.mjs';
 import { karte } from '../src/karte.mjs';
 import { arten, sterne, LEITIDEEN } from '../src/hamburg.mjs';
+import { istSprache, STANDARD } from '../src/sprache/index.mjs';
 
 export const SCHLUESSEL = 'primary-math';
 
@@ -50,24 +51,38 @@ export function kindVon(s, ablage) {
 }
 export const waehleKind = (ablage, id) => merke(ablage, AKTIV, id);
 
-// Ein Kind anlegen: Name, Klasse, Start (leicht, mittel, stark) und ob es Noten bekommt (Standard: nein,
-// Entscheidung 115). Es spielt danach gleich.
-export function legeKindAn(ablage, s, { name, klasse, start = 'mittel', noten = false }, tag) {
-  const kind = { ...neuesKind(name, klasse, { start, ...(tag ? { tag } : {}) }), ...(noten ? { noten: true } : {}) };
+// Sprache (Entscheidung 118). Die Sprache des Geräts gehört wie das gewählte Kind nicht in die Sicherung. Sie gilt für
+// Startseite und Elternseite und für jedes Kind ohne eigene Sprache im Profil. Ohne Wahl: Wer schon Kinder auf dem
+// Gerät hat, bleibt bei Deutsch, sonst entscheidet die Sprache des Browsers.
+export const SPRACHWAHL = `${SCHLUESSEL}-sprache`;
+export function geraeteSprache(s, ablage, browser = []) {
+  const gewaehlt = ablage.getItem(SPRACHWAHL);
+  if (istSprache(gewaehlt)) return gewaehlt;
+  if (s.kinder.length || s.kaputt) return STANDARD;
+  return browser.map((b) => String(b).toLowerCase().split('-')[0]).find(istSprache) ?? STANDARD;
+}
+export const waehleSprache = (ablage, sprache) => { if (istSprache(sprache)) merke(ablage, SPRACHWAHL, sprache); };
+export const spracheVon = (kind, geraet) => (istSprache(kind?.sprache) ? kind.sprache : geraet);
+
+// Ein Kind anlegen: Name, Klasse, Start (leicht, mittel, stark), ob es Noten bekommt (Standard: nein,
+// Entscheidung 115) und seine Sprache (Standard: die des Geräts). Es spielt danach gleich.
+export function legeKindAn(ablage, s, { name, klasse, start = 'mittel', noten = false, sprache }, tag) {
+  const kind = { ...neuesKind(name, klasse, { start, ...(tag ? { tag } : {}) }), ...(noten ? { noten: true } : {}), ...(sprache ? { sprache } : {}) };
   s.kinder.push(kind);
   sichere(ablage, s);
   waehleKind(ablage, kind.id);
   return kind;
 }
 
-// Ein Profil bearbeiten. Name, Start und Noten ändern nur das Profil; der Lernstand wird mit dem neuen Start
+// Ein Profil bearbeiten. Name, Start, Noten und Sprache ändern nur das Profil; der Lernstand wird mit dem neuen Start
 // nachgerechnet. Eine neue Klasse wird als Ereignis 'klasse' gespeichert, damit der Lernstand nachvollziehbar bleibt.
-// Noten aus: Das Feld fällt weg, wie bei einem Kind, das nie Noten hatte.
-export function aendereKind(ablage, s, id, { name, start, klasse, noten }, tag) {
+// Noten aus: Das Feld fällt weg, wie bei einem Kind, das nie Noten hatte. Sprache '' heißt: wie auf dem Gerät.
+export function aendereKind(ablage, s, id, { name, start, klasse, noten, sprache }, tag) {
   const i = s.kinder.findIndex((k) => k.id === id);
   if (i < 0) throw new Error('Kind gibt es nicht');
-  const { noten: bisher, ...rest } = s.kinder[i], mitNoten = noten === undefined ? bisher : noten || undefined;
-  const neu = { ...rest, ...(mitNoten ? { noten: true } : {}), ...(name !== undefined ? { name: String(name).trim() } : {}), ...(start !== undefined ? { start } : {}) };
+  const { noten: bisher, sprache: bisherSprache, ...rest } = s.kinder[i], mitNoten = noten === undefined ? bisher : noten || undefined;
+  const eigeneSprache = sprache === undefined ? bisherSprache : sprache || undefined;
+  const neu = { ...rest, ...(mitNoten ? { noten: true } : {}), ...(eigeneSprache ? { sprache: eigeneSprache } : {}), ...(name !== undefined ? { name: String(name).trim() } : {}), ...(start !== undefined ? { start } : {}) };
   const fehler = pruefeKind(neu);
   if (fehler.length) throw new Error(fehler.join('; '));
   s.kinder[i] = neu;

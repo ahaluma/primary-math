@@ -1161,6 +1161,24 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
      - Die Regeln bleiben, wo sie sind: technik.md fasst nur zusammen und verweist. Ändert sich eine Regel, wird
        technik.md mit angepasst, wo sie sie nennt.
 
+### Englisch (25. Dezember 2026)
+
+118. **Das Spiel gibt es auch auf Englisch, frei übertragen statt Satz für Satz.** Deutsch bleibt, Lernstände auch.
+     → `src/sprache/en.mjs`, [mehrsprachigkeit.md](mehrsprachigkeit.md)
+     - Der englische Katalog ist eigenständig geschrieben, so wie man es Kindern auf Englisch sagt. Dieselben Regeln
+       gelten wie im Deutschen: Anweisung höchstens 6 Wörter, Hilfe 1 verrät nichts, Hilfe 2 endet offen.
+       `pruefeDarstellung` und `pruefeHilfen` prüfen beide Sprachen.
+     - Schreibweise: britisches Englisch, `×` und `÷`, `12,500` und `2.05`, Stellen H T O. In Hilfen stehen Stellen
+       als Wort („4 tens“), weil „4O“ wie 40 aussieht. Auf Karten steht F für „finish“ statt Z für Ziel.
+     - „Klasse“ heißt „Grade“, denn der Lehrplan bleibt der Hamburger; ein britisches „Year“ wäre um ein Jahr
+       verschoben. Statt der Note 1 bis 6 steht A bis F mit denselben Grenzen. Euro und Cent bleiben.
+     - Die Sprache des Geräts gilt für Startseite und Elternseite und wird dort umgeschaltet. Im Profil kann ein Kind
+       eine eigene Sprache haben, sonst gilt die des Geräts. Beim ersten Start entscheidet der Browser; wo schon
+       Kinder spielen, bleibt es bei Deutsch. Ein Link mit `?lang=en` öffnet das Spiel auf Englisch.
+     - Die Sprache des Geräts steht nicht in der Sicherung, die des Kindes schon. Ein Sprachcode, den eine Fassung
+       nicht kennt, kostet kein Kind: Es gilt dann die Sprache des Geräts.
+     - Der Zahlenstrahl lässt am Rand so viel Platz, wie die längste Beschriftung braucht.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.

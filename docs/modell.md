@@ -222,9 +222,9 @@ als Hilfe kommt, zeigt die Lösung nicht schon fertig: Eine Stellenwerttafel als
 Bündeln, beim Zahlwort, beim Ablesen einer Stelle und bei den Nachbarhundertern (Entscheidung 56).
 
 **Mehrsprachig.** Alles, was das Kind liest, ist eine Meldung `{ id, werte }`: Anweisung, Hilfen, Fehlerhinweise,
-Stellenkürzel (Z, E heißen im Englischen T, O) und das Zahlwort. Der deutsche Katalog `src/sprache/de.mjs` macht
+Stellenkürzel (Z, E heißen im Englischen T, O) und das Zahlwort. Die Kataloge `src/sprache/de.mjs` und `en.mjs` machen
 daraus Text, `sage(meldung, sprache)` in `src/sprache/index.mjs` wählt den Katalog und fällt auf Deutsch zurück.
-Zahlen schreibt der Katalog: im Deutschen mit Lücke ab 10 000 wie im Schulbuch. `text(aufgabe)` ist nur eine
+Zahlen schreibt der Katalog: im Deutschen mit Lücke ab 10 000 wie im Schulbuch, im Englischen mit Komma ab 1,000. `text(aufgabe)` ist nur eine
 sprachneutrale Kennung, an der der Stapel doppelte Fragen erkennt. Das Design im Ganzen steht in
 [mehrsprachigkeit.md](mehrsprachigkeit.md).
 

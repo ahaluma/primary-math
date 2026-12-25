@@ -35,9 +35,10 @@ export function umstellen(ereignisse, version) {
 
 /**
  * @typedef {{ id: string, name: string, klasse: 1|2|3|4, start?: 'leicht'|'mittel'|'stark', angelegt: string,
- *   noten?: boolean }} Kind
+ *   noten?: boolean, sprache?: string }} Kind
  *   klasse: Klasse beim Anlegen. start: wo das Kind im Wald beginnt (Standard 'mittel'), siehe startStand.
  *   noten: Nach jeder Station steht eine Schulnote (src/noten.mjs, Entscheidung 115). Fehlt es, gibt es keine.
+ *   sprache: 'de' oder 'en' (Entscheidung 118). Fehlt sie, gilt die Sprache des Geräts.
  * @typedef {'ohne'|'mit'|'falsch'} Ergebnis
  *   ohne = richtig ohne Hilfe, mit = richtig mit Hilfe 1 oder 2, falsch = dreimal falsch, dann steht die Lösung.
  *   hilfen: Zahl der Fehlversuche und damit der gezeigten Hilfen. 3 heißt, die Lösung wurde gezeigt (nur bei falsch).
@@ -129,6 +130,8 @@ export function pruefeKind(k) {
   if (k.start !== undefined && !STARTS.includes(k.start)) f.push('Kind: start muss leicht, mittel oder stark sein');
   if (!istTag(k.angelegt)) f.push('Kind: angelegt ist kein Datum');
   if (k.noten !== undefined && typeof k.noten !== 'boolean') f.push('Kind: noten muss ja oder nein sein');
+  // Nur die Form (BCP 47), nicht ob es den Katalog gibt: Ein unbekannter Code darf kein Kind kosten (Entscheidung 118)
+  if (k.sprache !== undefined && !/^[a-z]{2,3}$/.test(k.sprache)) f.push('Kind: sprache ist kein Sprachcode');
   return f;
 }
 

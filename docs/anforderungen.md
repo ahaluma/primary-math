@@ -15,7 +15,7 @@ und die Erinnerung an die Sicherung (67).
 
 ## Sprache
 
-- Die App wird mehrsprachig gebaut: zuerst Deutsch, dann Englisch, danach Nepali. Das Design steht in [mehrsprachigkeit.md](mehrsprachigkeit.md).
+- Die App wird mehrsprachig gebaut: Deutsch und Englisch gibt es (Entscheidung 118), danach kommt Nepali. Das Design steht in [mehrsprachigkeit.md](mehrsprachigkeit.md).
 
 ## Speicherung
 

@@ -44,7 +44,7 @@ Der Code teilt sich streng in `src/` (reine Logik, ohne Browser, voll testbar in
 | `src/bericht.mjs` | Auswertung | Bericht für Eltern je Kind |
 | `src/karte.mjs` | Auswertung | Lage der Punkte und Linien für „Meine Karte“ |
 | `src/raster.mjs` | Hilfsmittel | Zeichnungen im Kästchenraster als Text, Würfelnetze prüfen |
-| `src/sprache/` | Sprache | `sage`, `meldung` und der deutsche Katalog `de.mjs` |
+| `src/sprache/` | Sprache | `sage`, `meldung` und die Kataloge `de.mjs` und `en.mjs` (E 118) |
 | `app/spiel.mjs` | Oberfläche | Einstieg: Startseite, Stufenwahl, Fragen, Hilfen, Ergebnis |
 | `app/ablauf.mjs` | Oberfläche | Ablauf einer Station ohne Bildschirm: Antworten, Fehlversuche, Hilfen (testbar) |
 | `app/speicher.mjs` | Oberfläche | `localStorage`, Profile, Sicherung, `stufenwahl`, `naechsteStation` |
@@ -323,7 +323,7 @@ GitHub Pages liefert `main` aus dem Wurzelordner aus, ohne Bauschritt (`.nojekyl
 
 Der Service Worker `sw.js` arbeitet erst mit dem Netz, dann mit dem Vorrat: Mit Netz kommt immer die neueste Fassung, ohne Netz oder nach 3 Sekunden (`GEDULD_MS`) die zuletzt geladene. War das Netz einmal zu langsam, kommt 30 Sekunden lang alles sofort aus dem Vorrat. Er räumt nur eigene Vorräte mit dem Vorsatz `primary-math-` weg (E 84).
 
-Jede Datei unter `app/` und `src/` muss in `DATEIEN` in `sw.js` stehen, sonst fehlt sie offline. `test/eltern.test.mjs` prüft das. `SPEICHER` (zurzeit `primary-math-37`) benennt den Vorrat: Beim Aktivieren eines neuen Service Workers löscht er alle eigenen Vorräte mit anderem Namen.
+Jede Datei unter `app/` und `src/` muss in `DATEIEN` in `sw.js` stehen, sonst fehlt sie offline. `test/eltern.test.mjs` prüft das. `SPEICHER` (zurzeit `primary-math-38`) benennt den Vorrat: Beim Aktivieren eines neuen Service Workers löscht er alle eigenen Vorräte mit anderem Namen.
 
 ### Arbeitsweise
 
@@ -336,7 +336,7 @@ Jede Entscheidung kommt sofort mit Datum und Nummer in `docs/entscheidungen.md`,
 Offen sind noch 3 der 41 Arten: Zuordnungen und Tabellen (`zuordnungen`), Zufall und Chancen (`zufall`) sowie Strategiespiele (`nim`). Ein neuer Knoten folgt [docs/leitfaden.md](leitfaden.md):
 
 1. Datei `src/knoten/<art>.mjs` mit einem Modul anlegen. Stufen und Klassen müssen genau zum Wald in `src/hamburg.mjs` passen.
-2. Alle Texte als Meldungen `{ id, werte }` liefern und die ids in `src/sprache/de.mjs` eintragen. Module schreiben keine Sätze.
+2. Alle Texte als Meldungen `{ id, werte }` liefern und die ids in `src/sprache/de.mjs` und `src/sprache/en.mjs` eintragen. Module schreiben keine Sätze.
 3. Erkennbare Denkfehler in `fehler`, `fallen` und `vormachen`. Teilt ein Fehler die Ursache mit einer anderen Art, kommt er in `ZUORDNUNG` in `src/ursachen.mjs`.
 4. Das Modul in `MODULE` in `src/module.mjs` eintragen und die Datei in `DATEIEN` in `sw.js`.
 5. Ein Skript unter `beispiele/` und einen Eintrag in `package.json` für `npm run <art>` anlegen.
@@ -353,7 +353,7 @@ Eine neue Stufe in einer bestehenden Art verschiebt die Nummern der Stufen darü
 | Datenverlust | Nur auf dem Gerät. Browserdaten löschen oder Kind löschen ohne Sicherungsdatei heißt: weg. iOS kann Daten nicht installierter Web-Apps löschen |
 | Elternsperre | Eine Malaufgabe, kein echter Schutz |
 | Klasse 4 | Die Stufen sind ein Vorschlag, weil der Bildungsplan dort nur Themen nennt. Eine Lehrkraft sollte sie prüfen |
-| Sprachen | Nur Deutsch. Englisch kommt als Nächstes, Nepali danach ([docs/mehrsprachigkeit.md](mehrsprachigkeit.md)) |
+| Sprachen | Deutsch und Englisch. Nepali kommt danach ([docs/mehrsprachigkeit.md](mehrsprachigkeit.md)) |
 | Fehlende Knoten | Zuordnungen und Tabellen, Zufall und Chancen, Strategiespiele (NIM) |
 
 ### Letzte Änderungen

@@ -749,6 +749,7 @@ export const de = {
     'raum.lage.vor': ({ f }) => `${RAUMFORM[f][0]} liegt`, 'raum.lage.nach': ({ f }) => `vom ${RAUMFORM[f][1]}.`,
     'raum.lage.dreh.r1': () => '¼ Drehung nach rechts', 'raum.lage.dreh.h': () => '½ Drehung', 'raum.lage.dreh.l1': () => '¼ Drehung nach links', 'raum.lage.dreh.r3': () => '¾ Drehung nach rechts',
     'raum.kaestchen': () => 'Kästchen',
+    'raum.ziel': () => 'Z',   // das Ziel auf der Karte, im Bild
     'raum.anweisung.einzeichnen': () => 'Zeichne die Symmetrieachsen ein.',
     'raum.anweisung.skizze_vorne': () => 'Zeichne die Ansicht von vorne.',
     'raum.anweisung.skizze_oben': () => 'Zeichne die Ansicht von oben.',
@@ -1098,6 +1099,8 @@ export const de = {
 
     // Spiel im Browser (app/): Knöpfe und kurze Rückmeldungen
     'app.titel': () => 'Mathe üben',
+    'app.titel_kurz': () => 'Mathe',
+    'app.sprache': () => 'Sprache',
     'app.waehle_stufe': () => 'Wähle eine Stufe.',
     'app.gekonnt': () => 'gekonnt',
     'app.weiter_hier': () => 'Hier geht es weiter',
@@ -1163,8 +1166,10 @@ export const de = {
     'karte.spielen': () => 'Spielen',
     'karte.bald': () => 'Diese Aufgaben kommen bald.',
 
-    // Elternseite (Entscheidung 66). Die Eltern sehen die Sprache des Geräts; bisher gibt es nur Deutsch.
+    // Elternseite (Entscheidung 66). Die Eltern sehen die Sprache des Geräts (Entscheidung 118).
     'eltern.titel': () => 'Für Eltern',
+    'eltern.sprache_kind': () => 'Sprache',
+    'eltern.sprache_geraet': () => 'wie auf dem Gerät',
     'eltern.sperre': ({ a, b }) => `Damit Kinder hier nichts ändern: Wie viel ist ${a} · ${b}?`,
     'eltern.sperre_falsch': () => 'Das stimmt nicht.',
     'eltern.oeffnen': () => 'Öffnen',

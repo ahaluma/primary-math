@@ -3,9 +3,13 @@
 // gilt Deutsch. Zahlen schreibt der Katalog selbst, weil sich Tausendertrennung und Zahlwörter je Sprache
 // unterscheiden.
 import { de } from './de.mjs';
+import { en } from './en.mjs';
 
-export const kataloge = { de };
+export const kataloge = { de, en };
 export const STANDARD = 'de';
+// Die Sprachen zur Auswahl, jede in ihrer eigenen Sprache benannt
+export const SPRACHEN = { de: 'Deutsch', en: 'English' };
+export const istSprache = (x) => typeof x === 'string' && Object.hasOwn(kataloge, x);
 
 export const meldung = (id, werte = {}) => ({ id, werte });
 export const istMeldung = (x) => !!x && typeof x === 'object' && typeof x.id === 'string';

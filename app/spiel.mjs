@@ -1,22 +1,32 @@
 // Oberfläche des Spiels im Browser: zeigt Stufenwahl, Fragen, Hilfen und Ergebnis.
 // Was richtig ist und welche Hilfe kommt, entscheidet app/ablauf.mjs; hier wird nur gezeichnet.
-// Alle Texte kommen aus dem Sprachkatalog (src/sprache/), Zahlen schreibt der Katalog.
+// Alle Texte kommen aus dem Sprachkatalog (src/sprache/), Zahlen schreibt der Katalog. Startseite und Elternseite
+// stehen in der Sprache des Geräts, alles andere in der Sprache des Kindes (Entscheidung 118).
 // Start: Das Kind tippt auf sein Profil, das Spiel startet die passende Station (Entscheidung 116). Selbst wählen
 // geht weiter über die Stufenwahl. Jede fertige Station wird auf dem Gerät gespeichert (app/speicher.mjs). Daraus kommen der Stand in der
 // Stufenwahl und die Anpassung der nächsten Station (Entscheidung 61). Mehrere Kinder je Gerät; Profile, Sicherung
 // und Bericht stehen auf der Elternseite (app/eltern.mjs, Entscheidung 66). Installierbar und offline über
 // manifest.webmanifest und sw.js (Entscheidung 65).
 import { MODULE, SPIELBAR } from '../src/module.mjs';
-import { sage, kataloge, meldung } from '../src/sprache/index.mjs';
+import { sage, kataloge, meldung, SPRACHEN, istSprache } from '../src/sprache/index.mjs';
 import { neueRunde, aktuelleFrage, antworte, hilfebildZeigen, beispiel, vollstaendig, zaehle, frageGezeigt, alsStation } from './ablauf.mjs';
-import { oeffne, sicherungFaellig, kindVon, kinderVon, waehleKind, merkeStation, stufenwahl as wahlFuer, anpassungFuer, naechsteStation } from './speicher.mjs';
+import { oeffne, sicherungFaellig, kindVon, kinderVon, waehleKind, merkeStation, stufenwahl as wahlFuer, anpassungFuer, naechsteStation, geraeteSprache, waehleSprache, spracheVon } from './speicher.mjs';
 import { sperre, kindFormular, elternseite } from './eltern.mjs';
 import { zeigeKarte } from './karte.mjs';
 import { note } from '../src/noten.mjs';
 import { zellenAus, umschalten, umschaltenLinie } from '../src/raster.mjs';
 
-const SPRACHE = 'de';
-const katalog = kataloge[SPRACHE];
+// Die Sprache des Bildschirms, der gerade gezeigt wird. setzeSprache stellt auch die Seite selbst um: Titel, Sprache für
+// Bildschirmleser und das Manifest, mit dem sich das Spiel installieren lässt.
+let SPRACHE = 'de', katalog = kataloge[SPRACHE];
+function setzeSprache(sprache) {
+  SPRACHE = sprache; katalog = kataloge[sprache];
+  document.documentElement.lang = sprache;
+  document.title = t('app.titel');
+  const manifest = sprache === 'de' ? 'manifest.webmanifest' : `manifest-${sprache}.webmanifest`, link = document.querySelector('link[rel="manifest"]');
+  if (link.getAttribute('href') !== manifest) link.setAttribute('href', manifest);
+  document.querySelector('meta[name="apple-mobile-web-app-title"]').content = t('app.titel_kurz');
+}
 const t = (id, werte) => sage(meldung(id, werte), SPRACHE);
 const zahlText = (x) => (Array.isArray(x) ? x.map(katalog.zahl).join(', ') : katalog.zahl(x));
 // Auswahl (Entscheidung 104): der Text des Knopfs mit diesem Wert, etwa „<“
@@ -31,6 +41,17 @@ const ablage = (() => {
   catch { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) }; }
 })();
 const speicher = oeffne(ablage);
+// ?lang=en in der Adresse wählt die Sprache für dieses Gerät, etwa für einen Link auf das englische Spiel.
+const ausAdresse = new URLSearchParams(location.search).get('lang');
+if (istSprache(ausAdresse)) {
+  waehleSprache(ablage, ausAdresse);
+  // Danach weg aus der Adresse: Sonst gälte sie nach jedem Neuladen wieder, auch wenn inzwischen anders gewählt wurde.
+  const adresse = new URL(location.href); adresse.searchParams.delete('lang'); history.replaceState(null, '', adresse);
+}
+const spracheGeraet = () => geraeteSprache(speicher, ablage, navigator.languages ?? [navigator.language]);
+// Beim ersten Start festhalten: Sonst gälte nach dem Anlegen des ersten Kindes die Regel für vorhandene Kinder, und ein
+// englischer Browser spränge auf Deutsch.
+waehleSprache(ablage, spracheGeraet());
 // gezeigt: Nummer der Frage auf dem Bildschirm. Nach einer richtigen Antwort ist die Runde schon weiter,
 // die beantwortete Frage bleibt aber kurz mit „Richtig!“ stehen (nach der letzten gibt es keine aktuelle mehr).
 let runde = null, gezeigt = 0, werte = [], aktiv = 0, meldungText = null, gesperrt = false;
@@ -173,7 +194,7 @@ function bild(b, a, { antippen = false, tippen = null, fest = [], tippenLinie = 
         for (let x = 0; x < b.breite; x++) for (let y = 0; y < b.hoehe; y++) neu('rect', { x: 1 + x * k, y: 1 + y * k, width: k, height: k, class: 'raster' });
         for (const [x, y, f] of b.zellen) neu('rect', { x: 1 + x * k, y: 1 + y * k, width: k, height: k, class: `zelle k${f}` });
         // Entscheidung 111: Zeichen in Kästchen (Formen, S und Z, Zahlen im Bauplan), Spiegelachse, Spaltennummern
-        for (const [x, y, z, f] of b.zeichen ?? []) neu('text', { x: 1 + x * k + k / 2, y: 1 + y * k + k / 2 + 7, 'text-anchor': 'middle', class: `zeichen z${f}` }).textContent = z;
+        for (const [x, y, z, f] of b.zeichen ?? []) neu('text', { x: 1 + x * k + k / 2, y: 1 + y * k + k / 2 + 7, 'text-anchor': 'middle', class: `zeichen z${f}` }).textContent = z === 'Z' ? t('raum.ziel') : z;
         if (b.achse) neu('line', b.achse.x !== undefined ? { x1: 1 + b.achse.x * k, y1: -4, x2: 1 + b.achse.x * k, y2: b.hoehe * k + 6, class: 'achse' }
           : { x1: -4, y1: 1 + b.achse.y * k, x2: b.breite * k + 6, y2: 1 + b.achse.y * k, class: 'achse' });
         if (b.nummern) {
@@ -275,7 +296,9 @@ function bild(b, a, { antippen = false, tippen = null, fest = [], tippenLinie = 
     // Zahlenstrahl (Entscheidung 100): ein Ausschnitt mit Teilstrichen. Beschriftete Striche sind lang, jeder halbe Weg
     // dazwischen halb lang; ein Pfeil von oben zeigt auf den gesuchten Strich.
     case 'zahlenstrahl': {
-      const breite = 320, x = (i) => 14 + (i / b.anzahl) * (breite - 28), L = Math.round((b.beschriftet[1] - b.start) / b.schritt);
+      // Der Rand richtet sich nach der längsten Beschriftung: „4,000“ und „100 000“ sind sonst abgeschnitten (Entscheidung 118)
+      const rand = Math.max(14, ...b.beschriftet.map((n) => 4 * katalog.zahl(n).length + 2));
+      const breite = 320, x = (i) => rand + (i / b.anzahl) * (breite - 2 * rand), L = Math.round((b.beschriftet[1] - b.start) / b.schritt);
       const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
       svg.setAttribute('viewBox', `0 0 ${breite} 76`); svg.setAttribute('class', 'strich zahlenstrahl');
       const neu = (name, attr) => { const e = document.createElementNS(ns, name); Object.entries(attr).forEach(([p, v]) => e.setAttribute(p, v)); svg.append(e); return e; };
@@ -376,10 +399,14 @@ function zeige(...inhalt) { wurzel.replaceChildren(...inhalt); }
 let angebot = null;
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); angebot = e; });
 addEventListener('appinstalled', () => { angebot = null; });
-const umgebung = { el, zeige, t, ablage, speicher, zumSpiel: () => startseite(), angebot: () => angebot };
+// Sprachwahl (Entscheidung 118): ein Knopf je Sprache, danach wird der Bildschirm neu gezeichnet.
+const sprachwahl = (neu) => el('div', { class: 'sprachwahl', role: 'group', 'aria-label': t('app.sprache') }, Object.entries(SPRACHEN).map(([k, name]) =>
+  el('button', { class: k === SPRACHE ? 'gewaehlt' : '', type: 'button', lang: k, 'aria-pressed': k === SPRACHE ? 'true' : 'false',
+    onclick: () => { waehleSprache(ablage, k); setzeSprache(k); neu(); } }, name)));
+const umgebung = { el, zeige, t, sprachwahl, ablage, speicher, zumSpiel: () => startseite(), angebot: () => angebot };
 // Der Link zur Elternseite sagt dazu, wenn eine Sicherung fällig ist (Entscheidung 67).
 // Ebenso, wenn die Eltern etwas tun müssen: Der Speicher ist voll, oder beim Laden wurde etwas übersprungen (82, 83).
-const elternLink = () => el('button', { class: 'klein eltern-link', onclick: () => sperre(umgebung) },
+const elternLink = () => el('button', { class: 'klein eltern-link', onclick: () => { setzeSprache(spracheGeraet()); sperre(umgebung); } },
   t(speicher.ungespeichert || speicher.verworfen || speicher.kaputt ? 'app.eltern_hinweis'
     : sicherungFaellig(ablage, speicher).faellig ? 'app.eltern_sicherung' : 'app.eltern'));
 const aktivesKind = () => kindVon(speicher, ablage);
@@ -396,9 +423,11 @@ const zurKarte = () => zeigeKarte({ el, zeige, t, speicher, kind: aktivesKind(),
 // Beim ersten Start wird das erste Kind angelegt (Name, Klasse, Start), ohne Sperre: Es gibt noch nichts zu schützen.
 function startseite() {
   runde = null;
+  setzeSprache(spracheGeraet());
   // Ist der gespeicherte Stand nicht lesbar, führt der erste Weg zur Elternseite: Dort steht, was passiert ist.
   if (!kinderVon(speicher).length) return speicher.kaputt ? elternseite(umgebung) : kindFormular(umgebung, null, startseite);
   zeige(el('main', { class: 'start' },
+    sprachwahl(startseite),
     el('h1', {}, t('app.titel')),
     el('p', {}, t('app.wer_spielt')),
     el('div', { class: 'liste' }, kinderVon(speicher).map((k) => el('div', { class: 'profil' },
@@ -412,6 +441,7 @@ function startseite() {
 function losGehts(k = aktivesKind()) {
   if (!k) return startseite();
   waehleKind(ablage, k.id);
+  setzeSprache(spracheVon(k, spracheGeraet()));
   const n = naechsteStation(speicher, k, SPIELBAR);
   if (!n) return stufenwahl();
   art = n.art;
@@ -430,6 +460,7 @@ function stufenwahl() {
   runde = null;
   const kind = aktivesKind();
   if (!kind) return startseite();
+  setzeSprache(spracheVon(kind, spracheGeraet()));
   const w = wahlFuer(speicher, kind, SPIELBAR, art);
   art = w.art;
   zeige(el('main', { class: 'start' },
@@ -543,7 +574,7 @@ function frage() {
 // gezielten Satz davor) ist markiert, damit das Spiel dorthin scrollen kann.
 // Eine Rechnung bricht nicht mitten in der Zeile um: Um Rechenzeichen und vor „?“ stehen geschützte Leerzeichen.
 // So steht „40 + 7 = ?“ zusammen und nie ein „?“ allein in der nächsten Zeile (Entscheidung 77).
-const zusammen = (text) => String(text).replace(/ ([+−·:=<→]) /g, '\u00a0$1\u00a0').replace(/ \?/g, '\u00a0?');
+const zusammen = (text) => String(text).replace(/ ([+−·×:÷=<→]) /g, '\u00a0$1\u00a0').replace(/ \?/g, '\u00a0?');
 function hilfenListe(eintraege, hilfebild = null) {
   const letzte = eintraege.length - 1, ersteNeue = eintraege.at(letzte - 1)?.art === 'gezielt' ? letzte - 1 : letzte;
   const unterHilfe2 = eintraege.some((h) => h.art === 'hilfe' && h.n === 2);
@@ -661,7 +692,7 @@ function zeigeBeispiel(weiter = frage) {
   const b = beispiel(runde), d = runde.modul.darstellung(b.aufgabe);
   const [, erster, loesung] = b.schritte.length >= 3 ? b.schritte : [null, ...b.schritte];
   // „So rechnest du“ nur, wenn Hilfe 2 wirklich rechnet; bei Zählaufgaben „So geht's“ (Entscheidung 79)
-  const ueber = t(erster && / [+−·:=<] /.test(erster) ? 'app.so_rechnest_du' : 'app.so_gehts');
+  const ueber = t(erster && / [+−·×:÷=<] /.test(erster) ? 'app.so_rechnest_du' : 'app.so_gehts');
   const anweisung = sage(d.anweisung, SPRACHE);
   const vorlesenText = [anweisung, erster ? `${ueber} ${erster}` : null, loesung].filter(Boolean).join(' ');
   zeige(el('main', { class: 'frage beispielseite' },
@@ -699,7 +730,6 @@ function ergebnis() {
     el('button', { class: 'gross zweit', onclick: stufenwahl }, t('app.andere_stufe'))));
 }
 
-document.title = t('app.titel');
 startseite();
 
 // Installierbar und offline (Entscheidung 65). Dazu bittet das Spiel um dauerhaften Speicher, damit der Browser

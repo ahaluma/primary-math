@@ -2,7 +2,7 @@
 //
 // Texte für das Kind sind Meldungen { id, werte } (src/sprache/). Hilfe und Beispiel machen daraus Text in der
 // gewünschten Sprache. Die Module der Aufgabenarten liegen je in einer Datei unter src/knoten/.
-import { sage } from './sprache/index.mjs';
+import { sage, kataloge, istMeldung, STANDARD } from './sprache/index.mjs';
 //
 // Anforderungen:
 // - Jede Aufgabe hat eine Lösung, manche mehrere. Der Prüfer prüft genau die eine Antwort, die das Kind
@@ -199,6 +199,12 @@ export const DARSTELLUNG = {
   verben: ['Zähle', 'Schreibe', 'Ergänze', 'Ordne', 'Rechne', 'Zerlege', 'Verdopple', 'Halbiere', 'Nutze', 'Runde', 'Überschlage', 'Vergleiche', 'Gehe', 'Drehe', 'Spiegle', 'Zeichne'],
   // Oder eine kurze Frage wie im Schulheft („Welche Zahl fehlt?“), mit einem Fragewort dieser Liste (Entscheidung 88).
   fragewoerter: ['Welche', 'Kann', 'Wo', 'Wie'],   // „Kann das stimmen?“ (Entscheidung 107)
+  // Dasselbe für die anderen Sprachen (Entscheidung 118). Eine Anweisung ist auch dort ein Satz mit Verb oder eine Frage.
+  sprachen: {
+    en: { verben: ['Count', 'Write', 'Fill', 'Read', 'Order', 'Find', 'Split', 'Make', 'Work', 'Swap', 'Use', 'Double', 'Halve', 'Multiply', 'Divide', 'Round',
+      'Estimate', 'Add', 'Carry', 'Convert', 'Draw', 'Complete', 'Follow', 'Turn', 'Mirror'],
+    fragewoerter: ['What', 'Which', 'How', 'Where', 'Can', 'Could', 'Does'] },
+  },
   maxZeilenTeile: 7,
   maxOptionen: 4,         // Auswahl: höchstens vier Knöpfe (Entscheidung 104)      // Rechenzeile passt hochkant in eine Zeile
   maxHilfe: 90,           // Zeichen je Hilfe und je gezieltem Satz: ein bis zwei kurze Sätze
@@ -245,11 +251,13 @@ export function groessteZahl(b) {
 }
 export function pruefeDarstellung(modul, aufgabe) {
   const d = modul.darstellung(aufgabe), probleme = [];
-  const anweisung = sage(d.anweisung, 'de');   // geprüft wird am deutschen Text
-  const woerter = anweisung.trim().split(/\s+/);
-  if (woerter.length > DARSTELLUNG.maxWoerter) probleme.push(`Anweisung zu lang (${woerter.length} Wörter)`);
-  const frage = DARSTELLUNG.fragewoerter.includes(woerter.at(0)) && anweisung.trim().endsWith('?');
-  if (!frage && !DARSTELLUNG.verben.includes(woerter.at(0).replace(/[.,:!]$/, ''))) probleme.push(`Anweisung beginnt nicht mit einem Verb der Liste: ${anweisung}`);
+  for (const sprache of Object.keys(kataloge)) {
+    const anweisung = sage(d.anweisung, sprache), woerter = anweisung.trim().split(/\s+/), { verben, fragewoerter } = DARSTELLUNG.sprachen[sprache] ?? DARSTELLUNG;
+    if (!istMeldung(d.anweisung) && sprache !== STANDARD) continue;   // ein fertiger Satz ist deutsch
+    if (woerter.length > DARSTELLUNG.maxWoerter) probleme.push(`Anweisung zu lang (${woerter.length} Wörter): ${anweisung}`);
+    const frage = fragewoerter.includes(woerter.at(0)) && anweisung.trim().endsWith('?');
+    if (!frage && !verben.includes(woerter.at(0).replace(/[.,:!]$/, ''))) probleme.push(`Anweisung beginnt nicht mit einem Verb der Liste: ${anweisung}`);
+  }
   if (d.zeile.length > DARSTELLUNG.maxZeilenTeile) probleme.push('Rechenzeile zu lang für hochkant');
   const felder = d.zeile.filter((t) => t.feld).map((t) => t.feld);
   if (felder.length === 0) probleme.push('Kein Antwortfeld');
@@ -301,10 +309,11 @@ export function pruefeDarstellung(modul, aufgabe) {
 //   - jede Hilfe und jeder gezielte Satz höchstens DARSTELLUNG.maxHilfe Zeichen (ein bis zwei kurze Sätze)
 //   - jeder Denkfehler, den das Modul hat, hat einen gezielten Satz (Denkfehler sind freiwillig)
 // Geprüft wird in jeder Sprache, für die es einen Katalog gibt.
-const ohneLuecken = (t) => String(t).replace(/(\d) (?=\d{3}(\D|$))/g, '$1');
-const STELLE_GETRENNT = /\d (E|Z|H|T|ZT|HT)(\s|$|[.,:;])/;
+// Tausendertrennung weg, wie der Katalog sie schreibt: deutsch eine Lücke, englisch ein Komma
+const ohneLuecken = (t, sprache = STANDARD) => String(t).replace(sprache === 'en' ? /(\d),(?=\d{3}(\D|$))/g : /(\d) (?=\d{3}(\D|$))/g, '$1');
+const STELLE_GETRENNT = /\d (E|Z|H|T|ZT|HT|O|Th|TTh|HTh)(\s|$|[.,:;])/;
 const STUFENZAHLEN = [1, 10, 100, 1000];
-const nennt = (text, n) => new RegExp(`(^|[^\\d])${n}([^\\d]|$)`).test(ohneLuecken(text));
+const nennt = (text, n, sprache) => new RegExp(`(^|[^\\d])${n}([^\\d]|$)`).test(ohneLuecken(text, sprache));
 export function pruefeHilfen(modul, aufgabe, sprache = 'de') {
   const probleme = [], schritte = modul.rechenweg(aufgabe).map((x) => sage(x, sprache));
   if (schritte.length !== 3) return [`Rechenweg hat ${schritte.length} statt 3 Schritte`];
@@ -313,12 +322,15 @@ export function pruefeHilfen(modul, aufgabe, sprache = 'de') {
   for (const [i, t] of schritte.slice(0, 2).entries()) if (!leer(t) && !String(t).trim()) probleme.push(`Hilfe ${i + 1} ist ein leerer Text statt null`);
   const [weg, erster, loesung] = schritte.map((t) => (leer(t) ? null : String(t)));
   // Eine Zeichnung steht als Bild in der Lösung, nicht im Text (Entscheidung 112)
-  const teile = modul.darstellung?.(aufgabe)?.eingabe?.art === 'raster' ? [] : [aufgabe.loesung].flat();
-  if (weg) for (const n of teile) if (!STUFENZAHLEN.includes(n) && nennt(weg, n)) probleme.push(`Hilfe 1 nennt ${n} aus der Lösung: ${weg}`);
+  const eingabe = modul.darstellung?.(aufgabe)?.eingabe;
+  // Bei einer Auswahl steht in der Lösung der Text des Knopfs in der Sprache, nicht der gespeicherte Wert („ja“)
+  const knopf = (l) => (sprache === STANDARD ? l : String(sage(eingabe.optionen.find((o) => o.wert === l)?.text ?? l, sprache)).toLowerCase());
+  const teile = eingabe?.art === 'raster' ? [] : eingabe?.art === 'auswahl' ? [knopf(aufgabe.loesung)] : [aufgabe.loesung].flat();
+  if (weg) for (const n of teile) if (!STUFENZAHLEN.includes(n) && nennt(weg, n, sprache)) probleme.push(`Hilfe 1 nennt ${n} aus der Lösung: ${weg}`);
   if (erster && !erster.trim().endsWith('?')) probleme.push(`Hilfe 2 endet nicht offen mit „?“: ${erster}`);
-  for (const n of teile) if (!nennt(loesung, n)) probleme.push(`Lösung nennt ${n} nicht: ${loesung}`);
+  for (const n of teile) if (!nennt(loesung, n, sprache)) probleme.push(`Lösung nennt ${n} nicht: ${loesung}`);
   const letzte = String(teile.at(-1));
-  if (teile.length && !ohneLuecken(loesung).replace(/[.!]$/, '').endsWith(letzte)) probleme.push(`Lösung endet nicht mit ${letzte}: ${loesung}`);
+  if (teile.length && !ohneLuecken(loesung, sprache).replace(/[.!]$/, '').endsWith(letzte)) probleme.push(`Lösung endet nicht mit ${letzte}: ${loesung}`);
   for (const t of [weg, erster, loesung].filter(Boolean)) if (STELLE_GETRENNT.test(t)) probleme.push(`Stelle getrennt geschrieben: ${t}`);
   for (const t of [weg, erster, loesung].filter(Boolean)) if (t.length > DARSTELLUNG.maxHilfe) probleme.push(`Hilfe länger als ${DARSTELLUNG.maxHilfe} Zeichen: ${t}`);
   for (const f of fehlerVon(modul, aufgabe)) {
