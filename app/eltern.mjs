@@ -5,6 +5,7 @@
 import { kinderVon, legeKindAn, aendereKind, loescheKind, sicherung, dateiname, ladeSicherung, leseSicherung, merkeSicherung, sicherungFaellig } from './speicher.mjs';
 import { lernstand, STARTS, stationenZahl } from '../src/datenmodell.mjs';
 import { bericht } from '../src/bericht.mjs';
+import { SPRACHEN } from '../src/sprache/index.mjs';
 
 // Die Sperre: eine Aufgabe aus dem Einmaleins mit Faktoren von 6 bis 9. Sie hält jüngere Kinder ab, mehr nicht.
 export function sperre(u, weiter = () => elternseite(u)) {
@@ -58,6 +59,7 @@ export function elternseite(u, meldungText = null) {
   const { el, zeige, t, speicher } = u, kinder = kinderVon(speicher), faellig = sicherungFaellig(u.ablage, speicher);
   zeige(el('main', { class: 'start eltern' },
     kopf(u, t('eltern.titel')),
+    u.sprachwahl(() => elternseite(u)),
     meldungText ? el('p', { class: `meldung ${meldungText.art}` }, meldungText.text) : null,
     // Was die Eltern wissen müssen (Entscheidungen 82 und 83): Der Stand ließ sich nicht speichern, beim Öffnen
     // wurden Einträge übersprungen, oder der gespeicherte Stand war gar nicht lesbar.
@@ -99,22 +101,26 @@ export function kindFormular(u, kind = null, fertig = () => elternseite(u)) {
   const start = el('select', { class: 'eingabe' }, STARTS.map((s) => el('option', { value: s, selected: s === (kind?.start ?? 'mittel') }, t(`eltern.start.${s}`))));
   // Noten nach jeder Station (Entscheidung 115): je Kind, ohne Häkchen keine Noten.
   const noten = el('input', { type: 'checkbox', checked: !!kind?.noten });
+  // Sprache des Kindes (Entscheidung 118): leer heißt wie auf dem Gerät, sonst fest für dieses Kind.
+  const sprache = el('select', { class: 'eingabe' }, [['', t('eltern.sprache_geraet')], ...Object.entries(SPRACHEN)]
+    .map(([k, name]) => el('option', { value: k, selected: k === (kind?.sprache ?? '') }, name)));
   const fehler = el('p', { class: 'meldung schlecht', hidden: true }, t('eltern.name_fehlt'));
   const sichern = (e) => {
     e.preventDefault();
-    const werte = { name: name.value.trim(), klasse: Number(klasse.value), start: start.value, noten: noten.checked };
+    const werte = { name: name.value.trim(), klasse: Number(klasse.value), start: start.value, noten: noten.checked, sprache: sprache.value };
     if (!werte.name || werte.name.length > 40) { fehler.hidden = false; return; }
     if (kind) aendereKind(ablage, speicher, kind.id, werte);
     else legeKindAn(ablage, speicher, werte);
     fertig();
   };
   zeige(el('main', { class: 'start eltern' },
-    kind || kinderVon(speicher).length ? kopf(u, kind ? kind.name : t('eltern.neues_kind')) : el('h1', {}, t('app.titel')),
+    kind || kinderVon(speicher).length ? kopf(u, kind ? kind.name : t('eltern.neues_kind')) : [u.sprachwahl(() => kindFormular(u, null, fertig)), el('h1', {}, t('app.titel'))],
     el('form', { class: 'formular', onsubmit: sichern },
       el('label', {}, t('eltern.name'), name), fehler,
       el('label', {}, t('eltern.klasse'), klasse),
       kind ? el('p', { class: 'klein-text' }, t('eltern.klasse_hinweis')) : null,
       el('label', {}, t('eltern.start'), start),
+      kinderVon(speicher).length ? el('label', {}, t('eltern.sprache_kind'), sprache) : null,
       el('label', { class: 'haken' }, noten, t('eltern.noten')),
       el('p', { class: 'klein-text' }, t('eltern.noten_hinweis')),
       el('button', { class: 'gross', type: 'submit' }, kind ? t('eltern.speichern') : t('eltern.kind_anlegen')),

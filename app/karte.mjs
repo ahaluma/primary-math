@@ -37,7 +37,7 @@ export function zeigeKarte(u, gewaehlt = null) {
       return svg('path', { d: `M${a.x} ${a.y} C${a.x} ${m} ${b.x} ${m} ${b.x} ${b.y}`, class: `linie${l.frei ? ' frei' : ''}${nah(l) ? ' nah' : ''}` });
     }),
     k.knoten.map((x) => svg('g', {
-      class: `punkt-knoten ${x.zustand}${x.art === gewaehlt ? ' gewaehlt' : ''}`, tabindex: 0, role: 'button', 'aria-label': x.name,
+      class: `punkt-knoten ${x.zustand}${x.art === gewaehlt ? ' gewaehlt' : ''}`, tabindex: 0, role: 'button', 'aria-label': t('wald.art', { art: x.art }),
       onclick: () => waehle(x.art), onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); waehle(x.art); } },
     },
     svg('circle', { cx: x.x, cy: x.y, r: TIPP, class: 'tippflaeche' }),
@@ -73,13 +73,13 @@ export function zeigeKarte(u, gewaehlt = null) {
 // Das kleine Fenster zu einem Knoten.
 function fenster(u, x) {
   const { el, t } = u, n = x.naechste;
-  return el('section', { class: `fenster ${x.zustand}`, role: 'dialog', 'aria-label': x.name },
+  return el('section', { class: `fenster ${x.zustand}`, role: 'dialog', 'aria-label': t('wald.art', { art: x.art }) },
     el('button', { class: 'schliessen', onclick: () => zeigeKarte(u), 'aria-label': t('karte.schliessen') }, '×'),
-    el('strong', {}, x.name),
+    el('strong', {}, t('wald.art', { art: x.art })),
     el('span', { class: 'klein-text' }, t('karte.leitidee', { leitidee: x.leitidee }), ' · ', t('karte.ab', { k: x.startklasse })),
     el('div', { class: 'stufenpunkte', 'aria-hidden': 'true' }, Array.from({ length: x.stufen }, (_, i) => el('i', { class: i < x.gekonnt ? 'voll' : '' }))),
     el('p', {}, t('karte.stufen', x)),
-    !n ? el('p', {}, t('karte.alles_gekonnt')) : el('p', {}, t('karte.naechste', n),
+    !n ? el('p', {}, t('karte.alles_gekonnt')) : el('p', {}, t('karte.naechste', { ...n, art: x.art }),
       n.sterne ? [' ', el('b', { class: 'sterne', title: t('app.sterne', { n: n.sterne }), 'aria-label': t('app.sterne', { n: n.sterne }) }, '★'.repeat(n.sterne))] : null),
     n?.bereit ? el('p', { class: 'gut' }, t(x.gekonnt ? 'karte.bereit' : 'karte.anfangen')) : null,
     x.fehlt.length ? [el('p', {}, t('karte.fehlt')), el('ul', {}, x.fehlt.map((f) => el('li', {}, t('karte.fehlt_stufe', f))))] : null,

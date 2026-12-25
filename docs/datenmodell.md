@@ -25,6 +25,7 @@ Kinder. Eine Stufe wird im Speicherstand immer nur über ihre Art und Nummer gen
 | `start` | `leicht`, `mittel` oder `stark`, Standard `mittel` | wo das Kind im Wald beginnt, siehe unten |
 | `angelegt` | Datum `JJJJ-MM-TT` | |
 | `noten` | `true` oder fehlt | Nach jeder Station steht eine Schulnote (Entscheidung 115). Fehlt es, gibt es keine Noten. Die Eltern schalten es im Profil ein |
+| `sprache` | Sprachcode wie `en` oder fehlt | Sprache des Kindes (Entscheidung 118). Fehlt sie oder gibt es keinen Katalog dazu, gilt die Sprache des Geräts. Die steht nicht im Speicherstand, sondern unter `primary-math-sprache` |
 
 ### Start
 
