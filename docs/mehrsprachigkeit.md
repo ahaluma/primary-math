@@ -1,19 +1,19 @@
 # Mehrsprachigkeit
 
-Stand: 25. Dezember 2026. Das Spiel gibt es auf **Deutsch (`de`)** und **Englisch (`en`)** (Entscheidung 118). Danach
-kommt **Nepali (`ne`)**.
-Alles dazu steht in `src/sprache/`: `index.mjs` mit `sage` und `meldung`, die Kataloge `de.mjs` und `en.mjs`.
+Stand: 26. Dezember 2026. Das Spiel gibt es auf **Deutsch (`de`)**, **Englisch (`en`)** (Entscheidung 118) und
+**Nepali (`ne`)** (Entscheidung 120).
+Alles dazu steht in `src/sprache/`: `index.mjs` mit `sage` und `meldung`, die Kataloge `de.mjs`, `en.mjs` und `ne.mjs`.
 
 ## Grundsätze
 
 1. **Module liefern keine Sätze, sondern Meldungen.** Eine Meldung ist `{ id, werte }`, zum Beispiel
    `{ id: 'zahlen.weg.menge.1', werte: { … } }`. Das gilt für Anweisungen, Hilfen und Rechenwege,
    Hinweise zu Denkfehlern, Beispiele und Kürzel wie Z, E, H (im Englischen T, O, H).
-2. **Ein Katalog je Sprache:** `src/sprache/de.mjs` und `en.mjs`, später `ne.mjs`. Er ordnet jeder id eine
+2. **Ein Katalog je Sprache:** `src/sprache/de.mjs`, `en.mjs` und `ne.mjs`. Er ordnet jeder id eine
    Funktion zu, die aus den Werten den Text macht.
 3. **Eine gemeinsame Funktion `sage(meldung, sprache)`** in `src/sprache/index.mjs`. Fehlt eine id in einer Sprache,
    kommt der deutsche Text. Tests prüfen, dass es jede id in jedem
-   Katalog gibt und dass auf Englisch keine Aufgabe deutsche Wörter zeigt.
+   Katalog gibt und dass auf Englisch und Nepali keine Aufgabe fremde Wörter zeigt.
 4. **Zahlen, Mehrzahl und Zeichen schreibt der Katalog.** Tausendertrennung und Dezimalzeichen über
    `Intl.NumberFormat`, Mehrzahl schreibt jeder Katalog
    von Hand (1 Punkt, 2 Punkte). Auch Rechenzeichen kommen aus dem Katalog: Die Module
@@ -32,7 +32,7 @@ Alles dazu steht in `src/sprache/`: `index.mjs` mit `sage` und `meldung`, die Ka
   Eltern und Kind können so verschiedene Sprachen haben.
 - **Welche Sprache das Gerät hat** (`geraeteSprache` in `app/speicher.mjs`): die gewählte (Schlüssel
   `primary-math-sprache`). Beim ersten Start Deutsch, wenn schon Kinder da sind, sonst die erste Sprache des Browsers,
-  die es gibt, sonst Deutsch. `?lang=en` in der Adresse wählt Englisch.
+  die es gibt, sonst Deutsch. `?lang=en` in der Adresse wählt Englisch, `?lang=ne` Nepali.
 
 ## Englisch
 
@@ -44,18 +44,26 @@ Der Katalog ist frei geschrieben, nicht Satz für Satz übersetzt (Entscheidung 
 - **Klasse** heißt „Grade“, **Station** „round“, **Stufe** „Level“. **Noten** sind A bis F mit denselben Grenzen.
 - **Reine Rechnungen** ohne Wörter kommen aus dem deutschen Katalog und werden nur umgeschrieben (`NUR_RECHNUNG`).
 
-## Nepali: zurückgestellt
+## Nepali
 
-Nepali kommt nach Deutsch und Englisch (Entscheidung 59). Bis Deutsch und Englisch gut spielbar sind, gibt es
-dafür keinen eigenen Code: Der Prüfer nimmt nur die Ziffern 0 bis 9. Gebaut wird jetzt nur, was jede Sprache
-braucht, also Meldungen und Kataloge. Notiert für später, geprüft mit `Intl` in Node.js 22:
+Auch dieser Katalog ist frei geschrieben (Entscheidung 120):
 
-- **Ziffern:** `Intl.NumberFormat('ne')` schreibt Devanagari-Ziffern (१२,३४,५६७). Der Prüfer muss sie dann wie 0–9
-  annehmen. Ob das Kind Devanagari- oder lateinische Ziffern sieht, wird eine Einstellung der Sprache.
-- **Gruppierung** nach Lakh und Crore (`12,34,567`). Die Stellenwerttafel bleibt in Einern, Zehnern, Hundertern.
-- **Schrift:** Devanagari braucht eine eigene Schrift, die offline mitgeliefert wird.
-- **Vorlesen:** Stimmen für Nepali fehlen auf vielen Geräten.
-- **Zahlwörter** bis 100 sind unregelmäßig und stehen im Katalog als Liste.
+- **Ton:** Das Kind wird mit „तिमी“ angesprochen (गन, लेख, जोड), die Eltern mit „तपाईं“. In den Geschichten kommen
+  Selroti, Momo mit Achar, Murmeln und ein Doko vor, die Kinder heißen Asha, Roshan, Bikash und Mina.
+- **Fachwörter** wie in nepalischen Schulbüchern: हातलागी (Übertrag), सापटी (Entbündeln), शेष (Rest), गुणन तालिका,
+  शून्यान्त (Runden), घन, षड्मुखा, बेलना, सोली.
+- **Ziffern:** 0 bis 9, wie das Kind sie in der Schule in Hamburg schreibt. Devanagari-Ziffern (०–९) gibt es noch nicht.
+- **Gruppierung** nach Lakh: `3,45,678` und `10,00,000`, über `Intl.NumberFormat('en-IN')`. So passt die Schreibweise
+  zum Zahlwort (तीन लाख पैँतालीस हजार …). In der Tafel heißt HT लाख und M दश लाख.
+- **Zahlwörter** bis 99 sind unregelmäßig und stehen als Liste im Katalog.
+- **Wortstellung:** Das Verb steht am Ende. `pruefeDarstellung` sucht es deshalb dort (`verbAmEnde`). `ordne(zeile)` im
+  Katalog stellt die Rechenzeile um, wo es nötig ist: „20 kg को ½“ statt „½ von 20 kg“.
+- **Länge:** Vokalzeichen sitzen am Buchstaben und zählen bei der Grenze von 90 Zeichen nicht mit.
+- **Schrift:** die des Geräts. Android, iOS, Windows und macOS bringen Devanagari mit, auch offline.
+- **Vorlesen:** Hat das Gerät keine Stimme für Nepali, liest eine für Hindi vor (`stimmen` im Katalog). Fehlt auch die,
+  bleibt es dem Browser überlassen, ob er etwas vorliest.
+- **Einheiten:** m, kg, l bleiben wie auf Deutsch, Zeiten stehen als Wort (घण्टा, मिनेट). Euro, Cent und die Noten A bis F
+  wie im Englischen.
 
 ## Was Deutsch bleibt
 

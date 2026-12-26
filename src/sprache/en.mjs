@@ -635,6 +635,7 @@ export const en = {
     ...Object.fromEntries(['Quadrat', 'Rechteck', 'Raute', 'Parallelogramm'].map((w) => [`geo.wahl.${w}`, () => gross(WAHL[w])])),
     'raum.lage.vor': ({ f }) => `The ${FORM[f]} is`, 'raum.lage.nach': ({ f }) => `seen from the ${FORM[f]}.`,
     'raum.lage.dreh.r1': () => '¼ turn right', 'raum.lage.dreh.h': () => '½ turn', 'raum.lage.dreh.l1': () => '¼ turn left', 'raum.lage.dreh.r3': () => '¾ turn right',
+    'raum.start': () => 'S',
     'raum.ziel': () => 'F',
     'raum.kaestchen': () => 'squares',
     'raum.anweisung.einzeichnen': () => 'Draw the lines of symmetry.',

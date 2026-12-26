@@ -749,6 +749,7 @@ export const de = {
     'raum.lage.vor': ({ f }) => `${RAUMFORM[f][0]} liegt`, 'raum.lage.nach': ({ f }) => `vom ${RAUMFORM[f][1]}.`,
     'raum.lage.dreh.r1': () => '¼ Drehung nach rechts', 'raum.lage.dreh.h': () => '½ Drehung', 'raum.lage.dreh.l1': () => '¼ Drehung nach links', 'raum.lage.dreh.r3': () => '¾ Drehung nach rechts',
     'raum.kaestchen': () => 'Kästchen',
+    'raum.start': () => 'S',
     'raum.ziel': () => 'Z',   // das Ziel auf der Karte, im Bild
     'raum.anweisung.einzeichnen': () => 'Zeichne die Symmetrieachsen ein.',
     'raum.anweisung.skizze_vorne': () => 'Zeichne die Ansicht von vorne.',

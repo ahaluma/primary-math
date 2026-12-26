@@ -4,11 +4,12 @@
 // unterscheiden.
 import { de } from './de.mjs';
 import { en } from './en.mjs';
+import { ne } from './ne.mjs';
 
-export const kataloge = { de, en };
+export const kataloge = { de, en, ne };
 export const STANDARD = 'de';
 // Die Sprachen zur Auswahl, jede in ihrer eigenen Sprache benannt
-export const SPRACHEN = { de: 'Deutsch', en: 'English' };
+export const SPRACHEN = { de: 'Deutsch', en: 'English', ne: 'नेपाली' };
 export const istSprache = (x) => typeof x === 'string' && Object.hasOwn(kataloge, x);
 
 export const meldung = (id, werte = {}) => ({ id, werte });

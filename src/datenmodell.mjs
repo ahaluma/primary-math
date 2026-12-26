@@ -38,7 +38,7 @@ export function umstellen(ereignisse, version) {
  *   noten?: boolean, sprache?: string }} Kind
  *   klasse: Klasse beim Anlegen. start: wo das Kind im Wald beginnt (Standard 'mittel'), siehe startStand.
  *   noten: Nach jeder Station steht eine Schulnote (src/noten.mjs, Entscheidung 115). Fehlt es, gibt es keine.
- *   sprache: 'de' oder 'en' (Entscheidung 118). Fehlt sie, gilt die Sprache des Geräts.
+ *   sprache: 'de', 'en' oder 'ne' (Entscheidungen 118 und 120). Fehlt sie, gilt die Sprache des Geräts.
  * @typedef {'ohne'|'mit'|'falsch'} Ergebnis
  *   ohne = richtig ohne Hilfe, mit = richtig mit Hilfe 1 oder 2, falsch = dreimal falsch, dann steht die Lösung.
  *   hilfen: Zahl der Fehlversuche und damit der gezeigten Hilfen. 3 heißt, die Lösung wurde gezeigt (nur bei falsch).

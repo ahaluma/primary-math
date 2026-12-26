@@ -1,0 +1,17 @@
+{
+  "name": "गणित अभ्यास",
+  "short_name": "गणित",
+  "description": "प्राथमिक विद्यालयका लागि गणित अभ्यास, कक्षा 1 देखि 4",
+  "lang": "ne",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f3ea",
+  "theme_color": "#2e6b4f",
+  "icons": [
+    { "src": "app/bilder/symbol-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "app/bilder/symbol-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "app/bilder/symbol-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

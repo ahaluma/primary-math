@@ -204,6 +204,9 @@ export const DARSTELLUNG = {
     en: { verben: ['Count', 'Write', 'Fill', 'Read', 'Order', 'Find', 'Split', 'Make', 'Work', 'Swap', 'Use', 'Double', 'Halve', 'Multiply', 'Divide', 'Round',
       'Estimate', 'Add', 'Carry', 'Convert', 'Draw', 'Complete', 'Follow', 'Turn', 'Mirror'],
     fragewoerter: ['What', 'Which', 'How', 'Where', 'Can', 'Could', 'Does'] },
+    // Im Nepali steht das Verb am Satzende und das Fragewort irgendwo im Satz (Entscheidung 120).
+    ne: { verbAmEnde: true, verben: ['गन', 'लेख', 'मिलाऊ', 'बनाऊ', 'गर', 'साट', 'खोज', 'जोड', 'बढाऊ', 'बदल', 'निकाल', 'कोर', 'पछ्याऊ', 'घुमाऊ', 'सार'],
+      fragewoerter: ['के', 'कुन', 'कति', 'कतिवटा', 'कता'] },
   },
   maxZeilenTeile: 7,
   maxOptionen: 4,         // Auswahl: höchstens vier Knöpfe (Entscheidung 104)      // Rechenzeile passt hochkant in eine Zeile
@@ -252,11 +255,11 @@ export function groessteZahl(b) {
 export function pruefeDarstellung(modul, aufgabe) {
   const d = modul.darstellung(aufgabe), probleme = [];
   for (const sprache of Object.keys(kataloge)) {
-    const anweisung = sage(d.anweisung, sprache), woerter = anweisung.trim().split(/\s+/), { verben, fragewoerter } = DARSTELLUNG.sprachen[sprache] ?? DARSTELLUNG;
+    const anweisung = sage(d.anweisung, sprache), woerter = anweisung.trim().split(/\s+/), { verben, fragewoerter, verbAmEnde = false } = DARSTELLUNG.sprachen[sprache] ?? DARSTELLUNG;
     if (!istMeldung(d.anweisung) && sprache !== STANDARD) continue;   // ein fertiger Satz ist deutsch
     if (woerter.length > DARSTELLUNG.maxWoerter) probleme.push(`Anweisung zu lang (${woerter.length} Wörter): ${anweisung}`);
-    const frage = fragewoerter.includes(woerter.at(0)) && anweisung.trim().endsWith('?');
-    if (!frage && !verben.includes(woerter.at(0).replace(/[.,:!]$/, ''))) probleme.push(`Anweisung beginnt nicht mit einem Verb der Liste: ${anweisung}`);
+    const frage = (verbAmEnde ? woerter.some((w) => fragewoerter.includes(w)) : fragewoerter.includes(woerter.at(0))) && anweisung.trim().endsWith('?');
+    if (!frage && !verben.includes(woerter.at(verbAmEnde ? -1 : 0).replace(/[.,:!।]$/, ''))) probleme.push(`Anweisung ${verbAmEnde ? 'endet' : 'beginnt'} nicht mit einem Verb der Liste: ${anweisung}`);
   }
   if (d.zeile.length > DARSTELLUNG.maxZeilenTeile) probleme.push('Rechenzeile zu lang für hochkant');
   const felder = d.zeile.filter((t) => t.feld).map((t) => t.feld);
@@ -309,8 +312,12 @@ export function pruefeDarstellung(modul, aufgabe) {
 //   - jede Hilfe und jeder gezielte Satz höchstens DARSTELLUNG.maxHilfe Zeichen (ein bis zwei kurze Sätze)
 //   - jeder Denkfehler, den das Modul hat, hat einen gezielten Satz (Denkfehler sind freiwillig)
 // Geprüft wird in jeder Sprache, für die es einen Katalog gibt.
-// Tausendertrennung weg, wie der Katalog sie schreibt: deutsch eine Lücke, englisch ein Komma
-const ohneLuecken = (t, sprache = STANDARD) => String(t).replace(sprache === 'en' ? /(\d),(?=\d{3}(\D|$))/g : /(\d) (?=\d{3}(\D|$))/g, '$1');
+// Tausendertrennung weg, wie der Katalog sie schreibt: deutsch eine Lücke, englisch ein Komma, im Nepali Kommas nach
+// Lakh (3,45,678)
+const LUECKE = { de: /(\d) (?=\d{3}(\D|$))/g, en: /(\d),(?=\d{3}(\D|$))/g, ne: /(\d),(?=(\d{2},)*\d{3}(\D|$))/g };
+const ohneLuecken = (t, sprache = STANDARD) => String(t).replace(LUECKE[sprache] ?? LUECKE[STANDARD], '$1');
+// Länge, wie man sie sieht: Vokalzeichen der Devanagari-Schrift sitzen am Buchstaben und zählen nicht extra.
+const laenge = (t) => t.replace(/[\p{M}\u200d]/gu, '').length;
 const STELLE_GETRENNT = /\d (E|Z|H|T|ZT|HT|O|Th|TTh|HTh)(\s|$|[.,:;])/;
 const STUFENZAHLEN = [1, 10, 100, 1000];
 const nennt = (text, n, sprache) => new RegExp(`(^|[^\\d])${n}([^\\d]|$)`).test(ohneLuecken(text, sprache));
@@ -330,13 +337,13 @@ export function pruefeHilfen(modul, aufgabe, sprache = 'de') {
   if (erster && !erster.trim().endsWith('?')) probleme.push(`Hilfe 2 endet nicht offen mit „?“: ${erster}`);
   for (const n of teile) if (!nennt(loesung, n, sprache)) probleme.push(`Lösung nennt ${n} nicht: ${loesung}`);
   const letzte = String(teile.at(-1));
-  if (teile.length && !ohneLuecken(loesung, sprache).replace(/[.!]$/, '').endsWith(letzte)) probleme.push(`Lösung endet nicht mit ${letzte}: ${loesung}`);
+  if (teile.length && !ohneLuecken(loesung, sprache).replace(/[.!।]$/, '').endsWith(letzte)) probleme.push(`Lösung endet nicht mit ${letzte}: ${loesung}`);
   for (const t of [weg, erster, loesung].filter(Boolean)) if (STELLE_GETRENNT.test(t)) probleme.push(`Stelle getrennt geschrieben: ${t}`);
-  for (const t of [weg, erster, loesung].filter(Boolean)) if (t.length > DARSTELLUNG.maxHilfe) probleme.push(`Hilfe länger als ${DARSTELLUNG.maxHilfe} Zeichen: ${t}`);
+  for (const t of [weg, erster, loesung].filter(Boolean)) if (laenge(t) > DARSTELLUNG.maxHilfe) probleme.push(`Hilfe länger als ${DARSTELLUNG.maxHilfe} Zeichen: ${t}`);
   for (const f of fehlerVon(modul, aufgabe)) {
     const satz = f.hinweis ? String(sage(f.hinweis, sprache)).trim() : '';
     if (!satz) probleme.push(`Denkfehler ${f.art} ohne Satz`);
-    else if (satz.length > DARSTELLUNG.maxHilfe) probleme.push(`Satz zu ${f.art} länger als ${DARSTELLUNG.maxHilfe} Zeichen: ${satz}`);
+    else if (laenge(satz) > DARSTELLUNG.maxHilfe) probleme.push(`Satz zu ${f.art} länger als ${DARSTELLUNG.maxHilfe} Zeichen: ${satz}`);
   }
   return probleme;
 }

@@ -41,7 +41,7 @@ const ablage = (() => {
   catch { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) }; }
 })();
 const speicher = oeffne(ablage);
-// ?lang=en in der Adresse wählt die Sprache für dieses Gerät, etwa für einen Link auf das englische Spiel.
+// ?lang=en oder ?lang=ne in der Adresse wählt die Sprache für dieses Gerät, etwa für einen Link auf das Spiel.
 const ausAdresse = new URLSearchParams(location.search).get('lang');
 if (istSprache(ausAdresse)) {
   waehleSprache(ablage, ausAdresse);
@@ -194,7 +194,7 @@ function bild(b, a, { antippen = false, tippen = null, fest = [], tippenLinie = 
         for (let x = 0; x < b.breite; x++) for (let y = 0; y < b.hoehe; y++) neu('rect', { x: 1 + x * k, y: 1 + y * k, width: k, height: k, class: 'raster' });
         for (const [x, y, f] of b.zellen) neu('rect', { x: 1 + x * k, y: 1 + y * k, width: k, height: k, class: `zelle k${f}` });
         // Entscheidung 111: Zeichen in Kästchen (Formen, S und Z, Zahlen im Bauplan), Spiegelachse, Spaltennummern
-        for (const [x, y, z, f] of b.zeichen ?? []) neu('text', { x: 1 + x * k + k / 2, y: 1 + y * k + k / 2 + 7, 'text-anchor': 'middle', class: `zeichen z${f}` }).textContent = z === 'Z' ? t('raum.ziel') : z;
+        for (const [x, y, z, f] of b.zeichen ?? []) neu('text', { x: 1 + x * k + k / 2, y: 1 + y * k + k / 2 + 7, 'text-anchor': 'middle', class: `zeichen z${f}` }).textContent = z === 'Z' ? t('raum.ziel') : z === 'S' ? t('raum.start') : z;
         if (b.achse) neu('line', b.achse.x !== undefined ? { x1: 1 + b.achse.x * k, y1: -4, x2: 1 + b.achse.x * k, y2: b.hoehe * k + 6, class: 'achse' }
           : { x1: -4, y1: 1 + b.achse.y * k, x2: b.breite * k + 6, y2: 1 + b.achse.y * k, class: 'achse' });
         if (b.nummern) {
@@ -372,7 +372,9 @@ const umbruchMoeglich = (text) => (katalog.umbruchTeile ? katalog.umbruchTeile(t
   .flatMap((s, k) => (k ? [el('wbr'), s] : [s]));
 function zeile(d, felder, { aktivesFeld = -1, beimTippen } = {}) {
   let i = -1;
-  const teile = d.zeile.map((teil) => {
+  // Ein Katalog darf die Teile umstellen, wenn die Sprache es anders sagt („20 kg को ½“ statt „½ von 20 kg“)
+  const reihe = katalog.ordne ? katalog.ordne(d.zeile) : d.zeile;
+  const teile = reihe.map((teil) => {
     if (teil.feld) {
       const k = ++i, w = felder.at(k) ?? '';
       return el('button', { class: `feld${k === aktivesFeld ? ' aktiv' : ''}${w === '' ? ' frei' : ''}`, 'aria-label': teil.feld,
@@ -381,11 +383,11 @@ function zeile(d, felder, { aktivesFeld = -1, beimTippen } = {}) {
     }
     if (teil.zahl !== undefined) return el('span', { class: 'zahl' }, katalog.zahl(teil.zahl));
     if (teil.wort) return el('span', { class: 'wort' }, umbruchMoeglich(sage(teil.wort, SPRACHE)));
-    return el('span', { class: istKuerzel(teil) ? 'kuerzel' : 'zeichen' }, sage(teil.zeichen, SPRACHE));
+    return el('span', { class: istKuerzel(teil) ? 'kuerzel' : teil.zeichen?.id === 'einheit' ? 'zeichen einheit' : 'zeichen' }, sage(teil.zeichen, SPRACHE));
   });
   const gruppen = [];
   teile.forEach((e, k) => {
-    if (k > 0 && istKuerzel(d.zeile.at(k))) gruppen.push(el('span', { class: 'stelle' }, gruppen.pop(), e));
+    if (k > 0 && istKuerzel(reihe.at(k))) gruppen.push(el('span', { class: 'stelle' }, gruppen.pop(), e));
     else gruppen.push(e);
   });
   return el('div', { class: 'zeile' }, gruppen);
@@ -524,7 +526,10 @@ const klasse1 = () => runde.modul.stufen.at(runde.stufe - 1).klasse === 1;
 function vorlesen(text) {
   if (!('speechSynthesis' in window) || !text) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(katalog.vorlesen ? katalog.vorlesen(text) : text); u.lang = katalog.sprachcode; u.rate = 0.9;
+  // Nennt der Katalog Ersatzsprachen (Nepali: Hindi), gilt die erste, für die das Gerät eine Stimme hat.
+  const stimmen = speechSynthesis.getVoices(), stimme = (katalog.stimmen ?? []).map((s) => stimmen.find((v) => v.lang.toLowerCase().startsWith(s))).find(Boolean);
+  const u = new SpeechSynthesisUtterance(katalog.vorlesen ? katalog.vorlesen(text) : text); u.lang = stimme?.lang ?? katalog.sprachcode; u.rate = 0.9;
+  if (stimme) u.voice = stimme;
   speechSynthesis.speak(u);
 }
 

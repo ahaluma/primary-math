@@ -1193,10 +1193,26 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
      - Kein Kind verliert etwas: Für Stationen bis 31. Dezember 2026 (`ALTE_REGEL_BIS`) gilt daneben die alte Regel.
        Sonst wäre eine Stufe mit bestanden, nicht bestanden, am nächsten Tag bestanden plötzlich wieder offen.
 
+### Nepali (26. Dezember 2026)
+
+120. **Das Spiel gibt es auch auf Nepali, frei übertragen.** Deutsch, Englisch und alle Lernstände bleiben. Löst die
+     Zurückstellung aus 59 ab. → `src/sprache/ne.mjs`, [mehrsprachigkeit.md](mehrsprachigkeit.md)
+     - Gewählt wird Nepali wie Englisch (118): auf der Startseite, je Kind im Profil oder mit `?lang=ne`.
+     - Ziffern 0 bis 9, weil das Kind in Hamburg so rechnet und der Prüfer so bleibt. Gruppiert wird nach Lakh
+       (`3,45,678`), damit Schreibweise, Zahlwort und Stellenwerttafel (लाख, दश लाख) zusammenpassen.
+     - Im Nepali steht das Verb am Satzende. `pruefeDarstellung` prüft es dort. Die Rechenzeile darf der Katalog mit
+       `ordne` umstellen; Felder, Antworten und Gespeichertes ändern sich dadurch nicht.
+     - Die Grenze von 90 Zeichen je Hilfe zählt sichtbare Zeichen, ohne die Vokalzeichen am Buchstaben.
+     - Keine mitgelieferte Schrift: Die üblichen Geräte haben Devanagari. Fehlt eine Stimme für Nepali, liest Hindi vor.
+     - Auf Karten steht सु (सुरु) für den Start und ल (लक्ष्य) für das Ziel. Der Start ist dafür eine Meldung (`raum.start`).
+     - Die siebenspaltige Tafel beim schriftlichen Plus passt jetzt in jeder Sprache auf 360 px. Bisher waren dort rechts
+       die Einer abgeschnitten.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
 - Wechsel zu IndexedDB, wenn der Speicherstand groß wird (66).
+- Nepali von jemandem gegenlesen lassen, der es in der Grundschule unterrichtet (120).
 
 Vorschlag vom 15. Dezember 2026, noch nicht angenommen:
 
