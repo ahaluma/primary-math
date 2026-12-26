@@ -180,12 +180,12 @@ test('Speicher auf dem Gerät: Kind anlegen, Stationen merken, Stand und Anpassu
   assert.equal(gekonnteStufe(s, kind, 'zahlen'), 0);
   const fertig = (seed) => { const r = neueRunde(zahlenModul, 1, seed); while (!r.fertig) antworte(r, loesungAls(aktuelleFrage(r))); return alsStation(r); };
   merkeStation(ablage, s, kind, fertig(1));
-  // Am selben Tag gespeichert: noch nicht gekonnt. Der Stand überlebt das Neuladen.
+  // Erst einmal bestanden: noch nicht gekonnt. Der Stand überlebt das Neuladen.
   const wieder = oeffne(ablage);
   assert.equal(wieder.ereignisse.length, 1);
   assert.deepEqual(kindVon(wieder), kind);
   wieder.ereignisse.push({ ...wieder.ereignisse.at(0), id: 'ev_gestern', tag: '2026-01-01' });
-  assert.equal(gekonnteStufe(wieder, kind, 'zahlen'), 1, 'an zwei Tagen bestanden');
+  assert.equal(gekonnteStufe(wieder, kind, 'zahlen'), 1, 'zweimal nacheinander bestanden');
   assert.deepEqual(anpassungFuer(wieder, kind, 'zahlen', 1).fallen, []);
   // Kaputter Stand: Das Spiel beginnt leer und hebt ihn auf
   m.set(SCHLUESSEL, '{kaputt');

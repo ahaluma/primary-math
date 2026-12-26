@@ -77,10 +77,12 @@ test('Station bewerten: 8 ohne Hilfe und 9 insgesamt', () => {
   assert.equal(bewerteStation(st(2, 2)), 'gescheitert');
 });
 
-test('gekonnt erst nach zwei verschiedenen Tagen', () => {
-  const gut = [...Array(9).fill('ohne'), 'mit'];
-  assert.equal(stufeGekonnt([{ tag: '2026-12-15', antworten: gut }, { tag: '2026-12-15', antworten: gut }]), false);
-  assert.equal(stufeGekonnt([{ tag: '2026-12-15', antworten: gut }, { tag: '2026-12-16', antworten: gut }]), true);
+test('gekonnt nach zwei bestandenen Stationen nacheinander (Entscheidung 119)', () => {
+  const gut = { antworten: [...Array(9).fill('ohne'), 'mit'] }, schwach = { antworten: [...Array(6).fill('ohne'), ...Array(4).fill('falsch')] };
+  assert.equal(stufeGekonnt([gut]), false);
+  assert.equal(stufeGekonnt([gut, gut]), true);
+  assert.equal(stufeGekonnt([gut, schwach, gut]), false, 'dazwischen nicht bestanden: neu zählen');
+  assert.equal(stufeGekonnt([gut, schwach, gut, gut]), true);
 });
 
 test('Die Tabellen in docs/modell.md passen zum Code (sonst npm run tabellen)', () => {

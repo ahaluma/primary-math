@@ -27,7 +27,7 @@ const st = (o, m) => [...Array(o).fill('ohne'), ...Array(m).fill('mit'), ...Arra
 console.log('8 ohne + 1 mit:', bewerteStation(st(8, 1)), '| 8 ohne + 0 mit:', bewerteStation(st(8, 0)), '| 7 ohne + 3 mit:', bewerteStation(st(7, 3)), '| 2 ohne + 2 mit:', bewerteStation(st(2, 2)));
 import { stufeGekonnt } from '../src/hamburg.mjs';
 const gut = st(9, 1);
-console.log('zweimal am selben Tag:', stufeGekonnt([{ tag: '2026-12-15', antworten: gut }, { tag: '2026-12-15', antworten: gut }]), '| an zwei Tagen:', stufeGekonnt([{ tag: '2026-12-15', antworten: gut }, { tag: '2026-12-16', antworten: gut }]));
+console.log('zweimal nacheinander:', stufeGekonnt([{ antworten: gut }, { antworten: gut }]), '| mit Fehlversuch dazwischen:', stufeGekonnt([{ antworten: gut }, { antworten: st(5, 1) }, { antworten: gut }]));
 // Kind D: Klasse 2, alles bis Klasse 2 gekonnt, dazu Zehner-Einmaleins und halbschriftlich Mal
 let dd = new Map();
 for (const [a, x] of Object.entries(arten)) { const n = x.stufen.filter((s) => s.klasse <= 2).length; if (n) dd = hochstufen(dd, a, n); }

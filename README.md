@@ -36,7 +36,7 @@ Die ausführliche Beschreibung mit allen Regeln, Entscheidungen und Tabellen ste
   gerade üben kann.
 - **Klasse:** Neue Knoten öffnen nach Lernstand, höchstens eine Klasse voraus. Innerhalb eines offenen Knotens
   entscheidet nur der Lernstand.
-- **Gekonnt:** Station mit 10 Fragen, mindestens 8 ohne Hilfe und 9 insgesamt richtig, an zwei verschiedenen Tagen. Eine Nachprüfung nach 30 Tagen, als normale Station.
+- **Gekonnt:** Station mit 10 Fragen, mindestens 8 ohne Hilfe und 9 insgesamt richtig, zweimal nacheinander, auch am selben Tag (Entscheidung 119). Eine Nachprüfung nach 30 Tagen, als normale Station.
 - **Rückschritt:** Zweimal unter 5 von 10 richtig: Die direkten Vorgänger kommen als normale Stationen wieder dran.
   Wer dort nicht gekonnt ist, wird zurückgestuft. Sitzen alle, wird die Stufe mit Hilfen geübt.
 - **Start:** Leicht, mittel oder stark im Profil legt fest, wo das Kind beginnt. Eine Sprungprüfung gibt es nicht.

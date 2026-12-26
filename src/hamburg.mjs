@@ -401,7 +401,7 @@ export function zurueckstufen(stand, art, stufe) {
 }
 
 // Eine Stufe wird gekonnt: Sie und alle ihre Vorgänger gelten als gekonnt. Gebraucht für den Start im Profil
-// (startStand) und wenn eine Station an zwei Tagen bestanden ist. Eine Sprungprüfung gibt es nicht (Entscheidung 59).
+// (startStand) und wenn eine Station zweimal nacheinander bestanden ist. Eine Sprungprüfung gibt es nicht (Entscheidung 59).
 export function hochstufen(stand, art, stufe) {
   const v = vorgaenger(), neu = new Map(stand), gesehen = new Set(), offen = [key(art, stufe)];
   while (offen.length) {
@@ -458,12 +458,17 @@ export function bewerteStation(antworten) {
   return 'weiter';
 }
 
-// Eine Stufe ist erst gekonnt, wenn das Kind ihre Station an zwei verschiedenen Tagen bestanden hat.
-// So zählt ein Glückstreffer nicht, und das Können hält mindestens über Nacht.
-// stationen: [{ tag: 'JJJJ-MM-TT', antworten: [...] }]
+// Eine Stufe ist erst gekonnt, wenn das Kind ihre Station zweimal nacheinander bestanden hat, auch am selben Tag
+// (Entscheidung 119). So zählt ein einzelner Glückstreffer nicht. Eine nicht bestandene Station dieser Stufe
+// dazwischen fängt die Zählung neu an; Stationen anderer Stufen stören nicht.
+// stationen: [{ antworten: [...] }], die Stationen einer Stufe in der Reihenfolge, in der sie gespielt wurden
+export const BESTANDEN_IN_FOLGE = 2;
 export function stufeGekonnt(stationen) {
-  const tage = new Set(stationen.filter((x) => bewerteStation(x.antworten) === 'gekonnt').map((x) => x.tag));
-  return tage.size >= 2;
+  let folge = 0;
+  return stationen.some((x) => {
+    folge = bewerteStation(x.antworten) === 'gekonnt' ? folge + 1 : 0;
+    return folge >= BESTANDEN_IN_FOLGE;
+  });
 }
 
 // Nachprüfen: Eine gekonnte Stufe kommt einmal nach 30 Tagen wieder dran, als normale Station. Besteht das Kind

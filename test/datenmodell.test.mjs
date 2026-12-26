@@ -27,14 +27,29 @@ test('heute: der Tag nach der Uhr des Geräts, nicht nach UTC (Entscheidung 114)
   assert.equal(heute(new Date(2027, 0, 1, 5, 0)), '2027-01-01');
 });
 
-test('gekonnt erst nach bestandener Station an zwei verschiedenen Tagen', () => {
-  const e1 = [station('zahlen', 1, 9, 1, '2026-12-01'), station('zahlen', 1, 10, 0, '2026-12-01')];
+test('gekonnt nach zwei bestandenen Stationen nacheinander, auch am selben Tag (Entscheidung 119)', () => {
+  const e1 = [station('zahlen', 1, 9, 1, '2027-02-01')];
   let ls = lernstand(kind, e1);
   assert.equal(zustand(ls, 'zahlen', 1), 'in Arbeit');
-  ls = lernstand(kind, [...e1, station('zahlen', 1, 8, 1, '2026-12-02')]);
+  ls = lernstand(kind, [...e1, station('zahlen', 1, 8, 1, '2027-02-01')]);
   assert.equal(zustand(ls, 'zahlen', 1), 'gekonnt');
-  assert.equal(ls.stufen.get('zahlen:1').gekonntSeit, '2026-12-02');
+  assert.equal(ls.stufen.get('zahlen:1').gekonntSeit, '2027-02-01');
   assert.equal(zustand(ls, 'zerlegen', 1), 'offen', 'der Nachfolger öffnet sich');
+});
+
+test('Eine nicht bestandene Station fängt neu an, eine andere Stufe dazwischen nicht (Entscheidung 119)', () => {
+  const gut = (tag) => station('zahlen', 1, 10, 0, tag), schwach = station('zahlen', 1, 6, 1, '2027-02-02');
+  const e = [gut('2027-02-01'), schwach, gut('2027-02-03')];
+  assert.equal(zustand(lernstand(kind, e), 'zahlen', 1), 'in Arbeit');
+  assert.equal(zustand(lernstand(kind, [...e, gut('2027-02-03')]), 'zahlen', 1), 'gekonnt');
+  const andere = lernstand(kind, []).stand;
+  assert.equal(waehlbar(andere, 1, 'lage', 1), true);
+  assert.equal(zustand(lernstand(kind, [gut('2027-02-01'), station('lage', 1, 2, 0, '2027-02-01'), gut('2027-02-01')]), 'zahlen', 1), 'gekonnt');
+});
+
+test('Alte Stationen: an zwei Tagen bestanden bleibt gekonnt, auch mit Fehlversuch dazwischen (Entscheidung 119)', () => {
+  const e = [station('zahlen', 1, 10, 0, '2026-12-01'), station('zahlen', 1, 6, 1, '2026-12-02'), station('zahlen', 1, 10, 0, '2026-12-03')];
+  assert.equal(zustand(lernstand(kind, e), 'zahlen', 1), 'gekonnt');
 });
 
 test('Stationen auf gesperrten Stufen zählen nicht: kein Sprung am Wald vorbei (Entscheidung 80)', () => {

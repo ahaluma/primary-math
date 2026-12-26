@@ -12,8 +12,8 @@ primary-math ist ein Mathe-Lernspiel für Klasse 1 bis 4 nach dem [Hamburger Bil
 | Stufen | 147 |
 | Kanten (Voraussetzungen) | 134 |
 | Wurzeln, die sofort starten | 12 |
-| Tests | 223, alle grün (Node.js 22, rund 13 s) |
-| Entscheidungen dokumentiert | 116 |
+| Tests | 233, alle grün (Node.js 22, rund 13 s) |
+| Entscheidungen dokumentiert | 119 |
 | Laufzeit-Abhängigkeiten | keine |
 | Spielen | [ahaluma.github.io/primary-math](https://ahaluma.github.io/primary-math/) |
 | Quellcode | [github.com/ahaluma/primary-math](https://github.com/ahaluma/primary-math) |
@@ -109,7 +109,7 @@ export const kanten = [
 | `pruefen()` | topologische Sortierung nach Kahn: keine Kreise, keine Kante auf eine fehlende Stufe, keine Voraussetzung aus einer späteren Klasse |
 | `front(stand, klasse)` | je Art die niedrigste nicht gekonnte Stufe, wenn alle Vorgänger über alle Ebenen sitzen. Neue Knoten höchstens eine Klasse voraus (`VORGRIFF = 1`) |
 | `bewerteStation(antworten)` | `gekonnt` (≥ 8 ohne Hilfe und ≥ 9 richtig), `gescheitert` (< 5 richtig) oder `weiter` |
-| `stufeGekonnt(stationen)` | bestanden an zwei verschiedenen Tagen |
+| `stufeGekonnt(stationen)` | zweimal nacheinander bestanden, auch am selben Tag |
 | `pruefziele`, `zurueckstufen`, `hochstufen` | Rückschritt und Start |
 | `klassenstand(stand)`, `richtklasse(stand)` | Abrechnung je Klasse und Leitidee für Eltern |
 | `sterne(stufenklasse, klasse)` | 0 bis 3 Sterne für Stufen über der eigenen Klasse (E 105) |
@@ -117,7 +117,7 @@ export const kanten = [
 ### Regeln in Kurzform
 
 1. **Offen:** alle Vorgänger gekonnt, über alle Ebenen. Nur UND, kein ODER.
-2. **Gekonnt:** Station mit 10 Fragen, mindestens 8 ohne Hilfe und 9 insgesamt richtig, an zwei verschiedenen Tagen.
+2. **Gekonnt:** Station mit 10 Fragen, mindestens 8 ohne Hilfe und 9 insgesamt richtig, zweimal nacheinander, auch am selben Tag (E 119).
 3. **Front:** je Art höchstens eine Stufe, die niedrigste offene nicht gekonnte.
 4. **Wählbar:** nur Stufen der Front und gekonnte Stufen. Eine Station auf einer gesperrten Stufe zählt nicht (E 80).
 5. **Rückschritt:** Zweimal hintereinander unter 5 von 10 richtig → die direkten Vorgänger kommen als normale Stationen dran. Nicht bestanden heißt zurückgestuft. Sitzen alle, wird die Stufe mit Beispiel und Hilfen weiter geübt (`mitHilfen`).
@@ -216,7 +216,7 @@ Je Frage werden gespeichert: `ergebnis` (`ohne`, `mit`, `falsch`), `hilfen` (0 b
 
 ### Grenze von 1 000 Stationen je Kind
 
-`kuerzen(kind, ereignisse)` hält die Zahl bei `MAX_STATIONEN = 1000` und läuft nach jeder neuen Station. Die ältesten Stationen und Klassenwechsel fallen weg, an ihre Stelle tritt ein einziges Ereignis `stand` mit den gekonnten Stufen. Gekonntes bleibt gekonnt. Verloren gehen nur offene Zwischenstände der alten Stationen, etwa ein erster bestandener Tag oder die Geschichte der Denkfehler. `stationenZahl` zählt die ersetzten Stationen mit.
+`kuerzen(kind, ereignisse)` hält die Zahl bei `MAX_STATIONEN = 1000` und läuft nach jeder neuen Station. Die ältesten Stationen und Klassenwechsel fallen weg, an ihre Stelle tritt ein einziges Ereignis `stand` mit den gekonnten Stufen. Gekonntes bleibt gekonnt. Verloren gehen nur offene Zwischenstände der alten Stationen, etwa eine erste bestandene Station oder die Geschichte der Denkfehler. `stationenZahl` zählt die ersetzten Stationen mit.
 
 ### Laden, Prüfen, Migration
 
@@ -297,7 +297,7 @@ npm run tabellen         # Tabellen in docs/modell.md aus dem Code neu schreiben
 
 ### Tests
 
-223 Tests in 16 Dateien mit `node:test`, am 19. Dezember 2026 alle grün in rund 13 Sekunden.
+233 Tests in 17 Dateien mit `node:test`, am 26. Dezember 2026 alle grün in rund 13 Sekunden.
 
 | Datei | Prüft |
 | --- | --- |
