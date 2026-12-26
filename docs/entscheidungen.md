@@ -30,7 +30,8 @@ Eine spätere Entscheidung, die eine frühere ändert, steht bei der früheren i
 
 8. **Station mit 10 Fragen.** Gekonnt bei mindestens 8 richtig ohne Hilfe und 9 insgesamt.
 9. ~~**Auswahlfragen strenger.** Bei 2 bis 3 Knöpfen: 10 von 10 richtig, mindestens 9 ohne Hilfe.~~ (Aufgehoben durch 60: keine Auswahlfragen.)
-10. **An zwei verschiedenen Tagen** bestehen, jedes Mal mit neuen Fragen.
+10. ~~**An zwei verschiedenen Tagen** bestehen, jedes Mal mit neuen Fragen.~~ (Geändert durch 119: zweimal
+    nacheinander, auch am selben Tag.)
 11. **Nach gezeigter Lösung zählt nichts.**
 12. **Nachprüfen** einer gekonnten Stufe, misslingt es, wird gezielt zurückgestuft. (Geändert durch 59: nur einmal,
     nach 30 Tagen, statt nach 7, 30 und 90 Tagen und dann alle 90 Tage.)
@@ -1178,6 +1179,19 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
      - Die Sprache des Geräts steht nicht in der Sicherung, die des Kindes schon. Ein Sprachcode, den eine Fassung
        nicht kennt, kostet kein Kind: Es gilt dann die Sprache des Geräts.
      - Der Zahlenstrahl lässt am Rand so viel Platz, wie die längste Beschriftung braucht.
+
+### Einfacher zu „gekonnt“ (26. Dezember 2026)
+
+119. **Zweimal nacheinander bestanden heißt gekonnt, auch am selben Tag.** Ersetzt 10. → `stufeGekonnt` und
+     `BESTANDEN_IN_FOLGE` in `src/hamburg.mjs`, `lernstand` in `src/datenmodell.mjs`, [modell.md](modell.md) Regel 2
+     - Zwei verschiedene Tage sind nicht mehr nötig. Wann eine Station bestanden ist (8 ohne Hilfe, 9 insgesamt),
+       bleibt gleich, ebenso die Nachprüfung nach 30 Tagen.
+     - Nacheinander heißt: zwei Stationen dieser Stufe hintereinander. Stationen anderer Stufen dazwischen stören
+       nicht. Eine nicht bestandene Station dieser Stufe fängt die Zählung neu an.
+     - Die Regel gilt rückwirkend, weil der Lernstand aus allen Stationen neu gerechnet wird: Wer eine Stufe schon
+       zweimal nacheinander am selben Tag bestanden hat, kann sie jetzt.
+     - Kein Kind verliert etwas: Für Stationen bis 31. Dezember 2026 (`ALTE_REGEL_BIS`) gilt daneben die alte Regel.
+       Sonst wäre eine Stufe mit bestanden, nicht bestanden, am nächsten Tag bestanden plötzlich wieder offen.
 
 ## Noch offen
 

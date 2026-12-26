@@ -10,7 +10,7 @@
 //
 // Ein Speicherstand ist ein JSON-Objekt: { version, kinder: [Kind], ereignisse: [Ereignis] }.
 
-import { arten, front, pruefziele, zurueckstufen, hochstufen, bewerteStation, STATION, NACHPRUEFEN_NACH_TAGEN } from './hamburg.mjs';
+import { arten, front, pruefziele, zurueckstufen, hochstufen, bewerteStation, STATION, BESTANDEN_IN_FOLGE, NACHPRUEFEN_NACH_TAGEN } from './hamburg.mjs';
 import { ursacheVon, fehlerZu, URSACHEN } from './ursachen.mjs';
 
 // Version 2 (Entscheidung 62): je Frage dazu falle und antworten. Ein Stand der Version 1 ist ohne Änderung auch
@@ -94,7 +94,7 @@ export const EREIGNISTYPEN = ['station', 'klasse', 'stand'];
 let zaehler = 0;
 const neueId = (praefix) => `${praefix}_${Date.now().toString(36)}${(zaehler++).toString(36)}`;
 // Der Tag nach der Uhr des Geräts, nicht nach UTC (Entscheidung 114): Sonst zählte Spielen nach Mitternacht in
-// Hamburg noch bis 1 oder 2 Uhr zum Vortag, in Nepal bis 5:45 Uhr, und „an zwei verschiedenen Tagen“ stimmte nicht.
+// Hamburg noch bis 1 oder 2 Uhr zum Vortag, in Nepal bis 5:45 Uhr, und die Nachprüfung nach 30 Tagen stimmte nicht.
 const zwei = (n) => String(n).padStart(2, '0');
 export const heute = (jetzt = new Date()) =>
   `${String(jetzt.getFullYear()).padStart(4, '0')}-${zwei(jetzt.getMonth() + 1)}-${zwei(jetzt.getDate())}`;
@@ -247,12 +247,17 @@ export function laden(json) {
 const key = (a, s) => `${a}:${s}`;
 const tageZwischen = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 
+// Bis Entscheidung 119 hieß gekonnt: an zwei verschiedenen Tagen bestanden, auch mit einer nicht bestandenen Station
+// dazwischen. Der Lernstand wird immer neu aus allen Stationen gerechnet. Damit kein Kind verliert, was es nach der
+// alten Regel schon konnte, gilt sie für Stationen bis zu diesem Tag weiter, neben der neuen.
+export const ALTE_REGEL_BIS = '2026-12-31';
+
 /**
  * Rechnet die Ereignisse eines Kindes der Reihe nach durch.
  * Ergebnis:
  *   klasse         aktuelle Klasse
  *   stand          Map Art → höchste gekonnte Stufe (das, was front() und die anderen Regeln erwarten)
- *   stufen         Map 'art:stufe' → { bestandenAn: Tage mit bestandener Station, scheiternInFolge,
+ *   stufen         Map 'art:stufe' → { bestandenInFolge, bestandenAn: Tage mit bestandener Station, scheiternInFolge,
  *                                      stationen: Anzahl, gekonntSeit?, nachgeprueft?: true,
  *                                      mitHilfen?: true, wenn alle Vorgänger saßen und die Stufe selbst hakt }
  *   rueckschritte  Liste { art, stufe, ziele: [{ art, stufe }], luecke } nach zweimaligem Scheitern an (art, stufe):
@@ -274,7 +279,7 @@ export function lernstand(kind, ereignisse) {
   // zeigen die ersten Stationen, und der Rückschritt korrigiert ihn.
   let klasse = kind.klasse, stand = startStand(kind.klasse, kind.start ?? 'mittel');
   const stufen = new Map(), rueckschritte = [];
-  const st = (a, s) => { const k = key(a, s); if (!stufen.has(k)) stufen.set(k, { bestandenAn: [], scheiternInFolge: 0, stationen: 0 }); return stufen.get(k); };
+  const st = (a, s) => { const k = key(a, s); if (!stufen.has(k)) stufen.set(k, { bestandenInFolge: 0, bestandenAn: [], scheiternInFolge: 0, stationen: 0 }); return stufen.get(k); };
   const gekonnt = (a, s) => (stand.get(a) ?? 0) >= s;
   // Nach Zurückstufen: Die Stufe und alle darüber in derselben Art müssen neu verdient werden.
   const vergessen = (a, ab) => { for (let s = ab; s <= arten[a].stufen.length; s++) stufen.delete(key(a, s)); };
@@ -335,11 +340,13 @@ export function lernstand(kind, ereignisse) {
       aufraeumen();
       continue;
     }
+    x.bestandenInFolge = bewertung === 'gekonnt' ? x.bestandenInFolge + 1 : 0;
     if (bewertung === 'gekonnt') {
       x.scheiternInFolge = 0;
       delete x.mitHilfen;
       if (!x.bestandenAn.includes(e.tag)) x.bestandenAn.push(e.tag);
-      if (x.bestandenAn.length >= 2) { const vorher = stand; stand = hochstufen(stand, e.art, e.stufe); nachHochstufen(vorher, e.tag); }
+      const alteRegel = e.tag <= ALTE_REGEL_BIS && x.bestandenAn.length >= 2;
+      if (x.bestandenInFolge >= BESTANDEN_IN_FOLGE || alteRegel) { const vorher = stand; stand = hochstufen(stand, e.art, e.stufe); nachHochstufen(vorher, e.tag); }
     } else if (bewertung === 'gescheitert') {
       if (++x.scheiternInFolge >= 2) {
         x.scheiternInFolge = 0;
@@ -356,7 +363,7 @@ export function lernstand(kind, ereignisse) {
 // Der localStorage fasst rund 5 MB, eine Station braucht etwa 1 KB. Hat ein Kind mehr Stationen, fallen die ältesten
 // weg. Damit das Gelernte bleibt, ersetzt sie ein Zwischenstand: die gekonnten Stufen und die Klasse nach der
 // letzten weggefallenen Station, ausgerechnet mit lernstand. Verloren geht nur, was an den alten Stationen hing und
-// noch nicht entschieden war: ein halber Weg zu „gekonnt“ (ein bestandener Tag), ein offener Rückschritt, eine noch
+// noch nicht entschieden war: ein halber Weg zu „gekonnt“ (eine bestandene Station), ein offener Rückschritt, eine noch
 // ausstehende Nachprüfung und die Geschichte der Denkfehler. Bei 1 000 Stationen liegt das viele Wochen zurück.
 // Liefert die Ereignisse aller Kinder, die des Kindes gekürzt, oder dieselbe Liste, wenn nichts wegfällt.
 export const MAX_STATIONEN = 1000;

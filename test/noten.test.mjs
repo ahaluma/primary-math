@@ -62,7 +62,7 @@ test('Kürzen: höchstens MAX_STATIONEN Stationen je Kind, das Gelernte bleibt',
   assert.deepEqual(pruefeEreignis(z), []);
   assert.equal(z.typ, 'stand');
   assert.equal(z.stationen, 5);
-  assert.equal(z.stand.zahlen, 1, 'Stufe 1 war gekonnt, Stufe 2 erst an einem Tag bestanden');
+  assert.equal(z.stand.zahlen, 1, 'Stufe 1 war gekonnt, Stufe 2 erst einmal bestanden');
   assert.equal(stationenZahl(kind, k), 8, 'die ersetzten zählen mit');
   assert.deepEqual(lernstand(kind, k).stand, vorher.stand, 'Stufe 2 bleibt gekonnt: die übrigen Stationen reichen');
   // Zweimal kürzen: Der alte Zwischenstand geht im neuen auf

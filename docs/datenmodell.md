@@ -53,7 +53,7 @@ entsteht nur beim Kürzen (unten).
 
 | Typ | Weitere Felder | Wirkung im Lernstand |
 | --- | --- | --- |
-| `station` | `art`, `stufe`, `seed`, `fragen`: 10 × `{ ergebnis, hilfen, variante, fehler?, sekunden? }` | Bewertung nach Regel 2 in [modell.md](modell.md). Noch nicht gekonnte Stufe: an zwei verschiedenen Tagen bestanden heißt gekonnt; zweimal hintereinander gescheitert heißt, die direkten Vorgänger kommen wieder dran (Regel 6). Gekonnte Stufe: zählt nur, wenn sie fällig ist (als Vorgänger in einem Rückschritt oder 30 Tage nach dem Gekonnt). Dann bleibt sie bei `gekonnt` gekonnt, sonst wird sie gezielt zurückgestuft. Gesperrte Stufe (weder gekonnt noch in der Front, als die Station gespielt wurde): zählt gar nicht (Entscheidung 80). |
+| `station` | `art`, `stufe`, `seed`, `fragen`: 10 × `{ ergebnis, hilfen, variante, fehler?, sekunden? }` | Bewertung nach Regel 2 in [modell.md](modell.md). Noch nicht gekonnte Stufe: zweimal nacheinander bestanden heißt gekonnt, auch am selben Tag (Entscheidung 119; bis 31. Dezember 2026 zählt daneben noch „an zwei verschiedenen Tagen“); zweimal hintereinander gescheitert heißt, die direkten Vorgänger kommen wieder dran (Regel 6). Gekonnte Stufe: zählt nur, wenn sie fällig ist (als Vorgänger in einem Rückschritt oder 30 Tage nach dem Gekonnt). Dann bleibt sie bei `gekonnt` gekonnt, sonst wird sie gezielt zurückgestuft. Gesperrte Stufe (weder gekonnt noch in der Front, als die Station gespielt wurde): zählt gar nicht (Entscheidung 80). |
 | `klasse` | `klasse` | Das Kind kommt in eine andere Klasse. |
 | `stand` | `klasse`, `stand` (`{ art: höchste gekonnte Stufe }`), `stationen` | Zwischenstand für weggefallene alte Stationen (Entscheidung 115). Ersetzt alles davor, auch den Start: Ab hier gelten diese Stufen als gekonnt und diese Klasse. Arten, die es nicht mehr gibt, werden übergangen. |
 
@@ -82,7 +82,7 @@ von Fehlern.
 weg, an ihre Stelle tritt ein Ereignis `stand`: die gekonnten Stufen und die Klasse, wie `lernstand` sie nach der
 letzten weggefallenen Station ausrechnet, und wie viele Stationen er ersetzt. Ein älterer Zwischenstand geht im
 neuen auf, es gibt also höchstens einen je Kind, und er steht vorn. Was gekonnt war, bleibt gekonnt. Verloren geht
-nur, was an den alten Stationen hing und noch nicht entschieden war: ein erster bestandener Tag auf dem Weg zu
+nur, was an den alten Stationen hing und noch nicht entschieden war: eine erste bestandene Station auf dem Weg zu
 „gekonnt“, ein offener Rückschritt, eine noch ausstehende Nachprüfung und die Geschichte der Denkfehler.
 `stationenZahl` zählt die ersetzten Stationen mit, für die Elternseite, den Bericht und die Erinnerung an die
 Sicherung.
@@ -100,7 +100,7 @@ eine 4, ab 25 % eine 5, darunter eine 6. Die Note ändert nichts am Lernstand.
 
 - `klasse`: die aktuelle Klasse
 - `stand`: Art → höchste gekonnte Stufe. Das ist die Eingabe für `front`, `klassenstand` und `richtklasse`.
-- `stufen`: je Stufe die Tage mit bestandener Station, Anzahl Stationen, Scheitern in Folge, seit wann
+- `stufen`: je Stufe bestandene Stationen in Folge, die Tage mit bestandener Station, Anzahl Stationen, Scheitern in Folge, seit wann
   gekonnt (`gekonntSeit`) und ob die Nachprüfung bestanden ist (`nachgeprueft`)
 - `rueckschritte`: je Stufe, an der das Kind zweimal gescheitert ist, die direkten Vorgänger, die noch als Station
   wiederholt werden müssen. Bis dahin wartet die Stufe.
@@ -127,7 +127,7 @@ Dazu gibt es:
 
 - `anpassung(kind, ereignisse, art, stufe)`: was die nächste Station dieser Stufe öfter bringt, siehe unten
 
-Nach dem Zurückstufen muss eine Stufe neu verdient werden, wieder an zwei Tagen. Das gilt auch für die
+Nach dem Zurückstufen muss eine Stufe neu verdient werden, wieder zweimal nacheinander. Das gilt auch für die
 Stufen darüber in derselben Art.
 
 ## Anpassung der Station
