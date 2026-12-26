@@ -5,7 +5,7 @@
 // Auf derselben Domain (ahaluma.github.io) liegen noch andere Seiten mit eigenen Vorräten. Dieser Service Worker
 // räumt nur Vorräte mit seinem eigenen Vorsatz weg (Entscheidung 84).
 const VORSATZ = 'primary-math-';
-const SPEICHER = `${VORSATZ}38`;
+const SPEICHER = `${VORSATZ}39`;
 // So lange wartet das Spiel auf das Netz, bevor es den Vorrat nimmt. Bei sehr schlechtem Netz hinge es sonst, bis
 // der Browser aufgibt.
 const GEDULD_MS = 3000;
@@ -19,6 +19,7 @@ const DATEIEN = [
   'index.html',
   'manifest.webmanifest',
   'manifest-en.webmanifest',
+  'manifest-ne.webmanifest',
   'app/ablauf.mjs',
   'app/bilder/symbol-180.png',
   'app/bilder/symbol-192.png',
@@ -61,6 +62,7 @@ const DATEIEN = [
   'src/sprache/de.mjs',
   'src/sprache/en.mjs',
   'src/sprache/index.mjs',
+  'src/sprache/ne.mjs',
   'src/stationen.mjs',
   'src/ursachen.mjs',
 ];

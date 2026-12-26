@@ -209,7 +209,8 @@ Alles, was das Kind liest, ist eine Meldung `{ id, werte }`: Anweisung, Hilfen, 
 Rechenzeichen, Zahlwörter, Knöpfe des Spiels und die Namen der Arten und Stufen in der Stufenwahl (`wald.art`,
 `wald.stufe`). Das Vorlesen nimmt die Sprache aus dem Katalog (`sprachcode`) und spricht dessen Vorlese-Fassung
 (`vorlesen`), wenn er eine hat. Jede id steht im deutschen Katalog `src/sprache/de.mjs` und im
-englischen `src/sprache/en.mjs`, dort frei formuliert (Entscheidung 118). Zahlen bleiben Zahlen in den
+englischen `src/sprache/en.mjs` und im nepalischen `src/sprache/ne.mjs`, dort frei formuliert (Entscheidungen 118
+und 120). Zahlen bleiben Zahlen in den
 Werten, der Katalog schreibt sie. Gespeichert werden nie Texte. Einzelheiten in [mehrsprachigkeit.md](mehrsprachigkeit.md).
 
 ## 9. Ein Knoten ist fertig, wenn
