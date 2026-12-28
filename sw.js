@@ -5,7 +5,7 @@
 // Auf derselben Domain (ahaluma.github.io) liegen noch andere Seiten mit eigenen Vorräten. Dieser Service Worker
 // räumt nur Vorräte mit seinem eigenen Vorsatz weg (Entscheidung 84).
 const VORSATZ = 'primary-math-';
-const SPEICHER = `${VORSATZ}39`;
+const SPEICHER = `${VORSATZ}40`;
 // So lange wartet das Spiel auf das Netz, bevor es den Vorrat nimmt. Bei sehr schlechtem Netz hinge es sonst, bis
 // der Browser aufgibt.
 const GEDULD_MS = 3000;
@@ -17,6 +17,7 @@ let lahmBis = 0;
 const DATEIEN = [
   './',
   'index.html',
+  'wald.html',
   'manifest.webmanifest',
   'manifest-en.webmanifest',
   'manifest-ne.webmanifest',
@@ -29,6 +30,8 @@ const DATEIEN = [
   'app/speicher.mjs',
   'app/spiel.mjs',
   'app/stil.css',
+  'app/wald.css',
+  'app/wald.mjs',
   'src/bericht.mjs',
   'src/datenmodell.mjs',
   'src/hamburg.mjs',
@@ -65,6 +68,7 @@ const DATEIEN = [
   'src/sprache/ne.mjs',
   'src/stationen.mjs',
   'src/ursachen.mjs',
+  'src/wald/zehn.mjs',
 ];
 
 self.addEventListener('install', (e) => {

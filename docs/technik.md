@@ -232,6 +232,7 @@ Je Frage werden gespeichert: `ergebnis` (`ohne`, `mit`, `falsch`), `hilfen` (0 b
 | `primary-math-kind` | das Kind, das gerade spielt | nein |
 | `primary-math-sicherung` | Tag und Stationen der letzten Sicherung, für die Erinnerung | nein |
 | `primary-math-kaputt` | der alte Text, wenn beim Laden etwas verworfen wurde | nein |
+| `primary-math-wald-zehn` | Forest of Numbers: wie weit der Baum des ersten Ortes gewachsen ist (E 122) | nein |
 
 Gespeichert wird sofort mit der zehnten Antwort einer Station (E 82). Abgebrochene Stationen werden nicht gespeichert. Ist der Speicher voll, läuft das Spiel weiter und sagt es Kind und Eltern. Ohne `localStorage`, etwa im privaten Modus, spielt das Spiel mit einem Speicher nur im Arbeitsspeicher. Eine Station braucht etwa 1 KB, 1 000 Stationen also rund 1 MB je Kind bei rund 5 MB, die der Browser erlaubt.
 
@@ -323,7 +324,7 @@ GitHub Pages liefert `main` aus dem Wurzelordner aus, ohne Bauschritt (`.nojekyl
 
 Der Service Worker `sw.js` arbeitet erst mit dem Netz, dann mit dem Vorrat: Mit Netz kommt immer die neueste Fassung, ohne Netz oder nach 3 Sekunden (`GEDULD_MS`) die zuletzt geladene. War das Netz einmal zu langsam, kommt 30 Sekunden lang alles sofort aus dem Vorrat. Er räumt nur eigene Vorräte mit dem Vorsatz `primary-math-` weg (E 84).
 
-Jede Datei unter `app/` und `src/` muss in `DATEIEN` in `sw.js` stehen, sonst fehlt sie offline. `test/eltern.test.mjs` prüft das. `SPEICHER` (zurzeit `primary-math-39`) benennt den Vorrat: Beim Aktivieren eines neuen Service Workers löscht er alle eigenen Vorräte mit anderem Namen.
+Jede Datei unter `app/` und `src/` muss in `DATEIEN` in `sw.js` stehen, sonst fehlt sie offline. `test/eltern.test.mjs` prüft das. `SPEICHER` (zurzeit `primary-math-40`) benennt den Vorrat: Beim Aktivieren eines neuen Service Workers löscht er alle eigenen Vorräte mit anderem Namen.
 
 ### Arbeitsweise
 
@@ -360,6 +361,7 @@ Eine neue Stufe in einer bestehenden Art verschiebt die Nummern der Stufen darü
 
 | Datum | Änderung | Entscheidung |
 | --- | --- | --- |
+| 28.12.2026 | [PR 64](https://github.com/ahaluma/primary-math/pull/64): Konzept Forest of Numbers und der erste Ort ohne Wörter, „Ergänzen zur 10“, unter `wald.html` (`src/wald/zehn.mjs`, `app/wald.mjs`) | 121, 122 |
 | 18.12.2026 | [PR 59](https://github.com/ahaluma/primary-math/pull/59): Tipp auf den Namen startet die passende Station (`naechsteStation`) | 116 |
 | 18.12.2026 | [PR 58](https://github.com/ahaluma/primary-math/pull/58): Noten je Kind abschaltbar, höchstens 1 000 Stationen je Kind, Speicherstand Version 4 | 115 |
 | 18.12.2026 | [PR 57](https://github.com/ahaluma/primary-math/pull/57): Tag nach Gerätezeit statt UTC, schnellere Tests bei Pull Requests | 114 |

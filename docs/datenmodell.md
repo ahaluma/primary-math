@@ -223,6 +223,13 @@ wird die Datei mit `laden` geprüft. Gibt es auf dem Gerät schon Kinder, zeigt 
 Datei steckt und wer ersetzt wird, und fragt nach (Entscheidung 83). Erst dann ersetzt sie alles auf dem Gerät.
 Eine Datei ohne ein gültiges Kind wird abgelehnt.
 
+## Forest of Numbers: Stand eines Ortes (Entscheidung 122)
+
+Der erste Ort des Spiels ohne Wörter speichert vorläufig für sich, unter dem Schlüssel `primary-math-wald-zehn`:
+`{ "gewachsen": 0 bis 4 }`, die Zahl der geschafften Phasen. Er kennt kein Kind und schreibt keine Ereignisse, der
+Lernstand bleibt unberührt. Ein nicht lesbarer Wert fängt bei 0 an (`leseStand` in `src/wald/zehn.mjs`). Die Sicherung
+als Datei enthält ihn nicht.
+
 ## Offen
 
 - Version 2 seit Entscheidung 62 (`falle`, `antworten` und mit 63 `vorgemacht` je Frage). Alle drei Felder sind freiwillig, deshalb ist ein

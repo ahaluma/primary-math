@@ -10,6 +10,9 @@ Was sich prüfen lässt, prüft der Code: `pruefeDarstellung` und `pruefeHilfen`
 `test/knoten.test.mjs` lädt jede Datei unter `src/knoten/` und prüft jedes Modul darin mit Stapeln aus allen
 Stufen. Ein neuer Knoten muss dafür nichts tun, er muss die Prüfung nur bestehen.
 
+**Ziel (Entscheidung 121):** ein Spiel ohne Wörter, siehe [konzept.md](konzept.md). Dieser Leitfaden gilt weiter für das
+Spiel mit Text, bis das neue gebaut ist.
+
 ## 1. Ein Knoten ist ein Modul
 
 Jede Aufgabenart bekommt eine eigene Datei `src/knoten/<art>.mjs` mit einem Modul. Seine Stufen sind

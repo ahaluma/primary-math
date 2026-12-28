@@ -1208,11 +1208,57 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
      - Die siebenspaltige Tafel beim schriftlichen Plus passt jetzt in jeder Sprache auf 360 px. Bisher waren dort rechts
        die Einer abgeschnitten.
 
+### Konzept: Forest of Numbers (28. Dezember 2026)
+
+121. **Ziel ist ein einziges Spiel ohne Wörter für Kinder von 6 bis 12 Jahren weltweit: Forest of Numbers.** Es lehrt
+     mathematische Ideen mit Bildern und ist keine Aufgabensammlung. Gebaut war an dem Tag noch nichts (der erste Ort folgt in 122), das Spiel mit Text
+     läuft weiter, bis das neue dieselben Ideen abdeckt. → [konzept.md](konzept.md)
+     - **Eine Fassung ohne Wörter**, kein Modus neben dem Text. In der Ansicht des Kindes stehen nur Zahlen und
+       Zeichen, Text hat nur die Elternseite. Für das neue Spiel gilt „Wörter wie im Schulheft haben Vorrang“ (88)
+       nicht mehr. Ändert das Ziel von 118 und 120: Die Sprachen bleiben für die Elternseite.
+     - **Verstehen zuerst:** Jeder Ort ist eine Idee in vier Phasen (Spielen, Entdecken, Verbinden, Anwenden). Nur
+       Anwenden zählt für „gekonnt“. Jede Rechnung lässt sich als Bild öffnen, ein Fehler wird im Bild gezeigt.
+     - **Die Welt ist ein Wald, der wächst.** Aufgabenart, Stufe, Kante und Front werden Ort, Wachstum, Weg und
+       leuchtende Orte. Keine Punkte, Münzen, Leben, Ranglisten oder Serien.
+     - **Kinder müssen es lieben.** Das wird geprüft wie das Lernen: Der Pilot besteht nur, wenn die meisten Kinder
+       am nächsten Tag wieder spielen wollen.
+     - **Start nach Alter statt nach Klasse.** Eine Sprungprüfung gibt es weiter nicht (wie bisher).
+     - **11 und 12 Jahre:** Die Themen wählen wir selbst (Brüche, Dezimalzahlen, negative Zahlen, Verhältnis und
+       Prozent, Unbekannte, Winkel, Koordinaten, Volumen) und gleichen sie später mit einem Lehrplan ab.
+     - **Web-App, die vollständig auf dem Gerät läuft.** Kein App-Store, kein Server, kein Konto (wie 25 bis 28).
+     - Zuerst ein Pilot mit drei Ideen: Ergänzen zur 10, Zehner und Einer, Malnehmen als Reihen.
+
+### Forest of Numbers: erster Ort (28. Dezember 2026)
+
+122. **Der erste Ort ist gebaut, als rohes Spielzeug mit einfachen Formen: „Ergänzen zur 10“.** Er steht auf einer eigenen
+     Seite, `wald.html`, neben dem Spiel mit Text. So lässt sich mit Kindern prüfen, ob das Spielen Freude macht, bevor
+     Bilder gezeichnet und weitere Orte gebaut werden (121). → [konzept.md](konzept.md), `src/wald/zehn.mjs`, `app/wald.mjs`
+     - **Vier Phasen:** Spielen (Zehnerfeld frei antippen, daneben zählen zwei Zahlen mit: belegt und frei; weiter geht
+       es, wenn das Feld zweimal voll war), Entdecken (die Hand macht ein Beispiel vor, dann 5 Rätsel: Welches Bündel
+       Punkte macht die 10 voll?), Verbinden (6 Rätsel: zweimal die Brücke aus 10 Brettern, zweimal Bild mit Rechnung
+       und Ziffern zur Auswahl, zweimal nur die Rechnung mit Ziffernblock), Anwenden (10 Rechnungen in den Formen
+       7 + ☐ = 10, ☐ + 7 = 10 und 10 − 7 = ☐).
+     - **Kein Kreuz, das Bild spielt die Antwort aus:** Zu wenig lässt Plätze leer (im Feld gestrichelt, an der Brücke
+       fällt das Wesen ins Wasser), zu viel passt nicht hinein (Punkte fallen herunter, Bretter liegen im Weg). Nach zwei
+       falschen Versuchen zeigt die Hand die Lösung.
+     - **Das Auge** öffnet eine Rechnung als Bild. Das zählt als Hilfe.
+     - **Nur Anwenden zählt,** mit der Regel der Station (8 ohne Hilfe, 9 richtig): „ohne“ ist der erste Versuch ohne
+       Auge, „mit“ selbst gelöst mit Auge oder im zweiten Versuch, „falsch“ von der Hand gezeigt.
+     - **Der Ort ist ein Baum,** der mit jeder geschafften Phase wächst und nie schrumpft. Nach bestandenem Anwenden
+       trägt er 10 Früchte. Danach bleiben Anwenden und das freie Spiel offen.
+     - **Vorläufig für sich:** Der Ort speichert nur, wie weit der Baum gewachsen ist (`primary-math-wald-zehn`), ohne
+       Profil und ohne Lernstand. Die Verbindung zum Modell kommt, wenn das Spielzeug bei Kindern besteht.
+     - **Vorläufig getippt statt gezogen,** weil Tippen auf jedem Gerät sicher geht. Ziehen kommt mit den echten Bildern.
+     - **Noch nicht gebaut:** der Bildschirm, der in der ersten Minute die Zeichen lehrt, der Begleiter, der schlüpft,
+       die Lichtung, Ton, die Rückkehr zum Bild nach einem nicht bestandenen Anwenden, die Orte „Zehner und Einer“ und
+       „Malnehmen als Reihen“.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
 - Wechsel zu IndexedDB, wenn der Speicherstand groß wird (66).
 - Nepali von jemandem gegenlesen lassen, der es in der Grundschule unterrichtet (120).
+- Forest of Numbers: den ersten Ort mit Kindern prüfen (122), dann die beiden anderen Orte des Piloten bauen (121).
 
 Vorschlag vom 15. Dezember 2026, noch nicht angenommen:
 
