@@ -224,6 +224,8 @@ main > .anweisung, main > .zeile { flex: none; }
 /* Elternseite und Profile (Entscheidung 66) */
 .eltern header strong, .start header strong { font-size: 1.1rem; }
 .eltern-link { align-self: center; margin-top: auto; }
+.wald-link { align-self: center; margin-top: auto; text-decoration: none; }
+.wald-link + .eltern-link { margin-top: 0; }
 .liste { display: flex; flex-direction: column; gap: 10px; }
 .liste > .gross { max-width: none; }
 /* Startseite (Entscheidung 116): je Kind der große Knopf mit dem Namen, daneben klein „Selbst aussuchen“ */

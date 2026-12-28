@@ -69,10 +69,11 @@ Der Hamburger Wald hat 41 Aufgabenarten, 147 Stufen und 134 Kanten.
 | `src/module.mjs` | Die Arten, die sich im Spiel spielen lassen |
 | `src/sprache/` | Mehrsprachigkeit: Meldungen, `sage` und die Kataloge `de.mjs` (Deutsch), `en.mjs` (Englisch) und `ne.mjs` (Nepali) |
 | `index.html`, `app/` | Das Spiel im Browser: `app/spiel.mjs` zeichnet, `app/ablauf.mjs` steuert eine Station, `app/speicher.mjs` speichert auf dem Gerät mit Profilen und Sicherung, `app/eltern.mjs` die Elternseite, `app/karte.mjs` die Karte, `app/stil.css`. Dazu `manifest.webmanifest` und `sw.js` für Installation und offline |
+| `wald.html`, `app/wald.mjs`, `app/wald.css`, `src/wald/` | Forest of Numbers, das Spiel ohne Wörter: der erste Ort „Ergänzen zur 10“ in vier Phasen. `src/wald/zehn.mjs` ist die Logik, `app/wald.mjs` zeichnet (Entscheidung 122) |
 | `werkzeug/` | Kleiner Webserver für `npm start`, `tabellen.mjs` schreibt die Tabellen in `docs/modell.md` aus dem Code |
 | `test/` | Tests mit `node:test` |
 | `beispiele/` | Kleine Skripte, die den Wald, Beispielkinder und den ersten Knoten zeigen |
-| `docs/konzept.md` | Konzept für das Ziel: Forest of Numbers, ein Spiel ohne Wörter für 6 bis 12 Jahre weltweit, das Ideen mit Bildern lehrt (Entscheidung 121). Noch nicht gebaut |
+| `docs/konzept.md` | Konzept für das Ziel: Forest of Numbers, ein Spiel ohne Wörter für 6 bis 12 Jahre weltweit, das Ideen mit Bildern lehrt (Entscheidung 121). Gebaut ist der erste Ort (Entscheidung 122) |
 | `docs/leitfaden.md` | Leitfaden für jeden Knoten: Hilfen, Beispiel, Schreibweise, Bilder, Tests. Die Regeln stehen nur hier |
 | `docs/modell.md` | Das Modell ausführlich, die eine vollständige Fassung |
 | `docs/entscheidungen.md` | Alle Entscheidungen mit Datum, je eine Zeile mit Verweis auf die Regel, wird sofort ergänzt |
@@ -126,7 +127,7 @@ Siehe auch [docs/entscheidungen.md](docs/entscheidungen.md).
 - Die Anforderungen an die App stehen in [docs/anforderungen.md](docs/anforderungen.md).
 - Vollständig umgesetzt sind achtunddreißig Knoten (siehe oben): die ganzen Leitideen Zahl und Operation sowie Raum und Form, Zahlenmauern, Muster und Folgen, sechs Größen, Geld und Uhr, Daten, Kombinatorik und Sachaufgaben. Die nächsten werden nach dem [Leitfaden](docs/leitfaden.md)
   gebaut: Zuordnungen und Tabellen, Zufall und Chancen sowie Strategiespiele (NIM).
-- Ziel ist ein einziges Spiel ohne Wörter, Forest of Numbers (Entscheidung 121, [docs/konzept.md](docs/konzept.md)). Zuerst ein Pilot mit drei Ideen.
+- Ziel ist ein einziges Spiel ohne Wörter, Forest of Numbers (Entscheidung 121, [docs/konzept.md](docs/konzept.md)). Der erste Ort, „Ergänzen zur 10“, ist als rohes Spielzeug gebaut: <https://ahaluma.github.io/primary-math/wald.html> (Entscheidung 122). Es folgen „Zehner und Einer“ und „Malnehmen als Reihen“.
 - Sprachen: Deutsch, Englisch und Nepali. Devanagari-Ziffern gibt es noch nicht.
 
 ## Online stellen (GitHub Pages)

@@ -436,6 +436,8 @@ function startseite() {
       el('button', { class: 'gross', onclick: () => losGehts(k) }, k.name),
       el('button', { class: 'klein', onclick: () => { waehleKind(ablage, k.id); stufenwahl(); } }, t('app.selbst_aussuchen'))))),
     el('p', { class: 'klein-text' }, t('app.tippe_namen')),
+    // Forest of Numbers, das Spiel ohne Wörter (Entscheidung 122). Der Name ist ein Eigenname und in jeder Sprache gleich.
+    el('a', { class: 'klein wald-link', href: 'wald.html' }, '🌳 Forest of Numbers'),
     elternLink()));
 }
 

@@ -1,0 +1,116 @@
+/* Forest of Numbers (Entscheidung 122): Oberfläche ohne Wörter, mit einfachen Formen. Hochkant, alles mit dem Daumen. */
+:root {
+  --gruen: #2e6b4f; --hell: #f6f3ea; --text: #1f2a24; --blau: #2f6fd6; --rot: #d2483c; --gelb: #f2b632;
+  --rand: #d8d2c2; --wasser: #cfe3f5; --holz: #8a6a4a;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--hell); overscroll-behavior: none; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; }
+#wald { max-width: 480px; margin: 0 auto; height: 100vh; height: 100dvh; display: flex; flex-direction: column;
+  padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); gap: 10px; position: relative; overflow: hidden;
+  user-select: none; -webkit-user-select: none; }
+svg { display: block; width: 100%; height: 100%; }
+
+/* Kopf: zurück, Schritte, Auge */
+.kopf { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; }
+.rund { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 2px solid var(--rand); background: #fff; padding: 9px; }
+.rund.leer { visibility: hidden; }
+.schritte { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.schritt { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--rand); background: #fff; }
+.schritt.jetzt { border-color: var(--text); }
+.schritt.ohne { background: var(--gruen); border-color: var(--gruen); }
+.schritt.mit { background: linear-gradient(90deg, var(--gruen) 50%, #fff 50%); border-color: var(--gruen); }
+.schritt.falsch { border-color: var(--rot); border-style: dashed; }
+.schritte.breit { flex-wrap: nowrap; }
+.schritte.breit .schritt { width: 22px; height: 22px; }
+.kopf.mitte { justify-content: center; }
+
+/* Bühne: das Bild */
+.buehne { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.buehne svg { max-height: 100%; }
+.buehne.zu svg .bild { visibility: hidden; }
+.zelle { fill: #fff; stroke: var(--rand); stroke-width: 2.5; }
+.zelle.tippbar { cursor: pointer; }
+.zelle.loch { stroke: var(--rot); stroke-width: 4; stroke-dasharray: 7 5; animation: wackeln .5s 2; }
+.rahmen { fill: none; stroke: var(--text); stroke-width: 3; }
+.rahmen.voll { stroke: var(--gruen); stroke-width: 7; }
+.punkt.da { fill: var(--blau); }
+.punkt.dazu { fill: var(--rot); }
+.punkt, .brett { transform-box: fill-box; transform-origin: center; }
+.rein { animation: rein .3s both; }
+.fallen { animation: fallen .9s .5s both; }
+.brett.da { fill: var(--holz); }
+.brett.dazu { fill: var(--rot); }
+.ufer { fill: #7fae72; }
+.wasser { fill: var(--wasser); }
+.welle { fill: none; stroke: #9cc3e6; stroke-width: 2; }
+.wesen { transition: transform .9s linear; }
+.wesen .leib { fill: var(--gelb); stroke: #b7860f; stroke-width: 2; }
+.wesen .auge { fill: var(--text); }
+.wesen .innen { transform-box: fill-box; transform-origin: center bottom; }
+.wesen.hopp .innen { animation: hopp .5s 2; }
+.wesen.nein .innen { animation: wackeln .4s 2; }
+.wesen.plumps { transition: transform .5s ease-in, opacity .5s; opacity: 0; }
+.wesen.sofort { transition: none; }
+
+/* Zahlen im freien Spiel */
+.zaehler { display: flex; justify-content: center; gap: 28px; font-size: 2.6rem; font-weight: 700; min-height: 64px; align-items: center; }
+.zaehler span { display: inline-flex; align-items: center; gap: 10px; }
+.zaehler i { width: 30px; height: 30px; border-radius: 50%; display: inline-block; }
+.zaehler .voll i { background: var(--blau); }
+.zaehler .frei i { border: 3px dashed var(--rand); background: #fff; }
+
+/* Rechenzeile */
+.zeile { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 2.4rem; font-weight: 700; min-height: 64px; }
+.zeile .zeichen { color: #5b645f; }
+.zeile .feld { min-width: 62px; height: 60px; border: 3px dashed var(--blau); border-radius: 12px; background: #fff; display: inline-flex;
+  align-items: center; justify-content: center; }
+.zeile .feld.gut { border: 3px solid var(--gruen); color: var(--gruen); }
+.zeile .feld.schlecht { border-color: var(--rot); color: var(--rot); animation: wackeln .4s 2; }
+.zeile .feld.gezeigt { border: 3px solid var(--gelb); }
+
+/* Eingabe */
+.eingabe { flex: none; min-height: 96px; }
+.wahl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.wahl button { height: 96px; border-radius: 16px; border: 3px solid var(--rand); background: #fff; padding: 6px; font-size: 2.4rem; font-weight: 700;
+  box-shadow: 0 3px 0 var(--rand); }
+.wahl button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--rand); }
+.wahl button.gewaehlt { border-color: var(--text); }
+.tasten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tasten button { height: 54px; border-radius: 12px; border: none; background: #fff; font-size: 1.6rem; font-weight: 700; box-shadow: 0 3px 0 var(--rand); padding: 10px; }
+.tasten button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--rand); }
+.tasten .fertig { background: var(--gruen); }
+.tasten .fertig:disabled { opacity: .35; }
+.tasten .weg { background: #ece6d8; }
+.weiter { display: flex; justify-content: center; align-items: center; min-height: 96px; gap: 24px; }
+.gross { width: 92px; height: 92px; border-radius: 50%; border: none; background: var(--gruen); padding: 24px; box-shadow: 0 4px 0 #1f4a37; }
+.gross:active { transform: translateY(3px); box-shadow: 0 1px 0 #1f4a37; }
+.neben { width: 64px; height: 64px; border-radius: 16px; border: 2px solid var(--rand); background: #fff; padding: 10px; }
+.versteckt { visibility: hidden; }
+.puls { animation: puls 1.2s ease-in-out infinite; }
+
+/* Die Hand, die vormacht */
+.hand { position: absolute; left: 0; top: 0; width: 56px; height: 56px; pointer-events: none; z-index: 5; opacity: 0;
+  transition: transform .9s ease-in-out, opacity .3s; }
+.hand.da { opacity: 1; }
+.hand.tipp { animation: tipp .35s; }
+
+/* Der Ort: der Baum */
+.baum .stamm { fill: var(--holz); }
+.baum .laub { fill: #5fa36e; }
+.baum .frucht { fill: var(--rot); }
+.baum .boden { fill: #7fae72; }
+.baum .neu { transform-box: fill-box; transform-origin: center bottom; animation: wachsen .8s both; }
+
+@keyframes rein { from { transform: scale(0); } 70% { transform: scale(1.2); } to { transform: scale(1); } }
+@keyframes fallen { to { transform: translateY(60px) rotate(40deg); opacity: 0; } }
+@keyframes wackeln { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes hopp { 50% { transform: translateY(-14px) scale(1.05, .95); } }
+@keyframes puls { 50% { transform: scale(1.08); } }
+@keyframes tipp { 50% { scale: .8; } }
+@keyframes wachsen { from { transform: scale(0); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .puls { animation: none; outline: 3px solid var(--gelb); outline-offset: 3px; } }
+.zelle.lockt { animation: locken 1.2s ease-in-out infinite; }
+@keyframes locken { 50% { fill: #dbe7fb; } }

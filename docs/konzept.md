@@ -3,7 +3,8 @@
 Stand: 28. Dezember 2026, Entscheidung 121 in [entscheidungen.md](entscheidungen.md). Das Konzept mit Bildern,
 Begründungen und Quellen steht im Dokument
 [Concept for a wordless math game](https://claude.ai/artifact/NXmodMHQpXf2tsnuWMh757). Hier steht die Kurzfassung,
-an die sich der Bau hält. **Gebaut ist davon noch nichts.** Das Spiel mit Text läuft weiter, bis das Spiel ohne
+an die sich der Bau hält. **Gebaut ist der erste Ort, „Ergänzen zur 10“, als rohes Spielzeug mit einfachen Formen** (Entscheidung 122): `wald.html`,
+<https://ahaluma.github.io/primary-math/wald.html>. Das Spiel mit Text läuft weiter, bis das Spiel ohne
 Wörter dieselben Ideen abdeckt.
 
 ## Ziel
