@@ -127,7 +127,7 @@ Siehe auch [docs/entscheidungen.md](docs/entscheidungen.md).
 - Die Anforderungen an die App stehen in [docs/anforderungen.md](docs/anforderungen.md).
 - Vollständig umgesetzt sind achtunddreißig Knoten (siehe oben): die ganzen Leitideen Zahl und Operation sowie Raum und Form, Zahlenmauern, Muster und Folgen, sechs Größen, Geld und Uhr, Daten, Kombinatorik und Sachaufgaben. Die nächsten werden nach dem [Leitfaden](docs/leitfaden.md)
   gebaut: Zuordnungen und Tabellen, Zufall und Chancen sowie Strategiespiele (NIM).
-- Ziel ist ein einziges Spiel ohne Wörter, Forest of Numbers (Entscheidung 121, [docs/konzept.md](docs/konzept.md)). Der erste Ort, „Ergänzen zur 10“, ist als rohes Spielzeug gebaut: <https://ahaluma.github.io/primary-math/wald.html> (Entscheidung 122). Es folgen „Zehner und Einer“ und „Malnehmen als Reihen“.
+- Ziel ist ein einziges Spiel ohne Wörter, Forest of Numbers (Entscheidung 121, [docs/konzept.md](docs/konzept.md)). Der erste Ort, „Ergänzen zur 10“, ist als rohes Spielzeug gebaut: <https://ahaluma.github.io/primary-math/wald.html> (Entscheidung 122). Weiterentwickelt wird es im eigenen Repository [ahaluma/forest-of-numbers](https://github.com/ahaluma/forest-of-numbers) (Entscheidung 123).
 - Sprachen: Deutsch, Englisch und Nepali. Devanagari-Ziffern gibt es noch nicht.
 
 ## Online stellen (GitHub Pages)

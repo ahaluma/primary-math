@@ -1253,12 +1253,24 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
        die Lichtung, Ton, die Rückkehr zum Bild nach einem nicht bestandenen Anwenden, die Orte „Zehner und Einer“ und
        „Malnehmen als Reihen“.
 
+### Forest of Numbers: eigenes Repository (28. Dezember 2026)
+
+123. **Forest of Numbers wird in einem eigenen Repository weiterentwickelt:
+     [ahaluma/forest-of-numbers](https://github.com/ahaluma/forest-of-numbers).** Das Spiel ohne Wörter ist ein neues
+     Produkt mit eigenen Regeln und soll nicht an das Spiel mit Text gebunden sein. Ändert 121 und 122: Konzept,
+     Entscheidungen und der erste Ort stehen jetzt dort (als Entscheidungen 1 bis 3).
+     - Hier wird am Spiel ohne Wörter nichts mehr geändert. `wald.html` mit `app/wald.mjs`, `app/wald.css` und
+       `src/wald/` bleibt als Stand vom 28. Dezember 2026 stehen, bis das neue Repository veröffentlicht ist, und wird
+       dann entfernt.
+     - Der Aufgabenwald bleibt hier. Das neue Repository übernimmt ihn, sobald seine Orte den Lernstand brauchen.
+     - [konzept.md](konzept.md) bleibt als Stand vom 28. Dezember 2026. Die gültige Fassung steht im neuen Repository.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
 - Wechsel zu IndexedDB, wenn der Speicherstand groß wird (66).
 - Nepali von jemandem gegenlesen lassen, der es in der Grundschule unterrichtet (120).
-- Forest of Numbers: den ersten Ort mit Kindern prüfen (122), dann die beiden anderen Orte des Piloten bauen (121).
+- `wald.html`, `app/wald.*` und `src/wald/` entfernen, sobald Forest of Numbers aus dem eigenen Repository veröffentlicht ist (123).
 
 Vorschlag vom 15. Dezember 2026, noch nicht angenommen:
 
