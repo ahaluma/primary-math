@@ -11,7 +11,7 @@ Stand: 16. Dezember 2026, nach Entscheidung 76. Dies ist die eine vollständige 
 - **Kanten zeigen auf Stufen, nicht auf ganze Arten**, und der Graph ist kein reiner Wald: Viele Arten haben mehrere Vorgänger. Gezeichnet wird der Wald über einen Hauptvorgänger je Art.
 - **Die Station passt sich an, die Bewertung nicht.** Formen, die haken, kommen öfter. Erkannte Denkfehler zählen nach Ursache über alle Stufen und Arten; hält sich eine Ursache, kommen Fallen, Kontrastpaare, „Fehler finden“ und ihre Wurzel-Stufe dazu (Regel 9, Entscheidungen 61 bis 63).
 
-- **Ziel ist ein Spiel ohne Wörter, Forest of Numbers** (Entscheidung 121): Das Modell bleibt, das Kind sieht es als Wald, der wächst. Jede Aufgabenart wird ein Ort um eine Idee, mit den Phasen Spielen, Entdecken, Verbinden und Anwenden; nur Anwenden zählt für „gekonnt“. Gebaut ist der erste Ort als rohes Spielzeug, noch ohne Verbindung zum Lernstand (Entscheidung 122). Siehe [konzept.md](konzept.md).
+- **Ziel ist ein Spiel ohne Wörter, Forest of Numbers** (Entscheidung 121): Das Modell bleibt, das Kind sieht es als Wald, der wächst. Jede Aufgabenart wird ein Ort um eine Idee, mit den Phasen Spielen, Entdecken, Verbinden und Anwenden; nur Anwenden zählt für „gekonnt“. Es wird im Repository [ahaluma/forest-of-numbers](https://github.com/ahaluma/forest-of-numbers) entwickelt (Entscheidung 123). Siehe [konzept.md](konzept.md).
 
 ## Bausteine des Modells
 

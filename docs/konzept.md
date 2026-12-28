@@ -1,5 +1,9 @@
 # Konzept: Forest of Numbers, ein Mathespiel ohne Wörter
 
+**Forest of Numbers wird seit dem 28. Dezember 2026 im Repository
+[ahaluma/forest-of-numbers](https://github.com/ahaluma/forest-of-numbers) weiterentwickelt (Entscheidung 123). Die gültige
+Fassung dieses Konzepts steht dort, diese Datei bleibt als Stand vom 28. Dezember 2026.**
+
 Stand: 28. Dezember 2026, Entscheidung 121 in [entscheidungen.md](entscheidungen.md). Das Konzept mit Bildern,
 Begründungen und Quellen steht im Dokument
 [Concept for a wordless math game](https://claude.ai/artifact/NXmodMHQpXf2tsnuWMh757). Hier steht die Kurzfassung,

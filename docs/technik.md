@@ -361,6 +361,7 @@ Eine neue Stufe in einer bestehenden Art verschiebt die Nummern der Stufen darü
 
 | Datum | Änderung | Entscheidung |
 | --- | --- | --- |
+| 28.12.2026 | Forest of Numbers zieht in das Repository [ahaluma/forest-of-numbers](https://github.com/ahaluma/forest-of-numbers) um, hier bleibt der Stand stehen | 123 |
 | 28.12.2026 | [PR 64](https://github.com/ahaluma/primary-math/pull/64): Konzept Forest of Numbers und der erste Ort ohne Wörter, „Ergänzen zur 10“, unter `wald.html` (`src/wald/zehn.mjs`, `app/wald.mjs`) | 121, 122 |
 | 18.12.2026 | [PR 59](https://github.com/ahaluma/primary-math/pull/59): Tipp auf den Namen startet die passende Station (`naechsteStation`) | 116 |
 | 18.12.2026 | [PR 58](https://github.com/ahaluma/primary-math/pull/58): Noten je Kind abschaltbar, höchstens 1 000 Stationen je Kind, Speicherstand Version 4 | 115 |
