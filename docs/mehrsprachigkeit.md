@@ -4,6 +4,9 @@ Stand: 26. Dezember 2026. Das Spiel gibt es auf **Deutsch (`de`)**, **Englisch (
 **Nepali (`ne`)** (Entscheidung 120).
 Alles dazu steht in `src/sprache/`: `index.mjs` mit `sage` und `meldung`, die Kataloge `de.mjs`, `en.mjs` und `ne.mjs`.
 
+**Ziel (Entscheidung 121):** Die Ansicht des Kindes kommt künftig ohne Wörter aus, siehe [konzept.md](konzept.md). Die
+Kataloge braucht dann nur noch die Elternseite. Bis dahin gilt alles hier unverändert.
+
 ## Grundsätze
 
 1. **Module liefern keine Sätze, sondern Meldungen.** Eine Meldung ist `{ id, werte }`, zum Beispiel

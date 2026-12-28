@@ -72,6 +72,7 @@ Der Hamburger Wald hat 41 Aufgabenarten, 147 Stufen und 134 Kanten.
 | `werkzeug/` | Kleiner Webserver für `npm start`, `tabellen.mjs` schreibt die Tabellen in `docs/modell.md` aus dem Code |
 | `test/` | Tests mit `node:test` |
 | `beispiele/` | Kleine Skripte, die den Wald, Beispielkinder und den ersten Knoten zeigen |
+| `docs/konzept.md` | Konzept für das Ziel: Forest of Numbers, ein Spiel ohne Wörter für 6 bis 12 Jahre weltweit, das Ideen mit Bildern lehrt (Entscheidung 121). Noch nicht gebaut |
 | `docs/leitfaden.md` | Leitfaden für jeden Knoten: Hilfen, Beispiel, Schreibweise, Bilder, Tests. Die Regeln stehen nur hier |
 | `docs/modell.md` | Das Modell ausführlich, die eine vollständige Fassung |
 | `docs/entscheidungen.md` | Alle Entscheidungen mit Datum, je eine Zeile mit Verweis auf die Regel, wird sofort ergänzt |
@@ -125,6 +126,7 @@ Siehe auch [docs/entscheidungen.md](docs/entscheidungen.md).
 - Die Anforderungen an die App stehen in [docs/anforderungen.md](docs/anforderungen.md).
 - Vollständig umgesetzt sind achtunddreißig Knoten (siehe oben): die ganzen Leitideen Zahl und Operation sowie Raum und Form, Zahlenmauern, Muster und Folgen, sechs Größen, Geld und Uhr, Daten, Kombinatorik und Sachaufgaben. Die nächsten werden nach dem [Leitfaden](docs/leitfaden.md)
   gebaut: Zuordnungen und Tabellen, Zufall und Chancen sowie Strategiespiele (NIM).
+- Ziel ist ein einziges Spiel ohne Wörter, Forest of Numbers (Entscheidung 121, [docs/konzept.md](docs/konzept.md)). Zuerst ein Pilot mit drei Ideen.
 - Sprachen: Deutsch, Englisch und Nepali. Devanagari-Ziffern gibt es noch nicht.
 
 ## Online stellen (GitHub Pages)

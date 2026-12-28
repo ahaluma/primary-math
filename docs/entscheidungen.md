@@ -1208,11 +1208,32 @@ weil Einmaleins und Teilen fehlten. 14 Arten bauen auf dem Einmaleins auf.
      - Die siebenspaltige Tafel beim schriftlichen Plus passt jetzt in jeder Sprache auf 360 px. Bisher waren dort rechts
        die Einer abgeschnitten.
 
+### Konzept: Forest of Numbers (28. Dezember 2026)
+
+121. **Ziel ist ein einziges Spiel ohne Wörter für Kinder von 6 bis 12 Jahren weltweit: Forest of Numbers.** Es lehrt
+     mathematische Ideen mit Bildern und ist keine Aufgabensammlung. Gebaut ist noch nichts, das Spiel mit Text
+     läuft weiter, bis das neue dieselben Ideen abdeckt. → [konzept.md](konzept.md)
+     - **Eine Fassung ohne Wörter**, kein Modus neben dem Text. In der Ansicht des Kindes stehen nur Zahlen und
+       Zeichen, Text hat nur die Elternseite. Für das neue Spiel gilt „Wörter wie im Schulheft haben Vorrang“ (88)
+       nicht mehr. Ändert das Ziel von 118 und 120: Die Sprachen bleiben für die Elternseite.
+     - **Verstehen zuerst:** Jeder Ort ist eine Idee in vier Phasen (Spielen, Entdecken, Verbinden, Anwenden). Nur
+       Anwenden zählt für „gekonnt“. Jede Rechnung lässt sich als Bild öffnen, ein Fehler wird im Bild gezeigt.
+     - **Die Welt ist ein Wald, der wächst.** Aufgabenart, Stufe, Kante und Front werden Ort, Wachstum, Weg und
+       leuchtende Orte. Keine Punkte, Münzen, Leben, Ranglisten oder Serien.
+     - **Kinder müssen es lieben.** Das wird geprüft wie das Lernen: Der Pilot besteht nur, wenn die meisten Kinder
+       am nächsten Tag wieder spielen wollen.
+     - **Start nach Alter statt nach Klasse.** Eine Sprungprüfung gibt es weiter nicht (wie bisher).
+     - **11 und 12 Jahre:** Die Themen wählen wir selbst (Brüche, Dezimalzahlen, negative Zahlen, Verhältnis und
+       Prozent, Unbekannte, Winkel, Koordinaten, Volumen) und gleichen sie später mit einem Lehrplan ab.
+     - **Web-App, die vollständig auf dem Gerät läuft.** Kein App-Store, kein Server, kein Konto (wie 25 bis 28).
+     - Zuerst ein Pilot mit drei Ideen: Ergänzen zur 10, Zehner und Einer, Malnehmen als Reihen.
+
 ## Noch offen
 
 - Stufen für Klasse 4 mit einer Lehrkraft oder einem Hamburger Schulbuch abgleichen.
 - Wechsel zu IndexedDB, wenn der Speicherstand groß wird (66).
 - Nepali von jemandem gegenlesen lassen, der es in der Grundschule unterrichtet (120).
+- Forest of Numbers: Pilot bauen und mit Kindern prüfen (121).
 
 Vorschlag vom 15. Dezember 2026, noch nicht angenommen:
 
